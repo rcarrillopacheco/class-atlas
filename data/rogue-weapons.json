@@ -1,0 +1,842 @@
+[
+  {
+    "name": "Gilded Dagger",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Pre-boss",
+    "note": "Craft with 12 Gold Bars at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gilded_Dagger",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Gleaming Dagger",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Pre-boss",
+    "note": "Craft the platinum counterpart of the Gilded Dagger at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gleaming_Dagger",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Urchin Stinger",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Pre-boss",
+    "note": "Farm Aquatic Urchins in the Sulphurous Sea.",
+    "url": "https://calamitymod.wiki.gg/wiki/Urchin_Stinger",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Wulfrum Knife",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Pre-boss",
+    "note": "Craft with Wulfrum Metal Scraps from Wulfrum enemies.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Knife",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Contaminated Bile",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Pre-boss",
+    "note": "Drops from Gnashers in the Sulphurous Sea.",
+    "url": "https://calamitymod.wiki.gg/wiki/Contaminated_Bile",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Iron Francisca",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Pre-boss",
+    "note": "Craft from Iron Bars at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Iron_Francisca",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Lead Tomahawk",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Pre-boss",
+    "note": "Craft from Lead Bars at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lead_Tomahawk",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Seafoam Bomb",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Desert Scourge",
+    "note": "Craft from Bombs, Sea Prism and a Pearl Shard at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Seafoam_Bomb",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Spore Knife",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Desert Scourge",
+    "note": "See the item page for its acquisition route. Guide tier: Pre-Evil Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Spore_Knife",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Scourge of the Desert",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Desert Scourge",
+    "note": "Craft using Sunken Sea materials, including Sea Prisms, and check the linked recipe for the other ingredients.",
+    "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Desert",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Sludge Splotch",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with Blighted Gel. Guide tier: Pre-Calamity Evil Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sludge_Splotch",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Ashen Stalactite",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Pre-boss",
+    "note": "Farm Fire Imps in the Underworld or search Ashen Chests in the Brimstone Crag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ashen_Stalactite",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Meteor Fist",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft using meteorite materials after a meteorite becomes available.",
+    "url": "https://calamitymod.wiki.gg/wiki/Meteor_Fist",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Hardened Honeycomb",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Queen Bee",
+    "note": "Drops from Queen Bee or her treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hardened_Honeycomb",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Feather Knife",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with Aerialite Bars at an anvil once Aerialite unlocks.",
+    "url": "https://calamitymod.wiki.gg/wiki/Feather_Knife",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "P-LSR: Aerial Tracker",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Hive Mind or Perforators",
+    "note": "Find and decipher the Sunken Sea schematic, then craft the disk. Guide tier: Pre-Skeletron. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/P-LSR:_Aerial_Tracker",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Rot Ball",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Hive Mind",
+    "note": "Drops from The Hive Mind.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rot_Ball",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Tooth Ball",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "The Perforators",
+    "note": "Drops from The Perforators.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tooth_Ball",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Gel Dart",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "The Slime God",
+    "note": "Combine Purified Gel and Blighted Gel at a Solidifier.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gel_Dart",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Glaive",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Skeletron",
+    "note": "Purchase from the Bandit; check the unlock requirement. Guide tier: Pre-Wall of Flesh. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Glaive",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Lionfish",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Skeletron",
+    "note": "Loot Ancient Treasure Chests in the Abyss. Guide tier: Pre-Wall of Flesh. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lionfish",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Walking Cane",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Deerclops",
+    "note": "Drops from Deerclops.",
+    "url": "https://calamitymod.wiki.gg/wiki/Walking_Cane",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Shinobi Blade",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Skeletron",
+    "note": "Farm Dark Casters in the Dungeon.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shinobi_Blade",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Cobalt Kunai",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Wall of Flesh",
+    "note": "Craft with Cobalt Bars at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cobalt_Kunai",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Cursed Dagger",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Wall of Flesh",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cursed_Dagger",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Ichor Spear",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Wall of Flesh",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ichor_Spear",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Ice Star",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Wall of Flesh",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ice_Star",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Palladium Javelin",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Wall of Flesh",
+    "note": "Craft with Palladium Bars at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Palladium_Javelin",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Prismalline",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Wall of Flesh",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Prismalline",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Equanimity",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Wall of Flesh",
+    "note": "Craft the rogue boomerang. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Equanimity",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Blazing Star",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "First mechanical boss",
+    "note": "Craft the returning star. Guide tier: Post-First Mechanical Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Blazing_Star",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Scourge of the Seas",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "First mechanical boss",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-First Mechanical Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Seas",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Adamantite Throwing Axe",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Second mechanical boss",
+    "note": "Craft using Adamantite Bars after the second mechanical boss unlocks the ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Adamantite_Throwing_Axe",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Consecrated Water",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Second mechanical boss",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Consecrated_Water",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Crystal Piercer",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Second mechanical boss",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Crystal_Piercer",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Desecrated Water",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Second mechanical boss",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Desecrated_Water",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Skyfin Bombers",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Calamitas Clone",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Plantera. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Skyfin_Bombers",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Totality Breakers",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Calamitas Clone",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Plantera. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Totality_Breakers",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Crushsaw Crasher",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Calamitas Clone",
+    "note": "Drops from Catastrophic Construct when it is defeated after Cataclysmic Construct. Guide tier: Pre-Plantera. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Crushsaw_Crasher",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Deep Wounder",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Calamitas Clone",
+    "note": "Buy from the Bandit after defeating Calamitas Clone.",
+    "url": "https://calamitymod.wiki.gg/wiki/Deep_Wounder",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Defective Sphere",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Defective_Sphere",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Fantasy Talisman",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fantasy_Talisman",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Leviathan Teeth",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Leviathan and Anahita",
+    "note": "Drops from Leviathan and Anahita.",
+    "url": "https://calamitymod.wiki.gg/wiki/Leviathan_Teeth",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Phantasmal Ruin",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Phantasmal_Ruin",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Samsara Slicer",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Samsara_Slicer",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Stellar Knife",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stellar_Knife",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Duststorm in a Bottle",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Plantera",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Duststorm_in_a_Bottle",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Doomsday Device",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Golem",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Doomsday_Device",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Epidemic Shredder",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Golem",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Epidemic_Shredder",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Plaguenade",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Golem",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plaguenade",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Corpus Avertor",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Ravager",
+    "note": "Drops from Ravager.",
+    "url": "https://calamitymod.wiki.gg/wiki/Corpus_Avertor",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Cranium Smasher",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Golem",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Lunar Events. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cranium_Smasher",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "The Syringe",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Drops from The Plaguebringer Goliath.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Syringe",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Duke's Decapitator",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Duke Fishron",
+    "note": "Drops from Duke Fishron.",
+    "url": "https://calamitymod.wiki.gg/wiki/Duke's_Decapitator",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "System Bane",
+    "origin": "Calamity",
+    "kind": "Spiky Ball",
+    "stage": "Golem",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Lunar Events. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/System_Bane",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Radiant Star",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Lunatic Cultist",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Radiant_Star",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Regulus Riot",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Lunatic Cultist",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Regulus_Riot",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Shard of Antumbra",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Lunatic Cultist",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shard_of_Antumbra",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Star of Destruction",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Lunatic Cultist",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Star_of_Destruction",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Celestial Reaper",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Moon Lord",
+    "note": "Buy from the Bandit after defeating Moon Lord.",
+    "url": "https://calamitymod.wiki.gg/wiki/Celestial_Reaper",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Lunar Kunai",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Moon Lord",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lunar_Kunai",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Profaned Partisan",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Moon Lord",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Profaned_Partisan",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Rebounding Rainbow",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Moon Lord",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rebounding_Rainbow",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Utensil Poker",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Moon Lord",
+    "note": "Drops from Moon Lord.",
+    "url": "https://calamitymod.wiki.gg/wiki/Utensil_Poker",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Cosmic Kunai",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Signus",
+    "note": "Drops from Signus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Kunai",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Molten Amputator",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Providence",
+    "note": "Drops from Providence, the Profaned Goddess.",
+    "url": "https://calamitymod.wiki.gg/wiki/Molten_Amputator",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Tarragon Throwing Dart",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Providence",
+    "note": "Craft the piercing dart; stealth strikes spawn thorns. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tarragon_Throwing_Dart",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Twisting Thunder",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Providence",
+    "note": "Craft the upgrade to Stormfront Razor. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Twisting_Thunder",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Wave Pounder",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Providence",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wave_Pounder",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Reality Rupture",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Providence",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Reality_Rupture",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Deep Sea Dumbbell",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Polterghast",
+    "note": "Farm Reaper Sharks in the Abyss after defeating Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Deep_Sea_Dumbbell",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Jaws of Oblivion",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Polterghast",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Jaws_of_Oblivion",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "The Old Reaper",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Old Duke",
+    "note": "Drops from The Old Duke.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Old_Reaper",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Sealed Singularity",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Polterghast",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sealed_Singularity",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Toxicant Twister",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "Polterghast",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Toxicant_Twister",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Vega",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Polterghast",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vega",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Dimension-Tearing Disk",
+    "origin": "Calamity",
+    "kind": "Boomerang",
+    "stage": "The Devourer of Gods",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Yharon. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dimension-Tearing_Disk",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Executioner's Blade",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "The Devourer of Gods",
+    "note": "Craft the post-Moon Lord weapon; see the linked recipe. Guide tier: Pre-Yharon. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Executioner's_Blade",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Plasma Grenade",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "The Devourer of Gods",
+    "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Yharon. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plasma_Grenade",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "The Final Dawn",
+    "origin": "Calamity",
+    "kind": "Other Rogue",
+    "stage": "Yharon",
+    "note": "Drops from Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Final_Dawn",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Wrathwing",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Yharon",
+    "note": "Drops from Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wrathwing",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Sacrifice",
+    "origin": "Calamity",
+    "kind": "Dagger",
+    "stage": "Supreme Calamitas",
+    "note": "Drops from Supreme Witch, Calamitas.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sacrifice",
+    "sprite": null,
+    "approximate": false
+  },
+  {
+    "name": "Supernova",
+    "origin": "Calamity",
+    "kind": "Bomb",
+    "stage": "Exo Mechs",
+    "note": "Craft the endgame bomb using Sealed Singularity as one component. Guide tier: Post-Exo Mechs. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Supernova",
+    "sprite": null,
+    "approximate": true
+  },
+  {
+    "name": "Scarlet Devil",
+    "origin": "Calamity",
+    "kind": "Javelin",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft the endgame javelin; check the linked recipe. Guide tier: Endgame. Earliest unlock not verified.",
+    "url": "https://calamitymod.wiki.gg/wiki/Scarlet_Devil",
+    "sprite": null,
+    "approximate": true
+  }
+]

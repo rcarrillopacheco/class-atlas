@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Desert Prowler armor",
+    "origin": "Calamity",
+    "note": "Combine Stormlion Mandibles and Silk at a Loom. Provides early rogue stealth and damage bonuses."
+  },
+  {
+    "name": "Gladiator armor",
+    "origin": "Terraria",
+    "note": "Farm Hoplites in Marble Caves for the set. Calamity adds rogue support."
+  },
+  {
+    "name": "Sulphurous armor",
+    "origin": "Calamity",
+    "note": "Combine Acidwood and Sulphuric Scales from the first Acid Rain at an anvil."
+  },
+  {
+    "name": "Victide armor",
+    "origin": "Calamity",
+    "note": "Craft from Sea Remains made with Pearl Shards. Choose the Victide Headcrab for rogue."
+  },
+  {
+    "name": "Aerospec armor",
+    "origin": "Calamity",
+    "note": "Craft from Aerialite Bars and Feathers after Hive Mind or Perforators. Choose the Aerospec Headgear for rogue."
+  },
+  {
+    "name": "Statigel armor",
+    "origin": "Calamity",
+    "note": "Craft with Purified Gel and Blighted Gel at a Solidifier. Choose the Statigel Mask for rogue."
+  },
+  {
+    "name": "Titan Heart armor",
+    "origin": "Calamity",
+    "note": "Combine Titan Hearts from Atlases with Astral Monolith materials. A dedicated rogue set."
+  },
+  {
+    "name": "Crystal Assassin armor",
+    "origin": "Terraria",
+    "note": "Collect the three pieces from Queen Slime. The set supports rogue in Calamity."
+  },
+  {
+    "name": "Monk armor",
+    "origin": "Terraria",
+    "note": "Buy from the Tavernkeep with Defender Medals after Old One’s Army tier 2 unlocks. Supports rogue in Calamity."
+  },
+  {
+    "name": "Daedalus armor",
+    "origin": "Calamity",
+    "note": "Defeat Cryogen for Cryonic Ore; the default ore progression requires the second mechanical boss for the tools and forge. Choose Daedalus Facemask."
+  },
+  {
+    "name": "Umbraphile armor",
+    "origin": "Calamity",
+    "note": "Craft from Hallowed Bars and Solar Veils from Solar Eclipse enemies after Calamitas Clone. Dedicated rogue armor."
+  },
+  {
+    "name": "Hydrothermic armor",
+    "origin": "Calamity",
+    "note": "Craft from Scoria Bars after acquiring the tools to mine Scoria Ore in the Abyss. Choose Hydrothermic Hood."
+  },
+  {
+    "name": "Shinobi Infiltrator armor",
+    "origin": "Terraria",
+    "note": "Buy from the Tavernkeep with Defender Medals after Old One’s Army tier 3 unlocks. Supports rogue in Calamity."
+  },
+  {
+    "name": "Empyrean armor",
+    "origin": "Calamity",
+    "note": "Craft with Luminite Bars and Meld Blobs at an Ancient Manipulator. Dedicated rogue armor."
+  },
+  {
+    "name": "Tarragon armor",
+    "origin": "Calamity",
+    "note": "Craft with Divine Geodes and Uelibloom Bars after Providence. Choose Tarragon Helmet."
+  },
+  {
+    "name": "Bloodflare armor",
+    "origin": "Calamity",
+    "note": "Craft using Ruinous Souls from Polterghast and Bloodstone materials. Choose Bloodflare Helm."
+  },
+  {
+    "name": "Omega Blue armor",
+    "origin": "Calamity",
+    "note": "Combine Ruinous Souls, Reaper Teeth from Abyss sharks and Depth Cells. Supports rogue damage."
+  },
+  {
+    "name": "God Slayer armor",
+    "origin": "Calamity",
+    "note": "Craft using Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. Choose God Slayer Mask."
+  },
+  {
+    "name": "Auric Tesla armor",
+    "origin": "Calamity",
+    "note": "Upgrade earlier armor sets with Auric Bars at a Cosmic Anvil after Yharon. Choose Auric Tesla Plumed Helm."
+  },
+  {
+    "name": "Demonshade armor",
+    "origin": "Calamity",
+    "note": "Craft with Shadowspec Bars after defeating both Exo Mechs and Supreme Calamitas. An all-class endgame alternative; compare its bonuses with Auric Tesla rogue armor."
+  }
+]
