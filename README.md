@@ -1,6 +1,6 @@
 # Terraria Item Database
 
-Mage Atlas is an offline Terraria and Calamity equipment guide. Open **dist/Mage Atlas.html** in a browser to use it.
+Class Atlas is an offline Terraria and Calamity equipment guide. Open **dist/Class Atlas.html** in a browser to use it.
 
 ## Development
 
@@ -17,7 +17,7 @@ Use Node.js 20 or newer. No package installation is required. From the project d
 | src/styles.css | Layout, responsive styles, and dark palette |
 | src/app.js | Equipment rendering, filtering, and milestone interactions |
 | src/theme.js, src/art.js | Theme preference and decorative artwork |
-| data/weapons.json, data/armor.json | Item names, origins, acquisition notes, milestones, source links, and sprite paths |
+| data/mage-weapons.json, data/mage-armor.json | Item names, origins, acquisition notes, milestones, source links, and sprite paths |
 | data/phases.json | Ordered phases and their milestones |
 | assets/sprites/ | Original item images grouped by game |
 | scripts/build.cjs | Catalog validation and offline packaging |
@@ -29,4 +29,4 @@ To add equipment, copy an existing entry in the matching JSON file, give it an e
 
 ## Summoner data
 
-Edit summon weapons in `data/summoner-weapons.json`. Each weapon has a kind (Minion, Sentry, Whip, or Special) and a local sprite path. The bundled category icons live in `assets/sprites/summoner/`. Edit `data/summoner-armor.json` for class-specific notes. Its names and origins reference shared entries in `data/armor.json`, which supply milestone, sprite, and wiki link. The offline build keeps its existing filename.
+Edit summon weapons in `data/summoner-weapons.json`. Each weapon has a kind (Minion, Sentry, Whip, or Special) and a local sprite path. The bundled category icons live in `assets/sprites/summoner/`. Edit `data/summoner-armor.json` for class-specific notes. Its names and origins reference shared entries in `data/mage-armor.json`, which supply milestone, sprite, and wiki link. New class catalogs follow the data/<class>-weapons.json and data/<class>-armor.json naming convention. Register the class in the build catalog and add it to the class selector.

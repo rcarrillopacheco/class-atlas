@@ -1,7 +1,8 @@
 const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
-const html=fs.readFileSync('dist/Mage Atlas.html','utf8');
+const html=fs.readFileSync('dist/Class Atlas.html','utf8');
 const encoded=html.match(/<script id="catalog"[^>]*>(.*?)<\/script>/s)[1];
-const {weapons,armor,phases}=JSON.parse(encoded);
+const {classes,phases}=JSON.parse(encoded);
+const {weapons,armor}=classes.mage;
 class Element extends EventTarget {
   constructor(tag){super();this.tag=tag;this.value='';this.children=[];this.dataset={};this.isConnected=true}
   append(...items){this.children.push(...items)}
@@ -14,7 +15,7 @@ class Element extends EventTarget {
 const nodes=new Map();
 const document={createElement:t=>new Element(t),querySelector(id){if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id)}};
 const get=id=>document.querySelector('#'+id);
-get('catalog').textContent=encoded;get('category').value='Combined';
+get('catalog').textContent=encoded;get('category').value='Combined';get('player-class').value='mage';
 // A browser-saved copy can already contain the dynamically generated options.
 get('phase').append(...['',...Object.keys(phases)].map(value=>({value})));
 vm.runInNewContext(html.split('<script>').at(-1).split('</script>')[0],{document,Option:class{constructor(label,value){this.text=label;this.value=value}}});
@@ -39,7 +40,7 @@ assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
 
 select('phase','');select('query','','input');select('source','');select('player-class','summoner');
-const summonerData=JSON.parse(encoded).summoner;
+const summonerData=classes.summoner;
 for(const category of ['Combined','Weapons','Armor','Minion','Sentry','Whip','Special']){
  select('category',category);
  const expected=category==='Combined'?[...summonerData.weapons,...summonerData.armor]:category==='Weapons'?summonerData.weapons:category==='Armor'?summonerData.armor:summonerData.weapons.filter(i=>i.kind===category);

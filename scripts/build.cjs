@@ -25,13 +25,14 @@ function loadItems(category) {
   return items.sort((a,b) => stages.indexOf(a.stage) - stages.indexOf(b.stage) || a.name.localeCompare(b.name, 'en'));
 }
 
-const catalog = { phases, weapons: loadItems('weapons'), armor: loadItems('armor') };
+const mage = { weapons: loadItems('mage-weapons'), armor: loadItems('mage-armor') };
 const summonerArmor = JSON.parse(read('data/summoner-armor.json')).map(({name,origin,note}) => {
-  const item = catalog.armor.find(row => row.name === name && row.origin === origin);
+  const item = mage.armor.find(row => row.name === name && row.origin === origin);
   assert(item, 'Unknown shared armor: ' + name);
   return { ...item, note };
 });
-catalog.summoner = { weapons: loadItems('summoner-weapons'), armor: summonerArmor };
+const summoner = { weapons: loadItems('summoner-weapons'), armor: summonerArmor };
+const catalog = { phases, classes: { mage, summoner } };
 const blocks = {
   STYLES: '<style>' + read('src/styles.css') + '</style>',
   CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'
@@ -47,5 +48,5 @@ for (const [marker, body] of Object.entries(blocks)) {
 }
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, {recursive:true});
-fs.writeFileSync(path.join(dist, 'Mage Atlas.html'), html);
-console.log('Built Mage Atlas with', catalog.weapons.length, 'weapons and', catalog.armor.length, 'armor entries.');
+fs.writeFileSync(path.join(dist, 'Class Atlas.html'), html);
+console.log('Built Class Atlas for ' + Object.keys(catalog.classes).join(', ') + '.');
