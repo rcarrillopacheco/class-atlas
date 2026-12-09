@@ -1,0 +1,1991 @@
+[
+  {
+    "name": "Abyss Shocker",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "The Abyss Shrine’s Void Chest can contain one before any boss on a standard seed. After Skeletron, Box Jellyfish and Mirage Jellies can also drop it.",
+    "url": "https://calamitymod.wiki.gg/wiki/Abyss_Shocker",
+    "reference": "https://calamitymod.wiki.gg/wiki/Abyss_Shocker",
+    "sprite": "assets/sprites/calamity/abyss-shocker.webp"
+  },
+  {
+    "name": "Amber Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Extract amber and sturdy fossils from Desert Fossils, then combine them at an anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Amber_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Amber_Staff",
+    "sprite": "assets/sprites/terraria/amber-staff.webp"
+  },
+  {
+    "name": "Amethyst Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with amethyst gems and Copper Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Amethyst_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Amethyst_Staff",
+    "sprite": "assets/sprites/terraria/amethyst-staff.webp"
+  },
+  {
+    "name": "Crimson Rod",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Break a Crimson Heart or fish a Crimson Crate. In a Corruption world, convert a Vilethorn at an iron or lead anvil in a Graveyard.",
+    "url": "https://terraria.wiki.gg/wiki/Crimson_Rod",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/crimson-rod.webp"
+  },
+  {
+    "name": "Demon Scythe",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Farm Demons in the Underworld.",
+    "url": "https://terraria.wiki.gg/wiki/Demon_Scythe",
+    "reference": "https://terraria.wiki.gg/wiki/Demon_Scythe",
+    "sprite": "assets/sprites/terraria/demon-scythe.webp"
+  },
+  {
+    "name": "Diamond Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with diamond gems and Platinum Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Diamond_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Diamond_Staff",
+    "sprite": "assets/sprites/terraria/diamond-staff.webp"
+  },
+  {
+    "name": "Emerald Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with emerald gems and Tungsten Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Emerald_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Emerald_Staff",
+    "sprite": "assets/sprites/terraria/emerald-staff.webp"
+  },
+  {
+    "name": "Flare Bolt",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Collect ten Hellstone Bars from Brimstone Crag Ashen Chests and the Underworld lab. Combine them with five Fireblossoms and a Ruby at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Flare_Bolt",
+    "reference": "https://calamitymod.wiki.gg/wiki/Flare_Bolt",
+    "sprite": "assets/sprites/calamity/flare-bolt.webp"
+  },
+  {
+    "name": "Frost Bolt",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "At a Bookcase, combine ice, snow, Shiverthorns and a Sapphire.",
+    "url": "https://calamitymod.wiki.gg/wiki/Frost_Bolt",
+    "reference": "https://calamitymod.wiki.gg/wiki/Frost_Bolt",
+    "sprite": "assets/sprites/calamity/frost-bolt.webp"
+  },
+  {
+    "name": "Hellwing Staff",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Combine ten Hellstone Bars and ten Ash Wood at an anvil. Loot bars from Brimstone Crag Ashen Chests and the Underworld lab before bosses, or mine Hellstone with an evil-boss pickaxe.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hellwing_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Hellwing_Staff",
+    "sprite": "assets/sprites/calamity/hellwing-staff.webp"
+  },
+  {
+    "name": "Icicle Staff",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Combine 25 ice blocks and three Shiverthorn at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Icicle_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Icicle_Staff",
+    "sprite": "assets/sprites/calamity/icicle-staff.webp"
+  },
+  {
+    "name": "Mana Rose",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Combine Nature's Gift or a Jungle Rose with a Mana Crystal and Moonglow at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mana_Rose",
+    "reference": "https://calamitymod.wiki.gg/wiki/Mana_Rose",
+    "sprite": "assets/sprites/calamity/mana-rose.webp"
+  },
+  {
+    "name": "Plasma Rod",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Drops from Tim underground or Goblin Sorcerers during a Goblin Army.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plasma_Rod",
+    "reference": "https://calamitymod.wiki.gg/wiki/Plasma_Rod",
+    "sprite": "assets/sprites/calamity/plasma-rod.webp"
+  },
+  {
+    "name": "Ruby Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with ruby gems and Gold Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Ruby_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Ruby_Staff",
+    "sprite": "assets/sprites/terraria/ruby-staff.webp"
+  },
+  {
+    "name": "Sapphire Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with sapphire gems and Silver Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Sapphire_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Sapphire_Staff",
+    "sprite": "assets/sprites/terraria/sapphire-staff.webp"
+  },
+  {
+    "name": "Sky Glaze",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "A rare drop from Harpies high above the surface.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sky_Glaze",
+    "reference": "https://calamitymod.wiki.gg/wiki/Sky_Glaze",
+    "sprite": "assets/sprites/calamity/sky-glaze.webp"
+  },
+  {
+    "name": "Space Gun",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft with 20 Meteorite Bars. Deep Gold Chests near the Underworld can supply them before any boss. Meteorites start falling after the evil boss.",
+    "url": "https://terraria.wiki.gg/wiki/Space_Gun",
+    "reference": "https://terraria.wiki.gg/wiki/Meteorite_Bar",
+    "sprite": "assets/sprites/terraria/space-gun.webp"
+  },
+  {
+    "name": "The Cauldron",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Use eight Hellstone Bars, a Lava Bucket, Ash Blocks and Obsidian at an anvil. Get bars early from Brimstone Crag Ashen Chests or the Underworld lab.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Cauldron",
+    "reference": "https://calamitymod.wiki.gg/wiki/The_Cauldron",
+    "sprite": "assets/sprites/calamity/the-cauldron.webp"
+  },
+  {
+    "name": "Thunder Zapper",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Open Sandstone Chests in the Underground Desert, or fish up Oasis Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Thunder_Zapper",
+    "reference": "https://terraria.wiki.gg/wiki/Thunder_Zapper",
+    "sprite": "assets/sprites/terraria/thunder-zapper.webp"
+  },
+  {
+    "name": "Topaz Staff",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft at an anvil with topaz gems and Tin Bars.",
+    "url": "https://terraria.wiki.gg/wiki/Topaz_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Topaz_Staff",
+    "sprite": "assets/sprites/terraria/topaz-staff.webp"
+  },
+  {
+    "name": "Veering Wind",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Combine ice blocks, Feathers, Fallen Stars and Clouds at a Bookcase. You can find an Obsidian Bookcase in an Underworld ruin.",
+    "url": "https://calamitymod.wiki.gg/wiki/Veering_Wind",
+    "reference": "https://calamitymod.wiki.gg/wiki/Veering_Wind",
+    "sprite": "assets/sprites/calamity/veering-wind.webp"
+  },
+  {
+    "name": "Vilethorn",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Break a Shadow Orb or fish a Corrupt Crate. In a Crimson world, convert a Crimson Rod at an iron or lead anvil in a Graveyard.",
+    "url": "https://terraria.wiki.gg/wiki/Vilethorn",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/vilethorn.webp"
+  },
+  {
+    "name": "Wand of Frosting",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Craft by hand from a Wand of Sparking and 99 Ice Torches.",
+    "url": "https://terraria.wiki.gg/wiki/Wand_of_Frosting",
+    "reference": "https://terraria.wiki.gg/wiki/Wand_of_Frosting",
+    "sprite": "assets/sprites/terraria/wand-of-frosting.webp"
+  },
+  {
+    "name": "Wand of Sparking",
+    "origin": "Terraria",
+    "stage": "Pre-boss",
+    "note": "Find one in a surface or underground Chest, or use an iron or lead anvil to combine 5 wood, 3 Torches and a Fallen Star.",
+    "url": "https://terraria.wiki.gg/wiki/Wand_of_Sparking",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/wand-of-sparking.webp"
+  },
+  {
+    "name": "Wulfrum Prosthesis",
+    "origin": "Calamity",
+    "stage": "Pre-boss",
+    "note": "Craft ten Wulfrum Metal Scraps at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Prosthesis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Wulfrum_Prosthesis",
+    "sprite": "assets/sprites/calamity/wulfrum-prosthesis.webp"
+  },
+  {
+    "name": "Aquamarine Staff",
+    "origin": "Calamity",
+    "stage": "Desert Scourge",
+    "note": "Combine an Amethyst or Topaz Staff with Pearl Shards, Sea Prisms and Navystone at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aquamarine_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Aquamarine_Staff",
+    "sprite": "assets/sprites/calamity/aquamarine-staff.webp"
+  },
+  {
+    "name": "Coral Spout",
+    "origin": "Calamity",
+    "stage": "Desert Scourge",
+    "note": "Craft at a Bookcase with Coral and Sea Remains made from Desert Scourge’s Pearl Shards.",
+    "url": "https://calamitymod.wiki.gg/wiki/Coral_Spout",
+    "reference": "https://calamitymod.wiki.gg/wiki/Coral_Spout",
+    "sprite": "assets/sprites/calamity/coral-spout.webp"
+  },
+  {
+    "name": "Sandstream Scepter",
+    "origin": "Calamity",
+    "stage": "Desert Scourge",
+    "note": "Drops from Desert Scourge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sandstream_Scepter",
+    "reference": "https://calamitymod.wiki.gg/wiki/Sandstream_Scepter",
+    "sprite": "assets/sprites/calamity/sandstream-scepter.webp"
+  },
+  {
+    "name": "Sparkling Empress",
+    "origin": "Calamity",
+    "stage": "Desert Scourge",
+    "note": "Fish in the Sunken Sea after Desert Scourge is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sparkling_Empress",
+    "reference": "https://calamitymod.wiki.gg/wiki/Sparkling_Empress",
+    "sprite": "assets/sprites/calamity/sparkling-empress.webp"
+  },
+  {
+    "name": "Waywasher",
+    "origin": "Calamity",
+    "stage": "Desert Scourge",
+    "note": "Defeat a Giant Clam in the Sunken Sea to free the Sea King, then buy the tome from him for two gold.",
+    "url": "https://calamitymod.wiki.gg/wiki/Waywasher",
+    "reference": "https://calamitymod.wiki.gg/wiki/Waywasher",
+    "sprite": "assets/sprites/calamity/waywasher.webp"
+  },
+  {
+    "name": "Acid Gun",
+    "origin": "Calamity",
+    "stage": "Eye of Cthulhu",
+    "note": "Gather 12 Sulphuric Scales from the first Acid Rain and combine them with 15 Acidwood at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Acid_Gun",
+    "reference": "https://calamitymod.wiki.gg/wiki/Acid_Gun",
+    "sprite": "assets/sprites/calamity/acid-gun.webp"
+  },
+  {
+    "name": "Gray Zapinator",
+    "origin": "Terraria",
+    "stage": "Eye of Cthulhu",
+    "note": "The pre-Hardmode Traveling Merchant may sell it after the Eye, Eater, Brain, Queen Bee or Skeletron. In Hardmode, Shimmer an Orange Zapinator.",
+    "url": "https://terraria.wiki.gg/wiki/Gray_Zapinator",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/gray-zapinator.webp"
+  },
+  {
+    "name": "Parasitic Scepter",
+    "origin": "Calamity",
+    "stage": "Eye of Cthulhu",
+    "note": "Craft with 15 Acidwood and 12 Sulphuric Scales at an Iron or Lead Anvil. Farm scales during the first Acid Rain.",
+    "url": "https://calamitymod.wiki.gg/wiki/Parasitic_Scepter",
+    "reference": "https://calamitymod.wiki.gg/wiki/Parasitic_Scepter",
+    "sprite": "assets/sprites/calamity/parasitic-scepter.webp"
+  },
+  {
+    "name": "Hyphae Rod",
+    "origin": "Calamity",
+    "stage": "Crabulon",
+    "note": "Drops from Crabulon.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hyphae_Rod",
+    "reference": "https://calamitymod.wiki.gg/wiki/Hyphae_Rod",
+    "sprite": "assets/sprites/calamity/hyphae-rod.webp"
+  },
+  {
+    "name": "Shaderain Staff",
+    "origin": "Calamity",
+    "stage": "Hive Mind",
+    "note": "Drops from the Hive Mind.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shaderain_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Shaderain_Staff",
+    "sprite": "assets/sprites/calamity/shaderain-staff.webp"
+  },
+  {
+    "name": "Blood Bath",
+    "origin": "Calamity",
+    "stage": "The Perforators",
+    "note": "Drops from The Perforators.",
+    "url": "https://calamitymod.wiki.gg/wiki/Blood_Bath",
+    "reference": "https://calamitymod.wiki.gg/wiki/Blood_Bath",
+    "sprite": "assets/sprites/calamity/blood-bath.webp"
+  },
+  {
+    "name": "P-PLS: Pulse Pistol",
+    "origin": "Calamity",
+    "stage": "Hive Mind or Perforators",
+    "note": "Find the Sunken Sea schematic. Craft with Aerialite Bars, Sea Prisms, circuitry and plating.",
+    "url": "https://calamitymod.wiki.gg/wiki/P-PLS:_Pulse_Pistol",
+    "reference": "https://calamitymod.wiki.gg/wiki/P-PLS:_Pulse_Pistol",
+    "sprite": "assets/sprites/calamity/p-pls-pulse-pistol.webp"
+  },
+  {
+    "name": "Tradewinds",
+    "origin": "Calamity",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft ten Aerialite Bars at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tradewinds",
+    "reference": "https://calamitymod.wiki.gg/wiki/Tradewinds",
+    "sprite": "assets/sprites/calamity/tradewinds.webp"
+  },
+  {
+    "name": "Bee Gun",
+    "origin": "Terraria",
+    "stage": "Queen Bee",
+    "note": "Possible drop from Queen Bee in the Underground Jungle.",
+    "url": "https://terraria.wiki.gg/wiki/Bee_Gun",
+    "reference": "https://terraria.wiki.gg/wiki/Bee_Gun",
+    "sprite": "assets/sprites/terraria/bee-gun.webp"
+  },
+  {
+    "name": "Weather Pain",
+    "origin": "Terraria",
+    "stage": "Deerclops",
+    "note": "Possible drop from Deerclops in the Snow biome.",
+    "url": "https://terraria.wiki.gg/wiki/Weather_Pain",
+    "reference": "https://terraria.wiki.gg/wiki/Weather_Pain",
+    "sprite": "assets/sprites/terraria/weather-pain.webp"
+  },
+  {
+    "name": "Aqua Scepter",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Use a Golden Key on a locked Dungeon Gold Chest or a Golden Lock Box from fishing in the Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Aqua_Scepter",
+    "reference": "https://terraria.wiki.gg/wiki/Aqua_Scepter",
+    "sprite": "assets/sprites/terraria/aqua-scepter.webp"
+  },
+  {
+    "name": "Black Anurian",
+    "origin": "Calamity",
+    "stage": "Skeletron",
+    "note": "Open Ancient Treasure Chests in the Abyss after Skeletron removes their vines.",
+    "url": "https://calamitymod.wiki.gg/wiki/Black_Anurian",
+    "reference": "https://calamitymod.wiki.gg/wiki/Black_Anurian",
+    "sprite": "assets/sprites/calamity/black-anurian.webp"
+  },
+  {
+    "name": "Book of Skulls",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Possible drop from Skeletron.",
+    "url": "https://terraria.wiki.gg/wiki/Book_of_Skulls",
+    "reference": "https://terraria.wiki.gg/wiki/Book_of_Skulls",
+    "sprite": "assets/sprites/terraria/book-of-skulls.webp"
+  },
+  {
+    "name": "Flamelash",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Open Underworld Shadow Chests or Obsidian Lock Boxes with a Shadow Key. A chest in the Dungeon’s Forsaken Archive always contains the key.",
+    "url": "https://terraria.wiki.gg/wiki/Flamelash",
+    "reference": "https://calamitymod.wiki.gg/wiki/Forsaken_Archive",
+    "sprite": "assets/sprites/terraria/flamelash.webp"
+  },
+  {
+    "name": "Flower of Fire",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Open Underworld Shadow Chests or Obsidian Lock Boxes with a Shadow Key. Find a guaranteed key in the Forsaken Archive at the bottom of the Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Flower_of_Fire",
+    "reference": "https://calamitymod.wiki.gg/wiki/Forsaken_Archive",
+    "sprite": "assets/sprites/terraria/flower-of-fire.webp"
+  },
+  {
+    "name": "Magic Missile",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Open a locked Dungeon Gold Chest or Golden Lock Box with a Golden Key. In Hardmode, you can also buy one from the rescued Wizard.",
+    "url": "https://terraria.wiki.gg/wiki/Magic_Missile",
+    "reference": "https://calamitymod.wiki.gg/wiki/NPCs/Items_sold",
+    "sprite": "assets/sprites/terraria/magic-missile.webp"
+  },
+  {
+    "name": "Water Bolt",
+    "origin": "Terraria",
+    "stage": "Skeletron",
+    "note": "Remove blue books from shelves deep in the Dungeon. Calamity also lets you combine a Spell Tome, 3 Waterleaf and a Water Candle at a Bookcase.",
+    "url": "https://terraria.wiki.gg/wiki/Water_Bolt",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/water-bolt.webp"
+  },
+  {
+    "name": "Abyssal Tome",
+    "origin": "Calamity",
+    "stage": "The Slime God",
+    "note": "Drops from The Slime God or its Expert treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Abyssal_Tome",
+    "reference": "https://calamitymod.wiki.gg/wiki/Abyssal_Tome",
+    "sprite": "assets/sprites/calamity/abyssal-tome.webp"
+  },
+  {
+    "name": "Eldritch Tome",
+    "origin": "Calamity",
+    "stage": "The Slime God",
+    "note": "Drops from The Slime God or its Expert treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Eldritch_Tome",
+    "reference": "https://calamitymod.wiki.gg/wiki/Eldritch_Tome",
+    "sprite": "assets/sprites/calamity/eldritch-tome.webp"
+  },
+  {
+    "name": "Night's Ray",
+    "origin": "Calamity",
+    "stage": "The Slime God",
+    "note": "Combine Purified Gel with Magic Missile, Amber Staff, Wand of Frosting and a world-evil magic weapon at an altar.",
+    "url": "https://calamitymod.wiki.gg/wiki/Night%27s_Ray",
+    "reference": "https://calamitymod.wiki.gg/wiki/Night%27s_Ray",
+    "sprite": "assets/sprites/calamity/night-s-ray.webp"
+  },
+  {
+    "name": "Blood Thorn",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Fish during a Blood Moon in Hardmode and defeat a Hemogoblin Shark.",
+    "url": "https://terraria.wiki.gg/wiki/Blood_Thorn",
+    "reference": "https://terraria.wiki.gg/wiki/Blood_Thorn",
+    "sprite": "assets/sprites/terraria/blood-thorn.webp"
+  },
+  {
+    "name": "Clinger Staff",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Defeat a Corrupt Mimic, or convert a Life Drain at an iron or lead anvil in a Graveyard.",
+    "url": "https://terraria.wiki.gg/wiki/Clinger_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/clinger-staff.webp"
+  },
+  {
+    "name": "Clothier's Wrath",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "Drops from the Clothier in Hardmode. Skeletron must also be defeated for the Clothier to move in.",
+    "url": "https://calamitymod.wiki.gg/wiki/Clothier%27s_Wrath",
+    "reference": "https://calamitymod.wiki.gg/wiki/Clothier%27s_Wrath",
+    "sprite": "assets/sprites/calamity/clothier-s-wrath.webp"
+  },
+  {
+    "name": "Crystal Serpent",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Fish in the Hallow in Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Crystal_Serpent",
+    "reference": "https://terraria.wiki.gg/wiki/Crystal_Serpent",
+    "sprite": "assets/sprites/terraria/crystal-serpent.webp"
+  },
+  {
+    "name": "Crystal Storm",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Buy a Spell Tome from the Wizard. Combine it with Crystal Shards and Souls of Light at a Bookcase.",
+    "url": "https://terraria.wiki.gg/wiki/Crystal_Storm",
+    "reference": "https://terraria.wiki.gg/wiki/Crystal_Storm",
+    "sprite": "assets/sprites/terraria/crystal-storm.webp"
+  },
+  {
+    "name": "Crystal Vile Shard",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Defeat a Hallowed Mimic in Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Crystal_Vile_Shard",
+    "reference": "https://terraria.wiki.gg/wiki/Crystal_Vile_Shard",
+    "sprite": "assets/sprites/terraria/crystal-vile-shard.webp"
+  },
+  {
+    "name": "Cursed Flames",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Buy a Spell Tome from the Wizard. Combine it with Cursed Flames and Souls of Night at a Bookcase.",
+    "url": "https://terraria.wiki.gg/wiki/Cursed_Flames",
+    "reference": "https://terraria.wiki.gg/wiki/Cursed_Flames",
+    "sprite": "assets/sprites/terraria/cursed-flames.webp"
+  },
+  {
+    "name": "Death Valley Duster",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "Combine Ancient Cloth from Hardmode desert Ghouls, Sturdy Fossils and a Spell Tome at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Death_Valley_Duster",
+    "reference": "https://calamitymod.wiki.gg/wiki/Death_Valley_Duster",
+    "sprite": "assets/sprites/calamity/death-valley-duster.webp"
+  },
+  {
+    "name": "Flower of Frost",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Defeat naturally spawning Ice Mimics in the Underground Snow biome.",
+    "url": "https://terraria.wiki.gg/wiki/Flower_of_Frost",
+    "reference": "https://terraria.wiki.gg/wiki/Flower_of_Frost",
+    "sprite": "assets/sprites/terraria/flower-of-frost.webp"
+  },
+  {
+    "name": "Frigidflash Bolt",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "Combine Frost Bolt and Flare Bolt with Essences of Eleum and Havoc at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Frigidflash_Bolt",
+    "reference": "https://calamitymod.wiki.gg/wiki/Frigidflash_Bolt",
+    "sprite": "assets/sprites/calamity/frigidflash-bolt.webp"
+  },
+  {
+    "name": "Frost Staff",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Farm Icy Mermen or Ice Elementals in the Underground Snow biome.",
+    "url": "https://terraria.wiki.gg/wiki/Frost_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Frost_Staff",
+    "sprite": "assets/sprites/terraria/frost-staff.webp"
+  },
+  {
+    "name": "Glorious End",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "In the Astral Infection, let a Nova collide with terrain for a chance at this drop.",
+    "url": "https://calamitymod.wiki.gg/wiki/Glorious_End",
+    "reference": "https://calamitymod.wiki.gg/wiki/Glorious_End",
+    "sprite": "assets/sprites/calamity/glorious-end.webp"
+  },
+  {
+    "name": "Golden Shower",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Buy a Spell Tome from the Wizard. Combine it with Ichor and Souls of Night at a Bookcase.",
+    "url": "https://terraria.wiki.gg/wiki/Golden_Shower",
+    "reference": "https://terraria.wiki.gg/wiki/Golden_Shower",
+    "sprite": "assets/sprites/terraria/golden-shower.webp"
+  },
+  {
+    "name": "Ice Rod",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Rescue the bound Wizard in the Cavern layer, then buy the Ice Rod from him.",
+    "url": "https://terraria.wiki.gg/wiki/Ice_Rod",
+    "reference": "https://terraria.wiki.gg/wiki/Ice_Rod",
+    "sprite": "assets/sprites/terraria/ice-rod.webp"
+  },
+  {
+    "name": "Laser Rifle",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Possible drop from the Wall of Flesh.",
+    "url": "https://terraria.wiki.gg/wiki/Laser_Rifle",
+    "reference": "https://terraria.wiki.gg/wiki/Laser_Rifle",
+    "sprite": "assets/sprites/terraria/laser-rifle.webp"
+  },
+  {
+    "name": "Life Drain",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Defeat a Crimson Mimic, or convert a Clinger Staff at an iron or lead anvil in a Graveyard.",
+    "url": "https://terraria.wiki.gg/wiki/Life_Drain",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/life-drain.webp"
+  },
+  {
+    "name": "Magic Dagger",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Farm ordinary naturally spawning Mimics in Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Magic_Dagger",
+    "reference": "https://terraria.wiki.gg/wiki/Magic_Dagger",
+    "sprite": "assets/sprites/terraria/magic-dagger.png"
+  },
+  {
+    "name": "Medusa Head",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Defeat Medusas in Marble Caves.",
+    "url": "https://terraria.wiki.gg/wiki/Medusa_Head",
+    "reference": "https://terraria.wiki.gg/wiki/Medusa_Head",
+    "sprite": "assets/sprites/terraria/medusa-head.webp"
+  },
+  {
+    "name": "Meteor Staff",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Use an iron or lead anvil to combine Meteorite Bars, Pixie Dust and Souls of Light in Calamity.",
+    "url": "https://terraria.wiki.gg/wiki/Meteor_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/meteor-staff.webp"
+  },
+  {
+    "name": "Nimbus Rod",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Hunt Angry Nimbuses on the surface during rain.",
+    "url": "https://terraria.wiki.gg/wiki/Nimbus_Rod",
+    "reference": "https://terraria.wiki.gg/wiki/Nimbus_Rod",
+    "sprite": "assets/sprites/terraria/nimbus-rod.webp"
+  },
+  {
+    "name": "Orange Zapinator",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Check the Traveling Merchant’s rotating Hardmode stock.",
+    "url": "https://terraria.wiki.gg/wiki/Orange_Zapinator",
+    "reference": "https://terraria.wiki.gg/wiki/Orange_Zapinator",
+    "sprite": "assets/sprites/terraria/orange-zapinator.webp"
+  },
+  {
+    "name": "Poison Staff",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Farm Black Recluses in Spider Caves.",
+    "url": "https://terraria.wiki.gg/wiki/Poison_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Poison_Staff",
+    "sprite": "assets/sprites/terraria/poison-staff.webp"
+  },
+  {
+    "name": "Poseidon",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "Defeat a Giant Clam in the Sunken Sea during Hardmode. Its spawn also requires Desert Scourge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Poseidon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Poseidon",
+    "sprite": "assets/sprites/calamity/poseidon.webp"
+  },
+  {
+    "name": "Serpentine",
+    "origin": "Calamity",
+    "stage": "Wall of Flesh",
+    "note": "Drops from Sea Serpents in the Hardmode Sunken Sea.",
+    "url": "https://calamitymod.wiki.gg/wiki/Serpentine",
+    "reference": "https://calamitymod.wiki.gg/wiki/Serpentine",
+    "sprite": "assets/sprites/calamity/serpentine.webp"
+  },
+  {
+    "name": "Shadowflame Hex Doll",
+    "origin": "Terraria",
+    "stage": "Wall of Flesh",
+    "note": "Hunt Goblin Warlocks during a Hardmode Goblin Army.",
+    "url": "https://terraria.wiki.gg/wiki/Shadowflame_Hex_Doll",
+    "reference": "https://terraria.wiki.gg/wiki/Shadowflame_Hex_Doll",
+    "sprite": "assets/sprites/terraria/shadowflame-hex-doll.webp"
+  },
+  {
+    "name": "Icicle Trident",
+    "origin": "Calamity",
+    "stage": "Cryogen",
+    "note": "Buy from the Archmage after freeing him from Cryogen.",
+    "url": "https://calamitymod.wiki.gg/wiki/Icicle_Trident",
+    "reference": "https://calamitymod.wiki.gg/wiki/Icicle_Trident",
+    "sprite": "assets/sprites/calamity/icicle-trident.webp"
+  },
+  {
+    "name": "Snowstorm Staff",
+    "origin": "Calamity",
+    "stage": "Cryogen",
+    "note": "Drops from Cryogen.",
+    "url": "https://calamitymod.wiki.gg/wiki/Snowstorm_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Snowstorm_Staff",
+    "sprite": "assets/sprites/calamity/snowstorm-staff.webp"
+  },
+  {
+    "name": "Magical Harp",
+    "origin": "Terraria",
+    "stage": "The Twins",
+    "note": "Buy a Harp from the Wizard. Combine it with Crystal Shards, Souls of Night and the Twins’ Souls of Sight at a Hardmode anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Magical_Harp",
+    "reference": "https://terraria.wiki.gg/wiki/Magical_Harp",
+    "sprite": "assets/sprites/terraria/magical-harp.webp"
+  },
+  {
+    "name": "Rainbow Rod",
+    "origin": "Terraria",
+    "stage": "The Twins",
+    "note": "Use Souls of Sight from the Twins, Crystal Shards, Pixie Dust, Unicorn Horns and Souls of Light at a Hardmode anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Rainbow_Rod",
+    "reference": "https://terraria.wiki.gg/wiki/Rainbow_Rod",
+    "sprite": "assets/sprites/terraria/rainbow-rod.webp"
+  },
+  {
+    "name": "Brimrose Staff",
+    "origin": "Calamity",
+    "stage": "First mechanical boss",
+    "note": "Craft from Unholy Cores at a Hardmode anvil. Mine Infernal Suevite with a Mythril or Orichalcum Pickaxe.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brimrose_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Brimrose_Staff",
+    "sprite": "assets/sprites/calamity/brimrose-staff.webp"
+  },
+  {
+    "name": "Burning Sea",
+    "origin": "Calamity",
+    "stage": "First mechanical boss",
+    "note": "Combine a Spell Tome and Unholy Cores at a Bookcase. Mine the cores’ Infernal Suevite with a Mythril or Orichalcum Pickaxe.",
+    "url": "https://calamitymod.wiki.gg/wiki/Burning_Sea",
+    "reference": "https://calamitymod.wiki.gg/wiki/Burning_Sea",
+    "sprite": "assets/sprites/calamity/burning-sea.webp"
+  },
+  {
+    "name": "Sky Fracture",
+    "origin": "Terraria",
+    "stage": "First mechanical boss",
+    "note": "Use a Hardmode anvil to combine a Magic Missile, 2 Light Shards and 16 Souls of Light. Find the missile in the Dungeon or buy it from the Wizard.",
+    "url": "https://terraria.wiki.gg/wiki/Sky_Fracture",
+    "reference": "https://terraria.wiki.gg/wiki/Sky_Fracture",
+    "sprite": "assets/sprites/terraria/sky-fracture.webp"
+  },
+  {
+    "name": "Tome of Infinite Wisdom",
+    "origin": "Terraria",
+    "stage": "First mechanical boss",
+    "note": "Fight the Ogre in tier 2 of the Old One’s Army. Recruit the Tavernkeep after the Eater of Worlds or Brain of Cthulhu.",
+    "url": "https://terraria.wiki.gg/wiki/Tome_of_Infinite_Wisdom",
+    "reference": "https://terraria.wiki.gg/wiki/Tome_of_Infinite_Wisdom",
+    "sprite": "assets/sprites/terraria/tome-of-infinite-wisdom.webp"
+  },
+  {
+    "name": "Unholy Trident",
+    "origin": "Terraria",
+    "stage": "First mechanical boss",
+    "note": "Farm Red Devils in the Underworld after defeating any mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Unholy_Trident",
+    "reference": "https://terraria.wiki.gg/wiki/Unholy_Trident",
+    "sprite": "assets/sprites/terraria/unholy-trident.webp"
+  },
+  {
+    "name": "Wyvern's Call",
+    "origin": "Calamity",
+    "stage": "First mechanical boss",
+    "note": "Upgrade Sky Glaze with Mythril-tier bars and Souls of Flight at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wyvern%27s_Call",
+    "reference": "https://calamitymod.wiki.gg/wiki/Wyvern%27s_Call",
+    "sprite": "assets/sprites/calamity/wyvern-s-call.webp"
+  },
+  {
+    "name": "Belching Saxophone",
+    "origin": "Calamity",
+    "stage": "Aquatic Scourge",
+    "note": "Farm Belching Corals in the Hardmode Sulphurous Sea once Aquatic Scourge is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Belching_Saxophone",
+    "reference": "https://calamitymod.wiki.gg/wiki/Belching_Saxophone",
+    "sprite": "assets/sprites/calamity/belching-saxophone.webp"
+  },
+  {
+    "name": "Downpour",
+    "origin": "Calamity",
+    "stage": "Aquatic Scourge",
+    "note": "Drops from Aquatic Scourge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Downpour",
+    "reference": "https://calamitymod.wiki.gg/wiki/Downpour",
+    "sprite": "assets/sprites/calamity/downpour.webp"
+  },
+  {
+    "name": "Miasma",
+    "origin": "Calamity",
+    "stage": "Aquatic Scourge",
+    "note": "Combine Nimbus Rod, Aquamarine Staff and Corroded Fossils from the upgraded Acid Rain.",
+    "url": "https://calamitymod.wiki.gg/wiki/Miasma",
+    "reference": "https://calamitymod.wiki.gg/wiki/Miasma",
+    "sprite": "assets/sprites/calamity/miasma.webp"
+  },
+  {
+    "name": "Slithering Eels",
+    "origin": "Calamity",
+    "stage": "Aquatic Scourge",
+    "note": "Drops from Acid Eels during the upgraded Acid Rain.",
+    "url": "https://calamitymod.wiki.gg/wiki/Slithering_Eels",
+    "reference": "https://calamitymod.wiki.gg/wiki/Slithering_Eels",
+    "sprite": "assets/sprites/calamity/slithering-eels.webp"
+  },
+  {
+    "name": "R-GSS: Vulcan",
+    "origin": "Calamity",
+    "stage": "The Destroyer",
+    "note": "Decrypt the Space schematic. Combine Souls of Might, Mythril-tier bars, circuitry and plating at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/R-GSS:_Vulcan",
+    "reference": "https://calamitymod.wiki.gg/wiki/R-GSS:_Vulcan",
+    "sprite": "assets/sprites/calamity/r-gss-vulcan.webp"
+  },
+  {
+    "name": "Ion Blaster",
+    "origin": "Calamity",
+    "stage": "Second mechanical boss",
+    "note": "Combine Adamantite or Titanium Bars with Souls of Light. The default ore rework unlocks these bars after the second mechanical boss.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ion_Blaster",
+    "reference": "https://calamitymod.wiki.gg/wiki/Ion_Blaster",
+    "sprite": "assets/sprites/calamity/ion-blaster.webp"
+  },
+  {
+    "name": "Relic of Ruin",
+    "origin": "Calamity",
+    "stage": "Second mechanical boss",
+    "note": "Combine a Spell Tome, Adamantite-tier bars and Forbidden Fragments at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Relic_of_Ruin",
+    "reference": "https://calamitymod.wiki.gg/wiki/Relic_of_Ruin",
+    "sprite": "assets/sprites/calamity/relic-of-ruin.webp"
+  },
+  {
+    "name": "Shadecrystal Barrage",
+    "origin": "Calamity",
+    "stage": "Second mechanical boss",
+    "note": "Also defeat Cryogen. With the default ore rework, use the newly available Adamantite or Titanium tools and forge to make 12 Cryonic Bars, then upgrade Crystal Storm at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shadecrystal_Barrage",
+    "reference": "https://calamitymod.wiki.gg/wiki/Shadecrystal_Barrage",
+    "sprite": "assets/sprites/calamity/shadecrystal-barrage.webp"
+  },
+  {
+    "name": "Spirit Flame",
+    "origin": "Terraria",
+    "stage": "Second mechanical boss",
+    "note": "At a Hardmode anvil, combine a Desert Spirit Lamp, Forbidden Fragments, Souls of Night and Adamantite or Titanium Bars. The second mechanical boss unlocks those ores by default.",
+    "url": "https://terraria.wiki.gg/wiki/Spirit_Flame",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "sprite": "assets/sprites/terraria/spirit-flame.webp"
+  },
+  {
+    "name": "Seething Discharge",
+    "origin": "Calamity",
+    "stage": "Brimstone Elemental",
+    "note": "Drops from Brimstone Elemental.",
+    "url": "https://calamitymod.wiki.gg/wiki/Seething_Discharge",
+    "reference": "https://calamitymod.wiki.gg/wiki/Seething_Discharge",
+    "sprite": "assets/sprites/calamity/seething-discharge.webp"
+  },
+  {
+    "name": "Arctic Bear Paw",
+    "origin": "Calamity",
+    "stage": "All three mechanical bosses",
+    "note": "Buy from the Archmage after all three mechanical bosses. Defeat Cryogen to unlock the vendor.",
+    "url": "https://calamitymod.wiki.gg/wiki/Arctic_Bear_Paw",
+    "reference": "https://calamitymod.wiki.gg/wiki/Arctic_Bear_Paw",
+    "sprite": "assets/sprites/calamity/arctic-bear-paw.webp"
+  },
+  {
+    "name": "Cryophobia",
+    "origin": "Calamity",
+    "stage": "All three mechanical bosses",
+    "note": "Buy from the Archmage after all three mechanical bosses. Cryogen must also be defeated for the vendor to move in.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cryophobia",
+    "reference": "https://calamitymod.wiki.gg/wiki/Cryophobia",
+    "sprite": "assets/sprites/calamity/cryophobia.webp"
+  },
+  {
+    "name": "Gleaming Magnolia",
+    "origin": "Calamity",
+    "stage": "All three mechanical bosses",
+    "note": "Upgrade the Mana Rose with five Hallowed Bars at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gleaming_Magnolia",
+    "reference": "https://calamitymod.wiki.gg/wiki/Gleaming_Magnolia",
+    "sprite": "assets/sprites/calamity/gleaming-magnolia.webp"
+  },
+  {
+    "name": "SHPC",
+    "origin": "Calamity",
+    "stage": "All three mechanical bosses",
+    "note": "Combine souls from each mechanical boss with a Prototype Plasma Drive, Suspicious Scrap and Mythril-tier bars.",
+    "url": "https://calamitymod.wiki.gg/wiki/SHPC",
+    "reference": "https://calamitymod.wiki.gg/wiki/SHPC",
+    "sprite": "assets/sprites/calamity/shpc.webp"
+  },
+  {
+    "name": "Valkyrie Ray",
+    "origin": "Calamity",
+    "stage": "All three mechanical bosses",
+    "note": "Combine one soul from each mechanical boss with Hallowed Bars, Aerialite Bars and a Ruby.",
+    "url": "https://calamitymod.wiki.gg/wiki/Valkyrie_Ray",
+    "reference": "https://calamitymod.wiki.gg/wiki/Valkyrie_Ray",
+    "sprite": "assets/sprites/calamity/valkyrie-ray.webp"
+  },
+  {
+    "name": "Venom Staff",
+    "origin": "Terraria",
+    "stage": "All three mechanical bosses",
+    "note": "Upgrade a Poison Staff with Chlorophyte Bars at a Hardmode anvil. The usual Chlorophyte mining route uses a Pickaxe Axe or Drax.",
+    "url": "https://terraria.wiki.gg/wiki/Venom_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Venom_Staff",
+    "sprite": "assets/sprites/terraria/venom-staff.webp"
+  },
+  {
+    "name": "Art Attack",
+    "origin": "Calamity",
+    "stage": "Calamitas Clone",
+    "note": "Upgrade a Rainbow Rod with Ashes of Calamity, a Large Ruby and a Crystal Shard. The rod also requires Souls of Sight from The Twins.",
+    "url": "https://calamitymod.wiki.gg/wiki/Art_Attack",
+    "reference": "https://calamitymod.wiki.gg/wiki/Art_Attack",
+    "sprite": "assets/sprites/calamity/art-attack.webp"
+  },
+  {
+    "name": "Lashes of Chaos",
+    "origin": "Calamity",
+    "stage": "Calamitas Clone",
+    "note": "Drops from Calamitas Clone.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lashes_of_Chaos",
+    "reference": "https://calamitymod.wiki.gg/wiki/Lashes_of_Chaos",
+    "sprite": "assets/sprites/calamity/lashes-of-chaos.webp"
+  },
+  {
+    "name": "Bat Scepter",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Use a Pumpkin Moon Medallion and fight Pumpking during the Pumpkin Moon. Its standard summon requires Dungeon Ectoplasm.",
+    "url": "https://terraria.wiki.gg/wiki/Bat_Scepter",
+    "reference": "https://terraria.wiki.gg/wiki/Bat_Scepter",
+    "sprite": "assets/sprites/terraria/bat-scepter.webp"
+  },
+  {
+    "name": "Blizzard Staff",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Use a Naughty Present and fight Ice Queen during the Frost Moon. Its standard summon requires Dungeon Ectoplasm.",
+    "url": "https://terraria.wiki.gg/wiki/Blizzard_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Blizzard_Staff",
+    "sprite": "assets/sprites/terraria/blizzard-staff.webp"
+  },
+  {
+    "name": "Everglade Spray",
+    "origin": "Calamity",
+    "stage": "Plantera",
+    "note": "Upgrade Golden Shower or Cursed Flames with Perennial Bars at a Bookcase. Plantera unlocks Perennial Ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Everglade_Spray",
+    "reference": "https://calamitymod.wiki.gg/wiki/Everglade_Spray",
+    "sprite": "assets/sprites/calamity/everglade-spray.webp"
+  },
+  {
+    "name": "Inferno Fork",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Farm Diabolists in the post-Plantera Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Inferno_Fork",
+    "reference": "https://terraria.wiki.gg/wiki/Inferno_Fork",
+    "sprite": "assets/sprites/terraria/inferno-fork.webp"
+  },
+  {
+    "name": "Leaf Blower",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Possible drop from Plantera in the Underground Jungle.",
+    "url": "https://terraria.wiki.gg/wiki/Leaf_Blower",
+    "reference": "https://terraria.wiki.gg/wiki/Leaf_Blower",
+    "sprite": "assets/sprites/terraria/leaf-blower.webp"
+  },
+  {
+    "name": "Magnet Sphere",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Farm Blue, Rusty or Hell Armored Bones in the post-Plantera Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Magnet_Sphere",
+    "reference": "https://terraria.wiki.gg/wiki/Magnet_Sphere",
+    "sprite": "assets/sprites/terraria/magnet-sphere.webp"
+  },
+  {
+    "name": "Nettle Burst",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Possible drop from Plantera in the Underground Jungle.",
+    "url": "https://terraria.wiki.gg/wiki/Nettle_Burst",
+    "reference": "https://terraria.wiki.gg/wiki/Nettle_Burst",
+    "sprite": "assets/sprites/terraria/nettle-burst.webp"
+  },
+  {
+    "name": "Photosynthesis",
+    "origin": "Calamity",
+    "stage": "Plantera",
+    "note": "Combine Plantera's Living Shards, Night's Ray and Valkyrie Ray at a Hardmode anvil. The rays also require all three mechanical bosses and Slime God.",
+    "url": "https://calamitymod.wiki.gg/wiki/Photosynthesis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Photosynthesis",
+    "sprite": "assets/sprites/calamity/photosynthesis.webp"
+  },
+  {
+    "name": "Primordial Earth",
+    "origin": "Calamity",
+    "stage": "Plantera",
+    "note": "Combine Death Valley Duster, Amber and post-Plantera Dungeon Ectoplasm at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Primordial_Earth",
+    "reference": "https://calamitymod.wiki.gg/wiki/Primordial_Earth",
+    "sprite": "assets/sprites/calamity/primordial-earth.webp"
+  },
+  {
+    "name": "Rainbow Gun",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Use a Hallowed Key on the Dungeon’s Hallowed Chest after defeating Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/Rainbow_Gun",
+    "reference": "https://terraria.wiki.gg/wiki/Rainbow_Gun",
+    "sprite": "assets/sprites/terraria/rainbow-gun.webp"
+  },
+  {
+    "name": "Razorpine",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Use a Naughty Present and fight Everscream during the Frost Moon. Its standard summon requires Dungeon Ectoplasm.",
+    "url": "https://terraria.wiki.gg/wiki/Razorpine",
+    "reference": "https://terraria.wiki.gg/wiki/Razorpine",
+    "sprite": "assets/sprites/terraria/razorpine.webp"
+  },
+  {
+    "name": "Resonance Scepter",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "A possible drop when the Princess dies. Recruit the other required town NPCs, including the Cyborg.",
+    "url": "https://terraria.wiki.gg/wiki/Resonance_Scepter",
+    "reference": "https://terraria.wiki.gg/wiki/Resonance_Scepter",
+    "sprite": "assets/sprites/terraria/resonance-scepter.webp"
+  },
+  {
+    "name": "Shadowbeam Staff",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Farm Necromancers in the post-Plantera Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Shadowbeam_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Shadowbeam_Staff",
+    "sprite": "assets/sprites/terraria/shadowbeam-staff.webp"
+  },
+  {
+    "name": "Shifting Sands",
+    "origin": "Calamity",
+    "stage": "Plantera",
+    "note": "Use a Grand Scale from the post-Plantera Great Sand Shark, Ancient Cloth and Magic Missile at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shifting_Sands",
+    "reference": "https://calamitymod.wiki.gg/wiki/Shifting_Sands",
+    "sprite": "assets/sprites/calamity/shifting-sands.webp"
+  },
+  {
+    "name": "Spectre Staff",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Farm Ragged Casters in the post-Plantera Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Spectre_Staff",
+    "reference": "https://terraria.wiki.gg/wiki/Spectre_Staff",
+    "sprite": "assets/sprites/terraria/spectre-staff.webp"
+  },
+  {
+    "name": "Tears of Heaven",
+    "origin": "Calamity",
+    "stage": "Plantera",
+    "note": "Combine Frigidflash Bolt, Water Bolt, Sea Prisms and Dungeon Ectoplasm at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tears_of_Heaven",
+    "reference": "https://calamitymod.wiki.gg/wiki/Tears_of_Heaven",
+    "sprite": "assets/sprites/calamity/tears-of-heaven.webp"
+  },
+  {
+    "name": "Toxic Flask",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Defeat Dr. Man Fly in a Solar Eclipse after Plantera. A natural eclipse also requires a mechanical boss defeat.",
+    "url": "https://terraria.wiki.gg/wiki/Toxic_Flask",
+    "reference": "https://terraria.wiki.gg/wiki/Toxic_Flask",
+    "sprite": "assets/sprites/terraria/toxic-flask.webp"
+  },
+  {
+    "name": "Wasp Gun",
+    "origin": "Terraria",
+    "stage": "Plantera",
+    "note": "Possible drop from Plantera in the Underground Jungle.",
+    "url": "https://terraria.wiki.gg/wiki/Wasp_Gun",
+    "reference": "https://terraria.wiki.gg/wiki/Wasp_Gun",
+    "sprite": "assets/sprites/terraria/wasp-gun.webp"
+  },
+  {
+    "name": "Winter's Fury",
+    "origin": "Calamity",
+    "stage": "Frost Moon",
+    "note": "After defeating Everscream, Santa-NK1 and Ice Queen, buy from the Archmage. Free him by defeating Cryogen.",
+    "url": "https://calamitymod.wiki.gg/wiki/Winter%27s_Fury",
+    "reference": "https://calamitymod.wiki.gg/wiki/Winter%27s_Fury",
+    "sprite": "assets/sprites/calamity/winter-s-fury.webp"
+  },
+  {
+    "name": "Anahita's Arpeggio",
+    "origin": "Calamity",
+    "stage": "Leviathan and Anahita",
+    "note": "Drops from the Leviathan and Anahita encounter.",
+    "url": "https://calamitymod.wiki.gg/wiki/Anahita%27s_Arpeggio",
+    "reference": "https://calamitymod.wiki.gg/wiki/Anahita%27s_Arpeggio",
+    "sprite": "assets/sprites/calamity/anahita-s-arpeggio.webp"
+  },
+  {
+    "name": "Atlantis",
+    "origin": "Calamity",
+    "stage": "Leviathan and Anahita",
+    "note": "Drops from the Leviathan and Anahita encounter.",
+    "url": "https://calamitymod.wiki.gg/wiki/Atlantis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Atlantis",
+    "sprite": "assets/sprites/calamity/atlantis.webp"
+  },
+  {
+    "name": "Hadal Urn",
+    "origin": "Calamity",
+    "stage": "Leviathan and Anahita",
+    "note": "Upgrade Black Anurian with Voidstone, Depth Cells and Bones at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hadal_Urn",
+    "reference": "https://calamitymod.wiki.gg/wiki/Hadal_Urn",
+    "sprite": "assets/sprites/calamity/hadal-urn.webp"
+  },
+  {
+    "name": "Keelhaul",
+    "origin": "Calamity",
+    "stage": "Leviathan and Anahita",
+    "note": "Giant Cursed Skulls can drop this in the post-Plantera Dungeon once Leviathan and Anahita are defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Keelhaul",
+    "reference": "https://calamitymod.wiki.gg/wiki/Keelhaul",
+    "sprite": "assets/sprites/calamity/keelhaul.webp"
+  },
+  {
+    "name": "Undine's Retribution",
+    "origin": "Calamity",
+    "stage": "Leviathan and Anahita",
+    "note": "Combine Voidstone with Depth Cells from Abyss enemies at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Undine%27s_Retribution",
+    "reference": "https://calamitymod.wiki.gg/wiki/Undine%27s_Retribution",
+    "sprite": "assets/sprites/calamity/undine-s-retribution.webp"
+  },
+  {
+    "name": "Alula Australis",
+    "origin": "Calamity",
+    "stage": "Astrum Aureus",
+    "note": "Drops from Astrum Aureus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Alula_Australis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Alula_Australis",
+    "sprite": "assets/sprites/calamity/alula-australis.webp"
+  },
+  {
+    "name": "Astralachnea Staff",
+    "origin": "Calamity",
+    "stage": "Astrum Aureus",
+    "note": "Farm Astralachneas in the Astral Infection after Astrum Aureus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Astralachnea_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Astralachnea_Staff",
+    "sprite": "assets/sprites/calamity/astralachnea-staff.webp"
+  },
+  {
+    "name": "Betsy's Wrath",
+    "origin": "Terraria",
+    "stage": "Golem",
+    "note": "Defeat Betsy in tier 3 of the Old One’s Army, unlocked after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Betsy%27s_Wrath",
+    "reference": "https://terraria.wiki.gg/wiki/Betsy%27s_Wrath",
+    "sprite": "assets/sprites/terraria/betsy-s-wrath.webp"
+  },
+  {
+    "name": "Charged Blaster Cannon",
+    "origin": "Terraria",
+    "stage": "Golem",
+    "note": "Find a Martian Probe to trigger Martian Madness. Farm enemies during the invasion.",
+    "url": "https://terraria.wiki.gg/wiki/Charged_Blaster_Cannon",
+    "reference": "https://terraria.wiki.gg/wiki/Charged_Blaster_Cannon",
+    "sprite": "assets/sprites/terraria/charged-blaster-cannon.webp"
+  },
+  {
+    "name": "Forbidden Sun",
+    "origin": "Calamity",
+    "stage": "Golem",
+    "note": "Combine a Spell Tome and Scoria Bars at a Bookcase. The Picksaw from Golem can mine Scoria Ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Forbidden_Sun",
+    "reference": "https://calamitymod.wiki.gg/wiki/Forbidden_Sun",
+    "sprite": "assets/sprites/calamity/forbidden-sun.webp"
+  },
+  {
+    "name": "Heat Ray",
+    "origin": "Terraria",
+    "stage": "Golem",
+    "note": "Possible drop from Golem in the Jungle Temple.",
+    "url": "https://terraria.wiki.gg/wiki/Heat_Ray",
+    "reference": "https://terraria.wiki.gg/wiki/Heat_Ray",
+    "sprite": "assets/sprites/terraria/heat-ray.webp"
+  },
+  {
+    "name": "Infernal Rift",
+    "origin": "Calamity",
+    "stage": "Golem",
+    "note": "Upgrade Sky Fracture with ten Scoria Bars at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Infernal_Rift",
+    "reference": "https://calamitymod.wiki.gg/wiki/Infernal_Rift",
+    "sprite": "assets/sprites/calamity/infernal-rift.webp"
+  },
+  {
+    "name": "Laser Machinegun",
+    "origin": "Terraria",
+    "stage": "Golem",
+    "note": "Defeat a Martian Saucer during Martian Madness. Let a Martian Probe escape to start the event.",
+    "url": "https://terraria.wiki.gg/wiki/Laser_Machinegun",
+    "reference": "https://terraria.wiki.gg/wiki/Laser_Machinegun",
+    "sprite": "assets/sprites/terraria/laser-machinegun.webp"
+  },
+  {
+    "name": "Staff of Earth",
+    "origin": "Terraria",
+    "stage": "Golem",
+    "note": "Possible drop from Golem in the Jungle Temple.",
+    "url": "https://terraria.wiki.gg/wiki/Staff_of_Earth",
+    "reference": "https://terraria.wiki.gg/wiki/Staff_of_Earth",
+    "sprite": "assets/sprites/terraria/staff-of-earth.webp"
+  },
+  {
+    "name": "Wingman",
+    "origin": "Calamity",
+    "stage": "Golem",
+    "note": "Drops from Martian Engineers during Martian Madness.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wingman",
+    "reference": "https://calamitymod.wiki.gg/wiki/Wingman",
+    "sprite": "assets/sprites/calamity/wingman.webp"
+  },
+  {
+    "name": "Bubble Gun",
+    "origin": "Terraria",
+    "stage": "Duke Fishron",
+    "note": "Defeat Duke Fishron. Calamity’s Glowing Mushroom Shrine provides Truffle Worms even before Hardmode. Use one to fish at the Ocean.",
+    "url": "https://terraria.wiki.gg/wiki/Bubble_Gun",
+    "reference": "https://calamitymod.wiki.gg/wiki/Duke_Fishron",
+    "sprite": "assets/sprites/terraria/bubble-gun.webp"
+  },
+  {
+    "name": "Razorblade Typhoon",
+    "origin": "Terraria",
+    "stage": "Duke Fishron",
+    "note": "Defeat Duke Fishron. You can summon him before Hardmode by fishing at the Ocean with a Truffle Worm from the Glowing Mushroom Shrine.",
+    "url": "https://terraria.wiki.gg/wiki/Razorblade_Typhoon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Duke_Fishron",
+    "sprite": "assets/sprites/terraria/razorblade-typhoon.webp"
+  },
+  {
+    "name": "B-LSR: Countermeasure Mitt",
+    "origin": "Calamity",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Decrypt the Jungle schematic and combine Infected Armor Plating with Life Alloys and lab parts at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/B-LSR:_Countermeasure_Mitt",
+    "reference": "https://calamitymod.wiki.gg/wiki/B-LSR%3A_Countermeasure_Mitt",
+    "sprite": "assets/sprites/calamity/b-lsr-countermeasure-mitt.webp"
+  },
+  {
+    "name": "Plague Staff",
+    "origin": "Calamity",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Drops from the Plaguebringer Goliath.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plague_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Plague_Staff",
+    "sprite": "assets/sprites/calamity/plague-staff.webp"
+  },
+  {
+    "name": "Nightglow",
+    "origin": "Terraria",
+    "stage": "Empress of Light",
+    "note": "Possible drop from the Empress of Light. In Calamity, her Prismatic Lacewings can spawn in the surface Hallow at night from the start of Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Nightglow",
+    "reference": "https://calamitymod.wiki.gg/wiki/Empress_of_Light",
+    "sprite": "assets/sprites/terraria/nightglow.webp"
+  },
+  {
+    "name": "Stellar Tune",
+    "origin": "Terraria",
+    "stage": "Empress of Light",
+    "note": "Possible drop from the Empress of Light. In Calamity, Prismatic Lacewings can appear at night in the surface Hallow as soon as Hardmode starts.",
+    "url": "https://terraria.wiki.gg/wiki/Stellar_Tune",
+    "reference": "https://calamitymod.wiki.gg/wiki/Empress_of_Light",
+    "sprite": "assets/sprites/terraria/stellar-tune.webp"
+  },
+  {
+    "name": "Hematemesis",
+    "origin": "Calamity",
+    "stage": "Ravager",
+    "note": "Drops from Ravager.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hematemesis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Hematemesis",
+    "sprite": "assets/sprites/calamity/hematemesis.webp"
+  },
+  {
+    "name": "Vesuvius",
+    "origin": "Calamity",
+    "stage": "Ravager",
+    "note": "Drops from Ravager.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vesuvius",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vesuvius",
+    "sprite": "assets/sprites/calamity/vesuvius.webp"
+  },
+  {
+    "name": "Apathanull",
+    "origin": "Calamity",
+    "stage": "Lunatic Cultist",
+    "note": "Collect Meld Blobs from Lunar Event enemies and combine them with a Spell Tome at a Bookcase. Astrum Deus also drops the blobs.",
+    "url": "https://calamitymod.wiki.gg/wiki/Apathanull",
+    "reference": "https://calamitymod.wiki.gg/wiki/Apathanull",
+    "sprite": "assets/sprites/calamity/apathanull.webp"
+  },
+  {
+    "name": "Apoctosis Array",
+    "origin": "Calamity",
+    "stage": "Lunatic Cultist",
+    "note": "Defeat the Solar Pillar and combine its fragments with an Ion Blaster at the Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Apoctosis_Array",
+    "reference": "https://calamitymod.wiki.gg/wiki/Apoctosis_Array",
+    "sprite": "assets/sprites/calamity/apoctosis-array.webp"
+  },
+  {
+    "name": "Arch Amaryllis",
+    "origin": "Calamity",
+    "stage": "Lunatic Cultist",
+    "note": "Defeat the Nebula Pillar, then upgrade a Gleaming Magnolia with its fragments at the Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Arch_Amaryllis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Arch_Amaryllis",
+    "sprite": "assets/sprites/calamity/arch-amaryllis.webp"
+  },
+  {
+    "name": "Nebula Arcanum",
+    "origin": "Terraria",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 18 Nebula Fragments at an Ancient Manipulator after defeating the Nebula Pillar.",
+    "url": "https://terraria.wiki.gg/wiki/Nebula_Arcanum",
+    "reference": "https://terraria.wiki.gg/wiki/Nebula_Arcanum",
+    "sprite": "assets/sprites/terraria/nebula-arcanum.webp"
+  },
+  {
+    "name": "Nebula Blaze",
+    "origin": "Terraria",
+    "stage": "Lunatic Cultist",
+    "note": "Defeat the Nebula Pillar during the Lunar Events and use 18 Nebula Fragments at the Cultist’s Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Nebula_Blaze",
+    "reference": "https://terraria.wiki.gg/wiki/Nebula_Blaze",
+    "sprite": "assets/sprites/terraria/nebula-blaze.webp"
+  },
+  {
+    "name": "Plasma Rifle",
+    "origin": "Calamity",
+    "stage": "Lunatic Cultist",
+    "note": "Use an Ancient Manipulator to combine Vortex Fragments with Laser Rifle and Toxic Flask. Defeat the Vortex Pillar for its fragments.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plasma_Rifle",
+    "reference": "https://calamitymod.wiki.gg/wiki/Plasma_Rifle",
+    "sprite": "assets/sprites/calamity/plasma-rifle.webp"
+  },
+  {
+    "name": "The Swarmer",
+    "origin": "Calamity",
+    "stage": "Lunatic Cultist",
+    "note": "Combine Bee Gun, Wasp Gun and Stardust Fragments at an Ancient Manipulator. Defeat the Stardust Pillar for its fragments.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Swarmer",
+    "reference": "https://calamitymod.wiki.gg/wiki/The_Swarmer",
+    "sprite": "assets/sprites/calamity/the-swarmer.webp"
+  },
+  {
+    "name": "Astral Staff",
+    "origin": "Calamity",
+    "stage": "Astrum Deus",
+    "note": "Use Astral Bars at an Ancient Manipulator. Astrum Deus unlocks Astral Ore, and Lunatic Cultist drops the station.",
+    "url": "https://calamitymod.wiki.gg/wiki/Astral_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Astral_Staff",
+    "sprite": "assets/sprites/calamity/astral-staff.webp"
+  },
+  {
+    "name": "Star Shower",
+    "origin": "Calamity",
+    "stage": "Astrum Deus",
+    "note": "Drops from Astrum Deus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Star_Shower",
+    "reference": "https://calamitymod.wiki.gg/wiki/Star_Shower",
+    "sprite": "assets/sprites/calamity/star-shower.webp"
+  },
+  {
+    "name": "Augur of the Void",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine an Eldritch Tome and Shadowflame Hex Doll with Luminite Bars, Life Alloys and Nebula Fragments at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Augur_of_the_Void",
+    "reference": "https://calamitymod.wiki.gg/wiki/Augur_of_the_Void",
+    "sprite": "assets/sprites/calamity/augur-of-the-void.webp"
+  },
+  {
+    "name": "Chronomancer's Scythe",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine an Ice Sickle, Fast Clock, Luminite Bars and Essences of Eleum at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Chronomancer%27s_Scythe",
+    "reference": "https://calamitymod.wiki.gg/wiki/Chronomancer%27s_Scythe",
+    "sprite": "assets/sprites/calamity/chronomancer-s-scythe.webp"
+  },
+  {
+    "name": "Cosmic Rainbow",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Upgrade the Dungeon’s Rainbow Gun with Luminite Bars, Crystal Shards and Souls of Light at an Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Rainbow",
+    "reference": "https://calamitymod.wiki.gg/wiki/Cosmic_Rainbow",
+    "sprite": "assets/sprites/calamity/cosmic-rainbow.webp"
+  },
+  {
+    "name": "Effervescence",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Upgrade Duke Fishron’s Bubble Gun with Luminite Bars and Aetherium Blocks at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Effervescence",
+    "reference": "https://calamitymod.wiki.gg/wiki/Effervescence",
+    "sprite": "assets/sprites/calamity/effervescence.webp"
+  },
+  {
+    "name": "Genesis",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine the Laser Rifle, Luminite Bars and Life Alloys at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Genesis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Genesis",
+    "sprite": "assets/sprites/calamity/genesis.webp"
+  },
+  {
+    "name": "Last Prism",
+    "origin": "Terraria",
+    "stage": "Moon Lord",
+    "note": "Possible drop from Moon Lord.",
+    "url": "https://terraria.wiki.gg/wiki/Last_Prism",
+    "reference": "https://terraria.wiki.gg/wiki/Last_Prism",
+    "sprite": "assets/sprites/terraria/last-prism.webp"
+  },
+  {
+    "name": "Lunar Flare",
+    "origin": "Terraria",
+    "stage": "Moon Lord",
+    "note": "Possible drop from Moon Lord.",
+    "url": "https://terraria.wiki.gg/wiki/Lunar_Flare",
+    "reference": "https://terraria.wiki.gg/wiki/Lunar_Flare",
+    "sprite": "assets/sprites/terraria/lunar-flare.webp"
+  },
+  {
+    "name": "Mad Alchemist's Cocktail Glove",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Use a Toxic Flask, Effulgent Feathers from Jungle Draconic Swarmers, and other materials at an Alchemy Table.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mad_Alchemist%27s_Cocktail_Glove",
+    "reference": "https://calamitymod.wiki.gg/wiki/Mad_Alchemist%27s_Cocktail_Glove",
+    "sprite": "assets/sprites/calamity/mad-alchemist-s-cocktail-glove.webp"
+  },
+  {
+    "name": "Nuclear Fury",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine Razorblade Typhoon from Duke Fishron, Poseidon from Hardmode Giant Clam, and Luminite Bars at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nuclear_Fury",
+    "reference": "https://calamitymod.wiki.gg/wiki/Nuclear_Fury",
+    "sprite": "assets/sprites/calamity/nuclear-fury.webp"
+  },
+  {
+    "name": "Nucleosynthesis",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Upgrade Photosynthesis with Luminite Bars, Life Alloys and Nebula Fragments.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nucleosynthesis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Nucleosynthesis",
+    "sprite": "assets/sprites/calamity/nucleosynthesis.webp"
+  },
+  {
+    "name": "Ultra Liquidator",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine Infernal Rift, Aqua Scepter, Luminite Bars and Nebula Fragments at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ultra_Liquidator",
+    "reference": "https://calamitymod.wiki.gg/wiki/Ultra_Liquidator",
+    "sprite": "assets/sprites/calamity/ultra-liquidator.webp"
+  },
+  {
+    "name": "Unstable Caster's Gauntlet",
+    "origin": "Calamity",
+    "stage": "Moon Lord",
+    "note": "Combine Luminite Bars, Life Alloys and Nebula Fragments at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Unstable_Caster%27s_Gauntlet",
+    "reference": "https://calamitymod.wiki.gg/wiki/Unstable_Caster%27s_Gauntlet",
+    "sprite": "assets/sprites/calamity/unstable-caster-s-gauntlet.webp"
+  },
+  {
+    "name": "Rouge Slash",
+    "origin": "Calamity",
+    "stage": "Dragonfolly",
+    "note": "Drops from Dragonfolly.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rouge_Slash",
+    "reference": "https://calamitymod.wiki.gg/wiki/Rouge_Slash",
+    "sprite": "assets/sprites/calamity/rouge-slash.webp"
+  },
+  {
+    "name": "Biofusillade",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Use Uelibloom Bars and a Spell Tome at a Bookcase. Providence unlocks Uelibloom Ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Biofusillade",
+    "reference": "https://calamitymod.wiki.gg/wiki/Biofusillade",
+    "sprite": "assets/sprites/calamity/biofusillade.webp"
+  },
+  {
+    "name": "Nano Purge",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Upgrade the Laser Machinegun with Uelibloom Bars and Nanites at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nano_Purge",
+    "reference": "https://calamitymod.wiki.gg/wiki/Nano_Purge",
+    "sprite": "assets/sprites/calamity/nano-purge.webp"
+  },
+  {
+    "name": "Plasma Caster",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Decrypt the Underworld schematic, then craft with Uelibloom Bars, Luminite Bars, circuitry and plating.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plasma_Caster",
+    "reference": "https://calamitymod.wiki.gg/wiki/Plasma_Caster",
+    "sprite": "assets/sprites/calamity/plasma-caster.webp"
+  },
+  {
+    "name": "Purge Guzzler",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Drops from Providence, the Profaned Goddess.",
+    "url": "https://calamitymod.wiki.gg/wiki/Purge_Guzzler",
+    "reference": "https://calamitymod.wiki.gg/wiki/Purge_Guzzler",
+    "sprite": "assets/sprites/calamity/purge-guzzler.webp"
+  },
+  {
+    "name": "Recitation of the Beast",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Combine Demon Scythe, Bloodstone and Essences of Havoc at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Recitation_of_the_Beast",
+    "reference": "https://calamitymod.wiki.gg/wiki/Recitation_of_the_Beast",
+    "sprite": "assets/sprites/calamity/recitation-of-the-beast.webp"
+  },
+  {
+    "name": "Sanguine Flare",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Combine Bloodstone and Blood Orbs at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sanguine_Flare",
+    "reference": "https://calamitymod.wiki.gg/wiki/Sanguine_Flare",
+    "sprite": "assets/sprites/calamity/sanguine-flare.webp"
+  },
+  {
+    "name": "The Prince",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Upgrade Arch Amaryllis with Divine Geodes and Unholy Essence.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Prince",
+    "reference": "https://calamitymod.wiki.gg/wiki/The_Prince",
+    "sprite": "assets/sprites/calamity/the-prince.webp"
+  },
+  {
+    "name": "Thorn Blossom",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Upgrade Arch Amaryllis with Uelibloom Bars and Unholy Essence.",
+    "url": "https://calamitymod.wiki.gg/wiki/Thorn_Blossom",
+    "reference": "https://calamitymod.wiki.gg/wiki/Thorn_Blossom",
+    "sprite": "assets/sprites/calamity/thorn-blossom.webp"
+  },
+  {
+    "name": "Viscera",
+    "origin": "Calamity",
+    "stage": "Providence",
+    "note": "Combine Bloodstone and Blood Orbs at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Viscera",
+    "reference": "https://calamitymod.wiki.gg/wiki/Viscera",
+    "sprite": "assets/sprites/calamity/viscera.webp"
+  },
+  {
+    "name": "Teslastaff",
+    "origin": "Calamity",
+    "stage": "Storm Weaver",
+    "note": "Upgrade Thunder Zapper with Storm Weaver's Armored Shells, copper-tier bars and Essences of Sunlight.",
+    "url": "https://calamitymod.wiki.gg/wiki/Teslastaff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Teslastaff",
+    "sprite": "assets/sprites/calamity/teslastaff.webp"
+  },
+  {
+    "name": "Volterion",
+    "origin": "Calamity",
+    "stage": "Storm Weaver",
+    "note": "Drops from Storm Weaver.",
+    "url": "https://calamitymod.wiki.gg/wiki/Volterion",
+    "reference": "https://calamitymod.wiki.gg/wiki/Volterion",
+    "sprite": "assets/sprites/calamity/volterion.webp"
+  },
+  {
+    "name": "Event Horizon",
+    "origin": "Calamity",
+    "stage": "Ceaseless Void",
+    "note": "Combine Dark Plasma from Ceaseless Void with Star Shower, Nuclear Fury and Relic of Ruin at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Event_Horizon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Event_Horizon",
+    "sprite": "assets/sprites/calamity/event-horizon.webp"
+  },
+  {
+    "name": "Mistlestorm",
+    "origin": "Calamity",
+    "stage": "Ceaseless Void",
+    "note": "Combine Razorpine and Leaf Blower with Dark Plasma from Ceaseless Void and post-Providence Uelibloom Bars.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mistlestorm",
+    "reference": "https://calamitymod.wiki.gg/wiki/Mistlestorm",
+    "sprite": "assets/sprites/calamity/mistlestorm.webp"
+  },
+  {
+    "name": "Tactician's Trump Card",
+    "origin": "Calamity",
+    "stage": "Ceaseless Void",
+    "note": "Combine several earlier weapons, including Nuclear Fury, with Dark Plasma and post-Providence Uelibloom Bars.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tactician%27s_Trump_Card",
+    "reference": "https://calamitymod.wiki.gg/wiki/Tactician%27s_Trump_Card",
+    "sprite": "assets/sprites/calamity/tactician-s-trump-card.webp"
+  },
+  {
+    "name": "Aether's Whisper",
+    "origin": "Calamity",
+    "stage": "Signus",
+    "note": "Upgrade a Plasma Rod with Twisting Nether from Signus at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aether%27s_Whisper",
+    "reference": "https://calamitymod.wiki.gg/wiki/Aether%27s_Whisper",
+    "sprite": "assets/sprites/calamity/aether-s-whisper.webp"
+  },
+  {
+    "name": "Magnetic Meltdown",
+    "origin": "Calamity",
+    "stage": "Signus",
+    "note": "Use Twisting Nether from Signus to upgrade Magnet Sphere at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Magnetic_Meltdown",
+    "reference": "https://calamitymod.wiki.gg/wiki/Magnetic_Meltdown",
+    "sprite": "assets/sprites/calamity/magnetic-meltdown.webp"
+  },
+  {
+    "name": "Alpha Draconis",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Upgrade Wyvern’s Call with Ruinous Souls, Exodium Clusters and Lumenyl. Lumenyl also requires Leviathan and Anahita.",
+    "url": "https://calamitymod.wiki.gg/wiki/Alpha_Draconis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Alpha_Draconis",
+    "sprite": "assets/sprites/calamity/alpha-draconis.webp"
+  },
+  {
+    "name": "Dark Spark",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Upgrade the Last Prism with Ruinous Souls from Polterghast, Dark Plasma from Ceaseless Void and Divine Geodes from Providence.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dark_Spark",
+    "reference": "https://calamitymod.wiki.gg/wiki/Dark_Spark",
+    "sprite": "assets/sprites/calamity/dark-spark.gif"
+  },
+  {
+    "name": "Eidolic Wail",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Farm Eidolon Wyrms in the Abyss after Polterghast. The Primordial Wyrm also drops it.",
+    "url": "https://calamitymod.wiki.gg/wiki/Eidolic_Wail",
+    "reference": "https://calamitymod.wiki.gg/wiki/Eidolic_Wail",
+    "sprite": "assets/sprites/calamity/eidolic-wail.webp"
+  },
+  {
+    "name": "Eidolon Staff",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Farm Eidolon Wyrms in the Abyss after Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Eidolon_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Eidolon_Staff",
+    "sprite": "assets/sprites/calamity/eidolon-staff.webp"
+  },
+  {
+    "name": "Fate's Reveal",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Drops from Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fate%27s_Reveal",
+    "reference": "https://calamitymod.wiki.gg/wiki/Fate%27s_Reveal",
+    "sprite": "assets/sprites/calamity/fate-s-reveal.webp"
+  },
+  {
+    "name": "Ghastly Visage",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Drops from Polterghast in the Dungeon.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ghastly_Visage",
+    "reference": "https://calamitymod.wiki.gg/wiki/Ghastly_Visage",
+    "sprite": "assets/sprites/calamity/ghastly-visage.webp"
+  },
+  {
+    "name": "Phantasmal Fury",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Upgrade Spectre Staff with Ruinous Souls from Polterghast and Dark Plasma from Ceaseless Void.",
+    "url": "https://calamitymod.wiki.gg/wiki/Phantasmal_Fury",
+    "reference": "https://calamitymod.wiki.gg/wiki/Phantasmal_Fury",
+    "sprite": "assets/sprites/calamity/phantasmal-fury.webp"
+  },
+  {
+    "name": "Shadowbolt Staff",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Combine Shadowbeam Staff, Ruinous Souls from Polterghast and an Armored Shell from Storm Weaver.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shadowbolt_Staff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Shadowbolt_Staff",
+    "sprite": "assets/sprites/calamity/shadowbolt-staff.webp"
+  },
+  {
+    "name": "Venusian Trident",
+    "origin": "Calamity",
+    "stage": "Polterghast",
+    "note": "Combine Inferno Fork, Ruinous Souls from Polterghast and Twisting Nether from Signus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Venusian_Trident",
+    "reference": "https://calamitymod.wiki.gg/wiki/Venusian_Trident",
+    "sprite": "assets/sprites/calamity/venusian-trident.webp"
+  },
+  {
+    "name": "Vitriolic Viper",
+    "origin": "Calamity",
+    "stage": "Old Duke",
+    "note": "Drops from the Old Duke.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vitriolic_Viper",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vitriolic_Viper",
+    "sprite": "assets/sprites/calamity/vitriolic-viper.webp"
+  },
+  {
+    "name": "Face Melter",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Combine Plantera’s Axe and Empress of Light’s Stellar Tune with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil. Farm Nightmare Fuel in the Pumpkin Moon after Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Face_Melter",
+    "reference": "https://calamitymod.wiki.gg/wiki/Face_Melter",
+    "sprite": "assets/sprites/calamity/face-melter.webp"
+  },
+  {
+    "name": "Hyperdeath Rift Scepter",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Drops from the Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hyperdeath_Rift_Scepter",
+    "reference": "https://calamitymod.wiki.gg/wiki/Hyperdeath_Rift_Scepter",
+    "sprite": "assets/sprites/calamity/hyperdeath-rift-scepter.webp"
+  },
+  {
+    "name": "Ice Barrage",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Combine ice weapons, Cosmilite Bars and Frost Moon Endothermic Energy at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ice_Barrage",
+    "reference": "https://calamitymod.wiki.gg/wiki/Ice_Barrage",
+    "sprite": "assets/sprites/calamity/ice-barrage.webp"
+  },
+  {
+    "name": "Light God's Brilliance",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Combine Shadecrystal Barrage, Abyssal Tome and other materials with Cosmilite Bars and Pumpkin Moon Nightmare Fuel at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/Light_God%27s_Brilliance",
+    "reference": "https://calamitymod.wiki.gg/wiki/Light_God%27s_Brilliance",
+    "sprite": "assets/sprites/calamity/light-god-s-brilliance.webp"
+  },
+  {
+    "name": "Nebulous Cataclysm",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Combine Nebula Arcanum and Nebula Blaze with Cosmilite Bars and Pumpkin Moon Nightmare Fuel.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nebulous_Cataclysm",
+    "reference": "https://calamitymod.wiki.gg/wiki/Nebulous_Cataclysm",
+    "sprite": "assets/sprites/calamity/nebulous-cataclysm.webp"
+  },
+  {
+    "name": "Omicron",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Combine Genesis and Wingman with Cosmilite Bars and Frost Moon Endothermic Energy.",
+    "url": "https://calamitymod.wiki.gg/wiki/Omicron",
+    "reference": "https://calamitymod.wiki.gg/wiki/Omicron",
+    "sprite": "assets/sprites/calamity/omicron.webp"
+  },
+  {
+    "name": "Primordial Ancient",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade Primordial Earth at a Bookcase with Cosmilite Bars and Frost Moon Endothermic Energy.",
+    "url": "https://calamitymod.wiki.gg/wiki/Primordial_Ancient",
+    "reference": "https://calamitymod.wiki.gg/wiki/Primordial_Ancient",
+    "sprite": "assets/sprites/calamity/primordial-ancient.webp"
+  },
+  {
+    "name": "Soul Piercer",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Craft ten Cosmilite Bars at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Soul_Piercer",
+    "reference": "https://calamitymod.wiki.gg/wiki/Soul_Piercer",
+    "sprite": "assets/sprites/calamity/soul-piercer.webp"
+  },
+  {
+    "name": "Tesla Cannon",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Decrypt the Ice schematic, then craft with Cosmilite Bars, Ascendant Spirit Essence, circuitry and plating at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tesla_Cannon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Tesla_Cannon",
+    "sprite": "assets/sprites/calamity/tesla-cannon.webp"
+  },
+  {
+    "name": "Voltaic Climax",
+    "origin": "Calamity",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade Magnetic Meltdown with Cosmilite Bars and Darksun Fragments from a Solar Eclipse.",
+    "url": "https://calamitymod.wiki.gg/wiki/Voltaic_Climax",
+    "reference": "https://calamitymod.wiki.gg/wiki/Voltaic_Climax",
+    "sprite": "assets/sprites/calamity/voltaic-climax.webp"
+  },
+  {
+    "name": "Aetherflux Cannon",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Combine a Nano Purge, Auric Bars, Uelibloom Bars and Divine Geodes at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aetherflux_Cannon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Aetherflux_Cannon",
+    "sprite": "assets/sprites/calamity/aetherflux-cannon.webp"
+  },
+  {
+    "name": "Helium Flash",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Combine Venusian Trident and Forbidden Sun with Auric Bars and lunar fragments at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Helium_Flash",
+    "reference": "https://calamitymod.wiki.gg/wiki/Helium_Flash",
+    "sprite": "assets/sprites/calamity/helium-flash.webp"
+  },
+  {
+    "name": "Phoenix Flame Barrage",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Drops from Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/Phoenix_Flame_Barrage",
+    "reference": "https://calamitymod.wiki.gg/wiki/Phoenix_Flame_Barrage",
+    "sprite": "assets/sprites/calamity/phoenix-flame-barrage.webp"
+  },
+  {
+    "name": "The Wand",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Buy from the Shady Salesman for 15 platinum after defeating Yharon.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Wand",
+    "reference": "https://calamitymod.wiki.gg/wiki/The_Wand",
+    "sprite": "assets/sprites/calamity/the-wand.webp"
+  },
+  {
+    "name": "Void Vortex",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Upgrade Voltaic Climax with Auric Bars at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Void_Vortex",
+    "reference": "https://calamitymod.wiki.gg/wiki/Void_Vortex",
+    "sprite": "assets/sprites/calamity/void-vortex.webp"
+  },
+  {
+    "name": "Yharim's Crystal",
+    "origin": "Calamity",
+    "stage": "Yharon",
+    "note": "Drops from Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/Yharim%27s_Crystal",
+    "reference": "https://calamitymod.wiki.gg/wiki/Yharim%27s_Crystal",
+    "sprite": "assets/sprites/calamity/yharim-s-crystal.webp"
+  },
+  {
+    "name": "Subsuming Vortex",
+    "origin": "Calamity",
+    "stage": "Exo Mechs",
+    "note": "Combine Augur of the Void, Event Horizon, Tears of Heaven and Miracle Matter at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Subsuming_Vortex",
+    "reference": "https://calamitymod.wiki.gg/wiki/Subsuming_Vortex",
+    "sprite": "assets/sprites/calamity/subsuming-vortex.webp"
+  },
+  {
+    "name": "Vivid Clarity",
+    "origin": "Calamity",
+    "stage": "Exo Mechs",
+    "note": "Combine Nucleosynthesis, Phantasmal Fury, Shadowbolt Staff, Ultra Liquidator and Miracle Matter at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vivid_Clarity",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vivid_Clarity",
+    "sprite": "assets/sprites/calamity/vivid-clarity.webp"
+  },
+  {
+    "name": "Gruesome Eminence",
+    "origin": "Calamity",
+    "stage": "Supreme Calamitas",
+    "note": "Have the Brimstone Witch exhume a Ghastly Visage from Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gruesome_Eminence",
+    "reference": "https://calamitymod.wiki.gg/wiki/Gruesome_Eminence",
+    "sprite": "assets/sprites/calamity/gruesome-eminence.webp"
+  },
+  {
+    "name": "Heresy",
+    "origin": "Calamity",
+    "stage": "Supreme Calamitas",
+    "note": "Drops from Supreme Witch, Calamitas.",
+    "url": "https://calamitymod.wiki.gg/wiki/Heresy",
+    "reference": "https://calamitymod.wiki.gg/wiki/Heresy",
+    "sprite": "assets/sprites/calamity/heresy.gif"
+  },
+  {
+    "name": "Rancor",
+    "origin": "Calamity",
+    "stage": "Supreme Calamitas",
+    "note": "Have the Brimstone Witch exhume a Burning Sea.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rancor",
+    "reference": "https://calamitymod.wiki.gg/wiki/Rancor",
+    "sprite": "assets/sprites/calamity/rancor.webp"
+  },
+  {
+    "name": "Vehemence",
+    "origin": "Calamity",
+    "stage": "Supreme Calamitas",
+    "note": "Drops from Supreme Witch, Calamitas.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vehemence",
+    "reference": "https://calamitymod.wiki.gg/wiki/Vehemence",
+    "sprite": "assets/sprites/calamity/vehemence.webp"
+  },
+  {
+    "name": "Apotheosis",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "At Draedon’s Forge, combine Shadowspec Bars, Devourer of Gods weapons and the other listed materials.",
+    "url": "https://calamitymod.wiki.gg/wiki/Apotheosis",
+    "reference": "https://calamitymod.wiki.gg/wiki/Apotheosis",
+    "sprite": "assets/sprites/calamity/apotheosis.webp"
+  },
+  {
+    "name": "Eternity",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Heresy, Shadowspec Bars, Dark Plasma and Unicorn Horns at Draedon’s Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Eternity",
+    "reference": "https://calamitymod.wiki.gg/wiki/Eternity",
+    "sprite": "assets/sprites/calamity/eternity.webp"
+  },
+  {
+    "name": "Rainbow Party Cannon",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Cosmic Rainbow, Celebration Mk2, Confetti Cannon and Shadowspec Bars with other materials at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rainbow_Party_Cannon",
+    "reference": "https://calamitymod.wiki.gg/wiki/Rainbow_Party_Cannon",
+    "sprite": "assets/sprites/calamity/rainbow-party-cannon.webp"
+  },
+  {
+    "name": "Staff of Blushie",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Upgrade Sapphire Staff with Shadowspec Bars and Necroplasm at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Staff_of_Blushie",
+    "reference": "https://calamitymod.wiki.gg/wiki/Staff_of_Blushie",
+    "sprite": "assets/sprites/calamity/staff-of-blushie.webp"
+  },
+  {
+    "name": "Sylvestaff",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Rainbow Rod, a Gender Change Potion, gold-tier bars, Necroplasm and Shadowspec Bars at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sylvestaff",
+    "reference": "https://calamitymod.wiki.gg/wiki/Sylvestaff",
+    "sprite": "assets/sprites/calamity/sylvestaff.webp"
+  },
+  {
+    "name": "The Dance of Light",
+    "origin": "Calamity",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Sky Fracture, Lunar Flare and Shadowspec Bars at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Dance_of_Light",
+    "reference": "https://calamitymod.wiki.gg/wiki/The_Dance_of_Light",
+    "sprite": "assets/sprites/calamity/the-dance-of-light.webp"
+  }
+]

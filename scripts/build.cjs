@@ -1,0 +1,45 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const phases = JSON.parse(read('data/phases.json'));
+const stages = Object.values(phases).flat();
+assert.equal(new Set(stages).size, stages.length, 'Milestone names must be unique');
+
+function loadItems(category) {
+  const items = JSON.parse(read('data/' + category + '.json'));
+  const names = new Set();
+  for (const item of items) {
+    const id = item.origin + '/' + item.name;
+    assert(!names.has(id), 'Duplicate entry: ' + id);
+    names.add(id);
+    assert(stages.includes(item.stage), 'Unknown milestone for ' + id);
+    assert(item.note && item.name && ['Terraria', 'Calamity'].includes(item.origin), id);
+    assert(/^assets\/sprites\/[a-z]+\/[a-z0-9-]+\.(gif|webp|png)$/.test(item.sprite), id);
+    const format = path.extname(item.sprite).slice(1);
+    const bytes = fs.readFileSync(path.join(root, item.sprite));
+    item.sprite = 'data:image/' + format + ';base64,' + bytes.toString('base64');
+  }
+  return items.sort((a,b) => stages.indexOf(a.stage) - stages.indexOf(b.stage) || a.name.localeCompare(b.name, 'en'));
+}
+
+const catalog = { phases, weapons: loadItems('weapons'), armor: loadItems('armor') };
+const blocks = {
+  STYLES: '<style>' + read('src/styles.css') + '</style>',
+  CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'
+};
+for (const script of ['theme', 'art', 'app']) {
+  blocks[script.toUpperCase()] = '<script>' + read('src/' + script + '.js') + '</script>';
+}
+let html = read('src/index.html');
+for (const [marker, body] of Object.entries(blocks)) {
+  const token = '<!-- ' + marker + ' -->';
+  assert.equal(html.split(token).length, 2, 'Missing or repeated template marker: ' + marker);
+  html = html.replace(token, () => body);
+}
+const dist = path.join(root, 'dist');
+fs.mkdirSync(dist, {recursive:true});
+fs.writeFileSync(path.join(dist, 'Mage Atlas.html'), html);
+console.log('Built Mage Atlas with', catalog.weapons.length, 'weapons and', catalog.armor.length, 'armor entries.');

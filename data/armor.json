@@ -1,0 +1,962 @@
+[
+  {
+    "name": "Amber Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 amber gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Amber_Robe",
+    "sprite": "assets/sprites/terraria/amber-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Amethyst Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 amethyst gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Amethyst_Robe",
+    "sprite": "assets/sprites/terraria/amethyst-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ancient Cobalt armor",
+    "stage": "Pre-boss",
+    "note": "Farm Hornets and Man Eaters in the Underground Jungle, or Shimmer Jungle armor pieces. The two magic sets can be mixed.",
+    "url": "https://terraria.wiki.gg/wiki/Ancient_Cobalt_armor",
+    "sprite": "assets/sprites/terraria/ancient-cobalt-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ancient Shadow armor",
+    "stage": "Pre-boss",
+    "note": "Farm Eaters of Souls in the Corruption for each piece. Later, Shadow armor can be swapped into its ancient appearance with Shimmer.",
+    "url": "https://terraria.wiki.gg/wiki/Ancient_Shadow_armor",
+    "sprite": "assets/sprites/terraria/ancient-shadow-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Angler armor",
+    "stage": "Pre-boss",
+    "note": "Rescue the Angler at the Ocean and complete fishing quests. Calamity awards the full fishing set on the tenth quest.",
+    "url": "https://terraria.wiki.gg/wiki/Angler_armor",
+    "sprite": "assets/sprites/terraria/angler-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ash Wood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Ash Trees in the outer Underworld and craft the three Ash Wood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Ash_Wood_armor",
+    "sprite": "assets/sprites/terraria/ash-wood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Boreal Wood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Snow biome trees and craft the three Boreal Wood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Boreal_Wood_armor",
+    "sprite": "assets/sprites/terraria/boreal-wood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Cactus armor",
+    "stage": "Pre-boss",
+    "note": "Harvest cactus in a Desert, then craft the three pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Cactus_armor",
+    "sprite": "assets/sprites/terraria/cactus-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Copper armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Copper Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Copper_armor",
+    "sprite": "assets/sprites/terraria/copper-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Desert Prowler armor",
+    "stage": "Pre-boss",
+    "note": "Weave Stormlion Mandibles from the Underground Desert with Silk at a Loom to make this rogue set.",
+    "url": "https://calamitymod.wiki.gg/wiki/Desert_Prowler_armor",
+    "sprite": "assets/sprites/calamity/desert-prowler-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Diamond Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 diamond gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Diamond_Robe",
+    "sprite": "assets/sprites/terraria/diamond-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Diving Helmet",
+    "stage": "Pre-boss",
+    "note": "Farm Sharks in the Ocean for this underwater breathing helmet.",
+    "url": "https://terraria.wiki.gg/wiki/Diving_Helmet",
+    "sprite": "assets/sprites/terraria/diving-helmet.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ebonwood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Corruption trees and craft the three Ebonwood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Ebonwood_armor",
+    "sprite": "assets/sprites/terraria/ebonwood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Emerald Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 emerald gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Emerald_Robe",
+    "sprite": "assets/sprites/terraria/emerald-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Empty Bucket",
+    "stage": "Pre-boss",
+    "note": "Craft an Empty Bucket with iron or lead bars at an anvil. It can be worn in the head slot.",
+    "url": "https://terraria.wiki.gg/wiki/Empty_Bucket",
+    "sprite": "assets/sprites/terraria/empty-bucket.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Flinx Fur Coat",
+    "stage": "Pre-boss",
+    "note": "Combine Silk, Flinx Fur and Gold or Platinum Bars at a Loom. This standalone chest piece benefits summoners.",
+    "url": "https://terraria.wiki.gg/wiki/Flinx_Fur_Coat",
+    "sprite": "assets/sprites/terraria/flinx-fur-coat.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Fossil armor",
+    "stage": "Pre-boss",
+    "note": "Process Desert Fossils in an Extractinator or farm Tomb Crawlers. Craft this ranged set from the resulting Sturdy Fossils at an anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Fossil_armor",
+    "sprite": "assets/sprites/terraria/fossil-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Gi",
+    "stage": "Pre-boss",
+    "note": "Buy the Gi when the Traveling Merchant stocks it.",
+    "url": "https://terraria.wiki.gg/wiki/Gi",
+    "sprite": "assets/sprites/terraria/gi.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Gladiator armor",
+    "stage": "Pre-boss",
+    "note": "Farm Hoplites in Marble Caves for the three pieces. In Calamity, this set boosts rogue attacks.",
+    "url": "https://terraria.wiki.gg/wiki/Gladiator_armor",
+    "sprite": "assets/sprites/terraria/gladiator-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Goggles",
+    "stage": "Pre-boss",
+    "note": "Collect two Lenses from Demon Eyes. On Terraria 1.4.4.9, craft them at a Work Bench with a chair nearby.",
+    "url": "https://terraria.wiki.gg/wiki/Goggles",
+    "sprite": "assets/sprites/terraria/goggles.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Gold armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Gold Ore into bars and craft the set at an iron or lead anvil. Skeletons can also drop an interchangeable Ancient Gold Helmet.",
+    "url": "https://terraria.wiki.gg/wiki/Gold_armor",
+    "sprite": "assets/sprites/terraria/gold-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Green Cap",
+    "stage": "Pre-boss",
+    "note": "A Guide named Andrew drops his cap when he dies. The drop depends on his name.",
+    "url": "https://terraria.wiki.gg/wiki/Green_Cap",
+    "sprite": "assets/sprites/terraria/green-cap.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Iron armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Iron Ore into bars and craft the set at an iron or lead anvil. Skeletons can also drop an interchangeable Ancient Iron Helmet.",
+    "url": "https://terraria.wiki.gg/wiki/Iron_armor",
+    "sprite": "assets/sprites/terraria/iron-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Jungle armor",
+    "stage": "Pre-boss",
+    "note": "Craft this magic set at an anvil with Jungle Spores, Stingers and Vines from the Underground Jungle.",
+    "url": "https://terraria.wiki.gg/wiki/Jungle_armor",
+    "sprite": "assets/sprites/terraria/jungle-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Lead armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Lead Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Lead_armor",
+    "sprite": "assets/sprites/terraria/lead-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Magic Hat",
+    "stage": "Pre-boss",
+    "note": "Buy it when the Traveling Merchant stocks it. Pair it with a gem robe or Mystic Robe for the wizard set bonus.",
+    "url": "https://terraria.wiki.gg/wiki/Magic_Hat",
+    "sprite": "assets/sprites/terraria/magic-hat.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Marnite Architect armor",
+    "stage": "Pre-boss",
+    "note": "Craft the two builder pieces at an anvil using a Gold or Platinum Crown, matching-tier bars, Silk, Granite and Marble.",
+    "url": "https://calamitymod.wiki.gg/wiki/Marnite_Architect_armor",
+    "sprite": "assets/sprites/calamity/marnite-architect-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Meteor armor",
+    "stage": "Pre-boss",
+    "note": "Find Meteorite Bars in deep Gold Chests near the Underworld and craft the set at an anvil. Meteor falls offer a second route after the evil boss.",
+    "url": "https://terraria.wiki.gg/wiki/Meteor_armor",
+    "sprite": "assets/sprites/terraria/meteor-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Mining armor",
+    "stage": "Pre-boss",
+    "note": "Farm Undead Miners underground for the shirt and pants. They can also drop the helmet, which the Merchant sells.",
+    "url": "https://terraria.wiki.gg/wiki/Mining_armor",
+    "sprite": "assets/sprites/terraria/mining-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Moon Lord Legs",
+    "stage": "Pre-boss",
+    "note": "Secret seeds only. Find the legs in chests in a Drunk world or Get fixed boi world.",
+    "url": "https://terraria.wiki.gg/wiki/Moon_Lord_Legs",
+    "sprite": "assets/sprites/terraria/moon-lord-legs.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Mystic Robe",
+    "stage": "Pre-boss",
+    "note": "Buy the robe when it appears in the Traveling Merchant’s stock. Pair it with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Mystic_Robe",
+    "sprite": "assets/sprites/terraria/mystic-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Night Vision Helmet",
+    "stage": "Pre-boss",
+    "note": "Farm Granite Elementals in Granite Caves for this helmet.",
+    "url": "https://terraria.wiki.gg/wiki/Night_Vision_Helmet",
+    "sprite": "assets/sprites/terraria/night-vision-helmet.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Palm Wood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Ocean palm trees and craft the three Palm Wood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Palm_Wood_armor",
+    "sprite": "assets/sprites/terraria/palm-wood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Platinum armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Platinum Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Platinum_armor",
+    "sprite": "assets/sprites/terraria/platinum-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Pumpkin armor",
+    "stage": "Pre-boss",
+    "note": "Craft at a Work Bench with pumpkins. They grow naturally during Halloween. Outside the season, buy Pumpkin Seeds from the Dryad after a qualifying boss.",
+    "url": "https://terraria.wiki.gg/wiki/Pumpkin_armor",
+    "sprite": "assets/sprites/terraria/pumpkin-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Rain armor",
+    "stage": "Pre-boss",
+    "note": "Farm Raincoat Zombies on the surface during rainy nights for the Rain Hat and Rain Coat.",
+    "url": "https://terraria.wiki.gg/wiki/Rain_armor",
+    "sprite": "assets/sprites/terraria/rain-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Rich Mahogany armor",
+    "stage": "Pre-boss",
+    "note": "Chop Jungle trees and craft the three Rich Mahogany pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Rich_Mahogany_armor",
+    "sprite": "assets/sprites/terraria/rich-mahogany-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ruby Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 ruby gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Ruby_Robe",
+    "sprite": "assets/sprites/terraria/ruby-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Sapphire Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 sapphire gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Sapphire_Robe",
+    "sprite": "assets/sprites/terraria/sapphire-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Shadewood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Crimson trees and craft the three Shadewood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Shadewood_armor",
+    "sprite": "assets/sprites/terraria/shadewood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Shadow armor",
+    "stage": "Pre-boss",
+    "note": "Shimmer Ancient Shadow pieces dropped by Eaters of Souls. After the Eater of Worlds, Demonite Bars and Shadow Scales provide the usual crafting route.",
+    "url": "https://terraria.wiki.gg/wiki/Shadow_armor",
+    "sprite": "assets/sprites/terraria/shadow-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Silver armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Silver Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Silver_armor",
+    "sprite": "assets/sprites/terraria/silver-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Snow armor",
+    "stage": "Pre-boss",
+    "note": "Collect the hood, coat and pants from Frozen Zombies on the surface of the Snow biome at night.",
+    "url": "https://terraria.wiki.gg/wiki/Snow_armor",
+    "sprite": "assets/sprites/terraria/snow-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Snow Ruffian armor",
+    "stage": "Pre-boss",
+    "note": "Collect Boreal Wood, Silk and Snow Flinx fur, then craft the ranged set at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Snow_Ruffian_armor",
+    "sprite": "assets/sprites/calamity/snow-ruffian-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Tin armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Tin Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tin_armor",
+    "sprite": "assets/sprites/terraria/tin-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Topaz Robe",
+    "stage": "Pre-boss",
+    "note": "Craft a Robe from Silk, then combine it with 10 topaz gems at a Loom. Pair with the Magic Hat or Wizard Hat.",
+    "url": "https://terraria.wiki.gg/wiki/Topaz_Robe",
+    "sprite": "assets/sprites/terraria/topaz-robe.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Tungsten armor",
+    "stage": "Pre-boss",
+    "note": "Smelt Tungsten Ore into bars and craft the set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tungsten_armor",
+    "sprite": "assets/sprites/terraria/tungsten-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ultrabright Helmet",
+    "stage": "Pre-boss",
+    "note": "Defeat a Goblin Army and rescue the Goblin Tinkerer. Combine the Mining Helmet and Night Vision Helmet at his Tinkerer’s Workshop.",
+    "url": "https://terraria.wiki.gg/wiki/Ultrabright_Helmet",
+    "sprite": "assets/sprites/terraria/ultrabright-helmet.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Viking Helmet",
+    "stage": "Pre-boss",
+    "note": "Defeat Undead Vikings in the Underground Snow biome for this helmet.",
+    "url": "https://terraria.wiki.gg/wiki/Viking_Helmet",
+    "sprite": "assets/sprites/terraria/viking-helmet.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Wizard Hat",
+    "stage": "Pre-boss",
+    "note": "Defeat Tim in the Cavern layer. It can pair with a gem robe or Mystic Robe for a magic set bonus.",
+    "url": "https://terraria.wiki.gg/wiki/Wizard_Hat",
+    "sprite": "assets/sprites/terraria/wizard-hat.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Wood armor",
+    "stage": "Pre-boss",
+    "note": "Chop Forest trees and craft the three Wood pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Wood_armor",
+    "sprite": "assets/sprites/terraria/wood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Wulfrum armor",
+    "stage": "Pre-boss",
+    "note": "Craft the summoner set at an anvil with Wulfrum Metal Scraps and Energy Cores from surface Wulfrum enemies.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_armor",
+    "sprite": "assets/sprites/calamity/wulfrum-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Ninja armor",
+    "stage": "King Slime",
+    "note": "Defeat King Slime repeatedly to collect the hood, shirt and pants.",
+    "url": "https://terraria.wiki.gg/wiki/Ninja_armor",
+    "sprite": "assets/sprites/terraria/ninja-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Victide armor",
+    "stage": "Desert Scourge",
+    "note": "Make Sea Remains with the boss’s Pearl Shards and craft the set at an anvil. Five class headpieces are available, including the Hermit Helmet for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Victide_armor",
+    "sprite": "assets/sprites/calamity/victide-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Sulphurous armor",
+    "stage": "Eye of Cthulhu",
+    "note": "Use Acidwood and Sulphuric Scales at an anvil. First-tier Acid Rain enemies drop the scales needed for this rogue set.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sulphurous_armor",
+    "sprite": "assets/sprites/calamity/sulphurous-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Crimson armor",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Combine Crimtane Bars and Tissue Samples from the Brain of Cthulhu encounter at an iron or lead anvil. Drops from individual Creepers depend on difficulty.",
+    "url": "https://terraria.wiki.gg/wiki/Crimson_armor",
+    "sprite": "assets/sprites/terraria/crimson-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Molten armor",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Mine Hellstone using a Nightmare or Deathbringer Pickaxe, smelt it with Obsidian in a Hellforge, then craft this melee set at an anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Molten_armor",
+    "sprite": "assets/sprites/terraria/molten-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Obsidian armor",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Combine Obsidian, Silk and Shadow Scales or Tissue Samples at a Hellforge for this whip-focused summoner set.",
+    "url": "https://terraria.wiki.gg/wiki/Obsidian_armor",
+    "sprite": "assets/sprites/terraria/obsidian-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Aerospec armor",
+    "stage": "Hive Mind or Perforators",
+    "note": "Combine Aerialite Bars and Feathers at an anvil after either boss activates Aerialite. Of the five class headpieces, the Aerospec Hat is for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aerospec_armor",
+    "sprite": "assets/sprites/calamity/aerospec-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Bee armor",
+    "stage": "Queen Bee",
+    "note": "Use Bee Wax from Queen Bee to craft this summoner set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Bee_armor",
+    "sprite": "assets/sprites/terraria/bee-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Necro armor",
+    "stage": "Skeletron",
+    "note": "Combine Dungeon Bones and Cobwebs at a Work Bench for this ranged set. An Ancient Necro Helmet from Angry Bones also completes it.",
+    "url": "https://terraria.wiki.gg/wiki/Necro_armor",
+    "sprite": "assets/sprites/terraria/necro-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Pink Snow armor",
+    "stage": "Skeletron",
+    "note": "Buy Pink Thread from the Clothier after Skeletron. At a Work Bench, combine each Snow armor piece with the thread.",
+    "url": "https://terraria.wiki.gg/wiki/Pink_Snow_armor",
+    "sprite": "assets/sprites/terraria/pink-snow-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Statigel armor",
+    "stage": "The Slime God",
+    "note": "Combine the boss’s Purified Gel with Blighted Gel at a Solidifier. The five class variants include the Statigel Cap for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Statigel_armor",
+    "sprite": "assets/sprites/calamity/statigel-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Cobalt armor",
+    "stage": "Wall of Flesh",
+    "note": "Craft with Cobalt Bars at an iron or lead anvil. Use the Cobalt Hat for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Cobalt_armor",
+    "sprite": "assets/sprites/terraria/cobalt-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Djinn's Curse",
+    "stage": "Wall of Flesh",
+    "note": "Farm Desert Spirits in a Corrupted or Crimson Underground Desert for this leg-slot item.",
+    "url": "https://terraria.wiki.gg/wiki/Djinn%27s_Curse",
+    "sprite": "assets/sprites/terraria/djinn-s-curse.gif",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Mollusk armor",
+    "stage": "Wall of Flesh",
+    "note": "Farm Mollusk Husks from Hardmode Clams or Giant Clam in the Sunken Sea. Combine the husks with Sea Prisms at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mollusk_armor",
+    "sprite": "assets/sprites/calamity/mollusk-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Palladium armor",
+    "stage": "Wall of Flesh",
+    "note": "Craft with Palladium Bars at an iron or lead anvil. Use the Palladium Headgear for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Palladium_armor",
+    "sprite": "assets/sprites/terraria/palladium-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Pearlwood armor",
+    "stage": "Wall of Flesh",
+    "note": "Harvest Pearlwood from surface Hallow trees, then craft all three pieces at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Pearlwood_armor",
+    "sprite": "assets/sprites/terraria/pearlwood-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Spider armor",
+    "stage": "Wall of Flesh",
+    "note": "Farm Black Recluses in Spider Caves for Spider Fangs. In Terraria 1.4.4.9, craft the summoner set at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Spider_armor",
+    "sprite": "assets/sprites/terraria/spider-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Titan Heart armor",
+    "stage": "Wall of Flesh",
+    "note": "Cut Astral Monoliths and collect three Titan Hearts from Atlases in the Astral Infection. Craft the rogue set at an anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Titan_Heart_armor",
+    "sprite": "assets/sprites/calamity/titan-heart-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Crystal Assassin armor",
+    "stage": "Queen Slime",
+    "note": "Defeat Queen Slime to collect the head, chest and leg pieces of this all-class set.",
+    "url": "https://terraria.wiki.gg/wiki/Crystal_Assassin_armor",
+    "sprite": "assets/sprites/terraria/crystal-assassin-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Apprentice armor",
+    "stage": "First mechanical boss",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs magic attacks with Flameburst sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Apprentice_armor",
+    "sprite": "assets/sprites/terraria/apprentice-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Huntress armor",
+    "stage": "First mechanical boss",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs ranged attacks with Explosive Trap sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Huntress_armor",
+    "sprite": "assets/sprites/terraria/huntress-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Monk armor",
+    "stage": "First mechanical boss",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Lightning Aura sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Monk_armor",
+    "sprite": "assets/sprites/terraria/monk-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Mythril armor",
+    "stage": "First mechanical boss",
+    "note": "Craft with Mythril Bars at a Mythril or Orichalcum Anvil. Use the Mythril Hood for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Mythril_armor",
+    "sprite": "assets/sprites/terraria/mythril-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Orichalcum armor",
+    "stage": "First mechanical boss",
+    "note": "Craft with Orichalcum Bars at a Mythril or Orichalcum Anvil. Use the Orichalcum Headgear for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Orichalcum_armor",
+    "sprite": "assets/sprites/terraria/orichalcum-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Squire armor",
+    "stage": "First mechanical boss",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Ballista sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Squire_armor",
+    "sprite": "assets/sprites/terraria/squire-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Adamantite armor",
+    "stage": "Second mechanical boss",
+    "note": "Craft with Adamantite Bars at a Mythril or Orichalcum Anvil. Use the Adamantite Headgear for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Adamantite_armor",
+    "sprite": "assets/sprites/terraria/adamantite-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Daedalus armor",
+    "stage": "Second mechanical boss",
+    "note": "Defeat Cryogen to generate Cryonic Ore. The second mechanical boss unlocks the Adamantite or Titanium tools and forge for the bars. Five helmet options include the Daedalus Hood for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Daedalus_armor",
+    "sprite": "assets/sprites/calamity/daedalus-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Forbidden armor",
+    "stage": "Second mechanical boss",
+    "note": "Craft with Adamantite or Titanium Bars and Forbidden Fragments from Sand Elementals during sandstorms. The set supports magic and summoning.",
+    "url": "https://terraria.wiki.gg/wiki/Forbidden_armor",
+    "sprite": "assets/sprites/terraria/forbidden-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Forbidden Circlet",
+    "stage": "Second mechanical boss",
+    "note": "Combine ten Adamantite or Titanium Bars and a Forbidden Fragment at a Hardmode anvil. Sand Elementals drop the fragment during Hardmode sandstorms.",
+    "url": "https://calamitymod.wiki.gg/wiki/Forbidden_Circlet",
+    "sprite": "assets/sprites/calamity/forbidden-circlet.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Frost armor",
+    "stage": "Second mechanical boss",
+    "note": "Craft with Adamantite or Titanium Bars and Frost Cores from Ice Golems during blizzards. The set supports melee and ranged attacks.",
+    "url": "https://terraria.wiki.gg/wiki/Frost_armor",
+    "sprite": "assets/sprites/terraria/frost-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Titanium armor",
+    "stage": "Second mechanical boss",
+    "note": "Craft with Titanium Bars at a Mythril or Orichalcum Anvil. Use the Titanium Headgear for magic, or choose the melee or ranged headpiece.",
+    "url": "https://terraria.wiki.gg/wiki/Titanium_armor",
+    "sprite": "assets/sprites/terraria/titanium-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Ancient Hallowed armor",
+    "stage": "All three mechanical bosses",
+    "note": "Craft Hallowed Bars at a Demon or Crimson Altar. The Headgear, Helmet, Mask and Hood support magic, ranged, melee and summoning respectively.",
+    "url": "https://terraria.wiki.gg/wiki/Ancient_Hallowed_armor",
+    "sprite": "assets/sprites/terraria/ancient-hallowed-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Chlorophyte armor",
+    "stage": "All three mechanical bosses",
+    "note": "Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax. Craft the set at a Hardmode anvil. Use Headgear for magic, Helmet for ranged or Mask for melee.",
+    "url": "https://terraria.wiki.gg/wiki/Chlorophyte_armor",
+    "sprite": "assets/sprites/terraria/chlorophyte-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Hallowed armor",
+    "stage": "All three mechanical bosses",
+    "note": "Craft Hallowed Bars at a Hardmode anvil. Choose the Headgear for magic, Helmet for ranged, Mask for melee or Hood for summoning.",
+    "url": "https://terraria.wiki.gg/wiki/Hallowed_armor",
+    "sprite": "assets/sprites/terraria/hallowed-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Turtle armor",
+    "stage": "All three mechanical bosses",
+    "note": "Combine Chlorophyte Bars with Turtle Shells from Giant Tortoises at a Hardmode anvil to craft this defensive melee set.",
+    "url": "https://terraria.wiki.gg/wiki/Turtle_armor",
+    "sprite": "assets/sprites/terraria/turtle-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Brimflame armor",
+    "stage": "Calamitas Clone",
+    "note": "Use Ashes of Calamity from the clone and Unholy Cores at a Hardmode anvil to craft this mage set.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brimflame_armor",
+    "sprite": "assets/sprites/calamity/brimflame-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Umbraphile armor",
+    "stage": "Calamitas Clone",
+    "note": "Craft the rogue set from Hallowed Bars and Solar Veils at a Hardmode anvil. Farm veils during a Solar Eclipse after the clone. All three mechanical bosses unlock the bars.",
+    "url": "https://calamitymod.wiki.gg/wiki/Umbraphile_armor",
+    "sprite": "assets/sprites/calamity/umbraphile-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Reaver armor",
+    "stage": "Plantera",
+    "note": "Use Perennial Bars from the post-Plantera ore at a Hardmode anvil. Choose the Helm for defense, Visage for mobility or Headgear for exploration.",
+    "url": "https://calamitymod.wiki.gg/wiki/Reaver_armor",
+    "sprite": "assets/sprites/calamity/reaver-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Shroomite armor",
+    "stage": "Plantera",
+    "note": "Buy the Autohammer from the Truffle after Plantera. Make Shroomite Bars from Chlorophyte Bars and Glowing Mushrooms. Choose a headpiece for arrows, bullets or rockets.",
+    "url": "https://terraria.wiki.gg/wiki/Shroomite_armor",
+    "sprite": "assets/sprites/terraria/shroomite-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Spectre armor",
+    "stage": "Plantera",
+    "note": "Combine Chlorophyte Bars with Dungeon Ectoplasm to make Spectre Bars. At a Hardmode anvil, choose the Mask for extra magic attacks or the Hood for healing.",
+    "url": "https://terraria.wiki.gg/wiki/Spectre_armor",
+    "sprite": "assets/sprites/terraria/spectre-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Spooky armor",
+    "stage": "Plantera",
+    "note": "Earn Spooky Wood from Splinterlings and Mourning Wood during a Pumpkin Moon, then craft this summoner set at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Spooky_armor",
+    "sprite": "assets/sprites/terraria/spooky-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Tiki armor",
+    "stage": "Plantera",
+    "note": "Recruit the Witch Doctor by defeating Queen Bee. After Plantera, buy the three summoner pieces from him.",
+    "url": "https://terraria.wiki.gg/wiki/Tiki_armor",
+    "sprite": "assets/sprites/terraria/tiki-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Fathom Swarmer armor",
+    "stage": "Leviathan and Anahita",
+    "note": "Farm Depth Cells from Abyss enemies after defeating the duo. Combine them with Planty Mush and Sea Remains at a Hardmode anvil for this summoner set.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fathom_Swarmer_armor",
+    "sprite": "assets/sprites/calamity/fathom-swarmer-armor.gif",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Beetle armor",
+    "stage": "Golem",
+    "note": "Upgrade Turtle armor with Beetle Husks from Golem at a Hardmode anvil. Choose the Scale Mail for melee offense or Shell for defense.",
+    "url": "https://terraria.wiki.gg/wiki/Beetle_armor",
+    "sprite": "assets/sprites/terraria/beetle-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Dark Artist armor",
+    "stage": "Golem",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs magic attacks with Flameburst sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Dark_Artist_armor",
+    "sprite": "assets/sprites/terraria/dark-artist-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Hydrothermic armor",
+    "stage": "Golem",
+    "note": "Use Scoria Bars from the Abyss at a Hardmode anvil. Golem’s Picksaw can mine the ore. Five class headpieces include the Hydrothermic Mask for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hydrothermic_armor",
+    "sprite": "assets/sprites/calamity/hydrothermic-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Plague Reaper armor",
+    "stage": "Golem",
+    "note": "Upgrade Necro armor with Nanites and Plague Cell Canisters at a Hardmode anvil. Plague enemies begin dropping canisters after Golem. Either Necro helmet works.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plague_Reaper_armor",
+    "sprite": "assets/sprites/calamity/plague-reaper-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Red Riding armor",
+    "stage": "Golem",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs ranged attacks with Explosive Trap sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Red_Riding_armor",
+    "sprite": "assets/sprites/terraria/red-riding-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Shinobi Infiltrator armor",
+    "stage": "Golem",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Lightning Aura sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Shinobi_Infiltrator_armor",
+    "sprite": "assets/sprites/terraria/shinobi-infiltrator-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Valhalla Knight armor",
+    "stage": "Golem",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Ballista sentries.",
+    "url": "https://terraria.wiki.gg/wiki/Valhalla_Knight_armor",
+    "sprite": "assets/sprites/terraria/valhalla-knight-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Plaguebringer armor",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Upgrade Bee armor at a Hardmode anvil using the Goliath’s Infected Armor Plating, Plague Cell Canisters, Alchemical Decanters and Flower Boots.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plaguebringer_armor",
+    "sprite": "assets/sprites/calamity/plaguebringer-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Astral armor",
+    "stage": "Astrum Deus",
+    "note": "Use Astral Bars at the Ancient Manipulator. Defeating Astrum Deus unlocks the ore, and the Lunatic Cultist drops the station.",
+    "url": "https://calamitymod.wiki.gg/wiki/Astral_armor",
+    "sprite": "assets/sprites/calamity/astral-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Lunic Corps armor",
+    "stage": "Astrum Deus",
+    "note": "Craft the ranger set at the Lunatic Cultist’s Ancient Manipulator with Astral and Chlorophyte Bars, a Night Vision Helmet, Glass and a Rover Drive.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lunic_Corps_armor",
+    "sprite": "assets/sprites/calamity/lunic-corps-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Empyrean armor",
+    "stage": "Moon Lord",
+    "note": "Combine Moon Lord’s Luminite Bars with Meld Blobs at an Ancient Manipulator to craft this rogue set.",
+    "url": "https://calamitymod.wiki.gg/wiki/Empyrean_armor",
+    "sprite": "assets/sprites/calamity/empyrean-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Nebula armor",
+    "stage": "Moon Lord",
+    "note": "Craft this magic set with Luminite Bars from Moon Lord and Nebula Fragments from its Celestial Pillar at the Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Nebula_armor",
+    "sprite": "assets/sprites/terraria/nebula-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Solar Flare armor",
+    "stage": "Moon Lord",
+    "note": "Craft this melee set with Luminite Bars from Moon Lord and Solar Fragments from its Celestial Pillar at the Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Solar_Flare_armor",
+    "sprite": "assets/sprites/terraria/solar-flare-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Stardust armor",
+    "stage": "Moon Lord",
+    "note": "Craft this summoner set with Luminite Bars from Moon Lord and Stardust Fragments from its Celestial Pillar at the Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Stardust_armor",
+    "sprite": "assets/sprites/terraria/stardust-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Vortex armor",
+    "stage": "Moon Lord",
+    "note": "Craft this ranged set with Luminite Bars from Moon Lord and Vortex Fragments from its Celestial Pillar at the Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Vortex_armor",
+    "sprite": "assets/sprites/terraria/vortex-armor.webp",
+    "origin": "Terraria"
+  },
+  {
+    "name": "Tarragon armor",
+    "stage": "Providence",
+    "note": "Craft at a Hardmode anvil with Providence’s Divine Geodes and post-Providence Uelibloom Bars. The five class headpieces include the Tarragon Mask for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tarragon_armor",
+    "sprite": "assets/sprites/calamity/tarragon-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Prismatic armor",
+    "stage": "Storm Weaver",
+    "note": "Craft the mage set at a Hardmode anvil with Armored Shells from Storm Weaver, Divine Geodes from Providence, Exodium Clusters and Nanites.",
+    "url": "https://calamitymod.wiki.gg/wiki/Prismatic_armor",
+    "sprite": "assets/sprites/calamity/prismatic-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Bloodflare armor",
+    "stage": "Polterghast",
+    "note": "Use Polterghast’s Ruinous Souls, post-Providence Bloodstone and Blood Orbs at a Hardmode anvil. Five variants include the Hydra Hood for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Bloodflare_armor",
+    "sprite": "assets/sprites/calamity/bloodflare-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Omega Blue armor",
+    "stage": "Polterghast",
+    "note": "Collect Ruinous Souls from Polterghast and Reaper Teeth from Abyss sharks after the kill. Combine with Depth Cells at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Omega_Blue_armor",
+    "sprite": "assets/sprites/calamity/omega-blue-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Fearmonger armor",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade Spooky armor at a Cosmic Anvil with Cosmilite Bars, Ascendant Spirit Essence and Souls of Fright.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fearmonger_armor",
+    "sprite": "assets/sprites/calamity/fearmonger-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "God Slayer armor",
+    "stage": "The Devourer of Gods",
+    "note": "Use Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. The Horned Greathelm, Helmet and Mask support melee, ranged and rogue respectively.",
+    "url": "https://calamitymod.wiki.gg/wiki/God_Slayer_armor",
+    "sprite": "assets/sprites/calamity/god-slayer-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Silva armor",
+    "stage": "The Devourer of Gods",
+    "note": "Use Planty Mush, Effulgent Feathers and Ascendant Spirit Essence at a Cosmic Anvil. Choose the Masked Cap for magic or the Horned Hood for summon.",
+    "url": "https://calamitymod.wiki.gg/wiki/Silva_armor",
+    "sprite": "assets/sprites/calamity/silva-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Auric Tesla armor",
+    "stage": "Yharon",
+    "note": "Upgrade Tarragon, Bloodflare and God Slayer or Silva pieces with Auric Bars at a Cosmic Anvil. The five headpieces include the Wire-Hemmed Visage for magic.",
+    "url": "https://calamitymod.wiki.gg/wiki/Auric_Tesla_armor",
+    "sprite": "assets/sprites/calamity/auric-tesla-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Gem Tech armor",
+    "stage": "Exo Mechs",
+    "note": "Use Exo Prisms, the four Lunar Fragments, Meld Blobs and Cores of Calamity at Draedon’s Forge. The six gems support different weapon types.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gem_Tech_armor",
+    "sprite": "assets/sprites/calamity/gem-tech-armor.webp",
+    "origin": "Calamity"
+  },
+  {
+    "name": "Demonshade armor",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft all three pieces at Draedon’s Forge with Shadowspec Bars made from Auric Bars, Exo Prisms and Ashes of Annihilation.",
+    "url": "https://calamitymod.wiki.gg/wiki/Demonshade_armor",
+    "sprite": "assets/sprites/calamity/demonshade-armor.webp",
+    "origin": "Calamity"
+  }
+]

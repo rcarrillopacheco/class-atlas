@@ -1,0 +1,28 @@
+# Terraria Item Database
+
+Mage Atlas is an offline Terraria and Calamity equipment guide. Open **dist/Mage Atlas.html** in a browser to use it.
+
+## Development
+
+Use Node.js 20 or newer. No package installation is required. From the project directory, run `node scripts/build.cjs` to build and `node tests/equipment.test.cjs` to test the build. With npm installed, you can also use these shortcuts:
+
+- `npm run build` to generate the self-contained HTML file.
+- `npm test` to rebuild and check the filters, milestone grouping, and collapse controls.
+
+## Where to make changes
+
+| Location | Contents |
+| --- | --- |
+| src/index.html | Page layout, guide notes, wiki credits, and build insertion points |
+| src/styles.css | Layout, responsive styles, and dark palette |
+| src/app.js | Equipment rendering, filtering, and milestone interactions |
+| src/theme.js, src/art.js | Theme preference and decorative artwork |
+| data/weapons.json, data/armor.json | Item names, origins, acquisition notes, milestones, source links, and sprite paths |
+| data/phases.json | Ordered phases and their milestones |
+| assets/sprites/ | Original item images grouped by game |
+| scripts/build.cjs | Catalog validation and offline packaging |
+| tests/ | Regression checks |
+| dist/ | Generated app |
+
+To add equipment, copy an existing entry in the matching JSON file, give it an existing milestone, and place its image in the appropriate sprite directory. Use lowercase, hyphenated sprite filenames. To add a milestone, insert it at the desired position in phases.json. Run the tests, then refresh the generated app. The HTML embeds the data and sprites, so it can be shared on its own.
+

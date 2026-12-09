@@ -1,0 +1,39 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const html=fs.readFileSync('dist/Mage Atlas.html','utf8');
+const encoded=html.match(/<script id="catalog"[^>]*>(.*?)<\/script>/s)[1];
+const {weapons,armor,phases}=JSON.parse(encoded);
+class Element extends EventTarget {
+  constructor(tag){super();this.tag=tag;this.value='';this.children=[];this.dataset={};this.isConnected=true}
+  append(...items){this.children.push(...items)}
+  add(item){this.append(item)}
+  replaceChildren(...items){this.children=items;this.value=''}
+  querySelectorAll(selector){return this.children.filter(e=>e.tag==='details'&&(selector==='details'||e.open))}
+  querySelector(selector){return selector==='.close'?new Element('button'):this.querySelectorAll(selector)[0]}
+  focus(){} setAttribute(){}
+}
+const nodes=new Map();
+const document={createElement:t=>new Element(t),querySelector(id){if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id)}};
+const get=id=>document.querySelector('#'+id);
+get('catalog').textContent=encoded;get('category').value='Combined';
+// A browser-saved copy can already contain the dynamically generated options.
+get('phase').append(...['',...Object.keys(phases)].map(value=>({value})));
+vm.runInNewContext(html.split('<script>').at(-1).split('</script>')[0],{document,Option:class{constructor(label,value){this.text=label;this.value=value}}});
+function select(id,value,type='change'){const e=get(id);e.value=value;e.dispatchEvent(new Event(type))}
+assert.deepEqual(get('phase').children.map(option=>option.value),['',...Object.keys(phases)]);
+function names(){return get('list').children.filter(g=>g.className==='group').flatMap(g=>g.children[1].children.map(r=>r.children[0].children[1].textContent))}
+for(const [category,all] of Object.entries({Armor:armor,Weapons:weapons,Combined:[...weapons,...armor]})){
+ select('category',category);
+ for(const phase of ['',...Object.keys(phases)]){
+  select('phase',phase);
+  for(const origin of ['','Calamity','Terraria']){
+   select('source',origin);
+   const expected=all.filter(i=>(!origin||i.origin===origin)&&(!phase||phases[phase].includes(i.stage)));
+   assert.deepEqual(names().sort(),expected.map(x=>x.name).sort());
+  }
+ }
+}
+select('phase','');select('source','');select('category','Armor');
+const sample=armor[0];select('stage',sample.stage);select('query',sample.name,'input');assert(names().includes(sample.name));
+select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get('list').children.every(g=>!g.open));
+assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
+console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
