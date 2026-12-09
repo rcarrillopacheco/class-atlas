@@ -4,6 +4,8 @@ Class Atlas is an offline Terraria and Calamity equipment guide. Open **dist/Cla
 
 ## Development
 
+See the [contributing guide](CONTRIBUTING.md) for catalog edits and pull requests. Coding agents should also read the [repository instructions](AGENTS.md).
+
 Use Node.js 20 or newer. No package installation is required. From the project directory, run `node scripts/build.cjs` to build and `node tests/equipment.test.cjs` to test the build. With npm installed, you can also use these shortcuts:
 
 - `npm run build` to generate the self-contained HTML file.

@@ -1,0 +1,20 @@
+# Contributing to Class Atlas
+
+## Run the atlas locally
+
+From the repository root, use Node.js 20 or newer and run `npm test`. This builds the atlas and runs the regression suite. With Node alone, run `node scripts/build.cjs` followed by `node --test tests/equipment.test.cjs`. Open `dist/Class Atlas.html` directly in a browser. Run `npm run build` after an edit to preview it. The project requires no package installation.
+
+## Add or correct equipment
+
+1. Start with a neighboring entry in `data/<class>-weapons.json` or `data/<class>-armor.json`. Check the item's acquisition method against its official wiki page, including any Calamity changes. Set its stage to the earliest milestone where it can be obtained and explain the drop, purchase, or crafting requirement in the note.
+2. Copy the stage spelling from `data/phases.json`. Order in this file determines progression across the app. For a milestone rename, update every catalog reference in the same change.
+3. For a full item record, include its origin, wiki link, and local sprite path following the existing entries. Use lowercase, hyphenated sprite filenames and preserve wiki credits. Shared armor records live in `data/mage-armor.json`. Ranged and summoner armor entries reference an exact name and origin there and supply their own class notes.
+4. For a new class, follow the existing ranged catalog through `scripts/build.cjs`, the selector in `src/index.html`, the filters and labels in `src/app.js`, and the checks in `tests/equipment.test.cjs`. See the [README](README.md) for weapon kinds and recipe formats.
+
+For a manual recipe or material fix, use `data/recipe-overrides.json` so the change survives the next wiki refresh.
+
+## Submit a change
+
+Run `npm test` for app and catalog changes. For a progression edit, find the item in the built app with its class and phase selected and confirm it appears under the intended milestone. For a layout change, check the affected view in both themes.
+
+Keep a pull request focused on one change. Describe what changed and how you checked it. Link the relevant wiki page for data corrections and include a screenshot when it helps reviewers see a UI change. Include source files and required sprites in the diff. The build produces the shareable HTML locally.
