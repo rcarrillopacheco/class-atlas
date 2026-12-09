@@ -1,12 +1,12 @@
 (() => {
-  const { weapons, armor, phases, summoner } = JSON.parse(document.querySelector('#catalog').textContent);
+  const { phases, classes } = JSON.parse(document.querySelector('#catalog').textContent);
   const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
   const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons'};
   let catalogs;
   function changeClass() {
     const isSummoner=classFilter.value==='summoner';
-    const items=isSummoner?summoner:{weapons,armor};
+    const items=classes[classFilter.value];
     catalogs={Combined:[...items.weapons,...items.armor].sort((a,b)=>a.name.localeCompare(b.name,'en')),Weapons:items.weapons,Armor:items.armor};
     if(isSummoner) {
       for(const kind of ['Minion','Sentry','Whip','Special']) catalogs[kind]=items.weapons.filter(item=>item.kind===kind);
