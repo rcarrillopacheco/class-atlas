@@ -39,11 +39,18 @@ select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get(
 assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
 
-select('phase','');select('query','','input');select('source','');select('player-class','summoner');
-const summonerData=classes.summoner;
-for(const category of ['Combined','Weapons','Armor','Minion','Sentry','Whip','Special']){
- select('category',category);
- const expected=category==='Combined'?[...summonerData.weapons,...summonerData.armor]:category==='Weapons'?summonerData.weapons:category==='Armor'?summonerData.armor:summonerData.weapons.filter(i=>i.kind===category);
- assert.deepEqual(names().sort(),expected.map(i=>i.name).sort());
+select('phase','');select('query','','input');select('source','');
+const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other']};
+for(const [playerClass,kinds] of Object.entries(weaponKinds)){
+ select('player-class',playerClass);
+ const data=classes[playerClass];
+ assert(data.weapons.every(i=>kinds.includes(i.kind)),'Every '+playerClass+' weapon needs a known kind');
+ assert.deepEqual(get('category').children.map(option=>option.value),['Combined','Weapons','Armor',...kinds]);
+ for(const category of ['Combined','Weapons','Armor',...kinds]){
+  select('category',category);
+  const expected=category==='Combined'?[...data.weapons,...data.armor]:category==='Weapons'?data.weapons:category==='Armor'?data.armor:data.weapons.filter(i=>i.kind===category);
+  assert.deepEqual(names().sort(),expected.map(i=>i.name).sort());
+ }
 }
 select('player-class','mage');assert.equal(get('category').value,'Combined');assert.equal(names().length,weapons.length+armor.length);
+console.log('Class checks passed.',{ranged:classes.ranged.weapons.length+' weapons, '+classes.ranged.armor.length+' armor',summoner:classes.summoner.weapons.length+' weapons, '+classes.summoner.armor.length+' armor'});

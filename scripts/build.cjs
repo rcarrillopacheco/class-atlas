@@ -26,13 +26,17 @@ function loadItems(category) {
 }
 
 const mage = { weapons: loadItems('mage-weapons'), armor: loadItems('mage-armor') };
-const summonerArmor = JSON.parse(read('data/summoner-armor.json')).map(({name,origin,note}) => {
-  const item = mage.armor.find(row => row.name === name && row.origin === origin);
-  assert(item, 'Unknown shared armor: ' + name);
-  return { ...item, note };
-});
-const summoner = { weapons: loadItems('summoner-weapons'), armor: summonerArmor };
-const catalog = { phases, classes: { mage, summoner } };
+// Other classes reuse the shared armor entries in mage-armor.json and supply their own notes.
+function sharedArmor(category) {
+  return JSON.parse(read('data/' + category + '.json')).map(({name,origin,note}) => {
+    const item = mage.armor.find(row => row.name === name && row.origin === origin);
+    assert(item, 'Unknown shared armor in ' + category + ': ' + name);
+    return { ...item, note };
+  });
+}
+const summoner = { weapons: loadItems('summoner-weapons'), armor: sharedArmor('summoner-armor') };
+const ranged = { weapons: loadItems('ranged-weapons'), armor: sharedArmor('ranged-armor') };
+const catalog = { phases, classes: { mage, ranged, summoner } };
 const blocks = {
   STYLES: '<style>' + read('src/styles.css') + '</style>',
   CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'

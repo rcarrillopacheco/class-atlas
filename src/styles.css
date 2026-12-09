@@ -531,5 +531,5 @@ details:not([open])>summary.group-head {
 #theme-toggle {
   padding:6px 8px}}
 
-.summon-kind{font-size:.75rem;color:var(--muted)}
+.item-kind{font-size:.75rem;color:var(--muted)}
 @media(min-width:851px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}

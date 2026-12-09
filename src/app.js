@@ -2,15 +2,14 @@
   const { phases, classes } = JSON.parse(document.querySelector('#catalog').textContent);
   const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
-  const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons'};
+  const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons',
+    Bow:'Bows and repeaters',Gun:'Guns',Launcher:'Launchers',Flamethrower:'Flamethrowers',Other:'Other ranged'};
+  const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other']};
   let catalogs;
   function changeClass() {
-    const isSummoner=classFilter.value==='summoner';
     const items=classes[classFilter.value];
     catalogs={Combined:[...items.weapons,...items.armor].sort((a,b)=>a.name.localeCompare(b.name,'en')),Weapons:items.weapons,Armor:items.armor};
-    if(isSummoner) {
-      for(const kind of ['Minion','Sentry','Whip','Special']) catalogs[kind]=items.weapons.filter(item=>item.kind===kind);
-    }
+    for(const kind of weaponKinds[classFilter.value]||[]) catalogs[kind]=items.weapons.filter(item=>item.kind===kind);
     const previous=typeFilter.value;
     typeFilter.replaceChildren(...Object.keys(catalogs).map(key=>new Option(labels[key],key)));
     typeFilter.value=Object.hasOwn(catalogs,previous)?previous:'Combined';
@@ -71,7 +70,7 @@
     const img=element('img');img.alt='';img.src=weapon.sprite;tile.append(img);
     const link=element('a',null,weapon.name);link.href=weapon.url;link.target='_blank';link.rel='noopener';
     identity.append(tile,link);
-    if(weapon.kind) identity.append(element('small','summon-kind',weapon.kind));
+    if(weapon.kind) identity.append(element('small','item-kind',weapon.kind));
     const note=element('p','route',weapon.note);
     if(weapon.reference && weapon.reference!==weapon.url){
       const ref=element('a',null,'Source');ref.href=weapon.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
