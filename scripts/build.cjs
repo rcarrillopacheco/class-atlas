@@ -26,6 +26,12 @@ function loadItems(category) {
 }
 
 const catalog = { phases, weapons: loadItems('weapons'), armor: loadItems('armor') };
+const summonerArmor = JSON.parse(read('data/summoner-armor.json')).map(({name,origin,note}) => {
+  const item = catalog.armor.find(row => row.name === name && row.origin === origin);
+  assert(item, 'Unknown shared armor: ' + name);
+  return { ...item, note };
+});
+catalog.summoner = { weapons: loadItems('summoner-weapons'), armor: summonerArmor };
 const blocks = {
   STYLES: '<style>' + read('src/styles.css') + '</style>',
   CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'

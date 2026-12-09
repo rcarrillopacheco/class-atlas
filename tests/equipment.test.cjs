@@ -37,3 +37,12 @@ const sample=armor[0];select('stage',sample.stage);select('query',sample.name,'i
 select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get('list').children.every(g=>!g.open));
 assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
+
+select('phase','');select('query','','input');select('source','');select('player-class','summoner');
+const summonerData=JSON.parse(encoded).summoner;
+for(const category of ['Combined','Weapons','Armor','Minion','Sentry','Whip','Special']){
+ select('category',category);
+ const expected=category==='Combined'?[...summonerData.weapons,...summonerData.armor]:category==='Weapons'?summonerData.weapons:category==='Armor'?summonerData.armor:summonerData.weapons.filter(i=>i.kind===category);
+ assert.deepEqual(names().sort(),expected.map(i=>i.name).sort());
+}
+select('player-class','mage');assert.equal(get('category').value,'Combined');assert.equal(names().length,weapons.length+armor.length);

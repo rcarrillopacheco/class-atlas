@@ -26,3 +26,7 @@ Use Node.js 20 or newer. No package installation is required. From the project d
 
 To add equipment, copy an existing entry in the matching JSON file, give it an existing milestone, and place its image in the appropriate sprite directory. Use lowercase, hyphenated sprite filenames. To add a milestone, insert it at the desired position in phases.json. Run the tests, then refresh the generated app. The HTML embeds the data and sprites, so it can be shared on its own.
 
+
+## Summoner data
+
+Edit summon weapons in `data/summoner-weapons.json`. Each weapon has a kind (Minion, Sentry, Whip, or Special) and a local sprite path. The bundled category icons live in `assets/sprites/summoner/`. Edit `data/summoner-armor.json` for class-specific notes. Its names and origins reference shared entries in `data/armor.json`, which supply milestone, sprite, and wiki link. The offline build keeps its existing filename.

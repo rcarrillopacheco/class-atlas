@@ -1,0 +1,1343 @@
+[
+  {
+    "name": "Finch Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Find it in Living Wood Chests inside the surface Living Trees.",
+    "url": "https://terraria.wiki.gg/wiki/Finch_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Slime Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "A rare drop from most slimes and Slimed Zombies. King Slime can also drop it.",
+    "url": "https://terraria.wiki.gg/wiki/Slime_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Flinx Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Combine Flinx Fur from Underground Snow Flinxes with Gold or Platinum Bars at a Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Flinx_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Abigail's Flower",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Break the small flower that sometimes grows on grass near a Tombstone you have placed.",
+    "url": "https://terraria.wiki.gg/wiki/Abigail%27s_Flower",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Vampire Frog Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Fish during a Blood Moon. Zombie Mermen and Wandering Eye Fish can drop it.",
+    "url": "https://terraria.wiki.gg/wiki/Vampire_Frog_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Hornet Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Queen Bee",
+    "note": "Craft it from Queen Bee’s Bee Wax at an Iron or Lead Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Hornet_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Imp Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft from 17 Hellstone Bars at an anvil. Mine Hellstone with an evil-boss pickaxe, or loot early bars from Brimstone Crag Ashen Chests.",
+    "url": "https://terraria.wiki.gg/wiki/Imp_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Spider Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Farm Black Recluses in Spider Caves for Spider Fangs. In Terraria 1.4.4.9 the staff is crafted at an Iron or Lead Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Spider_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Pirate Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Pirates and the Flying Dutchman drop it during a Hardmode Pirate Invasion.",
+    "url": "https://terraria.wiki.gg/wiki/Pirate_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Sanguine Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Fish up a Dreadnautilus during a Hardmode Blood Moon and defeat it.",
+    "url": "https://terraria.wiki.gg/wiki/Sanguine_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Blade Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Queen Slime",
+    "note": "Drops from Queen Slime or her treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Blade_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Optic Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "All three mechanical bosses",
+    "note": "Combine Souls of Sight from The Twins with a Black Lens, Lenses and Hallowed Bars at a Hardmode anvil. Calamity’s default ore rework unlocks Hallowed Bars after all three mechanical bosses.",
+    "url": "https://terraria.wiki.gg/wiki/Optic_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Pygmy Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Drops from Plantera or her treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Pygmy_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Desert Tiger Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Open the Dungeon’s Desert Chest with a Desert Key once Plantera is defeated.",
+    "url": "https://terraria.wiki.gg/wiki/Desert_Tiger_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Raven Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Pumpking drops it during a Pumpkin Moon. The Pumpkin Moon Medallion needs Ectoplasm, so Plantera comes first.",
+    "url": "https://terraria.wiki.gg/wiki/Raven_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Deadly Sphere Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "First mechanical boss",
+    "note": "Deadly Spheres drop it during a Solar Eclipse, which can begin once a mechanical boss is down.",
+    "url": "https://terraria.wiki.gg/wiki/Deadly_Sphere_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Xeno Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Golem",
+    "note": "The Martian Saucer drops it during Martian Madness. A Martian Probe can start the invasion after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Xeno_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Tempest Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Duke Fishron",
+    "note": "Drops from Duke Fishron or his treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Tempest_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Stardust Cell Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Lunatic Cultist",
+    "note": "Craft from 18 Stardust Fragments at an Ancient Manipulator. The Stardust Pillar drops the fragments after the Cultist falls.",
+    "url": "https://terraria.wiki.gg/wiki/Stardust_Cell_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Stardust Dragon Staff",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Lunatic Cultist",
+    "note": "Craft from 18 Stardust Fragments at an Ancient Manipulator. The Stardust Pillar drops the fragments after the Cultist falls.",
+    "url": "https://terraria.wiki.gg/wiki/Stardust_Dragon_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Terraprisma",
+    "origin": "Terraria",
+    "kind": "Minion",
+    "stage": "Empress of Light",
+    "note": "Only drops if the Empress of Light is defeated during the day.",
+    "url": "https://terraria.wiki.gg/wiki/Terraprisma",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Houndius Shootius",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Deerclops",
+    "note": "Drops from Deerclops or its treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Houndius_Shootius",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Ballista Rod",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Buy from the Tavernkeep with Defender Medals. He arrives after the Eater of Worlds or Brain of Cthulhu; earn medals in the Old One’s Army.",
+    "url": "https://terraria.wiki.gg/wiki/Ballista_Rod",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Explosive Trap Rod",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Buy from the Tavernkeep with Defender Medals. He arrives after the Eater of Worlds or Brain of Cthulhu; earn medals in the Old One’s Army.",
+    "url": "https://terraria.wiki.gg/wiki/Explosive_Trap_Rod",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Flameburst Rod",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Buy from the Tavernkeep with Defender Medals. He arrives after the Eater of Worlds or Brain of Cthulhu; earn medals in the Old One’s Army.",
+    "url": "https://terraria.wiki.gg/wiki/Flameburst_Rod",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Lightning Aura Rod",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Buy from the Tavernkeep with Defender Medals. He arrives after the Eater of Worlds or Brain of Cthulhu; earn medals in the Old One’s Army.",
+    "url": "https://terraria.wiki.gg/wiki/Lightning_Aura_Rod",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Queen Spider Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Wall of Flesh",
+    "note": "Farm Black Recluses in Spider Caves for Spider Fangs. In Terraria 1.4.4.9 the staff is crafted at an Iron or Lead Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Queen_Spider_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Ballista Cane",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "First mechanical boss",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks after a mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Ballista_Cane",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Explosive Trap Cane",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "First mechanical boss",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks after a mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Explosive_Trap_Cane",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Flameburst Cane",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "First mechanical boss",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks after a mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Flameburst_Cane",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Lightning Aura Cane",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "First mechanical boss",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks after a mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Lightning_Aura_Cane",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Staff of the Frost Hydra",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Plantera",
+    "note": "Open the Dungeon’s Ice Chest with a Frozen Key. The chest stays locked until Plantera is defeated.",
+    "url": "https://terraria.wiki.gg/wiki/Staff_of_the_Frost_Hydra",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Ballista Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Golem",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Ballista_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Explosive Trap Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Golem",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Explosive_Trap_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Flameburst Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Golem",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Flameburst_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Lightning Aura Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Golem",
+    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks after Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Lightning_Aura_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Lunar Portal Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Moon Lord",
+    "note": "Drops from Moon Lord or his treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Lunar_Portal_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Rainbow Crystal Staff",
+    "origin": "Terraria",
+    "kind": "Sentry",
+    "stage": "Moon Lord",
+    "note": "Drops from Moon Lord or his treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Rainbow_Crystal_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Leather Whip",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Pre-boss",
+    "note": "Buy it from the Zoologist, who moves in once your Bestiary reaches 10%.",
+    "url": "https://terraria.wiki.gg/wiki/Leather_Whip",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Snapthorn",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Pre-boss",
+    "note": "Combine Stingers, Vines and Jungle Spores from the Underground Jungle at an Iron or Lead Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Snapthorn",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Spinal Tap",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Skeletron",
+    "note": "Combine 90 Bones and 55 Cobwebs at a Work Bench. Bones drop from Angry Bones once Skeletron opens the Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Spinal_Tap",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Firecracker",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Wall of Flesh",
+    "note": "Drops from the Wall of Flesh or its treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Firecracker",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Cool Whip",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "First mechanical boss",
+    "note": "Combine a Frost Core from Ice Golems with Souls of Light and Night at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Cool_Whip",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Durendal",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "All three mechanical bosses",
+    "note": "Craft from 12 Hallowed Bars at a Mythril or Orichalcum Anvil. The default ore rework unlocks the bars after all three mechanical bosses.",
+    "url": "https://terraria.wiki.gg/wiki/Durendal",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Dark Harvest",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Plantera",
+    "note": "Pumpking drops it during a Pumpkin Moon after Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/Dark_Harvest",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Morning Star",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Plantera",
+    "note": "Blue, Rusty and Hell Armored Bones drop it in the post-Plantera Dungeon.",
+    "url": "https://terraria.wiki.gg/wiki/Morning_Star",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Kaleidoscope",
+    "origin": "Terraria",
+    "kind": "Whip",
+    "stage": "Empress of Light",
+    "note": "Drops from the Empress of Light or her treasure bag.",
+    "url": "https://terraria.wiki.gg/wiki/Kaleidoscope",
+    "sprite": "assets/sprites/summoner/whip.png"
+  },
+  {
+    "name": "Wulfrum Controller",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Craft from 10 Wulfrum Metal Scraps at an Iron or Lead Anvil. Surface Wulfrum robots drop the scrap.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Controller",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Enchanted Knife Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Found in underground Gold Chests, and occasionally in Golden or Titanium Crates.",
+    "url": "https://calamitymod.wiki.gg/wiki/Enchanted_Knife_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Frost Blossom Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Combine ice blocks, Boreal Wood and Shiverthorn from the Snow biome at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Frost_Blossom_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Sun Spirit Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Combine Amber, Antlion Mandibles and Palm Wood at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sun_Spirit_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Belladonna Spirit Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Craft from Vines, Jungle Spores, Stingers and Rich Mahogany at an Iron or Lead Anvil, or find one in an Ivy Chest in the Vernal Pass.",
+    "url": "https://calamitymod.wiki.gg/wiki/Belladonna_Spirit_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Cinder Blossom Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Combine 10 Hellstone Bars, 10 Ash Wood and 5 Fireblossoms at an anvil. Loot early bars from Brimstone Crag Ashen Chests and the Underworld lab.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cinder_Blossom_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Herring Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Loot Ancient Treasure Chests in the Abyss, or open Hydrothermal Crates. Each has a 1 in 10 chance.",
+    "url": "https://calamitymod.wiki.gg/wiki/Herring_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Stormjaw Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Pre-boss",
+    "note": "Stormlions drop it. They live in the Underground Desert, and on the surface Desert during thunderstorms.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stormjaw_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Squirrel Squire Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Pre-boss",
+    "note": "Craft from wood and an Acorn at a Work Bench. Calamity’s Starter Bag also contains one.",
+    "url": "https://calamitymod.wiki.gg/wiki/Squirrel_Squire_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Harvest Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Pre-boss",
+    "note": "Combine wood, Pumpkins and Pumpkin Seeds at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Harvest_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Rusty Beacon Prototype",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Pre-boss",
+    "note": "Loot Rusty Chests in the Sulphurous Sea, or open Sulphurous and Hydrothermal Crates. It can no longer be crafted.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rusty_Beacon_Prototype",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Caustic Croaker Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Eye of Cthulhu",
+    "note": "Nuclear Toads drop it during the Acid Rain. The first tier gives the best odds.",
+    "url": "https://calamitymod.wiki.gg/wiki/Caustic_Croaker_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Brittle Star Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Desert Scourge",
+    "note": "Drops from the Desert Scourge or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brittle_Star_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Enchanted Conch",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Desert Scourge",
+    "note": "Defeat a Giant Clam in the Sunken Sea to free the Sea King, then buy the conch from him for two gold.",
+    "url": "https://calamitymod.wiki.gg/wiki/Enchanted_Conch",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Polyp Launcher",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Desert Scourge",
+    "note": "Free the Sea King by defeating a Giant Clam in the Sunken Sea, then buy it from him for two gold.",
+    "url": "https://calamitymod.wiki.gg/wiki/Polyp_Launcher",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Cnidarian",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "Desert Scourge",
+    "note": "Craft from 2 Sea Remains at an Iron or Lead Anvil; Sea Remains use the Desert Scourge’s Pearl Shards. Its sparks direct your minions at the enemy they hit.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cnidarian",
+    "sprite": "assets/sprites/summoner/special.png"
+  },
+  {
+    "name": "Deathstare Rod",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Eye of Cthulhu",
+    "note": "Drops from the Eye of Cthulhu or its treasure bag in Calamity.",
+    "url": "https://calamitymod.wiki.gg/wiki/Deathstare_Rod",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Puff Shroom",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Crabulon",
+    "note": "Drops from Crabulon or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Puff_Shroom",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Vile Feeder",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Combine Demonite Bars, Shadow Scales and Ebonwood at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vile_Feeder",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Scab Ripper",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Combine Crimtane Bars, Tissue Samples and Shadewood at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Scab_Ripper",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Dank Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Hive Mind",
+    "note": "Drops from The Hive Mind or its treasure bag. It can no longer be crafted.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dank_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Flesh of Infidelity",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Perforators",
+    "note": "Drops from The Perforators or their treasure bag. It can no longer be crafted.",
+    "url": "https://calamitymod.wiki.gg/wiki/Flesh_of_Infidelity",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "P-PMA: Aqueous Hunter Drone",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Hive Mind or Perforators",
+    "note": "Decrypt the Sunken Sea lab schematic, then combine circuitry, plating, Aerialite Bars and Sea Prisms at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/P-PMA:_Aqueous_Hunter_Drone",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Staff of Necrosteocytes",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Skeletron",
+    "note": "Dark Casters drop it in the Dungeon, which opens after Skeletron.",
+    "url": "https://calamitymod.wiki.gg/wiki/Staff_of_Necrosteocytes",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Blighted Slime Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Slime God",
+    "note": "Drops from The Slime God or its treasure bag. It can no longer be crafted.",
+    "url": "https://calamitymod.wiki.gg/wiki/Blighted_Slime_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Eye of Night",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Slime God",
+    "note": "Combine a Vile Feeder or Scab Ripper, Purified Gel and a staff (Staff of Necrosteocytes, Belladonna Spirit Staff or Imp Staff) at a Demon or Crimson Altar.",
+    "url": "https://calamitymod.wiki.gg/wiki/Eye_of_Night",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Slime Puppet Staff",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "The Slime God",
+    "note": "Combine Purified Gel and Blighted Gel at a Solidifier. The slime ball it summons takes no minion slots.",
+    "url": "https://calamitymod.wiki.gg/wiki/Slime_Puppet_Staff",
+    "sprite": "assets/sprites/summoner/special.png"
+  },
+  {
+    "name": "Black Hawk Remote",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Drops from the Wall of Flesh or its treasure bag in Calamity.",
+    "url": "https://calamitymod.wiki.gg/wiki/Black_Hawk_Remote",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Ancient Ice Chunk",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Ice Claspers drop it in the Hardmode Snow and Ice biomes.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ancient_Ice_Chunk",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Shellfish Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Defeat Giant Clams in the Sunken Sea after entering Hardmode.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shellfish_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Caustic Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Combine evil bars, Cursed Flames or Ichor, and Souls of Night at a Demon or Crimson Altar.",
+    "url": "https://calamitymod.wiki.gg/wiki/Caustic_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Haunted Scroll",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Wall of Flesh",
+    "note": "Combine wood, Souls of Light, Souls of Night and Plates at an Iron or Lead Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Haunted_Scroll",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Orthocera Shell",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Wall of Flesh",
+    "note": "Orthoceras in the Hardmode Abyss occasionally drop it.",
+    "url": "https://calamitymod.wiki.gg/wiki/Orthocera_Shell",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Glacial Embrace",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Cryogen",
+    "note": "A rare drop from Cryogen or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Glacial_Embrace",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Tundra Flame Blossoms Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "First mechanical boss",
+    "note": "Fuse a Cinder Blossom Staff and a Frost Blossom Staff with Mythril Bars at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tundra_Flame_Blossoms_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Igneous Exaltation",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "First mechanical boss",
+    "note": "Craft from Unholy Cores and Essences of Havoc at a Hardmode anvil. Mine Infernal Suevite in the Brimstone Crag with a Mythril or Orichalcum Pickaxe.",
+    "url": "https://calamitymod.wiki.gg/wiki/Igneous_Exaltation",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Deepsea Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Aquatic Scourge",
+    "note": "Drops from the Aquatic Scourge or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Deepsea_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Forgotten Apex Wand",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Second mechanical boss",
+    "note": "Combine Adamantite or Titanium Bars, Forbidden Fragments and Amethyst at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Forgotten_Apex_Wand",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Daedalus Golem Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Second mechanical boss",
+    "note": "Also defeat Cryogen. Smelt 12 Cryonic Bars with the Adamantite-tier forge and craft at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Daedalus_Golem_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Dormant Brimseeker",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Brimstone Elemental",
+    "note": "Drops from the Brimstone Elemental or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dormant_Brimseeker",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Mounted Scanner",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Skeletron Prime",
+    "note": "Decrypt the Space lab schematic. Combine circuitry, plating, Mythril Bars and Souls of Fright at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mounted_Scanner",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Cryogenic Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "All three mechanical bosses",
+    "note": "The Archmage, freed from Cryogen’s ice, sells it once all three mechanical bosses are down.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cryogenic_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Entropy's Vigil",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Calamitas Clone",
+    "note": "Drops from the Calamitas Clone or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Entropy%27s_Vigil",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Plantation Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Combine an Eye of Night with Plantera’s Living Shards at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Plantation_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Viral Sprout",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Craft from 10 Perennial Bars at a Mythril or Orichalcum Anvil. Plantera unlocks Perennial Ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Viral_Sprout",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Sand Sharknado Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Upgrade a Forgotten Apex Wand with Ancient Cloth and a Grand Scale from the post-Plantera Great Sand Shark.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sand_Sharknado_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Vengeful Sun Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Plantera",
+    "note": "Upgrade a Sun Spirit Staff with a Moon Stone from Mothron and Souls of Fright, Might and Sight.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vengeful_Sun_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Gastric Belcher Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Leviathan and Anahita",
+    "note": "Drops from Leviathan and Anahita or their treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gastric_Belcher_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Dreadmine Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Leviathan and Anahita",
+    "note": "Combine Voidstone and Depth Cells from the Abyss at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dreadmine_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Abandoned Slime Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Astrum Aureus",
+    "note": "Astral Slimes drop it after Astrum Aureus is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Abandoned_Slime_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Hive Pod",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Astrum Aureus",
+    "note": "Astraglomerates drop it after Astrum Aureus is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hive_Pod",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Borealis Bomber",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "Astrum Aureus",
+    "note": "Drops from Astrum Aureus or its treasure bag. Its Aureus Bomber uses no minion slots.",
+    "url": "https://calamitymod.wiki.gg/wiki/Borealis_Bomber",
+    "sprite": "assets/sprites/summoner/special.png"
+  },
+  {
+    "name": "Amphibian's Guitar",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Golem",
+    "note": "Combine The Axe from Golem with a Frog, Living Shards and Cores of Calamity at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Amphibian%27s_Guitar",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Resurrection Butterfly",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Golem",
+    "note": "Combine Life Alloys, Butterfly Dust, Silk and Ectoplasm at a Loom. Life Alloy needs Scoria Bars, which follow Golem.",
+    "url": "https://calamitymod.wiki.gg/wiki/Resurrection_Butterfly",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Wither Blossoms Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Golem",
+    "note": "Upgrade a Tundra Flame Blossoms Staff with Plague Cell Canisters, which plague enemies drop after Golem.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wither_Blossoms_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Fuel Cell Bundle",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Drops from The Plaguebringer Goliath or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fuel_Cell_Bundle",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Infected Remote",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Drops from The Plaguebringer Goliath or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Infected_Remote",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Pulse Turret Remote",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Decrypt the Jungle lab schematic. Combine circuitry, plating, Life Alloys and Infected Armor Plating at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Pulse_Turret_Remote",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Spikecrag Staff",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Ravager",
+    "note": "Drops from the Ravager or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Spikecrag_Staff",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Starspawn Helix Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Astrum Deus",
+    "note": "Drops from Astrum Deus or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Starspawn_Helix_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Tactical Plague Engine",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Moon Lord",
+    "note": "Combine a Black Hawk Remote, a Fuel Cell Bundle and Luminite Bars at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tactical_Plague_Engine",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Flowers of Mortality",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Moon Lord",
+    "note": "Upgrade a Wither Blossoms Staff with Luminite Bars, Life Alloys and Stardust Fragments.",
+    "url": "https://calamitymod.wiki.gg/wiki/Flowers_of_Mortality",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Legion of Celestia",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Moon Lord",
+    "note": "Combine a Plantation Staff and Blade Staff with Luminite Bars, Life Alloys and Stardust Fragments.",
+    "url": "https://calamitymod.wiki.gg/wiki/Legion_of_Celestia",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Dazzling Stabber Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Providence",
+    "note": "Drops from Providence or her treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dazzling_Stabber_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Guidelight of Oblivion",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Providence",
+    "note": "Scryllars drop it after Providence is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Guidelight_of_Oblivion",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Sanctified Spark",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Providence",
+    "note": "Impious Immolators drop it after Providence is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sanctified_Spark",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Dragonblood Disgorger",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Providence",
+    "note": "Combine Bloodstone and Blood Orbs at a Mythril or Orichalcum Anvil. Providence unlocks Bloodstone.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dragonblood_Disgorger",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Snake Eyes",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Providence",
+    "note": "Decrypt the Underworld lab schematic. Combine circuitry, plating, Uelibloom Bars and Luminite Bars at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Snake_Eyes",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Virid Vanguard",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Providence",
+    "note": "Fuse Igneous Exaltation and Viral Sprout with 12 Uelibloom Bars. Providence unlocks Uelibloom Ore.",
+    "url": "https://calamitymod.wiki.gg/wiki/Virid_Vanguard",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Aqua's Scepter",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Storm Weaver",
+    "note": "Combine a Nimbus Rod, an Aqua Scepter and Storm Weaver’s Armored Shells at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aqua%27s_Scepter",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Stellar Torus Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Storm Weaver",
+    "note": "Upgrade a Xeno Staff with Stardust Fragments and Storm Weaver’s Armored Shells.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stellar_Torus_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Void Concentration Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Ceaseless Void",
+    "note": "Drops from the Ceaseless Void or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Void_Concentration_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Cosmilamp",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Signus",
+    "note": "Drops from Signus or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmilamp",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "King of Constellations, Tenryū",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Signus",
+    "note": "Combine a Stardust Dragon Staff, a Dark Shard, a Light Shard and Twisting Nether from Signus at a Bookcase.",
+    "url": "https://calamitymod.wiki.gg/wiki/King_of_Constellations,_Tenry%C5%AB",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Ethereal Subjugator",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Polterghast",
+    "note": "Drops from Polterghast or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ethereal_Subjugator",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Calamari's Lament",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Polterghast",
+    "note": "Colossal Squids in the Abyss drop it after Polterghast is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Calamari%27s_Lament",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Sirius",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Polterghast",
+    "note": "Upgrade a Vengeful Sun Staff with Lumenyl, Ruinous Souls and Exodium Clusters.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sirius",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Warloks' Moon Fist",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Polterghast",
+    "note": "Combine a Golem Fist with Lumenyl, Ruinous Souls and Exodium Clusters at a Mythril or Orichalcum Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Warloks%27_Moon_Fist",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Gamma Heart",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Polterghast",
+    "note": "Nuclear Terrors drop it during the post-Polterghast Acid Rain.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gamma_Heart",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Mutated Truffle",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Old Duke",
+    "note": "Drops from The Old Duke or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mutated_Truffle",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Cadaverous Carrion",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Old Duke",
+    "note": "Drops from The Old Duke or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cadaverous_Carrion",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Void Eater Marionette",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Drops from The Devourer of Gods or its treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Void_Eater_Marionette",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Corvid Harbinger Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade a Raven Staff with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Corvid_Harbinger_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Cosmic Viper Engine",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade a Tactical Plague Engine with Cosmilite Bars at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Viper_Engine",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Endo Hydra Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Upgrade a Staff of the Frost Hydra with Cosmilite Bars and Frost Moon Endothermic Energy at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Endo_Hydra_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Mirror of Kalandra",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Stand near Shimmer with a Magic or Ice Mirror, Cosmilite Bars and Providence’s Divine Geodes to craft it.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mirror_of_Kalandra",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Pole Warper",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "The Devourer of Gods",
+    "note": "Decrypt the Ice lab schematic. Combine circuitry, plating, Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Pole_Warper",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Yharon's Kindle Staff",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Yharon",
+    "note": "Drops from Yharon or his treasure bag.",
+    "url": "https://calamitymod.wiki.gg/wiki/Yharon%27s_Kindle_Staff",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Midnight Sun Beacon",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Yharon",
+    "note": "Upgrade a Xeno Staff with Auric Bars and Darksun Fragments at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Midnight_Sun_Beacon",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Saros Possession",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Yharon",
+    "note": "Upgrade Sirius with Auric Bars and Darksun Fragments at a Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Saros_Possession",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Lilies of Finality",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Yharon",
+    "note": "Found placed in a walled structure in the Brimstone Crag once Yharon is defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lilies_of_Finality",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Ares' Exoskeleton",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Exo Mechs",
+    "note": "Drops when XF-09 Ares is the last Exo Mech destroyed.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ares%27_Exoskeleton",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Atlas Munitions Beacon",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Exo Mechs",
+    "note": "Drops when XM-05 Thanatos is the last Exo Mech destroyed.",
+    "url": "https://calamitymod.wiki.gg/wiki/Atlas_Munitions_Beacon",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Cosmic Immaterializer",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Exo Mechs",
+    "note": "Combine Legion of Celestia, Ethereal Subjugator, Cosmilamp, Calamari’s Lament and Miracle Matter at Draedon’s Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Immaterializer",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Vigilance",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Supreme Calamitas",
+    "note": "Drops from Supreme Calamitas or her treasure coffer.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vigilance",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Perdition",
+    "origin": "Calamity",
+    "kind": "Sentry",
+    "stage": "Supreme Calamitas",
+    "note": "Drops from Supreme Calamitas or her treasure coffer.",
+    "url": "https://calamitymod.wiki.gg/wiki/Perdition",
+    "sprite": "assets/sprites/summoner/sentry.png"
+  },
+  {
+    "name": "Cinders of Lament",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "Supreme Calamitas",
+    "note": "Have the Brimstone Witch exhume an Entropy’s Vigil. It summons Cataclysm or Catastrophe at your cursor.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cinders_of_Lament",
+    "sprite": "assets/sprites/summoner/special.png"
+  },
+  {
+    "name": "Metastasis",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Supreme Calamitas",
+    "note": "Have the Brimstone Witch exhume a Void Eater Marionette from The Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Metastasis",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Endogenesis",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine a Cryogenic Staff, Blizzard Staff, Shadowspec Bars, Endothermic Energy and Essences of Eleum at Draedon’s Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Endogenesis",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Temporal Umbrella",
+    "origin": "Calamity",
+    "kind": "Minion",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Virid Vanguard, Saros Possession, an Umbrella, a Top Hat and Shadowspec Bars at Draedon’s Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Temporal_Umbrella",
+    "sprite": "assets/sprites/summoner/minion.png"
+  },
+  {
+    "name": "Flamsteed Ring",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine Maw of Infinity, Cosmic Viper Engine, a Vortex Booster, Shadowspec and Cosmilite Bars at Draedon’s Forge. It turns you into a controllable robot.",
+    "url": "https://calamitymod.wiki.gg/wiki/Flamsteed_Ring",
+    "sprite": "assets/sprites/summoner/special.png"
+  },
+  {
+    "name": "Universe Splitter",
+    "origin": "Calamity",
+    "kind": "Special",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Combine a Burrower Beacon, Abombination and Shadowspec Bars at Draedon’s Forge. It calls laser beams down on a target area.",
+    "url": "https://calamitymod.wiki.gg/wiki/Universe_Splitter",
+    "sprite": "assets/sprites/summoner/special.png"
+  }
+]

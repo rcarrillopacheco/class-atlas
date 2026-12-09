@@ -1,8 +1,21 @@
 (() => {
-  const { weapons, armor, phases } = JSON.parse(document.querySelector('#catalog').textContent);
+  const { weapons, armor, phases, summoner } = JSON.parse(document.querySelector('#catalog').textContent);
   const typeFilter=document.querySelector('#category');
-  const combined=[...weapons,...armor].sort((a,b)=>a.name.localeCompare(b.name,'en'));
-  const catalogs={Combined:combined,Weapons:weapons,Armor:armor};
+  const classFilter=document.querySelector('#player-class');
+  const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons'};
+  let catalogs;
+  function changeClass() {
+    const isSummoner=classFilter.value==='summoner';
+    const items=isSummoner?summoner:{weapons,armor};
+    catalogs={Combined:[...items.weapons,...items.armor].sort((a,b)=>a.name.localeCompare(b.name,'en')),Weapons:items.weapons,Armor:items.armor};
+    if(isSummoner) {
+      for(const kind of ['Minion','Sentry','Whip','Special']) catalogs[kind]=items.weapons.filter(item=>item.kind===kind);
+    }
+    const previous=typeFilter.value;
+    typeFilter.replaceChildren(...Object.keys(catalogs).map(key=>new Option(labels[key],key)));
+    typeFilter.value=Object.hasOwn(catalogs,previous)?previous:'Combined';
+    render();
+  }
   const phaseFilter = document.querySelector('#phase');
   const stage = document.querySelector('#stage'), source = document.querySelector('#source');
   const query = document.querySelector('#query'), list = document.querySelector('#list');
@@ -58,6 +71,7 @@
     const img=element('img');img.alt='';img.src=weapon.sprite;tile.append(img);
     const link=element('a',null,weapon.name);link.href=weapon.url;link.target='_blank';link.rel='noopener';
     identity.append(tile,link);
+    if(weapon.kind) identity.append(element('small','summon-kind',weapon.kind));
     const note=element('p','route',weapon.note);
     if(weapon.reference && weapon.reference!==weapon.url){
       const ref=element('a',null,'Source');ref.href=weapon.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
@@ -126,5 +140,7 @@
   const guide=document.querySelector('#guide');
   document.querySelector('#notes').addEventListener('click',()=>guide.showModal());
   guide.querySelector('.close').addEventListener('click',()=>guide.close());
+  classFilter.addEventListener('change',changeClass);
+  changeClass();
   phaseChanged();
 })();
