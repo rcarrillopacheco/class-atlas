@@ -1,0 +1,5 @@
+{
+  "about": "Manual recipe fixes, applied over recipes.json and materials.json at build time. Under recipes, map an item name to a list of recipes to replace every fetched recipe for that item, or to null to show none. Under materials, map a material or station name to the fields to set, such as label, verb, url, origin, members or sprite. See the README for the recipe format.",
+  "recipes": {},
+  "materials": {}
+}
