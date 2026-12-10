@@ -1,0 +1,10 @@
+{
+  "about": "Manual fixes the build applies on top of weapon-stats.json and armor-stats.json, so they survive a re-fetch. A weapon's fields replace the fetched ones. An armor entry replaces the fetched variants. Use null to leave an entry out of the loadout tool.",
+  "weapons": {
+    "Coin Gun": {
+      "damage": 0,
+      "note": "All of its damage comes from the coins it fires, so damage bonuses and modifiers only change the coins."
+    }
+  },
+  "armor": {}
+}
