@@ -6,7 +6,7 @@
     "stage": "Pre-boss",
     "note": "Craft with 12 Gold Bars at an Iron or Lead Anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Gilded_Dagger",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/gilded-dagger.png",
     "approximate": false
   },
   {
@@ -16,7 +16,7 @@
     "stage": "Pre-boss",
     "note": "Craft the platinum counterpart of the Gilded Dagger at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Gleaming_Dagger",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/gleaming-dagger.png",
     "approximate": false
   },
   {
@@ -26,7 +26,7 @@
     "stage": "Pre-boss",
     "note": "Farm Aquatic Urchins in the Sulphurous Sea.",
     "url": "https://calamitymod.wiki.gg/wiki/Urchin_Stinger",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/urchin-stinger.png",
     "approximate": false
   },
   {
@@ -36,7 +36,7 @@
     "stage": "Pre-boss",
     "note": "Craft with Wulfrum Metal Scraps from Wulfrum enemies.",
     "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Knife",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/wulfrum-knife.png",
     "approximate": false
   },
   {
@@ -46,7 +46,7 @@
     "stage": "Pre-boss",
     "note": "Drops from Gnashers in the Sulphurous Sea.",
     "url": "https://calamitymod.wiki.gg/wiki/Contaminated_Bile",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/contaminated-bile.png",
     "approximate": false
   },
   {
@@ -56,7 +56,7 @@
     "stage": "Pre-boss",
     "note": "Craft from Iron Bars at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Iron_Francisca",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/iron-francisca.png",
     "approximate": false
   },
   {
@@ -66,7 +66,7 @@
     "stage": "Pre-boss",
     "note": "Craft from Lead Bars at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Lead_Tomahawk",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/lead-tomahawk.png",
     "approximate": false
   },
   {
@@ -76,7 +76,7 @@
     "stage": "Desert Scourge",
     "note": "Craft from Bombs, Sea Prism and a Pearl Shard at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Seafoam_Bomb",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/seafoam-bomb.png",
     "approximate": false
   },
   {
@@ -86,7 +86,7 @@
     "stage": "Desert Scourge",
     "note": "See the item page for its acquisition route. Guide tier: Pre-Evil Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Spore_Knife",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/spore-knife.png",
     "approximate": true
   },
   {
@@ -96,7 +96,7 @@
     "stage": "Desert Scourge",
     "note": "Craft using Sunken Sea materials, including Sea Prisms, and check the linked recipe for the other ingredients.",
     "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Desert",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/scourge-of-the-desert.png",
     "approximate": false
   },
   {
@@ -106,7 +106,7 @@
     "stage": "Eater of Worlds or Brain of Cthulhu",
     "note": "Craft with Blighted Gel. Guide tier: Pre-Calamity Evil Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Sludge_Splotch",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/sludge-splotch.png",
     "approximate": true
   },
   {
@@ -116,7 +116,7 @@
     "stage": "Pre-boss",
     "note": "Farm Fire Imps in the Underworld or search Ashen Chests in the Brimstone Crag.",
     "url": "https://calamitymod.wiki.gg/wiki/Ashen_Stalactite",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/ashen-stalactite.png",
     "approximate": false
   },
   {
@@ -126,7 +126,7 @@
     "stage": "Eater of Worlds or Brain of Cthulhu",
     "note": "Craft using meteorite materials after a meteorite becomes available.",
     "url": "https://calamitymod.wiki.gg/wiki/Meteor_Fist",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/meteor-fist.png",
     "approximate": false
   },
   {
@@ -136,7 +136,7 @@
     "stage": "Queen Bee",
     "note": "Drops from Queen Bee or her treasure bag.",
     "url": "https://calamitymod.wiki.gg/wiki/Hardened_Honeycomb",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/hardened-honeycomb.png",
     "approximate": false
   },
   {
@@ -146,7 +146,7 @@
     "stage": "Hive Mind or Perforators",
     "note": "Craft with Aerialite Bars at an anvil once Aerialite unlocks.",
     "url": "https://calamitymod.wiki.gg/wiki/Feather_Knife",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/feather-knife.png",
     "approximate": false
   },
   {
@@ -156,7 +156,7 @@
     "stage": "Hive Mind or Perforators",
     "note": "Find and decipher the Sunken Sea schematic, then craft the disk. Guide tier: Pre-Skeletron. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/P-LSR:_Aerial_Tracker",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/p-lsr-aerial-tracker.png",
     "approximate": true
   },
   {
@@ -166,7 +166,7 @@
     "stage": "Hive Mind",
     "note": "Drops from The Hive Mind.",
     "url": "https://calamitymod.wiki.gg/wiki/Rot_Ball",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/rot-ball.png",
     "approximate": false
   },
   {
@@ -176,7 +176,7 @@
     "stage": "The Perforators",
     "note": "Drops from The Perforators.",
     "url": "https://calamitymod.wiki.gg/wiki/Tooth_Ball",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/tooth-ball.png",
     "approximate": false
   },
   {
@@ -186,7 +186,7 @@
     "stage": "The Slime God",
     "note": "Combine Purified Gel and Blighted Gel at a Solidifier.",
     "url": "https://calamitymod.wiki.gg/wiki/Gel_Dart",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/gel-dart.png",
     "approximate": false
   },
   {
@@ -196,7 +196,7 @@
     "stage": "Skeletron",
     "note": "Purchase from the Bandit; check the unlock requirement. Guide tier: Pre-Wall of Flesh. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Glaive",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/glaive.png",
     "approximate": true
   },
   {
@@ -206,7 +206,7 @@
     "stage": "Skeletron",
     "note": "Loot Ancient Treasure Chests in the Abyss. Guide tier: Pre-Wall of Flesh. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Lionfish",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/lionfish.png",
     "approximate": true
   },
   {
@@ -216,7 +216,7 @@
     "stage": "Deerclops",
     "note": "Drops from Deerclops.",
     "url": "https://calamitymod.wiki.gg/wiki/Walking_Cane",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/walking-cane.png",
     "approximate": false
   },
   {
@@ -226,7 +226,7 @@
     "stage": "Skeletron",
     "note": "Farm Dark Casters in the Dungeon.",
     "url": "https://calamitymod.wiki.gg/wiki/Shinobi_Blade",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/shinobi-blade.png",
     "approximate": false
   },
   {
@@ -236,7 +236,7 @@
     "stage": "Wall of Flesh",
     "note": "Craft with Cobalt Bars at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Cobalt_Kunai",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/cobalt-kunai.png",
     "approximate": false
   },
   {
@@ -246,7 +246,7 @@
     "stage": "Wall of Flesh",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Cursed_Dagger",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/cursed-dagger.png",
     "approximate": true
   },
   {
@@ -256,7 +256,7 @@
     "stage": "Wall of Flesh",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Ichor_Spear",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/ichor-spear.png",
     "approximate": true
   },
   {
@@ -266,7 +266,7 @@
     "stage": "Wall of Flesh",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Ice_Star",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/ice-star.png",
     "approximate": true
   },
   {
@@ -276,7 +276,7 @@
     "stage": "Wall of Flesh",
     "note": "Craft with Palladium Bars at an anvil.",
     "url": "https://calamitymod.wiki.gg/wiki/Palladium_Javelin",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/palladium-javelin.png",
     "approximate": false
   },
   {
@@ -286,7 +286,7 @@
     "stage": "Wall of Flesh",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Prismalline",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/prismalline.png",
     "approximate": true
   },
   {
@@ -296,7 +296,7 @@
     "stage": "Wall of Flesh",
     "note": "Craft the rogue boomerang. Guide tier: Pre-Mechanical Bosses. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Equanimity",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/equanimity.png",
     "approximate": true
   },
   {
@@ -306,7 +306,7 @@
     "stage": "First mechanical boss",
     "note": "Craft the returning star. Guide tier: Post-First Mechanical Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Blazing_Star",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/blazing-star.png",
     "approximate": true
   },
   {
@@ -316,7 +316,7 @@
     "stage": "First mechanical boss",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-First Mechanical Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Seas",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/scourge-of-the-seas.png",
     "approximate": true
   },
   {
@@ -326,7 +326,7 @@
     "stage": "Second mechanical boss",
     "note": "Craft using Adamantite Bars after the second mechanical boss unlocks the ore.",
     "url": "https://calamitymod.wiki.gg/wiki/Adamantite_Throwing_Axe",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/adamantite-throwing-axe.png",
     "approximate": false
   },
   {
@@ -336,7 +336,7 @@
     "stage": "Second mechanical boss",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Consecrated_Water",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/consecrated-water.png",
     "approximate": true
   },
   {
@@ -346,7 +346,7 @@
     "stage": "Second mechanical boss",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Crystal_Piercer",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/crystal-piercer.png",
     "approximate": true
   },
   {
@@ -356,7 +356,7 @@
     "stage": "Second mechanical boss",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Second Mechanical Boss. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Desecrated_Water",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/desecrated-water.png",
     "approximate": true
   },
   {
@@ -366,7 +366,7 @@
     "stage": "Calamitas Clone",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Plantera. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Skyfin_Bombers",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/skyfin-bombers.png",
     "approximate": true
   },
   {
@@ -376,7 +376,7 @@
     "stage": "Calamitas Clone",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Plantera. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Totality_Breakers",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/totality-breakers.png",
     "approximate": true
   },
   {
@@ -386,7 +386,7 @@
     "stage": "Calamitas Clone",
     "note": "Drops from Catastrophic Construct when it is defeated after Cataclysmic Construct. Guide tier: Pre-Plantera. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Crushsaw_Crasher",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/crushsaw-crasher.png",
     "approximate": true
   },
   {
@@ -396,7 +396,7 @@
     "stage": "Calamitas Clone",
     "note": "Buy from the Bandit after defeating Calamitas Clone.",
     "url": "https://calamitymod.wiki.gg/wiki/Deep_Wounder",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/deep-wounder.png",
     "approximate": false
   },
   {
@@ -406,7 +406,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Defective_Sphere",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/defective-sphere.png",
     "approximate": true
   },
   {
@@ -416,7 +416,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Fantasy_Talisman",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/fantasy-talisman.png",
     "approximate": true
   },
   {
@@ -426,7 +426,7 @@
     "stage": "Leviathan and Anahita",
     "note": "Drops from Leviathan and Anahita.",
     "url": "https://calamitymod.wiki.gg/wiki/Leviathan_Teeth",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/leviathan-teeth.png",
     "approximate": false
   },
   {
@@ -436,7 +436,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Phantasmal_Ruin",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/phantasmal-ruin.png",
     "approximate": true
   },
   {
@@ -446,7 +446,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Samsara_Slicer",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/samsara-slicer.png",
     "approximate": true
   },
   {
@@ -456,7 +456,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Stellar_Knife",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/stellar-knife.png",
     "approximate": true
   },
   {
@@ -466,7 +466,7 @@
     "stage": "Plantera",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Duststorm_in_a_Bottle",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/duststorm-in-a-bottle.png",
     "approximate": true
   },
   {
@@ -476,7 +476,7 @@
     "stage": "Golem",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Doomsday_Device",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/doomsday-device.png",
     "approximate": true
   },
   {
@@ -486,7 +486,7 @@
     "stage": "Golem",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Epidemic_Shredder",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/epidemic-shredder.png",
     "approximate": true
   },
   {
@@ -496,7 +496,7 @@
     "stage": "Golem",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Plaguenade",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/plaguenade.png",
     "approximate": true
   },
   {
@@ -506,7 +506,7 @@
     "stage": "Ravager",
     "note": "Drops from Ravager.",
     "url": "https://calamitymod.wiki.gg/wiki/Corpus_Avertor",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/corpus-avertor.png",
     "approximate": false
   },
   {
@@ -516,7 +516,7 @@
     "stage": "Golem",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Lunar Events. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Cranium_Smasher",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/cranium-smasher.png",
     "approximate": true
   },
   {
@@ -526,7 +526,7 @@
     "stage": "The Plaguebringer Goliath",
     "note": "Drops from The Plaguebringer Goliath.",
     "url": "https://calamitymod.wiki.gg/wiki/The_Syringe",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/the-syringe.png",
     "approximate": false
   },
   {
@@ -536,7 +536,7 @@
     "stage": "Duke Fishron",
     "note": "Drops from Duke Fishron.",
     "url": "https://calamitymod.wiki.gg/wiki/Duke's_Decapitator",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/duke-s-decapitator.png",
     "approximate": false
   },
   {
@@ -546,7 +546,7 @@
     "stage": "Golem",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Lunar Events. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/System_Bane",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/system-bane.png",
     "approximate": true
   },
   {
@@ -556,7 +556,7 @@
     "stage": "Lunatic Cultist",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Radiant_Star",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/radiant-star.png",
     "approximate": true
   },
   {
@@ -566,7 +566,7 @@
     "stage": "Lunatic Cultist",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Regulus_Riot",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/regulus-riot.png",
     "approximate": true
   },
   {
@@ -576,7 +576,7 @@
     "stage": "Lunatic Cultist",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Shard_of_Antumbra",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/shard-of-antumbra.png",
     "approximate": true
   },
   {
@@ -586,7 +586,7 @@
     "stage": "Lunatic Cultist",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Moon Lord. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Star_of_Destruction",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/star-of-destruction.png",
     "approximate": true
   },
   {
@@ -596,7 +596,7 @@
     "stage": "Moon Lord",
     "note": "Buy from the Bandit after defeating Moon Lord.",
     "url": "https://calamitymod.wiki.gg/wiki/Celestial_Reaper",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/celestial-reaper.png",
     "approximate": false
   },
   {
@@ -606,7 +606,7 @@
     "stage": "Moon Lord",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Lunar_Kunai",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/lunar-kunai.png",
     "approximate": true
   },
   {
@@ -616,7 +616,7 @@
     "stage": "Moon Lord",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Profaned_Partisan",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/profaned-partisan.png",
     "approximate": true
   },
   {
@@ -626,7 +626,7 @@
     "stage": "Moon Lord",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Providence. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Rebounding_Rainbow",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/rebounding-rainbow.png",
     "approximate": true
   },
   {
@@ -636,7 +636,7 @@
     "stage": "Moon Lord",
     "note": "Drops from Moon Lord.",
     "url": "https://calamitymod.wiki.gg/wiki/Utensil_Poker",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/utensil-poker.png",
     "approximate": false
   },
   {
@@ -646,7 +646,7 @@
     "stage": "Signus",
     "note": "Drops from Signus.",
     "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Kunai",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/cosmic-kunai.png",
     "approximate": false
   },
   {
@@ -656,7 +656,7 @@
     "stage": "Providence",
     "note": "Drops from Providence, the Profaned Goddess.",
     "url": "https://calamitymod.wiki.gg/wiki/Molten_Amputator",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/molten-amputator.png",
     "approximate": false
   },
   {
@@ -666,7 +666,7 @@
     "stage": "Providence",
     "note": "Craft the piercing dart; stealth strikes spawn thorns. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Tarragon_Throwing_Dart",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/tarragon-throwing-dart.png",
     "approximate": true
   },
   {
@@ -676,7 +676,7 @@
     "stage": "Providence",
     "note": "Craft the upgrade to Stormfront Razor. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Twisting_Thunder",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/twisting-thunder.png",
     "approximate": true
   },
   {
@@ -686,7 +686,7 @@
     "stage": "Providence",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Wave_Pounder",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/wave-pounder.png",
     "approximate": true
   },
   {
@@ -696,7 +696,7 @@
     "stage": "Providence",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Polterghast. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Reality_Rupture",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/reality-rupture.png",
     "approximate": true
   },
   {
@@ -706,7 +706,7 @@
     "stage": "Polterghast",
     "note": "Farm Reaper Sharks in the Abyss after defeating Polterghast.",
     "url": "https://calamitymod.wiki.gg/wiki/Deep_Sea_Dumbbell",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/deep-sea-dumbbell.png",
     "approximate": false
   },
   {
@@ -716,7 +716,7 @@
     "stage": "Polterghast",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Jaws_of_Oblivion",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/jaws-of-oblivion.png",
     "approximate": true
   },
   {
@@ -726,7 +726,7 @@
     "stage": "Old Duke",
     "note": "Drops from The Old Duke.",
     "url": "https://calamitymod.wiki.gg/wiki/The_Old_Reaper",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/the-old-reaper.png",
     "approximate": false
   },
   {
@@ -736,7 +736,7 @@
     "stage": "Polterghast",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Sealed_Singularity",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/sealed-singularity.png",
     "approximate": true
   },
   {
@@ -746,7 +746,7 @@
     "stage": "Polterghast",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Toxicant_Twister",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/toxicant-twister.png",
     "approximate": true
   },
   {
@@ -756,7 +756,7 @@
     "stage": "Polterghast",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Vega",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/vega.png",
     "approximate": true
   },
   {
@@ -766,7 +766,7 @@
     "stage": "The Devourer of Gods",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Yharon. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Dimension-Tearing_Disk",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/dimension-tearing-disk.png",
     "approximate": true
   },
   {
@@ -776,7 +776,7 @@
     "stage": "The Devourer of Gods",
     "note": "Craft the post-Moon Lord weapon; see the linked recipe. Guide tier: Pre-Yharon. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Executioner's_Blade",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/executioner-s-blade.png",
     "approximate": true
   },
   {
@@ -786,7 +786,7 @@
     "stage": "The Devourer of Gods",
     "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Yharon. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Plasma_Grenade",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/plasma-grenade.png",
     "approximate": true
   },
   {
@@ -796,7 +796,7 @@
     "stage": "Yharon",
     "note": "Drops from Yharon, Dragon of Rebirth.",
     "url": "https://calamitymod.wiki.gg/wiki/The_Final_Dawn",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/the-final-dawn.png",
     "approximate": false
   },
   {
@@ -806,7 +806,7 @@
     "stage": "Yharon",
     "note": "Drops from Yharon, Dragon of Rebirth.",
     "url": "https://calamitymod.wiki.gg/wiki/Wrathwing",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/wrathwing.png",
     "approximate": false
   },
   {
@@ -816,7 +816,7 @@
     "stage": "Supreme Calamitas",
     "note": "Drops from Supreme Witch, Calamitas.",
     "url": "https://calamitymod.wiki.gg/wiki/Sacrifice",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/sacrifice.png",
     "approximate": false
   },
   {
@@ -826,7 +826,7 @@
     "stage": "Exo Mechs",
     "note": "Craft the endgame bomb using Sealed Singularity as one component. Guide tier: Post-Exo Mechs. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Supernova",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/supernova.png",
     "approximate": true
   },
   {
@@ -836,7 +836,7 @@
     "stage": "Exo Mechs and Supreme Calamitas",
     "note": "Craft the endgame javelin; check the linked recipe. Guide tier: Endgame. Earliest unlock not verified.",
     "url": "https://calamitymod.wiki.gg/wiki/Scarlet_Devil",
-    "sprite": null,
+    "sprite": "assets/sprites/rogue/scarlet-devil.png",
     "approximate": true
   }
 ]
