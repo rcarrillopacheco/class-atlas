@@ -3,8 +3,10 @@
   const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
   const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons',
-    Bow:'Bows and repeaters',Gun:'Guns',Launcher:'Launchers',Flamethrower:'Flamethrowers',Other:'Other ranged',Bomb:'Bombs',Boomerang:'Boomerangs',Dagger:'Daggers',Javelin:'Javelins','Spiky Ball':'Spiky balls','Other Rogue':'Other rogue'};
-  const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other'],rogue:['Bomb','Boomerang','Dagger','Javelin','Spiky Ball','Other Rogue']};
+    Bow:'Bows and repeaters',Gun:'Guns',Launcher:'Launchers',Flamethrower:'Flamethrowers',Other:'Other ranged',Bomb:'Bombs',Boomerang:'Boomerangs',Dagger:'Daggers',Javelin:'Javelins','Spiky Ball':'Spiky balls','Other Rogue':'Other rogue',
+    Sword:'Swords',Yoyo:'Yoyos',Spear:'Spears',Flail:'Flails',Thrown:'Thrown melee','Other Melee':'Other melee'};
+  const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other'],rogue:['Bomb','Boomerang','Dagger','Javelin','Spiky Ball','Other Rogue'],
+    melee:['Sword','Yoyo','Spear','Boomerang','Flail','Thrown','Other Melee']};
   const classLabel = key => key[0].toUpperCase() + key.slice(1);
   const stageOrder = Object.values(phases).flat();
   let catalogs;
@@ -71,11 +73,14 @@
   // Crafting data. Atlas weapons used as ingredients reuse their own entries and sprites.
   const atlasItems = new Map();
   for (const [playerClass, data] of Object.entries(classes)) {
-    for (const item of data.weapons) if (!atlasItems.has(item.name)) atlasItems.set(item.name, { item, playerClass });
+    for (const item of data.weapons) {
+      if (!atlasItems.has(item.name)) atlasItems.set(item.name, []);
+      atlasItems.get(item.name).push({ item, playerClass });
+    }
   }
   const sourceLabels = {'calamitymod.wiki.gg':'the Calamity wiki','terraria.wiki.gg':'the Terraria wiki',override:'a manual correction'};
   function material(name) {
-    const owner = atlasItems.get(name);
+    const owner = atlasItems.get(name)?.[0];
     if (owner) return { name, label: name, url: owner.item.url, sprite: owner.item.sprite, origin: owner.item.origin, owner };
     const entry = crafting.materials[name] || {};
     const sprite = entry.sprite || (entry.members ? material(entry.members[0]).sprite : '');
@@ -84,13 +89,13 @@
   // Guide index: every concrete material or station, with the atlas recipes that accept it.
   const uses = new Map(), stations = new Set();
   for (const [result, recipes] of Object.entries(crafting.recipes)) {
-    const owner = atlasItems.get(result);
-    if (!owner) continue;
+    const owners = atlasItems.get(result);
+    if (!owners) continue;
     for (const recipe of recipes) {
       const add = name => {
         if (!uses.has(name)) uses.set(name, []);
         const entries = uses.get(name);
-        if (!entries.some(use => use.recipe === recipe)) entries.push({ owner, recipe });
+        if (!entries.some(use => use.recipe === recipe)) entries.push({ owners, recipe });
       };
       for (const entry of recipe.ingredients) {
         for (const name of entry.any || [entry.name]) for (const member of material(name).members || [name]) add(member);
@@ -148,7 +153,7 @@
   let expandRecipe = '';
   function recipeDropdown(weapon) {
     const recipes = crafting.recipes[weapon.name];
-    if (!recipes || atlasItems.get(weapon.name)?.item !== weapon) return null;
+    if (!recipes || !atlasItems.get(weapon.name)?.some(owner => owner.item === weapon)) return null;
     const details = element('details', 'recipes');
     details.append(element('summary', null, recipes.length > 1 ? recipes.length + ' recipes' : 'Recipe'));
     const fill = () => {
@@ -260,8 +265,11 @@
     return reached;
   }
   function visibleUses(name, reached = reachedStages()) {
-    return (uses.get(name) || []).filter(use => (!craftingClass.value || use.owner.playerClass === craftingClass.value) &&
-      (!reached || reached.has(use.owner.item.stage)));
+    return (uses.get(name) || []).flatMap(({ owners, recipe }) => {
+      const owner = owners.find(entry => (!craftingClass.value || entry.playerClass === craftingClass.value) &&
+        (!reached || reached.has(entry.item.stage)));
+      return owner ? [{ owner, recipe }] : [];
+    });
   }
   const matchesSearch = name => {
     const term = normalize(craftingQuery.value);

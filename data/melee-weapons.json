@@ -1,0 +1,3242 @@
+[
+  {
+    "name": "Copper Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Standard characters start with one. It can also be crafted at an iron or lead anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Copper_Shortsword",
+    "sprite": "assets/sprites/melee/copper-shortsword.webp"
+  },
+  {
+    "name": "Tin Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 5 × Tin Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tin_Shortsword",
+    "sprite": "assets/sprites/melee/tin-shortsword.webp"
+  },
+  {
+    "name": "Iron Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Iron Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Iron_Shortsword",
+    "sprite": "assets/sprites/melee/iron-shortsword.webp"
+  },
+  {
+    "name": "Lead Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Lead Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Lead_Shortsword",
+    "sprite": "assets/sprites/melee/lead-shortsword.webp"
+  },
+  {
+    "name": "Silver Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Silver Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Silver_Shortsword",
+    "sprite": "assets/sprites/melee/silver-shortsword.webp"
+  },
+  {
+    "name": "Tungsten Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Tungsten Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tungsten_Shortsword",
+    "sprite": "assets/sprites/melee/tungsten-shortsword.webp"
+  },
+  {
+    "name": "Gold Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Gold Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Gold_Shortsword",
+    "sprite": "assets/sprites/melee/gold-shortsword.webp"
+  },
+  {
+    "name": "Ruler",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Rescue the Goblin Tinkerer after a Goblin Army and buy it from him.",
+    "url": "https://terraria.wiki.gg/wiki/Ruler",
+    "sprite": "assets/sprites/melee/ruler.webp"
+  },
+  {
+    "name": "Platinum Shortsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Platinum Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Platinum_Shortsword",
+    "sprite": "assets/sprites/melee/platinum-shortsword.webp"
+  },
+  {
+    "name": "Gladius",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Hoplites.",
+    "url": "https://terraria.wiki.gg/wiki/Gladius",
+    "sprite": "assets/sprites/melee/gladius.webp"
+  },
+  {
+    "name": "Wooden Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Wood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Wooden_Sword",
+    "sprite": "assets/sprites/melee/wooden-sword.webp"
+  },
+  {
+    "name": "Rich Mahogany Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Rich Mahogany at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Rich_Mahogany_Sword",
+    "sprite": "assets/sprites/melee/rich-mahogany-sword.webp"
+  },
+  {
+    "name": "Boreal Wood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Boreal Wood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Boreal_Wood_Sword",
+    "sprite": "assets/sprites/melee/boreal-wood-sword.webp"
+  },
+  {
+    "name": "Palm Wood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Palm Wood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Palm_Wood_Sword",
+    "sprite": "assets/sprites/melee/palm-wood-sword.webp"
+  },
+  {
+    "name": "Cactus Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 10 × Cactus at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Cactus_Sword",
+    "sprite": "assets/sprites/melee/cactus-sword.webp"
+  },
+  {
+    "name": "Copper Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Copper Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Copper_Broadsword",
+    "sprite": "assets/sprites/melee/copper-broadsword.webp"
+  },
+  {
+    "name": "Tin Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Tin Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tin_Broadsword",
+    "sprite": "assets/sprites/melee/tin-broadsword.webp"
+  },
+  {
+    "name": "Breathing Reed",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Water Chests and Ocean and Seaside Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Breathing_Reed",
+    "sprite": "assets/sprites/melee/breathing-reed.webp"
+  },
+  {
+    "name": "Ebonwood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Ebonwood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Ebonwood_Sword",
+    "sprite": "assets/sprites/melee/ebonwood-sword.webp"
+  },
+  {
+    "name": "Shadewood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Shadewood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Shadewood_Sword",
+    "sprite": "assets/sprites/melee/shadewood-sword.webp"
+  },
+  {
+    "name": "Iron Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Iron Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Iron_Broadsword",
+    "sprite": "assets/sprites/melee/iron-broadsword.webp"
+  },
+  {
+    "name": "Lead Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Lead Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Lead_Broadsword",
+    "sprite": "assets/sprites/melee/lead-broadsword.webp"
+  },
+  {
+    "name": "Silver Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Silver Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Silver_Broadsword",
+    "sprite": "assets/sprites/melee/silver-broadsword.webp"
+  },
+  {
+    "name": "Tungsten Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Tungsten Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Tungsten_Broadsword",
+    "sprite": "assets/sprites/melee/tungsten-broadsword.webp"
+  },
+  {
+    "name": "Zombie Arm",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Zombies.",
+    "url": "https://terraria.wiki.gg/wiki/Zombie_Arm",
+    "sprite": "assets/sprites/melee/zombie-arm.webp"
+  },
+  {
+    "name": "Bladed Glove",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by weak enemies during Halloween.",
+    "url": "https://terraria.wiki.gg/wiki/Bladed_Glove",
+    "sprite": "assets/sprites/melee/bladed-glove.webp"
+  },
+  {
+    "name": "Ash Wood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Ash Wood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Ash_Wood_Sword",
+    "sprite": "assets/sprites/melee/ash-wood-sword.webp"
+  },
+  {
+    "name": "Gold Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Gold Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Gold_Broadsword",
+    "sprite": "assets/sprites/melee/gold-broadsword.webp"
+  },
+  {
+    "name": "Mandible Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Antlion Chargers and Antlion Swarmers.",
+    "url": "https://terraria.wiki.gg/wiki/Mandible_Blade",
+    "sprite": "assets/sprites/melee/mandible-blade.webp"
+  },
+  {
+    "name": "Stylish Scissors",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by the Stylist.",
+    "url": "https://terraria.wiki.gg/wiki/Stylish_Scissors",
+    "sprite": "assets/sprites/melee/stylish-scissors.webp"
+  },
+  {
+    "name": "Platinum Broadsword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Platinum Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Platinum_Broadsword",
+    "sprite": "assets/sprites/melee/platinum-broadsword.webp"
+  },
+  {
+    "name": "Flymeal",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 1 × Gold Broadsword, 5 × Stinkbug at Honey.",
+    "url": "https://terraria.wiki.gg/wiki/Flymeal",
+    "sprite": "assets/sprites/melee/flymeal.webp"
+  },
+  {
+    "name": "Bone Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Skeletons.",
+    "url": "https://terraria.wiki.gg/wiki/Bone_Sword",
+    "sprite": "assets/sprites/melee/bone-sword.webp"
+  },
+  {
+    "name": "Katana",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Purchased from the Traveling Merchant (5 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Katana",
+    "sprite": "assets/sprites/melee/katana.webp"
+  },
+  {
+    "name": "Candy Cane Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Presents, obtained during Christmas.",
+    "url": "https://terraria.wiki.gg/wiki/Candy_Cane_Sword",
+    "sprite": "assets/sprites/melee/candy-cane-sword.webp"
+  },
+  {
+    "name": "Ice Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Frozen Chests and Frozen and Boreal Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Ice_Blade",
+    "sprite": "assets/sprites/melee/ice-blade.webp"
+  },
+  {
+    "name": "Bat Bat",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Bats.",
+    "url": "https://terraria.wiki.gg/wiki/Bat_Bat",
+    "sprite": "assets/sprites/melee/bat-bat.webp"
+  },
+  {
+    "name": "Light's Bane",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 10 × Demonite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Light%27s_Bane",
+    "sprite": "assets/sprites/melee/lights-bane.webp"
+  },
+  {
+    "name": "Tentacle Spike",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by the Eater of Souls, Devourer, Crimera, Face Monster, and Blood Crawler.",
+    "url": "https://terraria.wiki.gg/wiki/Tentacle_Spike",
+    "sprite": "assets/sprites/melee/tentacle-spike.webp"
+  },
+  {
+    "name": "Exotic Scimitar",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by the Dye Trader.",
+    "url": "https://terraria.wiki.gg/wiki/Exotic_Scimitar",
+    "sprite": "assets/sprites/melee/exotic-scimitar.webp"
+  },
+  {
+    "name": "Blood Butcherer",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 10 × Crimtane Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Blood_Butcherer",
+    "sprite": "assets/sprites/melee/blood-butcherer.webp"
+  },
+  {
+    "name": "Starfury",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Skyware Chests and Sky and Azure Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Starfury",
+    "sprite": "assets/sprites/melee/starfury.webp"
+  },
+  {
+    "name": "Enchanted Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Enchanted Sword Shrines and Golden and Titanium Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Enchanted_Sword",
+    "sprite": "assets/sprites/melee/enchanted-sword.webp"
+  },
+  {
+    "name": "Purple Clubberfish",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Fished in The Corruption.",
+    "url": "https://terraria.wiki.gg/wiki/Purple_Clubberfish",
+    "sprite": "assets/sprites/melee/purple-clubberfish.webp"
+  },
+  {
+    "name": "Falcon Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Found in Iron and Mythril Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Falcon_Blade",
+    "sprite": "assets/sprites/melee/falcon-blade.webp"
+  },
+  {
+    "name": "Blade of Grass",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 15 × Jungle Spores, 12 × Stinger, 3 × Vine at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Blade_of_Grass",
+    "sprite": "assets/sprites/melee/blade-of-grass.webp"
+  },
+  {
+    "name": "Volcano",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 20 × Hellstone Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Volcano",
+    "sprite": "assets/sprites/melee/volcano.webp"
+  },
+  {
+    "name": "Bee Keeper",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Queen Bee",
+    "note": "Dropped by Queen Bee.",
+    "url": "https://terraria.wiki.gg/wiki/Bee_Keeper",
+    "sprite": "assets/sprites/melee/bee-keeper.webp"
+  },
+  {
+    "name": "Muramasa",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Skeletron",
+    "note": "Found in Locked Gold Chests and Golden Lock Boxes.",
+    "url": "https://terraria.wiki.gg/wiki/Muramasa",
+    "sprite": "assets/sprites/melee/muramasa.webp"
+  },
+  {
+    "name": "Night's Edge",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "The Slime God",
+    "note": "Craft with 1 × Blade of Grass, 1 × Light's Bane or Blood Butcherer, 1 × Muramasa, 10 × Purified Gel, 1 × Volcano at Demon Altar.",
+    "url": "https://terraria.wiki.gg/wiki/Night%27s_Edge",
+    "sprite": "assets/sprites/melee/nights-edge.webp"
+  },
+  {
+    "name": "Wooden Yoyo",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Pre-boss",
+    "note": "Craft with 10 × Any Wood, 20 × Cobweb at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Wooden_Yoyo",
+    "sprite": "assets/sprites/melee/wooden-yoyo.webp"
+  },
+  {
+    "name": "Rally",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Pre-boss",
+    "note": "Dropped by Giant Shelly, Crawdad, and Salamander.",
+    "url": "https://terraria.wiki.gg/wiki/Rally",
+    "sprite": "assets/sprites/melee/rally.webp"
+  },
+  {
+    "name": "Malaise",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Pre-boss",
+    "note": "Craft with 12 × Demonite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Malaise",
+    "sprite": "assets/sprites/melee/malaise.webp"
+  },
+  {
+    "name": "Artery",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Pre-boss",
+    "note": "Craft with 12 × Crimtane Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Artery",
+    "sprite": "assets/sprites/melee/artery.webp"
+  },
+  {
+    "name": "Amazon",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Pre-boss",
+    "note": "Craft with 9 × Jungle Spores, 8 × Rich Mahogany, 12 × Stinger, 1 × Vine at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Amazon",
+    "sprite": "assets/sprites/melee/amazon.webp"
+  },
+  {
+    "name": "Code 1",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Eye of Cthulhu",
+    "note": "Buy from the Traveling Merchant after defeating the Eye of Cthulhu.",
+    "url": "https://terraria.wiki.gg/wiki/Code_1",
+    "sprite": "assets/sprites/melee/code-1.webp"
+  },
+  {
+    "name": "Hive-Five",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Queen Bee",
+    "note": "Craft with 14 × Bee Wax at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Hive-Five",
+    "sprite": "assets/sprites/melee/hive-five.webp"
+  },
+  {
+    "name": "Valor",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Skeletron",
+    "note": "Found in Locked Gold Chests and Golden Lock Boxes.",
+    "url": "https://terraria.wiki.gg/wiki/Valor",
+    "sprite": "assets/sprites/melee/valor.webp"
+  },
+  {
+    "name": "Cascade",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Skeletron",
+    "note": "Farm enemies in the Underworld after Skeletron, before entering Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Cascade",
+    "sprite": "assets/sprites/melee/cascade.webp"
+  },
+  {
+    "name": "Spear",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Found in Chests on the surface or underground.",
+    "url": "https://terraria.wiki.gg/wiki/Spear",
+    "sprite": "assets/sprites/melee/spear.webp"
+  },
+  {
+    "name": "Storm Spear",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Found in Sandstone Chests and Oasis and Mirage Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Storm_Spear",
+    "sprite": "assets/sprites/melee/storm-spear.webp"
+  },
+  {
+    "name": "Trident",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Found in Water Chests and Ocean and Seaside Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Trident",
+    "sprite": "assets/sprites/melee/trident.webp"
+  },
+  {
+    "name": "The Rotted Fork",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Dropped by Crimson Hearts and found in Crimson and Hematic Crates.",
+    "url": "https://terraria.wiki.gg/wiki/The_Rotted_Fork",
+    "sprite": "assets/sprites/melee/the-rotted-fork.webp"
+  },
+  {
+    "name": "Swordfish",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Fished in the Ocean.",
+    "url": "https://terraria.wiki.gg/wiki/Swordfish",
+    "sprite": "assets/sprites/melee/swordfish.webp"
+  },
+  {
+    "name": "Dark Lance",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Skeletron",
+    "note": "Found in Shadow Chests and Obsidian Lock Boxes.",
+    "url": "https://terraria.wiki.gg/wiki/Dark_Lance",
+    "sprite": "assets/sprites/melee/dark-lance.webp"
+  },
+  {
+    "name": "Wooden Boomerang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Found in Chests on the surface or underground.",
+    "url": "https://terraria.wiki.gg/wiki/Wooden_Boomerang",
+    "sprite": "assets/sprites/melee/wooden-boomerang.webp"
+  },
+  {
+    "name": "Enchanted Boomerang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Craft with 8 × Any Gold Bar, 6 × Fallen Star, 1 × Wooden Boomerang at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Enchanted_Boomerang",
+    "sprite": "assets/sprites/melee/enchanted-boomerang.webp"
+  },
+  {
+    "name": "Shroomerang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Dropped by Spore Bats.",
+    "url": "https://terraria.wiki.gg/wiki/Shroomerang",
+    "sprite": "assets/sprites/melee/shroomerang.webp"
+  },
+  {
+    "name": "Fruitcake Chakram",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Found in Presents, obtained during Christmas.",
+    "url": "https://terraria.wiki.gg/wiki/Fruitcake_Chakram",
+    "sprite": "assets/sprites/melee/fruitcake-chakram.webp"
+  },
+  {
+    "name": "Bloody Machete",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Dropped by weak enemies during Halloween.",
+    "url": "https://terraria.wiki.gg/wiki/Bloody_Machete",
+    "sprite": "assets/sprites/melee/bloody-machete.webp"
+  },
+  {
+    "name": "Ice Boomerang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Found in Frozen Chests and Frozen and Boreal Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Ice_Boomerang",
+    "sprite": "assets/sprites/melee/ice-boomerang.webp"
+  },
+  {
+    "name": "Trimarang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Desert Scourge",
+    "note": "Craft with 1 × Enchanted Boomerang, 1 × Ice Boomerang, 5 × Pearl Shard, 1 × Shroomerang at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Trimarang",
+    "sprite": "assets/sprites/melee/trimarang.webp"
+  },
+  {
+    "name": "Thorn Chakram",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Pre-boss",
+    "note": "Craft with 6 × Jungle Spores, 9 × Stinger at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Thorn_Chakram",
+    "sprite": "assets/sprites/melee/thorn-chakram.webp"
+  },
+  {
+    "name": "Flamarang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 1 × Enchanted Boomerang, 10 × Hellstone Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Flamarang",
+    "sprite": "assets/sprites/melee/flamarang.webp"
+  },
+  {
+    "name": "Combat Wrench",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Skeletron",
+    "note": "Dropped by Mechanic.",
+    "url": "https://terraria.wiki.gg/wiki/Combat_Wrench",
+    "sprite": "assets/sprites/melee/combat-wrench.webp"
+  },
+  {
+    "name": "Chain Knife",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Pre-boss",
+    "note": "Dropped by Cave Bats.",
+    "url": "https://terraria.wiki.gg/wiki/Chain_Knife",
+    "sprite": "assets/sprites/melee/chain-knife.webp"
+  },
+  {
+    "name": "Mace",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Pre-boss",
+    "note": "Found in Gold Chests underground.",
+    "url": "https://terraria.wiki.gg/wiki/Mace",
+    "sprite": "assets/sprites/melee/mace.webp"
+  },
+  {
+    "name": "Flaming Mace",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Pre-boss",
+    "note": "Combine 1 × Mace, 99 × Torch by hand.",
+    "url": "https://terraria.wiki.gg/wiki/Flaming_Mace",
+    "sprite": "assets/sprites/melee/flaming-mace.webp"
+  },
+  {
+    "name": "Ball O' Hurt",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Pre-boss",
+    "note": "Dropped by Shadow Orbs and found in Corrupt and Defiled Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Ball_O%27_Hurt",
+    "sprite": "assets/sprites/melee/ball-o-hurt.webp"
+  },
+  {
+    "name": "The Meatball",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 10 × Crimtane Bar, 5 × Tissue Sample at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/The_Meatball",
+    "sprite": "assets/sprites/melee/the-meatball.webp"
+  },
+  {
+    "name": "Blue Moon",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Skeletron",
+    "note": "Found in Locked Gold Chests and Golden Lock Boxes.",
+    "url": "https://terraria.wiki.gg/wiki/Blue_Moon",
+    "sprite": "assets/sprites/melee/blue-moon.webp"
+  },
+  {
+    "name": "Sunfury",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Skeletron",
+    "note": "Found in Shadow Chests and Obsidian Lock Boxes.",
+    "url": "https://terraria.wiki.gg/wiki/Sunfury",
+    "sprite": "assets/sprites/melee/sunfury.webp"
+  },
+  {
+    "name": "Umbrella",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Pre-boss",
+    "note": "Found in Chests and purchased from the Skeleton Merchant (1 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Umbrella",
+    "sprite": "assets/sprites/melee/umbrella.webp"
+  },
+  {
+    "name": "Terragrim",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Pre-boss",
+    "note": "Found in Enchanted Sword Shrines.",
+    "url": "https://terraria.wiki.gg/wiki/Terragrim",
+    "sprite": "assets/sprites/melee/terragrim.webp"
+  },
+  {
+    "name": "Tragic Umbrella",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Skeletron",
+    "note": "Purchased from the Clothier in a Graveyard (10 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Tragic_Umbrella",
+    "sprite": "assets/sprites/melee/tragic-umbrella.webp"
+  },
+  {
+    "name": "Chlorophyte Saber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Chlorophyte Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Chlorophyte_Saber",
+    "sprite": "assets/sprites/melee/chlorophyte-saber.webp"
+  },
+  {
+    "name": "Starlight",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Empress of Light",
+    "note": "Dropped by Empress of Light.",
+    "url": "https://terraria.wiki.gg/wiki/Starlight",
+    "sprite": "assets/sprites/melee/starlight.webp"
+  },
+  {
+    "name": "Pearlwood Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 7 × Pearlwood at Work Bench.",
+    "url": "https://terraria.wiki.gg/wiki/Pearlwood_Sword",
+    "sprite": "assets/sprites/melee/pearlwood-sword.webp"
+  },
+  {
+    "name": "Classy Cane",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Tax Collector.",
+    "url": "https://terraria.wiki.gg/wiki/Classy_Cane",
+    "sprite": "assets/sprites/melee/classy-cane.png"
+  },
+  {
+    "name": "Slap Hand",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Purchased from the Skeleton Merchant (25 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Slap_Hand",
+    "sprite": "assets/sprites/melee/slap-hand.webp"
+  },
+  {
+    "name": "Cobalt Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 8 × Cobalt Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Cobalt_Sword",
+    "sprite": "assets/sprites/melee/cobalt-sword.webp"
+  },
+  {
+    "name": "Ice Sickle",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by enemies in the Snow biome.",
+    "url": "https://terraria.wiki.gg/wiki/Ice_Sickle",
+    "sprite": "assets/sprites/melee/ice-sickle.webp"
+  },
+  {
+    "name": "Breaker Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Wall of Flesh.",
+    "url": "https://terraria.wiki.gg/wiki/Breaker_Blade",
+    "sprite": "assets/sprites/melee/breaker-blade.webp"
+  },
+  {
+    "name": "Palladium Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 10 × Palladium Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Palladium_Sword",
+    "sprite": "assets/sprites/melee/palladium-sword.webp"
+  },
+  {
+    "name": "Mythril Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 8 × Mythril Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Mythril_Sword",
+    "sprite": "assets/sprites/melee/mythril-sword.webp"
+  },
+  {
+    "name": "Ham Bat",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Pigrons.",
+    "url": "https://terraria.wiki.gg/wiki/Ham_Bat",
+    "sprite": "assets/sprites/melee/ham-bat.webp"
+  },
+  {
+    "name": "Frostbrand",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Ice Mimics.",
+    "url": "https://terraria.wiki.gg/wiki/Frostbrand",
+    "sprite": "assets/sprites/melee/frostbrand.webp"
+  },
+  {
+    "name": "Cutlass",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by most pirates.",
+    "url": "https://terraria.wiki.gg/wiki/Cutlass",
+    "sprite": "assets/sprites/melee/cutlass.webp"
+  },
+  {
+    "name": "Orichalcum Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 10 × Orichalcum Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Orichalcum_Sword",
+    "sprite": "assets/sprites/melee/orichalcum-sword.webp"
+  },
+  {
+    "name": "Beam Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Armored Skeletons.",
+    "url": "https://terraria.wiki.gg/wiki/Beam_Sword",
+    "sprite": "assets/sprites/melee/beam-sword.webp"
+  },
+  {
+    "name": "Bladetongue",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Fished in The Crimson.",
+    "url": "https://terraria.wiki.gg/wiki/Bladetongue",
+    "sprite": "assets/sprites/melee/bladetongue.webp"
+  },
+  {
+    "name": "Adamantite Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 12 × Adamantite Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Adamantite_Sword",
+    "sprite": "assets/sprites/melee/adamantite-sword.webp"
+  },
+  {
+    "name": "Titanium Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 13 × Titanium Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Titanium_Sword",
+    "sprite": "assets/sprites/melee/titanium-sword.webp"
+  },
+  {
+    "name": "Fetid Baghnakhs",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Crimson Mimics.",
+    "url": "https://terraria.wiki.gg/wiki/Fetid_Baghnakhs",
+    "sprite": "assets/sprites/melee/fetid-baghnakhs.webp"
+  },
+  {
+    "name": "Excalibur",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Hallowed Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Excalibur",
+    "sprite": "assets/sprites/melee/excalibur.webp"
+  },
+  {
+    "name": "Brand of the Inferno",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Dropped by Ogre.",
+    "url": "https://terraria.wiki.gg/wiki/Brand_of_the_Inferno",
+    "sprite": "assets/sprites/melee/brand-of-the-inferno.webp"
+  },
+  {
+    "name": "Waffle's Iron",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Defeat Mechdusa in a Get fixed boi world.",
+    "url": "https://terraria.wiki.gg/wiki/Waffle%27s_Iron",
+    "sprite": "assets/sprites/melee/waffles-iron.webp"
+  },
+  {
+    "name": "Chlorophyte Claymore",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Chlorophyte Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Chlorophyte_Claymore",
+    "sprite": "assets/sprites/melee/chlorophyte-claymore.webp"
+  },
+  {
+    "name": "True Excalibur",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Chlorophyte Bar, 1 × Excalibur at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/True_Excalibur",
+    "sprite": "assets/sprites/melee/true-excalibur.webp"
+  },
+  {
+    "name": "True Night's Edge",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 1 × Night's Edge, 3 × Soul of Fright, 3 × Soul of Might, 3 × Soul of Sight at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/True_Night%27s_Edge",
+    "sprite": "assets/sprites/melee/true-nights-edge.webp"
+  },
+  {
+    "name": "Death Sickle",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Reapers.",
+    "url": "https://terraria.wiki.gg/wiki/Death_Sickle",
+    "sprite": "assets/sprites/melee/death-sickle.webp"
+  },
+  {
+    "name": "Seedler",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/Seedler",
+    "sprite": "assets/sprites/melee/seedler.webp"
+  },
+  {
+    "name": "The Horseman's Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Pumpking.",
+    "url": "https://terraria.wiki.gg/wiki/The_Horseman%27s_Blade",
+    "sprite": "assets/sprites/melee/the-horsemans-blade.webp"
+  },
+  {
+    "name": "Keybrand",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Blue, Hell, and Rusty Armored Bones.",
+    "url": "https://terraria.wiki.gg/wiki/Keybrand",
+    "sprite": "assets/sprites/melee/keybrand.webp"
+  },
+  {
+    "name": "Psycho Knife",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Psychos.",
+    "url": "https://terraria.wiki.gg/wiki/Psycho_Knife",
+    "sprite": "assets/sprites/melee/psycho-knife.webp"
+  },
+  {
+    "name": "Christmas Tree Sword",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Frost Moon",
+    "note": "Dropped by Everscream.",
+    "url": "https://terraria.wiki.gg/wiki/Christmas_Tree_Sword",
+    "sprite": "assets/sprites/melee/christmas-tree-sword.webp"
+  },
+  {
+    "name": "Paladin's Hammer",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Paladin.",
+    "url": "https://terraria.wiki.gg/wiki/Paladin%27s_Hammer",
+    "sprite": "assets/sprites/melee/paladins-hammer.webp"
+  },
+  {
+    "name": "Terra Blade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Craft with 1 × Broken Hero Sword, 12 × Living Shard, 1 × True Excalibur, 1 × True Night's Edge at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Terra_Blade",
+    "sprite": "assets/sprites/melee/terra-blade.webp"
+  },
+  {
+    "name": "Influx Waver",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Dropped by Martian Saucer.",
+    "url": "https://terraria.wiki.gg/wiki/Influx_Waver",
+    "sprite": "assets/sprites/melee/influx-waver.webp"
+  },
+  {
+    "name": "Flying Dragon",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Dropped by Betsy.",
+    "url": "https://terraria.wiki.gg/wiki/Flying_Dragon",
+    "sprite": "assets/sprites/melee/flying-dragon.webp"
+  },
+  {
+    "name": "Star Wrath",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Dropped by Moon Lord.",
+    "url": "https://terraria.wiki.gg/wiki/Star_Wrath",
+    "sprite": "assets/sprites/melee/star-wrath.webp"
+  },
+  {
+    "name": "Meowmere",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Dropped by Moon Lord.",
+    "url": "https://terraria.wiki.gg/wiki/Meowmere",
+    "sprite": "assets/sprites/melee/meowmere.webp"
+  },
+  {
+    "name": "Format:C",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Buy from the Skeleton Merchant in Hardmode.",
+    "url": "https://terraria.wiki.gg/wiki/Format:C",
+    "sprite": "assets/sprites/melee/format-c.webp"
+  },
+  {
+    "name": "Gradient",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Purchased from the Skeleton Merchant (20 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Gradient",
+    "sprite": "assets/sprites/melee/gradient.webp"
+  },
+  {
+    "name": "Chik",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 15 × Crystal Shard, 10 × Soul of Light, 1 × Wooden Yoyo at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Chik",
+    "sprite": "assets/sprites/melee/chik.webp"
+  },
+  {
+    "name": "Hel-Fire",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by any enemy in The Underworld.",
+    "url": "https://terraria.wiki.gg/wiki/Hel-Fire",
+    "sprite": "assets/sprites/melee/hel-fire.webp"
+  },
+  {
+    "name": "Amarok",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by any enemy in the Snow biome.",
+    "url": "https://terraria.wiki.gg/wiki/Amarok",
+    "sprite": "assets/sprites/melee/amarok.webp"
+  },
+  {
+    "name": "Code 2",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "First mechanical boss",
+    "note": "Buy from the Traveling Merchant after defeating one mechanical boss.",
+    "url": "https://terraria.wiki.gg/wiki/Code_2",
+    "sprite": "assets/sprites/melee/code-2.webp"
+  },
+  {
+    "name": "Yelets",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "First mechanical boss",
+    "note": "Dropped by any enemy in the Jungle after a mechanical boss has been defeated.",
+    "url": "https://terraria.wiki.gg/wiki/Yelets",
+    "sprite": "assets/sprites/melee/yelets.webp"
+  },
+  {
+    "name": "Red's Throw",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+    "url": "https://terraria.wiki.gg/wiki/Red%27s_Throw",
+    "sprite": "assets/sprites/melee/reds-throw.webp"
+  },
+  {
+    "name": "Valkyrie Yoyo",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+    "url": "https://terraria.wiki.gg/wiki/Valkyrie_Yoyo",
+    "sprite": "assets/sprites/melee/valkyrie-yoyo.webp"
+  },
+  {
+    "name": "Kraken",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Plantera",
+    "note": "Farm enemies in the Dungeon after Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/Kraken",
+    "sprite": "assets/sprites/melee/kraken.webp"
+  },
+  {
+    "name": "The Eye of Cthulhu",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Plantera",
+    "note": "Farm Mothron during a Solar Eclipse after Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/The_Eye_of_Cthulhu",
+    "sprite": "assets/sprites/melee/the-eye-of-cthulhu.webp"
+  },
+  {
+    "name": "Terrarian",
+    "origin": "Terraria",
+    "kind": "Yoyo",
+    "stage": "Moon Lord",
+    "note": "Dropped by the Moon Lord.",
+    "url": "https://terraria.wiki.gg/wiki/Terrarian",
+    "sprite": "assets/sprites/melee/terrarian.webp"
+  },
+  {
+    "name": "Cobalt Naginata",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 10 × Cobalt Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Cobalt_Naginata",
+    "sprite": "assets/sprites/melee/cobalt-naginata.webp"
+  },
+  {
+    "name": "Palladium Pike",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 12 × Palladium Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Palladium_Pike",
+    "sprite": "assets/sprites/melee/palladium-pike.webp"
+  },
+  {
+    "name": "Mythril Halberd",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "First mechanical boss",
+    "note": "Craft with 10 × Mythril Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Mythril_Halberd",
+    "sprite": "assets/sprites/melee/mythril-halberd.webp"
+  },
+  {
+    "name": "Orichalcum Halberd",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "First mechanical boss",
+    "note": "Craft with 12 × Orichalcum Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Orichalcum_Halberd",
+    "sprite": "assets/sprites/melee/orichalcum-halberd.webp"
+  },
+  {
+    "name": "Adamantite Glaive",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 12 × Adamantite Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Adamantite_Glaive",
+    "sprite": "assets/sprites/melee/adamantite-glaive.webp"
+  },
+  {
+    "name": "Titanium Trident",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 13 × Titanium Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Titanium_Trident",
+    "sprite": "assets/sprites/melee/titanium-trident.webp"
+  },
+  {
+    "name": "Obsidian Swordfish",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Wall of Flesh",
+    "note": "Fished in lava.",
+    "url": "https://terraria.wiki.gg/wiki/Obsidian_Swordfish",
+    "sprite": "assets/sprites/melee/obsidian-swordfish.webp"
+  },
+  {
+    "name": "Gungnir",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Hallowed Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Gungnir",
+    "sprite": "assets/sprites/melee/gungnir.webp"
+  },
+  {
+    "name": "Mushroom Spear",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "First mechanical boss",
+    "note": "Purchased from the Truffle (70 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Mushroom_Spear",
+    "sprite": "assets/sprites/melee/mushroom-spear.webp"
+  },
+  {
+    "name": "Ghastly Glaive",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "First mechanical boss",
+    "note": "Dropped by Ogre.",
+    "url": "https://terraria.wiki.gg/wiki/Ghastly_Glaive",
+    "sprite": "assets/sprites/melee/ghastly-glaive.webp"
+  },
+  {
+    "name": "Chlorophyte Partisan",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Chlorophyte Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Chlorophyte_Partisan",
+    "sprite": "assets/sprites/melee/chlorophyte-partisan.webp"
+  },
+  {
+    "name": "North Pole",
+    "origin": "Terraria",
+    "kind": "Spear",
+    "stage": "Frost Moon",
+    "note": "Dropped by Ice Queen.",
+    "url": "https://terraria.wiki.gg/wiki/North_Pole",
+    "sprite": "assets/sprites/melee/north-pole.webp"
+  },
+  {
+    "name": "Bananarang",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "First mechanical boss",
+    "note": "Dropped by Clowns.",
+    "url": "https://terraria.wiki.gg/wiki/Bananarang",
+    "sprite": "assets/sprites/melee/bananarang.webp"
+  },
+  {
+    "name": "Sergeant United Shield",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Wall of Flesh",
+    "note": "Purchased from the Traveling Merchant (35 Gold).",
+    "url": "https://terraria.wiki.gg/wiki/Sergeant_United_Shield",
+    "sprite": "assets/sprites/melee/sergeant-united-shield.webp"
+  },
+  {
+    "name": "Light Disc",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 20 × Hallowed Bar, 15 × Soul of Light, 25 × Soul of Might at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Light_Disc",
+    "sprite": "assets/sprites/melee/light-disc.webp"
+  },
+  {
+    "name": "Possessed Hatchet",
+    "origin": "Terraria",
+    "kind": "Boomerang",
+    "stage": "Golem",
+    "note": "Dropped by Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Possessed_Hatchet",
+    "sprite": "assets/sprites/melee/possessed-hatchet.webp"
+  },
+  {
+    "name": "Chain Guillotines",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Corrupt Mimics.",
+    "url": "https://terraria.wiki.gg/wiki/Chain_Guillotines",
+    "sprite": "assets/sprites/melee/chain-guillotines.webp"
+  },
+  {
+    "name": "Dao of Pow",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 1 × Dark Shard, 1 × Light Shard, 7 × Soul of Light, 7 × Soul of Night at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Dao_of_Pow",
+    "sprite": "assets/sprites/melee/dao-of-pow.webp"
+  },
+  {
+    "name": "Anchor",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Wall of Flesh",
+    "note": "Found in Pearlwood Crates.",
+    "url": "https://terraria.wiki.gg/wiki/Anchor",
+    "sprite": "assets/sprites/melee/anchor.webp"
+  },
+  {
+    "name": "KO Cannon",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "First mechanical boss",
+    "note": "Dropped by Clowns.",
+    "url": "https://terraria.wiki.gg/wiki/KO_Cannon",
+    "sprite": "assets/sprites/melee/ko-cannon.webp"
+  },
+  {
+    "name": "Drippler Crippler",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Blood Eels.",
+    "url": "https://terraria.wiki.gg/wiki/Drippler_Crippler",
+    "sprite": "assets/sprites/melee/drippler-crippler.webp"
+  },
+  {
+    "name": "Flower Pow",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Plantera",
+    "note": "Dropped by Plantera.",
+    "url": "https://terraria.wiki.gg/wiki/Flower_Pow",
+    "sprite": "assets/sprites/melee/flower-pow.webp"
+  },
+  {
+    "name": "Golem Fist",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Golem",
+    "note": "Dropped by Golem.",
+    "url": "https://terraria.wiki.gg/wiki/Golem_Fist",
+    "sprite": "assets/sprites/melee/golem-fist.webp"
+  },
+  {
+    "name": "Flairon",
+    "origin": "Terraria",
+    "kind": "Flail",
+    "stage": "Duke Fishron",
+    "note": "Dropped by Duke Fishron.",
+    "url": "https://terraria.wiki.gg/wiki/Flairon",
+    "sprite": "assets/sprites/melee/flairon.webp"
+  },
+  {
+    "name": "Flying Knife",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Hallowed Mimics.",
+    "url": "https://terraria.wiki.gg/wiki/Flying_Knife",
+    "sprite": "assets/sprites/melee/flying-knife.webp"
+  },
+  {
+    "name": "Shadowflame Knife",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Goblin Warlocks.",
+    "url": "https://terraria.wiki.gg/wiki/Shadowflame_Knife",
+    "sprite": "assets/sprites/melee/shadowflame-knife.webp"
+  },
+  {
+    "name": "Jousting Lance",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Wall of Flesh",
+    "note": "Buy from the Zoologist in Hardmode once the Bestiary is 30% complete.",
+    "url": "https://terraria.wiki.gg/wiki/Jousting_Lance",
+    "sprite": "assets/sprites/melee/jousting-lance.webp"
+  },
+  {
+    "name": "Arkhalis",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Wall of Flesh",
+    "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+    "url": "https://terraria.wiki.gg/wiki/Arkhalis",
+    "sprite": "assets/sprites/melee/arkhalis.webp"
+  },
+  {
+    "name": "Hallowed Jousting Lance",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 12 × Hallowed Bar at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Hallowed_Jousting_Lance",
+    "sprite": "assets/sprites/melee/hallowed-jousting-lance.webp"
+  },
+  {
+    "name": "Sleepy Octopod",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "First mechanical boss",
+    "note": "Dropped by Ogre.",
+    "url": "https://terraria.wiki.gg/wiki/Sleepy_Octopod",
+    "sprite": "assets/sprites/melee/sleepy-octopod.webp"
+  },
+  {
+    "name": "Scourge of the Corruptor",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Plantera",
+    "note": "Found in Corruption Chest.",
+    "url": "https://terraria.wiki.gg/wiki/Scourge_of_the_Corruptor",
+    "sprite": "assets/sprites/melee/scourge-of-the-corruptor.webp"
+  },
+  {
+    "name": "Vampire Knives",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Plantera",
+    "note": "Found in Crimson Chest.",
+    "url": "https://terraria.wiki.gg/wiki/Vampire_Knives",
+    "sprite": "assets/sprites/melee/vampire-knives.webp"
+  },
+  {
+    "name": "Shadow Jousting Lance",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Plantera",
+    "note": "Dropped by Giant Cursed Skulls.",
+    "url": "https://terraria.wiki.gg/wiki/Shadow_Jousting_Lance",
+    "sprite": "assets/sprites/melee/shadow-jousting-lance.webp"
+  },
+  {
+    "name": "Sky Dragon's Fury",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Golem",
+    "note": "Dropped by Betsy.",
+    "url": "https://terraria.wiki.gg/wiki/Sky_Dragon%27s_Fury",
+    "sprite": "assets/sprites/melee/sky-dragons-fury.webp"
+  },
+  {
+    "name": "Solar Eruption",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 18 × Solar Fragment at Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Solar_Eruption",
+    "sprite": "assets/sprites/melee/solar-eruption.webp"
+  },
+  {
+    "name": "Daybreak",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 18 × Solar Fragment at Ancient Manipulator.",
+    "url": "https://terraria.wiki.gg/wiki/Daybreak",
+    "sprite": "assets/sprites/melee/daybreak.webp"
+  },
+  {
+    "name": "Zenith",
+    "origin": "Terraria",
+    "kind": "Other Melee",
+    "stage": "Yharon",
+    "note": "Craft with 5 × Auric Bar, 1 × Bee Keeper, 1 × Copper Shortsword, 1 × Enchanted Sword, 1 × Influx Waver, 1 × Meowmere, 1 × Seedler, 1 × Star Wrath, 1 × Starfury, 1 × Terra Blade, 1 × The Horseman's Blade at Cosmic Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Zenith",
+    "sprite": "assets/sprites/melee/zenith.webp"
+  },
+  {
+    "name": "Blue Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Meteorite Bar, 15 × Sapphire at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Blue_Phaseblade",
+    "sprite": "assets/sprites/melee/blue-phaseblade.webp"
+  },
+  {
+    "name": "Green Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Emerald, 15 × Meteorite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Green_Phaseblade",
+    "sprite": "assets/sprites/melee/green-phaseblade.webp"
+  },
+  {
+    "name": "Orange Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Amber, 15 × Meteorite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Orange_Phaseblade",
+    "sprite": "assets/sprites/melee/orange-phaseblade.webp"
+  },
+  {
+    "name": "Purple Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Amethyst, 15 × Meteorite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Purple_Phaseblade",
+    "sprite": "assets/sprites/melee/purple-phaseblade.webp"
+  },
+  {
+    "name": "Red Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Meteorite Bar, 15 × Ruby at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Red_Phaseblade",
+    "sprite": "assets/sprites/melee/red-phaseblade.webp"
+  },
+  {
+    "name": "White Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Diamond, 15 × Meteorite Bar at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/White_Phaseblade",
+    "sprite": "assets/sprites/melee/white-phaseblade.webp"
+  },
+  {
+    "name": "Yellow Phaseblade",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 15 × Meteorite Bar, 15 × Topaz at Iron Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Yellow_Phaseblade",
+    "sprite": "assets/sprites/melee/yellow-phaseblade.webp"
+  },
+  {
+    "name": "Blue Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 1 × Blue Phaseblade, 25 × Crystal Shard at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Blue_Phasesaber",
+    "sprite": "assets/sprites/melee/blue-phasesaber.webp"
+  },
+  {
+    "name": "Green Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × Green Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Green_Phasesaber",
+    "sprite": "assets/sprites/melee/green-phasesaber.webp"
+  },
+  {
+    "name": "Orange Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × Orange Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Orange_Phasesaber",
+    "sprite": "assets/sprites/melee/orange-phasesaber.webp"
+  },
+  {
+    "name": "Purple Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × Purple Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Purple_Phasesaber",
+    "sprite": "assets/sprites/melee/purple-phasesaber.webp"
+  },
+  {
+    "name": "Red Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × Red Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Red_Phasesaber",
+    "sprite": "assets/sprites/melee/red-phasesaber.webp"
+  },
+  {
+    "name": "White Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × White Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/White_Phasesaber",
+    "sprite": "assets/sprites/melee/white-phasesaber.webp"
+  },
+  {
+    "name": "Yellow Phasesaber",
+    "origin": "Terraria",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 25 × Crystal Shard, 1 × Yellow Phaseblade at Mythril Anvil.",
+    "url": "https://terraria.wiki.gg/wiki/Yellow_Phasesaber",
+    "sprite": "assets/sprites/melee/yellow-phasesaber.webp"
+  },
+  {
+    "name": "Absolute Zero",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Frost Moon",
+    "note": "Buy from the Archmage after defeating the three Frost Moon minibosses.",
+    "url": "https://calamitymod.wiki.gg/wiki/Absolute_Zero",
+    "sprite": "assets/sprites/melee/absolute-zero.webp"
+  },
+  {
+    "name": "Abyss Blade",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Leviathan and Anahita",
+    "note": "Craft with 20 × Depth Cells, 1 × Depth Crusher, 20 × Voidstone at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Abyss_Blade",
+    "sprite": "assets/sprites/melee/abyss-blade.webp"
+  },
+  {
+    "name": "Acidwood Sword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Acidwood at Work Bench.",
+    "url": "https://calamitymod.wiki.gg/wiki/Acidwood_Sword",
+    "sprite": "assets/sprites/melee/acidwood-sword.webp"
+  },
+  {
+    "name": "Aegis Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Dropped by Golem.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aegis_Blade",
+    "sprite": "assets/sprites/melee/aegis-blade.webp"
+  },
+  {
+    "name": "Air Spinner",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with 10 × Aerialite Bar at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Air_Spinner",
+    "sprite": "assets/sprites/melee/air-spinner.webp"
+  },
+  {
+    "name": "Amidias' Trident",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Desert Scourge",
+    "note": "Rescue the Sea King in the Sunken Sea after Desert Scourge and buy it from him.",
+    "url": "https://calamitymod.wiki.gg/wiki/Amidias%27_Trident",
+    "sprite": "assets/sprites/melee/amidias-trident.webp"
+  },
+  {
+    "name": "Anarchy Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Craft with 1 × Breaker Blade, 1 × Core of Calamity, 8 × Unholy Core at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Anarchy_Blade",
+    "sprite": "assets/sprites/melee/anarchy-blade.webp"
+  },
+  {
+    "name": "Aorta",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "The Perforators",
+    "note": "Dropped by The Perforators.",
+    "url": "https://calamitymod.wiki.gg/wiki/Aorta",
+    "sprite": "assets/sprites/melee/aorta.webp"
+  },
+  {
+    "name": "Ark of the Ancients",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Plantera",
+    "note": "Craft with 1 × Broken Hero Sword, 1 × Fractured Ark, 1 × Starfury at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ark_of_the_Ancients",
+    "sprite": "assets/sprites/melee/ark-of-the-ancients.webp"
+  },
+  {
+    "name": "Ark of the Cosmos",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Yharon",
+    "note": "Craft with 1 × Ark of the Elements, 5 × Auric Bar, 1 × Galaxia at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ark_of_the_Cosmos",
+    "sprite": "assets/sprites/melee/ark-of-the-cosmos.webp"
+  },
+  {
+    "name": "Ark of the Elements",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Moon Lord",
+    "note": "Craft with 1 × Ark of the Ancients, 5 × Life Alloy, 5 × Luminite Bar, 5 × Solar Fragment at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ark_of_the_Elements",
+    "sprite": "assets/sprites/melee/ark-of-the-elements.webp"
+  },
+  {
+    "name": "Astral Pike",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Astrum Deus",
+    "note": "Craft with 12 × Astral Bar at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Astral_Pike",
+    "sprite": "assets/sprites/melee/astral-pike.webp"
+  },
+  {
+    "name": "Astral Scythe",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Astrum Aureus",
+    "note": "Dropped by Mantises after defeating Astrum Aureus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Astral_Scythe",
+    "sprite": "assets/sprites/melee/astral-scythe.webp"
+  },
+  {
+    "name": "Ataraxia",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Yharon",
+    "note": "Craft with 2 × Ascendant Spirit Essence, 5 × Auric Bar, 1 × Broken Hero Sword, 8 × Cosmilite Bar at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ataraxia",
+    "sprite": "assets/sprites/melee/ataraxia.webp"
+  },
+  {
+    "name": "Avalanche",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Cryogen",
+    "note": "Dropped by Cryogen.",
+    "url": "https://calamitymod.wiki.gg/wiki/Avalanche",
+    "sprite": "assets/sprites/melee/avalanche.webp"
+  },
+  {
+    "name": "Axe of Purity",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 10 × Crystal Shard, 1 × Feller of Evergreens, 20 × Pixie Dust, 20 × Purification Powder at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Axe_of_Purity",
+    "sprite": "assets/sprites/melee/axe-of-purity.webp"
+  },
+  {
+    "name": "Baleful Harvester",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 12 × Stardust Fragment, 1 × The Horseman's Blade at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Baleful_Harvester",
+    "sprite": "assets/sprites/melee/baleful-harvester.webp"
+  },
+  {
+    "name": "Ball O' Fugu",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Skeletron",
+    "note": "Open Ancient Treasure Chests in the Abyss after Skeletron.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ball_O%27_Fugu",
+    "sprite": "assets/sprites/melee/ball-o-fugu.webp"
+  },
+  {
+    "name": "Banshee Hook",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Polterghast",
+    "note": "Dropped by Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Banshee_Hook",
+    "sprite": "assets/sprites/melee/banshee-hook.webp"
+  },
+  {
+    "name": "Basher",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Eye of Cthulhu",
+    "note": "Craft with 15 × Acidwood, 12 × Sulphuric Scale at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Basher",
+    "sprite": "assets/sprites/melee/basher.webp"
+  },
+  {
+    "name": "Biome Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 1 × Broken Biome Blade, 2 × Pixie Dust, 1 × Soul of Fright, 1 × Soul of Might, 1 × Soul of Sight, 10 × Starblight Soot at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Biome_Blade",
+    "sprite": "assets/sprites/melee/biome-blade.webp"
+  },
+  {
+    "name": "Bladecrest Oathsword",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Pre-boss",
+    "note": "Dropped by Demons and Voodoo Demons in The Underworld.",
+    "url": "https://calamitymod.wiki.gg/wiki/Bladecrest_Oathsword",
+    "sprite": "assets/sprites/melee/bladecrest-oathsword.webp"
+  },
+  {
+    "name": "Blighted Cleaver",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Craft with 1 × Broken Hero Sword, 1 × Caustic Edge, 10 × Chlorophyte Bar, 10 × Vial of Venom at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Blighted_Cleaver",
+    "sprite": "assets/sprites/melee/blighted-cleaver.webp"
+  },
+  {
+    "name": "Bonebreaker",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Aquatic Scourge",
+    "note": "Craft with 150 × Bone Javelin, 15 × Corroded Fossil at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Bonebreaker",
+    "sprite": "assets/sprites/melee/bonebreaker.webp"
+  },
+  {
+    "name": "Botanic Piercer",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Plantera",
+    "note": "Craft with 1 × Chlorophyte Partisan, 1 × Dark Lance, 1 × Gungnir, 12 × Living Shard at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Botanic_Piercer",
+    "sprite": "assets/sprites/melee/botanic-piercer.webp"
+  },
+  {
+    "name": "Brimlance",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Brimstone Elemental",
+    "note": "Dropped by the Brimstone Elemental.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brimlance",
+    "sprite": "assets/sprites/melee/brimlance.webp"
+  },
+  {
+    "name": "Brimlash",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Calamitas Clone",
+    "note": "Craft with 8 × Ashes of Calamity, 8 × Unholy Core at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brimlash",
+    "sprite": "assets/sprites/melee/brimlash.webp"
+  },
+  {
+    "name": "Brimstone Sword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 8 × Unholy Core at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Brimstone_Sword",
+    "sprite": "assets/sprites/melee/brimstone-sword.webp"
+  },
+  {
+    "name": "Briny Baron",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Duke Fishron",
+    "note": "Dropped by Duke Fishron.",
+    "url": "https://calamitymod.wiki.gg/wiki/Briny_Baron",
+    "sprite": "assets/sprites/melee/briny-baron.webp"
+  },
+  {
+    "name": "Broken Biome Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with 10 × Aerialite Bar, 50 × Any Stone Block, 1 × Any Wooden Sword, 50 × Dirt Block, 10 × Hellstone Bar at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Broken_Biome_Blade",
+    "sprite": "assets/sprites/melee/broken-biome-blade.webp"
+  },
+  {
+    "name": "Burning Revelation",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Providence",
+    "note": "Dropped by Providence, the Profaned Goddess.",
+    "url": "https://calamitymod.wiki.gg/wiki/Burning_Revelation",
+    "sprite": "assets/sprites/melee/burning-revelation.webp"
+  },
+  {
+    "name": "Burnt Sienna",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Tomb Crawlers.",
+    "url": "https://calamitymod.wiki.gg/wiki/Burnt_Sienna",
+    "sprite": "assets/sprites/melee/burnt-sienna.webp"
+  },
+  {
+    "name": "Carnage",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by the Wall of Flesh.",
+    "url": "https://calamitymod.wiki.gg/wiki/Carnage",
+    "sprite": "assets/sprites/melee/carnage.webp"
+  },
+  {
+    "name": "Caustic Edge",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 8 × Any Hardmode Evil Component, 8 × Spider Fang, 1 × Tainted Blade at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Caustic_Edge",
+    "sprite": "assets/sprites/melee/caustic-edge.webp"
+  },
+  {
+    "name": "Celestial Claymore",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by Biome Mimics.",
+    "url": "https://calamitymod.wiki.gg/wiki/Celestial_Claymore",
+    "sprite": "assets/sprites/melee/celestial-claymore.webp"
+  },
+  {
+    "name": "Clam Crusher",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by the Giant Clam mini boss in the Sunken Sea.",
+    "url": "https://calamitymod.wiki.gg/wiki/Clam_Crusher",
+    "sprite": "assets/sprites/melee/clam-crusher.webp"
+  },
+  {
+    "name": "Comet Quasher",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 4 × Essence of Sunlight, 5 × Fallen Star, 20 × Meteorite Bar, 12 × Starblight Soot at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Comet_Quasher",
+    "sprite": "assets/sprites/melee/comet-quasher.webp"
+  },
+  {
+    "name": "Cosmic Discharge",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "The Devourer of Gods",
+    "note": "Dropped by The Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Discharge",
+    "sprite": "assets/sprites/melee/cosmic-discharge.webp"
+  },
+  {
+    "name": "Cosmic Shiv",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 10 × Cosmilite Bar, 1 × Lightspeed at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Shiv",
+    "sprite": "assets/sprites/melee/cosmic-shiv.webp"
+  },
+  {
+    "name": "Crescent Moon",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Polterghast",
+    "note": "Craft with 1 × Blue Moon, 20 × Exodium Cluster, 8 × Lumenyl, 4 × Ruinous Soul at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Crescent_Moon",
+    "sprite": "assets/sprites/melee/crescent-moon.webp"
+  },
+  {
+    "name": "Darklight Greatsword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 12 × Cryonic Bar, 1 × Soul of Light, 1 × Soul of Night at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Darklight_Greatsword",
+    "sprite": "assets/sprites/melee/darklight-greatsword.webp"
+  },
+  {
+    "name": "Death's Ascension",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Craft with 1 × Death Sickle, 4 × Ruinous Soul, 15 × Soul of Night, 3 × Twisting Nether at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Death%27s_Ascension",
+    "sprite": "assets/sprites/melee/deaths-ascension.webp"
+  },
+  {
+    "name": "Defiled Greatsword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 1 × Blighted Cleaver, 5 × Core of Calamity, 10 × Uelibloom Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Defiled_Greatsword",
+    "sprite": "assets/sprites/melee/defiled-greatsword.webp"
+  },
+  {
+    "name": "Depth Crusher",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Skeletron",
+    "note": "Farm Viperfish or open the Abyss shrine’s Void Chest.",
+    "url": "https://calamitymod.wiki.gg/wiki/Depth_Crusher",
+    "sprite": "assets/sprites/melee/depth-crusher.webp"
+  },
+  {
+    "name": "Devil's Devastation",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 8 × Cosmilite Bar, 1 × Exalted Oathblade, 20 × Nightmare Fuel at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Devil%27s_Devastation",
+    "sprite": "assets/sprites/melee/devils-devastation.webp"
+  },
+  {
+    "name": "Devil's Sunrise",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Providence",
+    "note": "Craft with 50 × Bloodstone, 10 × Scorched Bone, 1 × Terragrim at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Devil%27s_Sunrise",
+    "sprite": "assets/sprites/melee/devils-sunrise.webp"
+  },
+  {
+    "name": "Draconic Destruction",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 3 × Essence of Eleum, 3 × Essence of Sunlight, 5 × Shadowspec Bar, 10 × Solar Fragment at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Draconic_Destruction",
+    "sprite": "assets/sprites/melee/draconic-destruction.webp"
+  },
+  {
+    "name": "Dragon Pow",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Yharon",
+    "note": "Craft with 5 × Auric Bar, 1 × Ball O' Fugu, 1 × Dao of Pow, 1 × Flairon, 1 × Flower Pow, 1 × Mourningstar, 1 × Tumbleweed, 4 × Yharon Soul Fragment at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dragon_Pow",
+    "sprite": "assets/sprites/melee/dragon-pow.webp"
+  },
+  {
+    "name": "Dragon Rage",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Yharon",
+    "note": "Dropped by Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/Dragon_Rage",
+    "sprite": "assets/sprites/melee/dragon-rage.webp"
+  },
+  {
+    "name": "Driftwood Sword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft with 7 × Driftwood at Work Bench.",
+    "url": "https://calamitymod.wiki.gg/wiki/Driftwood_Sword",
+    "sprite": "assets/sprites/melee/driftwood-sword.webp"
+  },
+  {
+    "name": "Earth",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 1 × Grand Guardian, 5 × Life Alloy, 5 × Shadowspec Bar, 1 × Stellar Striker at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Earth",
+    "sprite": "assets/sprites/melee/earth.webp"
+  },
+  {
+    "name": "Earthen Pike",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Wall of Flesh",
+    "note": "Dropped by the Earth Elemental.",
+    "url": "https://calamitymod.wiki.gg/wiki/Earthen_Pike",
+    "sprite": "assets/sprites/melee/earthen-pike.webp"
+  },
+  {
+    "name": "Empyrean Knives",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Signus",
+    "note": "Craft with 1 × Monstrous Knives, 3 × Twisting Nether, 1 × Vampire Knives at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Empyrean_Knives",
+    "sprite": "assets/sprites/melee/empyrean-knives.webp"
+  },
+  {
+    "name": "Entropic Claymore",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 18 × Meld Blob at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Entropic_Claymore",
+    "sprite": "assets/sprites/melee/entropic-claymore.webp"
+  },
+  {
+    "name": "Essence Flayer",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 10 × Cosmilite Bar at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Essence_Flayer",
+    "sprite": "assets/sprites/melee/essence-flayer.webp"
+  },
+  {
+    "name": "Exalted Oathblade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Craft with 1 × Broken Hero Sword, 1 × Forbidden Oathblade, 8 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Exalted_Oathblade",
+    "sprite": "assets/sprites/melee/exalted-oathblade.webp"
+  },
+  {
+    "name": "Exoblade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Exo Mechs",
+    "note": "Craft with 1 × Entropic Claymore, 1 × Flarefrost Blade, 1 × Lightspeed, 1 × Miracle Matter, 1 × Terratomere at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Exoblade",
+    "sprite": "assets/sprites/melee/exoblade.webp"
+  },
+  {
+    "name": "Fallen Paladin's Hammer",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Golem",
+    "note": "Craft with 8 × Ashes of Calamity, 1 × Paladin's Hammer, 1 × Pwnagehammer, 8 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fallen_Paladin%27s_Hammer",
+    "sprite": "assets/sprites/melee/fallen-paladins-hammer.webp"
+  },
+  {
+    "name": "Fault Line",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Golem",
+    "note": "Craft with 10 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fault_Line",
+    "sprite": "assets/sprites/melee/fault-line.webp"
+  },
+  {
+    "name": "Feller of Evergreens",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Craft at an iron or lead anvil, or search Ivy Chests in the Vernal Pass.",
+    "url": "https://calamitymod.wiki.gg/wiki/Feller_of_Evergreens",
+    "sprite": "assets/sprites/melee/feller-of-evergreens.webp"
+  },
+  {
+    "name": "Feralthorn Claymore",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Craft with 10 × Perennial Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Feralthorn_Claymore",
+    "sprite": "assets/sprites/melee/feralthorn-claymore.webp"
+  },
+  {
+    "name": "Flarefrost Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 10 × Cryonic Bar, 10 × Hellstone Bar, 10 × Soul of Light at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Flarefrost_Blade",
+    "sprite": "assets/sprites/melee/flarefrost-blade.webp"
+  },
+  {
+    "name": "Floodtide",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Leviathan and Anahita",
+    "note": "Fish in the Sulphurous Sea after defeating Leviathan and Anahita, or craft it at a Hardmode anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Floodtide",
+    "sprite": "assets/sprites/melee/floodtide.webp"
+  },
+  {
+    "name": "Forbidden Oathblade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 1 × Bladecrest Oathsword, 8 × Essence of Havoc, 1 × Old Lord Claymore, 8 × Unholy Core at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Forbidden_Oathblade",
+    "sprite": "assets/sprites/melee/forbidden-oathblade.webp"
+  },
+  {
+    "name": "Forsaken Saber",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 5 × Any Adamantite Bar, 2 × Forbidden Fragment at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Forsaken_Saber",
+    "sprite": "assets/sprites/melee/forsaken-saber.webp"
+  },
+  {
+    "name": "Fractured Ark",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "The Slime God",
+    "note": "Craft with 10 × Any Copper Bar, 1 × Enchanted Sword or Terragrim, 10 × Purified Gel at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Fractured_Ark",
+    "sprite": "assets/sprites/melee/fractured-ark.webp"
+  },
+  {
+    "name": "Gael's Greatsword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Supreme Calamitas",
+    "note": "Defeat Supreme Calamitas in Death Mode.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gael%27s_Greatsword",
+    "sprite": "assets/sprites/melee/gaels-greatsword.webp"
+  },
+  {
+    "name": "Galactus Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 10 × Divine Geode, 5 × Life Alloy, 1 × Star Wrath at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Galactus_Blade",
+    "sprite": "assets/sprites/melee/galactus-blade.webp"
+  },
+  {
+    "name": "Galaxia",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Signus",
+    "note": "Craft with 1 × Armored Shell, 1 × Dark Plasma, 1 × True Biome Blade, 1 × Twisting Nether at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Galaxia",
+    "sprite": "assets/sprites/melee/galaxia.gif"
+  },
+  {
+    "name": "Galaxy Smasher",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 10 × Cosmilite Bar, 1 × Stellar Contempt at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Galaxy_Smasher",
+    "sprite": "assets/sprites/melee/galaxy-smasher.webp"
+  },
+  {
+    "name": "Galileo Gladius",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Craft with 20 × Exodium Cluster, 1 × Gladius, 8 × Lumenyl, 4 × Ruinous Soul at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Galileo_Gladius",
+    "sprite": "assets/sprites/melee/galileo-gladius.webp"
+  },
+  {
+    "name": "Galvanizing Glaive",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Craft with 18 × Dubious Plating, 10 × Infected Armor Plating, 5 × Life Alloy, 12 × Mysterious Circuitry at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Galvanizing_Glaive",
+    "sprite": "assets/sprites/melee/galvanizing-glaive.webp"
+  },
+  {
+    "name": "Gelitic Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Slime God",
+    "note": "Craft with 14 × Blighted Gel, 14 × Purified Gel at Solidifier.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gelitic_Blade",
+    "sprite": "assets/sprites/melee/gelitic-blade.webp"
+  },
+  {
+    "name": "Gilded Proboscis",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Dragonfolly",
+    "note": "Dropped by the Dragonfolly.",
+    "url": "https://calamitymod.wiki.gg/wiki/Gilded_Proboscis",
+    "sprite": "assets/sprites/melee/gilded-proboscis.webp"
+  },
+  {
+    "name": "Goldplume Spear",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with 10 × Aerialite Bar at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Goldplume_Spear",
+    "sprite": "assets/sprites/melee/goldplume-spear.webp"
+  },
+  {
+    "name": "Grand Dad",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Dropped by Eidolon Wyrms after Polterghast has been defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Grand_Dad",
+    "sprite": "assets/sprites/melee/grand-dad.webp"
+  },
+  {
+    "name": "Grand Guardian",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 1 × Majestic Guard, 12 × Nebula Fragment at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Grand_Guardian",
+    "sprite": "assets/sprites/melee/grand-guardian.webp"
+  },
+  {
+    "name": "Grax",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 1 × Any Lunar Hamaxe, 1 × Inferna Cutter, 10 × Uelibloom Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Grax",
+    "sprite": "assets/sprites/melee/grax.webp"
+  },
+  {
+    "name": "Greatsword of Judgement",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Craft with 10 × Aetherium Block, 1 × Core of Calamity, 7 × Luminite Bar at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Greatsword_of_Judgement",
+    "sprite": "assets/sprites/melee/greatsword-of-judgement.webp"
+  },
+  {
+    "name": "Greentide",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Leviathan and Anahita",
+    "note": "Dropped by the Leviathan and Anahita.",
+    "url": "https://calamitymod.wiki.gg/wiki/Greentide",
+    "sprite": "assets/sprites/melee/greentide.webp"
+  },
+  {
+    "name": "Hellfire Flamberge",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Craft with 10 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hellfire_Flamberge",
+    "sprite": "assets/sprites/melee/hellfire-flamberge.webp"
+  },
+  {
+    "name": "Hellion Flower Spear",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Plantera",
+    "note": "Craft with 10 × Perennial Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hellion_Flower_Spear",
+    "sprite": "assets/sprites/melee/hellion-flower-spear.webp"
+  },
+  {
+    "name": "Hellkite",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by the Renegade Warlock after defeating Plantera that autoswings.",
+    "url": "https://calamitymod.wiki.gg/wiki/Hellkite",
+    "sprite": "assets/sprites/melee/hellkite.webp"
+  },
+  {
+    "name": "Holy Collider",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Dropped by Providence, the Profaned Goddess.",
+    "url": "https://calamitymod.wiki.gg/wiki/Holy_Collider",
+    "sprite": "assets/sprites/melee/holy-collider.webp"
+  },
+  {
+    "name": "Illustrious Knives",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 2 × Core of Calamity, 1 × Empyrean Knives, 5 × Shadowspec Bar at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Illustrious_Knives",
+    "sprite": "assets/sprites/melee/illustrious-knives.webp"
+  },
+  {
+    "name": "Inferna Cutter",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Skeletron Prime",
+    "note": "Craft with 1 × Axe of Purity, 3 × Essence of Havoc, 8 × Soul of Fright at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Inferna_Cutter",
+    "sprite": "assets/sprites/melee/inferna-cutter.webp"
+  },
+  {
+    "name": "Insidious Impaler",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Old Duke",
+    "note": "Dropped by The Old Duke.",
+    "url": "https://calamitymod.wiki.gg/wiki/Insidious_Impaler",
+    "sprite": "assets/sprites/melee/insidious-impaler.webp"
+  },
+  {
+    "name": "Lacerator",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Providence",
+    "note": "Craft with 10 × Blood Orb, 25 × Bloodstone at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lacerator",
+    "sprite": "assets/sprites/melee/lacerator.webp"
+  },
+  {
+    "name": "Lifehunt Scythe",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 12 × Uelibloom Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lifehunt_Scythe",
+    "sprite": "assets/sprites/melee/lifehunt-scythe.webp"
+  },
+  {
+    "name": "Lightspeed",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Craft with 5 × Life Alloy, 1 × Lucrecia, 5 × Luminite Bar, 5 × Solar Fragment, 1 × Starlight at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lightspeed",
+    "sprite": "assets/sprites/melee/lightspeed.webp"
+  },
+  {
+    "name": "Lion Heart",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Buy from the Cyborg after Polterghast has been defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lion_Heart",
+    "sprite": "assets/sprites/melee/lion-heart.webp"
+  },
+  {
+    "name": "Lucrecia",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Craft with 10 × Fallen Star, 5 × Life Alloy, 5 × Soul of Light, 5 × Soul of Night at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Lucrecia",
+    "sprite": "assets/sprites/melee/lucrecia.webp"
+  },
+  {
+    "name": "Majestic Guard",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "First mechanical boss",
+    "note": "Craft with 15 × Any Mythril Bar, 3 × Essence of Eleum, 3 × Essence of Havoc, 3 × Essence of Sunlight, 1 × Gold Broadsword or Platinum Broadsword at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Majestic_Guard",
+    "sprite": "assets/sprites/melee/majestic-guard.webp"
+  },
+  {
+    "name": "Mantis Claws",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Plantera",
+    "note": "Dropped by Mantis Shrimps after Plantera has been defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mantis_Claws",
+    "sprite": "assets/sprites/melee/mantis-claws.webp"
+  },
+  {
+    "name": "Maw of Infinity",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Devourer of Gods",
+    "note": "Dropped by The Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Maw_of_Infinity",
+    "sprite": "assets/sprites/melee/maw-of-infinity.webp"
+  },
+  {
+    "name": "Mirror Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Ceaseless Void",
+    "note": "Dropped by the Ceaseless Void.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mirror_Blade",
+    "sprite": "assets/sprites/melee/mirror-blade.gif"
+  },
+  {
+    "name": "Monolith Sword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 7 × Astral Monolith at Work Bench.",
+    "url": "https://calamitymod.wiki.gg/wiki/Monolith_Sword",
+    "sprite": "assets/sprites/melee/monolith-sword.webp"
+  },
+  {
+    "name": "Monstrous Knives",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Pre-boss",
+    "note": "Craft with 5 × Lesser Healing Potion, 1 × Life Crystal, 50 × Throwing Knife at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Monstrous_Knives",
+    "sprite": "assets/sprites/melee/monstrous-knives.webp"
+  },
+  {
+    "name": "Mourningstar",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Providence",
+    "note": "Craft with 6 × Divine Geode, 6 × Essence of Havoc, 6 × Essence of Sunlight, 1 × Solar Eruption at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mourningstar",
+    "sprite": "assets/sprites/melee/mourningstar.webp"
+  },
+  {
+    "name": "Murasama",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "The Devourer of Gods",
+    "note": "Find it in a Security Chest in the Underworld Bio-center Arsenal Lab. It becomes usable after defeating the Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/Murasama",
+    "sprite": "assets/sprites/melee/murasama.webp"
+  },
+  {
+    "name": "Mycelial Claws",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Crabulon",
+    "note": "Dropped by Crabulon.",
+    "url": "https://calamitymod.wiki.gg/wiki/Mycelial_Claws",
+    "sprite": "assets/sprites/melee/mycelial-claws.webp"
+  },
+  {
+    "name": "Nadir",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Yharon",
+    "note": "Craft with 5 × Auric Bar, 8 × Darksun Fragment, 5 × Twisting Nether, 1 × Vanishing Point at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nadir",
+    "sprite": "assets/sprites/melee/nadir.webp"
+  },
+  {
+    "name": "Nebulash",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Astrum Aureus",
+    "note": "Dropped by Astrum Aureus.",
+    "url": "https://calamitymod.wiki.gg/wiki/Nebulash",
+    "sprite": "assets/sprites/melee/nebulash.webp"
+  },
+  {
+    "name": "Neptune's Bounty",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Polterghast",
+    "note": "Craft with 1 × Abyss Blade, 6 × Reaper Tooth, 5 × Ruinous Soul at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Neptune%27s_Bounty",
+    "sprite": "assets/sprites/melee/neptunes-bounty.webp"
+  },
+  {
+    "name": "Oblivion",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Calamitas Clone",
+    "note": "Dropped by the Calamitas Clone.",
+    "url": "https://calamitymod.wiki.gg/wiki/Oblivion",
+    "sprite": "assets/sprites/melee/oblivion.webp"
+  },
+  {
+    "name": "Old Lord Claymore",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Pre-boss",
+    "note": "Dropped by Bone Serpents.",
+    "url": "https://calamitymod.wiki.gg/wiki/Old_Lord_Claymore",
+    "sprite": "assets/sprites/melee/old-lord-claymore.webp"
+  },
+  {
+    "name": "Omniblade",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Golem",
+    "note": "Craft with 2 × Core of Calamity, 1 × Katana, 5 × Life Alloy at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Omniblade",
+    "sprite": "assets/sprites/melee/omniblade.webp"
+  },
+  {
+    "name": "Orderbringer",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Yharon",
+    "note": "Craft with 5 × Auric Bar, 1 × Greatsword of Judgement, 5 × Life Alloy at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Orderbringer",
+    "sprite": "assets/sprites/melee/orderbringer.webp"
+  },
+  {
+    "name": "Ozzathoth",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 2 × Core of Calamity, 5 × Shadowspec Bar, 1 × Terrarian at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ozzathoth",
+    "sprite": "assets/sprites/melee/ozzathoth.webp"
+  },
+  {
+    "name": "P-GSS: Auger",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with 4 × Aerialite Bar, 7 × Dubious Plating, 5 × Mysterious Circuitry, 7 × Sea Prism at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/P-GSS:_Auger",
+    "sprite": "assets/sprites/melee/p-gss-auger.webp"
+  },
+  {
+    "name": "Pandemic",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Craft with 1 × Hive-Five, 6 × Infected Armor Plating, 10 × Plague Cell Canister at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Pandemic",
+    "sprite": "assets/sprites/melee/pandemic.webp"
+  },
+  {
+    "name": "Perfect Dark",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Hive Mind",
+    "note": "Dropped by The Hive Mind.",
+    "url": "https://calamitymod.wiki.gg/wiki/Perfect_Dark",
+    "sprite": "assets/sprites/melee/perfect-dark.webp"
+  },
+  {
+    "name": "Phaseslayer",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 2 × Ascendant Spirit Essence, 8 × Cosmilite Bar, 25 × Dubious Plating, 15 × Mysterious Circuitry at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Phaseslayer",
+    "sprite": "assets/sprites/melee/phaseslayer.webp"
+  },
+  {
+    "name": "Phosphorescent Gauntlet",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Polterghast",
+    "note": "Dropped by Nuclear Terrors.",
+    "url": "https://calamitymod.wiki.gg/wiki/Phosphorescent_Gauntlet",
+    "sprite": "assets/sprites/melee/phosphorescent-gauntlet.webp"
+  },
+  {
+    "name": "Photon Ripper",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Exo Mechs",
+    "note": "Defeat the Exo Mechs with Ares as the final mech.",
+    "url": "https://calamitymod.wiki.gg/wiki/Photon_Ripper",
+    "sprite": "assets/sprites/melee/photon-ripper.webp"
+  },
+  {
+    "name": "Prismatic Breaker",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 1 × Cosmic Rainbow, 8 × Cosmilite Bar, 20 × Endothermic Energy, 1 × Solstice Claymore at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Prismatic_Breaker",
+    "sprite": "assets/sprites/melee/prismatic-breaker.webp"
+  },
+  {
+    "name": "Pulse Dragon",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Providence",
+    "note": "Craft with 18 × Dubious Plating, 4 × Luminite Bar, 12 × Mysterious Circuitry, 8 × Uelibloom Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Pulse_Dragon",
+    "sprite": "assets/sprites/melee/pulse-dragon.webp"
+  },
+  {
+    "name": "Pwnagehammer",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "All three mechanical bosses",
+    "note": "Craft with 7 × Hallowed Bar, 1 × Pwnhammer, 3 × Soul of Fright, 3 × Soul of Might, 3 × Soul of Sight at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Pwnagehammer",
+    "sprite": "assets/sprites/melee/pwnagehammer.webp"
+  },
+  {
+    "name": "Quagmire",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Plantera",
+    "note": "Craft with 10 × Perennial Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Quagmire",
+    "sprite": "assets/sprites/melee/quagmire.webp"
+  },
+  {
+    "name": "Red Sun",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 5 × Essence of Sunlight, 1 × Forsaken Saber, 1 × Mandible Blade, 5 × Shadowspec Bar at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Red_Sun",
+    "sprite": "assets/sprites/melee/red-sun.webp"
+  },
+  {
+    "name": "Rem's Revenge",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Moon Lord",
+    "note": "Craft with 1 × Blue Moon, 10 × Lumenyl, 5 × Luminite Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Rem%27s_Revenge",
+    "sprite": "assets/sprites/melee/rems-revenge.webp"
+  },
+  {
+    "name": "Respiteblock",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 1 × Butcher's Chainsaw, 13 × Essence of Sunlight, 4 × Solar Fragment at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Respiteblock",
+    "sprite": "assets/sprites/melee/respiteblock.webp"
+  },
+  {
+    "name": "Riptide",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Desert Scourge",
+    "note": "Craft with 10 × Navystone, 3 × Pearl Shard, 7 × Sea Prism at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Riptide",
+    "sprite": "assets/sprites/melee/riptide.webp"
+  },
+  {
+    "name": "Roxcalibur",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 2 × Amethyst, 100 × Any Stone Block, 5 × Essence of Havoc, 25 × Hellstone Bar, 10 × Obsidian, 10 × Soul of Night at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Roxcalibur",
+    "sprite": "assets/sprites/melee/roxcalibur.webp"
+  },
+  {
+    "name": "Sahara Slicers",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Desert Scourge",
+    "note": "Dropped by the Desert Scourge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sahara_Slicers",
+    "sprite": "assets/sprites/melee/sahara-slicers.webp"
+  },
+  {
+    "name": "Sausage Maker",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "The Perforators",
+    "note": "Dropped by The Perforators.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sausage_Maker",
+    "sprite": "assets/sprites/melee/sausage-maker.webp"
+  },
+  {
+    "name": "Scourge of the Cosmos",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 1 × Bonebreaker, 10 × Cosmilite Bar, 1 × Scourge of the Corruptor at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Cosmos",
+    "sprite": "assets/sprites/melee/scourge-of-the-cosmos.webp"
+  },
+  {
+    "name": "Seashine Sword",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Desert Scourge",
+    "note": "Craft with 10 × Navystone, 3 × Pearl Shard, 7 × Sea Prism at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Seashine_Sword",
+    "sprite": "assets/sprites/melee/seashine-sword.webp"
+  },
+  {
+    "name": "Seeking Scorcher",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Providence",
+    "note": "Craft with 5 × Divine Geode, 1 × Possessed Hatchet, 8 × Unholy Essence at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Seeking_Scorcher",
+    "sprite": "assets/sprites/melee/seeking-scorcher.webp"
+  },
+  {
+    "name": "Shimmerspark",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 12 × Cryonic Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Shimmerspark",
+    "sprite": "assets/sprites/melee/shimmerspark.webp"
+  },
+  {
+    "name": "Skytide Dragoon",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Storm Weaver",
+    "note": "Dropped by the Storm Weaver.",
+    "url": "https://calamitymod.wiki.gg/wiki/Skytide_Dragoon",
+    "sprite": "assets/sprites/melee/skytide-dragoon.webp"
+  },
+  {
+    "name": "Smoking Comet",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 5 × Amethyst, 5 × Diamond, 15 × Fallen Star, 10 × Meteorite Bar, 10 × Pink Gel at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Smoking_Comet",
+    "sprite": "assets/sprites/melee/smoking-comet.webp"
+  },
+  {
+    "name": "Solstice Claymore",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Craft with 18 × Astral Bar, 1 × Beam Sword, 5 × Luminite Bar, 5 × Solar Fragment, 5 × Stardust Fragment at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Solstice_Claymore",
+    "sprite": "assets/sprites/melee/solstice-claymore.webp"
+  },
+  {
+    "name": "Soul Harvester",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Golem",
+    "note": "Craft with 20 × Cursed Flame, 1 × Death Sickle, 10 × Plague Cell Canister at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Soul_Harvester",
+    "sprite": "assets/sprites/melee/soul-harvester.webp"
+  },
+  {
+    "name": "Spine of Thanatos",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Exo Mechs",
+    "note": "Defeat the Exo Mechs with Thanatos as the final mech.",
+    "url": "https://calamitymod.wiki.gg/wiki/Spine_of_Thanatos",
+    "sprite": "assets/sprites/melee/spine-of-thanatos.webp"
+  },
+  {
+    "name": "Starnight Lance",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Second mechanical boss",
+    "note": "Craft with 12 × Cryonic Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Starnight_Lance",
+    "sprite": "assets/sprites/melee/starnight-lance.webp"
+  },
+  {
+    "name": "Stellar Contempt",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Moon Lord",
+    "note": "Craft with 2 × Core of Calamity, 1 × Fallen Paladin's Hammer, 5 × Luminite Bar, 5 × Solar Fragment at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stellar_Contempt",
+    "sprite": "assets/sprites/melee/stellar-contempt.webp"
+  },
+  {
+    "name": "Stellar Striker",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Craft with 1 × Comet Quasher, 5 × Luminite Bar at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stellar_Striker",
+    "sprite": "assets/sprites/melee/stellar-striker.webp"
+  },
+  {
+    "name": "Storm Ruler",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 1 × Storm Saber, 6 × Vortex Fragment, 1 × Wind Blade at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Storm_Ruler",
+    "sprite": "assets/sprites/melee/storm-ruler.webp"
+  },
+  {
+    "name": "Storm Saber",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Farm Cloud Elementals in Space during rain in Hardmode.",
+    "url": "https://calamitymod.wiki.gg/wiki/Storm_Saber",
+    "sprite": "assets/sprites/melee/storm-saber.webp"
+  },
+  {
+    "name": "Stream Gouge",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "The Devourer of Gods",
+    "note": "Craft with 10 × Cosmilite Bar at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stream_Gouge",
+    "sprite": "assets/sprites/melee/stream-gouge.webp"
+  },
+  {
+    "name": "Stygian Shield",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Golem",
+    "note": "Craft with 6 × Hellstone Bar, 6 × Living Shard, 1 × Ornate Shield, 6 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Stygian_Shield",
+    "sprite": "assets/sprites/melee/stygian-shield.webp"
+  },
+  {
+    "name": "Submarine Shocker",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Aquatic Scourge",
+    "note": "Dropped by the Aquatic Scourge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Submarine_Shocker",
+    "sprite": "assets/sprites/melee/submarine-shocker.webp"
+  },
+  {
+    "name": "Sulphurous Grabber",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Aquatic Scourge",
+    "note": "Dropped by Sulphurous Skaters.",
+    "url": "https://calamitymod.wiki.gg/wiki/Sulphurous_Grabber",
+    "sprite": "assets/sprites/melee/sulphurous-grabber.webp"
+  },
+  {
+    "name": "Swordsplosion",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Moon Lord",
+    "note": "Craft with 15 × Effulgent Feather, 10 × Life Alloy, 5 × Luminite Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Swordsplosion",
+    "sprite": "assets/sprites/melee/swordsplosion.webp"
+  },
+  {
+    "name": "Tainted Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Eater of Worlds or Brain of Cthulhu",
+    "note": "Craft with 10 × Acidwood, 8 × Any Evil Flesh, 2 × Deathweed at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tainted_Blade",
+    "sprite": "assets/sprites/melee/tainted-blade.webp"
+  },
+  {
+    "name": "Teardrop Cleaver",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Eye of Cthulhu",
+    "note": "Dropped by the Eye of Cthulhu.",
+    "url": "https://calamitymod.wiki.gg/wiki/Teardrop_Cleaver",
+    "sprite": "assets/sprites/melee/teardrop-cleaver.webp"
+  },
+  {
+    "name": "Tenebreus Tides",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Lunatic Cultist",
+    "note": "Craft with 1 × Amidias' Trident, 1 × Atlantis, 1 × Influx Waver, 50 × Lumenyl at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tenebreus_Tides",
+    "sprite": "assets/sprites/melee/tenebreus-tides.webp"
+  },
+  {
+    "name": "Terratomere",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 1 × Terra Blade, 18 × Uelibloom Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Terratomere",
+    "sprite": "assets/sprites/melee/terratomere.webp"
+  },
+  {
+    "name": "Terror Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Dropped by Polterghast.",
+    "url": "https://calamitymod.wiki.gg/wiki/Terror_Blade",
+    "sprite": "assets/sprites/melee/terror-blade.webp"
+  },
+  {
+    "name": "The Burning Sky",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Yharon",
+    "note": "Dropped by Yharon, Dragon of Rebirth.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Burning_Sky",
+    "sprite": "assets/sprites/melee/the-burning-sky.webp"
+  },
+  {
+    "name": "The Dark Master",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 1 × Beam Sword, 3 × Essence of Havoc, 1 × Light's Bane, 1 × Ruby, 20 × Soul of Night at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Dark_Master",
+    "sprite": "assets/sprites/melee/the-dark-master.webp"
+  },
+  {
+    "name": "The God's Gambit",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "The Slime God",
+    "note": "Craft with 14 × Blighted Gel, 14 × Purified Gel at Solidifier.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_God%27s_Gambit",
+    "sprite": "assets/sprites/melee/the-gods-gambit.webp"
+  },
+  {
+    "name": "The Last Mourning",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Craft with 5 × Reaper Tooth, 3 × Ruinous Soul, 30 × Soul of Night, 1 × The Horseman's Blade at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Last_Mourning",
+    "sprite": "assets/sprites/melee/the-last-mourning.webp"
+  },
+  {
+    "name": "The Microwave",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Astrum Deus",
+    "note": "Dropped by Astrum Deus.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Microwave",
+    "sprite": "assets/sprites/melee/the-microwave.webp"
+  },
+  {
+    "name": "The Mutilator",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Providence",
+    "note": "Craft with 10 × Blood Orb, 25 × Bloodstone at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Mutilator",
+    "sprite": "assets/sprites/melee/the-mutilator.webp"
+  },
+  {
+    "name": "The Obliterator",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "The Devourer of Gods",
+    "note": "Dropped by The Devourer of Gods.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Obliterator",
+    "sprite": "assets/sprites/melee/the-obliterator.webp"
+  },
+  {
+    "name": "The Oracle",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Yharon",
+    "note": "Craft with 5 × Auric Bar, 1 × Burning Revelation, 1 × The Obliterator at Cosmic Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/The_Oracle",
+    "sprite": "assets/sprites/melee/the-oracle.webp"
+  },
+  {
+    "name": "Titan Arm",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Astrum Aureus",
+    "note": "Dropped by Atlases after Astrum Aureus has been defeated.",
+    "url": "https://calamitymod.wiki.gg/wiki/Titan_Arm",
+    "sprite": "assets/sprites/melee/titan-arm.webp"
+  },
+  {
+    "name": "Triactis' True Paladinian Mage-Hammer of Might",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Exo Mechs and Supreme Calamitas",
+    "note": "Craft with 1 × Galaxy Smasher, 5 × Life Alloy, 5 × Shadowspec Bar at Draedon's Forge.",
+    "url": "https://calamitymod.wiki.gg/wiki/Triactis%27_True_Paladinian_Mage-Hammer_of_Might",
+    "sprite": "assets/sprites/melee/triactis-true-paladinian-mage-hammer-of-might.webp"
+  },
+  {
+    "name": "True Biome Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Astrum Deus",
+    "note": "Craft with 18 × Astral Bar, 1 × Biome Blade, 3 × Core of Calamity, 6 × Life Alloy at Ancient Manipulator.",
+    "url": "https://calamitymod.wiki.gg/wiki/True_Biome_Blade",
+    "sprite": "assets/sprites/melee/true-biome-blade.webp"
+  },
+  {
+    "name": "Tumbleweed",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Plantera",
+    "note": "Craft with 2 × Ancient Cloth, 1 × Grand Scale, 1 × Sunfury at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Tumbleweed",
+    "sprite": "assets/sprites/melee/tumbleweed.webp"
+  },
+  {
+    "name": "Typhon's Greed",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Leviathan and Anahita",
+    "note": "Craft with 30 × Depth Cells, 30 × Voidstone at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Typhon%27s_Greed",
+    "sprite": "assets/sprites/melee/typhons-greed.webp"
+  },
+  {
+    "name": "Ultimus Cleaver",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Ravager",
+    "note": "Dropped by the Ravager.",
+    "url": "https://calamitymod.wiki.gg/wiki/Ultimus_Cleaver",
+    "sprite": "assets/sprites/melee/ultimus-cleaver.webp"
+  },
+  {
+    "name": "Urchin Mace",
+    "origin": "Calamity",
+    "kind": "Flail",
+    "stage": "Desert Scourge",
+    "note": "Craft with 3 × Sea Remains at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Urchin_Mace",
+    "sprite": "assets/sprites/melee/urchin-mace.webp"
+  },
+  {
+    "name": "Vanishing Point",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Moon Lord",
+    "note": "Craft with 1 × Botanic Piercer, 5 × Life Alloy, 5 × Luminite Bar, 5 × Solar Fragment at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vanishing_Point",
+    "sprite": "assets/sprites/melee/vanishing-point.webp"
+  },
+  {
+    "name": "Vein Burster",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Perforators",
+    "note": "Dropped by The Perforators.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vein_Burster",
+    "sprite": "assets/sprites/melee/vein-burster.webp"
+  },
+  {
+    "name": "Violence",
+    "origin": "Calamity",
+    "kind": "Thrown",
+    "stage": "Supreme Calamitas",
+    "note": "Dropped by Supreme Witch, Calamitas.",
+    "url": "https://calamitymod.wiki.gg/wiki/Violence",
+    "sprite": "assets/sprites/melee/violence.webp"
+  },
+  {
+    "name": "Virulence",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "The Plaguebringer Goliath",
+    "note": "Dropped by The Plaguebringer Goliath.",
+    "url": "https://calamitymod.wiki.gg/wiki/Virulence",
+    "sprite": "assets/sprites/melee/virulence.webp"
+  },
+  {
+    "name": "Void Edge",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Polterghast",
+    "note": "Craft with 1 × Hellfire Flamberge, 15 × Necroplasm, 3 × Ruinous Soul at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Void_Edge",
+    "sprite": "assets/sprites/melee/void-edge.webp"
+  },
+  {
+    "name": "Vulcanite Lance",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Golem",
+    "note": "Craft with 10 × Scoria Bar at Mythril Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Vulcanite_Lance",
+    "sprite": "assets/sprites/melee/vulcanite-lance.webp"
+  },
+  {
+    "name": "Wind Blade",
+    "origin": "Calamity",
+    "kind": "Sword",
+    "stage": "Hive Mind or Perforators",
+    "note": "Craft with 10 × Aerialite Bar at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wind_Blade",
+    "sprite": "assets/sprites/melee/wind-blade.webp"
+  },
+  {
+    "name": "Wulfrum Screwdriver",
+    "origin": "Calamity",
+    "kind": "Other Melee",
+    "stage": "Pre-boss",
+    "note": "Craft with 10 × Wulfrum Metal Scrap at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Screwdriver",
+    "sprite": "assets/sprites/melee/wulfrum-screwdriver.webp"
+  },
+  {
+    "name": "Yateveo Bloom",
+    "origin": "Calamity",
+    "kind": "Spear",
+    "stage": "Pre-boss",
+    "note": "Craft with 1 × Jungle Rose, 12 × Jungle Spores, 15 × Rich Mahogany, 4 × Stinger, 2 × Vine at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Yateveo_Bloom",
+    "sprite": "assets/sprites/melee/yateveo-bloom.webp"
+  },
+  {
+    "name": "Yin-Yo",
+    "origin": "Calamity",
+    "kind": "Yoyo",
+    "stage": "Wall of Flesh",
+    "note": "Craft with 1 × Dark Shard, 1 × Light Shard, 7 × Soul of Light, 7 × Soul of Night, 1 × Valor at Iron Anvil.",
+    "url": "https://calamitymod.wiki.gg/wiki/Yin-Yo",
+    "sprite": "assets/sprites/melee/yin-yo.webp"
+  }
+]

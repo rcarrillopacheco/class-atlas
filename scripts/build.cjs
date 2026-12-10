@@ -41,7 +41,8 @@ function sharedArmor(category) {
 const summoner = { weapons: loadItems('summoner-weapons'), armor: sharedArmor('summoner-armor') };
 const ranged = { weapons: loadItems('ranged-weapons'), armor: sharedArmor('ranged-armor') };
 const rogue = { weapons: loadItems('rogue-weapons'), armor: sharedArmor('rogue-armor') };
-const classes = { mage, ranged, summoner, rogue };
+const melee = { weapons: loadItems('melee-weapons'), armor: sharedArmor('melee-armor') };
+const classes = { mage, ranged, summoner, rogue, melee };
 
 // Crafting data: fetched recipes and materials, with recipe-overrides.json applied on top.
 // Only recipes for atlas weapons are embedded; others can stay in the data for later use.

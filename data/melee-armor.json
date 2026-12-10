@@ -1,0 +1,197 @@
+[
+  {
+    "name": "Ancient Shadow armor",
+    "origin": "Terraria",
+    "note": "Farm Eaters of Souls in the Corruption for each piece. Later, Shadow armor can be swapped into its ancient appearance with Shimmer."
+  },
+  {
+    "name": "Gold armor",
+    "origin": "Terraria",
+    "note": "Smelt Gold Ore into bars and craft the set at an iron or lead anvil. Skeletons can also drop an interchangeable Ancient Gold Helmet."
+  },
+  {
+    "name": "Platinum armor",
+    "origin": "Terraria",
+    "note": "Smelt Platinum Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Shadow armor",
+    "origin": "Terraria",
+    "note": "Shimmer Ancient Shadow pieces dropped by Eaters of Souls. After the Eater of Worlds, Demonite Bars and Shadow Scales provide the usual crafting route."
+  },
+  {
+    "name": "Victide armor",
+    "origin": "Calamity",
+    "note": "Craft with Sea Remains made from Desert Scourge’s Pearl Shards. Choose the Victide Shellmet for melee."
+  },
+  {
+    "name": "Crimson armor",
+    "origin": "Terraria",
+    "note": "Combine Crimtane Bars and Tissue Samples from the Brain of Cthulhu encounter at an iron or lead anvil. Drops from individual Creepers depend on difficulty."
+  },
+  {
+    "name": "Molten armor",
+    "origin": "Terraria",
+    "note": "Mine Hellstone using a Nightmare or Deathbringer Pickaxe, smelt it with Obsidian in a Hellforge, then craft this melee set at an anvil."
+  },
+  {
+    "name": "Aerospec armor",
+    "origin": "Calamity",
+    "note": "After Hive Mind or the Perforators, craft with Aerialite Bars and Feathers at an anvil. Choose the Aerospec Helm for melee."
+  },
+  {
+    "name": "Statigel armor",
+    "origin": "Calamity",
+    "note": "Combine Purified Gel from the Slime God with Blighted Gel at a Solidifier. Choose the Statigel Helm for melee."
+  },
+  {
+    "name": "Cobalt armor",
+    "origin": "Terraria",
+    "note": "Craft Cobalt Bars at an iron or lead anvil. Choose the Cobalt Helmet for melee."
+  },
+  {
+    "name": "Mollusk armor",
+    "origin": "Calamity",
+    "note": "Farm Mollusk Husks from Hardmode Clams or Giant Clam in the Sunken Sea. Combine the husks with Sea Prisms at an anvil."
+  },
+  {
+    "name": "Palladium armor",
+    "origin": "Terraria",
+    "note": "Craft Palladium Bars at an iron or lead anvil. Choose the Palladium Mask for melee."
+  },
+  {
+    "name": "Crystal Assassin armor",
+    "origin": "Terraria",
+    "note": "Defeat Queen Slime to collect the head, chest and leg pieces of this all-class set."
+  },
+  {
+    "name": "Monk armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Lightning Aura sentries."
+  },
+  {
+    "name": "Mythril armor",
+    "origin": "Terraria",
+    "note": "Craft Mythril Bars at a Mythril or Orichalcum Anvil. Choose the Mythril Helmet for melee."
+  },
+  {
+    "name": "Orichalcum armor",
+    "origin": "Terraria",
+    "note": "Craft Orichalcum Bars at a Mythril or Orichalcum Anvil. Choose the Orichalcum Mask for melee."
+  },
+  {
+    "name": "Squire armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Ballista sentries."
+  },
+  {
+    "name": "Adamantite armor",
+    "origin": "Terraria",
+    "note": "Craft Adamantite Bars at a Mythril or Orichalcum Anvil. Choose the Adamantite Helmet for melee."
+  },
+  {
+    "name": "Daedalus armor",
+    "origin": "Calamity",
+    "note": "Defeat Cryogen to generate Cryonic Ore. The second mechanical boss unlocks the tools and forge needed to make Cryonic Bars. Choose the Daedalus Helm for melee."
+  },
+  {
+    "name": "Frost armor",
+    "origin": "Terraria",
+    "note": "Craft with Adamantite or Titanium Bars and Frost Cores from Ice Golems during blizzards. The set supports melee and ranged attacks."
+  },
+  {
+    "name": "Titanium armor",
+    "origin": "Terraria",
+    "note": "Craft Titanium Bars at a Mythril or Orichalcum Anvil. Choose the Titanium Mask for melee."
+  },
+  {
+    "name": "Ancient Hallowed armor",
+    "origin": "Terraria",
+    "note": "Craft Hallowed Bars at a Demon or Crimson Altar. Choose the Ancient Hallowed Mask for melee."
+  },
+  {
+    "name": "Chlorophyte armor",
+    "origin": "Terraria",
+    "note": "Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax. Craft the set at a Hardmode anvil and choose the Chlorophyte Mask for melee."
+  },
+  {
+    "name": "Hallowed armor",
+    "origin": "Terraria",
+    "note": "Craft Hallowed Bars at a Hardmode anvil. Choose the Hallowed Mask for melee."
+  },
+  {
+    "name": "Turtle armor",
+    "origin": "Terraria",
+    "note": "Combine Chlorophyte Bars with Turtle Shells from Giant Tortoises at a Hardmode anvil to craft this defensive melee set."
+  },
+  {
+    "name": "Reaver armor",
+    "origin": "Calamity",
+    "note": "Use Perennial Bars from the post-Plantera ore at a Hardmode anvil. Choose the Helm for defense, Visage for mobility or Headgear for exploration."
+  },
+  {
+    "name": "Beetle armor",
+    "origin": "Terraria",
+    "note": "Upgrade Turtle armor with Beetle Husks from Golem at a Hardmode anvil. Choose the Scale Mail for melee offense or Shell for defense."
+  },
+  {
+    "name": "Hydrothermic armor",
+    "origin": "Calamity",
+    "note": "Use Scoria Bars from the Abyss at a Hardmode anvil. Golem’s Picksaw can mine the ore. Choose the Hydrothermic Helm for melee."
+  },
+  {
+    "name": "Shinobi Infiltrator armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Lightning Aura sentries."
+  },
+  {
+    "name": "Valhalla Knight armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Ballista sentries."
+  },
+  {
+    "name": "Astral armor",
+    "origin": "Calamity",
+    "note": "Use Astral Bars at the Ancient Manipulator. Defeating Astrum Deus unlocks the ore, and the Lunatic Cultist drops the station."
+  },
+  {
+    "name": "Solar Flare armor",
+    "origin": "Terraria",
+    "note": "Craft this melee set with Luminite Bars from Moon Lord and Solar Fragments from its Celestial Pillar at the Ancient Manipulator."
+  },
+  {
+    "name": "Tarragon armor",
+    "origin": "Calamity",
+    "note": "Craft at a Hardmode anvil with Divine Geodes from Providence and Uelibloom Bars. Choose the Tarragon Helm for melee."
+  },
+  {
+    "name": "Bloodflare armor",
+    "origin": "Calamity",
+    "note": "Use Ruinous Souls from Polterghast, Bloodstone and Blood Orbs at a Hardmode anvil. Choose the Bloodflare Ram Mask for melee."
+  },
+  {
+    "name": "Omega Blue armor",
+    "origin": "Calamity",
+    "note": "Collect Ruinous Souls from Polterghast and Reaper Teeth from Abyss sharks after the kill. Combine with Depth Cells at a Hardmode anvil."
+  },
+  {
+    "name": "God Slayer armor",
+    "origin": "Calamity",
+    "note": "Use Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. Choose the God Slayer Horned Greathelm for melee."
+  },
+  {
+    "name": "Auric Tesla armor",
+    "origin": "Calamity",
+    "note": "Upgrade Tarragon, Bloodflare and God Slayer pieces with Auric Bars at a Cosmic Anvil. Choose the Auric Tesla Royal Helm for melee."
+  },
+  {
+    "name": "Gem Tech armor",
+    "origin": "Calamity",
+    "note": "Use Exo Prisms, the four Lunar Fragments, Meld Blobs and Cores of Calamity at Draedon’s Forge. The six gems support different weapon types."
+  },
+  {
+    "name": "Demonshade armor",
+    "origin": "Calamity",
+    "note": "Craft all three pieces at Draedon’s Forge with Shadowspec Bars made from Auric Bars, Exo Prisms and Ashes of Annihilation."
+  }
+]
