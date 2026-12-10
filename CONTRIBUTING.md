@@ -15,6 +15,10 @@ For a manual recipe or material fix, use `data/recipe-overrides.json` so the cha
 
 ## Submit a change
 
+Every feature merged or pushed to `main` must be complete and verified end to end. Keep work in progress on a feature branch or in a draft pull request. Before marking a pull request ready, check which existing views, controls, and data the feature affects. Include the supporting data, assets, and integrations in the same change, and verify that they work together in the built app.
+
+For example, when adding items to the equipment filters, include recipes for any craftable additions covered by the crafting feature. Verify that those items appear under the intended filters, show their recipes, and can be found through their ingredients and stations in the crafting guide where applicable.
+
 Run `npm test` for app and catalog changes. For a progression edit, find the item in the built app with its class and phase selected and confirm it appears under the intended milestone. For a layout change, check the affected view in both themes.
 
 Keep a pull request focused on one change. Describe what changed and how you checked it. Link the relevant wiki page for data corrections and include a screenshot when it helps reviewers see a UI change. Include source files and required sprites in the diff. The build produces the shareable HTML locally.
