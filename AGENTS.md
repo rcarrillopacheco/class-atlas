@@ -1,6 +1,6 @@
 # Working on Class Atlas
 
-These instructions apply throughout the repository. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the catalog conventions and local checks.
+These instructions apply throughout the repository. Before making changes, review the [architecture guide](docs/architecture.md) and follow the link for the part of the app you are changing. Read [CONTRIBUTING.md](CONTRIBUTING.md) for catalog conventions and local checks.
 
 - Inspect the working tree and nearby code before editing. Preserve existing contributor changes and keep the diff focused on the request. Leave unrelated catalog corrections, formatting, and workflow changes for separate tasks.
 - Preserve the single-file offline app. Keep scripts, styles, data, and sprites local and retain the insertion points in `src/index.html` that `scripts/build.cjs` uses. Edit source files and leave generated `dist/` output out of commits.

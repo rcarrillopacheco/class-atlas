@@ -16,9 +16,7 @@ For a manual recipe or material fix, use `data/recipe-overrides.json` so the cha
 
 ## Work on a view
 
-Each of `src/equipment/`, `src/crafting/`, and `src/loadout/` contains the HTML, CSS, and JavaScript for that view. Edit `src/app.js` for navigation between views. Put a shared control or catalog lookup in `src/shared/` when multiple views use it.
-
-The packager in `scripts/build/page.cjs` inserts the view templates and styles into `src/index.html` and wraps the browser scripts in a single private scope. Each view keeps its controls and state in its own factory. When you add a browser script, include it in the packager’s script list. Catalog validation and override handling live in the corresponding loader in `scripts/build/`.
+Use the [browser view guide](docs/browser-views.md) to place templates, styles, state, and actions that cross views. If the view needs new catalog fields, trace them through the [catalog and build guide](docs/catalog-and-build.md).
 
 ## Submit a change
 
