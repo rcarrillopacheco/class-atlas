@@ -1,0 +1,87 @@
+<div id="loadout-view" hidden>
+  <button class="equip-button" id="dock-return" type="button" hidden>Back to equipment</button>
+  <section aria-label="Choose a loadout" class="controls">
+    <div class="field">
+      <label for="loadout-class">Class</label>
+      <div class="control select">
+        <select id="loadout-class"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loadout-stage">Obtainable by</label>
+      <div class="control select">
+        <select id="loadout-stage">
+          <option value="">Any milestone</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loadout-weapon">Weapon</label>
+      <div class="control select">
+        <select id="loadout-weapon"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loadout-modifier">Modifier</label>
+      <div class="control select">
+        <select id="loadout-modifier"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loadout-armor">Armor</label>
+      <div class="control select">
+        <select id="loadout-armor"></select>
+      </div>
+    </div>
+    <div class="field" id="loadout-head-field" hidden>
+      <label for="loadout-head">Headpiece</label>
+      <div class="control select">
+        <select id="loadout-head"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loadout-sort">Sort loadout choices</label>
+      <div class="control select">
+        <select id="loadout-sort">
+          <option value="progression">Progression</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  <section class="accessory-panel" aria-labelledby="accessories-heading">
+    <div class="accessory-head">
+      <h3 id="accessories-heading">Accessories</h3>
+      <div class="field">
+        <label for="accessory-slots">Accessory slots</label>
+        <div class="control select">
+          <select id="accessory-slots">
+            <option value="5">5 slots</option>
+            <option value="6">6 slots (Demon Heart, Celestial Onion or Master Mode)</option>
+            <option value="7">7 slots (two of those)</option>
+          </select>
+        </div>
+      </div>
+      <label class="additional">
+        <input id="accessory-relevant" type="checkbox" checked><span>Only list accessories for this weapon’s class</span>
+      </label>
+    </div>
+    <div class="accessory-slots" id="accessory-list"></div>
+  </section>
+  <div class="results-head">
+    <h2>Loadout</h2><span class="summary" id="loadout-summary" role="status"></span>
+  </div>
+  <p class="crafting-intro">Pick a weapon, a modifier, an armor set and accessories to see the weapon’s final stats.</p>
+  <div class="loadout-layout">
+    <section class="loadout-card" id="loadout-result" aria-label="Weapon stats"></section>
+    <section class="loadout-card" id="loadout-bonuses" aria-label="Equipment bonuses"></section>
+  </div>
+  <section class="loadout-card compare" aria-labelledby="compare-heading">
+    <div class="compare-head">
+      <h3 id="compare-heading">Compare modifiers</h3>
+      <p id="compare-note">
+      </p>
+    </div>
+    <div class="compare-scroll" id="loadout-compare"></div>
+  </section>
+</div>

@@ -1,0 +1,53 @@
+{
+  "mage": {
+    "label": "Mage",
+    "damageType": "magic",
+    "kinds": {}
+  },
+  "ranged": {
+    "label": "Ranged",
+    "damageType": "ranged",
+    "kinds": {
+      "Bow": "Bows and repeaters",
+      "Gun": "Guns",
+      "Launcher": "Launchers",
+      "Flamethrower": "Flamethrowers",
+      "Other": "Other ranged"
+    }
+  },
+  "summoner": {
+    "label": "Summoner",
+    "damageType": "summon",
+    "kinds": {
+      "Minion": "Minions",
+      "Sentry": "Sentries",
+      "Whip": "Whips",
+      "Special": "Special summons"
+    }
+  },
+  "rogue": {
+    "label": "Rogue",
+    "damageType": "rogue",
+    "kinds": {
+      "Bomb": "Bombs",
+      "Boomerang": "Boomerangs",
+      "Dagger": "Daggers",
+      "Javelin": "Javelins",
+      "Spiky Ball": "Spiky balls",
+      "Other Rogue": "Other rogue"
+    }
+  },
+  "melee": {
+    "label": "Melee",
+    "damageType": "melee",
+    "kinds": {
+      "Sword": "Swords",
+      "Yoyo": "Yoyos",
+      "Spear": "Spears",
+      "Boomerang": "Boomerangs",
+      "Flail": "Flails",
+      "Thrown": "Thrown melee",
+      "Other Melee": "Other melee"
+    }
+  }
+}

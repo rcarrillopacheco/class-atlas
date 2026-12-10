@@ -1,10 +1,100 @@
 {
-  "about": "Manual fixes the build applies on top of weapon-stats.json and armor-stats.json, so they survive a re-fetch. A weapon's fields replace the fetched ones. An armor entry replaces the fetched variants. Use null to leave an entry out of the loadout tool.",
+  "about": "Manual fixes the build applies on top of weapon-stats.json, armor-stats.json and accessories.json, so they survive a re-fetch. A weapon's fields replace the fetched ones. An armor entry replaces the fetched variants. An accessory's fields replace the fetched ones, and its reason, which the build ignores, records where the fix comes from. Use null to leave an entry out of the loadout tool.",
   "weapons": {
     "Coin Gun": {
       "damage": 0,
       "note": "All of its damage comes from the coins it fires, so damage bonuses and modifiers only change the coins."
     }
   },
-  "armor": {}
+  "armor": {},
+  "accessories": {
+    "Ankh Shield": {
+      "effects": {
+        "defense": 4
+      },
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 increased its defense from 4 to 5."
+    },
+    "Arcane Flower": {
+      "effects": {
+        "manaCost": 8
+      },
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 added 5% magic damage and critical strike chance."
+    },
+    "Band of Regeneration": {
+      "effects": {
+        "lifeRegen": 1
+      },
+      "notes": [],
+      "reason": "The tooltip only says \"Slowly regenerates life\". Its page says it regenerates 1 health every second."
+    },
+    "Band of Starpower": {
+      "effects": {
+        "manaMax": 20
+      },
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 increased its maximum mana from 20 to 40."
+    },
+    "Celestial Cuffs": {
+      "effects": {
+        "manaMax": 20
+      },
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 increased its maximum mana from 20 to 40 and added 2 defense."
+    },
+    "Celestial Shell": {
+      "effects": {
+        "speed.melee": 10,
+        "damage.all": 10,
+        "crit.all": 2,
+        "lifeRegen": 1,
+        "defense": 4
+      },
+      "notes": [
+        "Turns the holder into a werewolf at night",
+        "Turns the holder into a merfolk when entering water",
+        "+15% mining speed",
+        "+0.5 summon knockback"
+      ],
+      "reason": "The tooltip says \"minor increase\". Its page says it combines the Celestial Stone's stat bonuses, at all times, with the Moon Shell, so it uses the Celestial Stone's numbers."
+    },
+    "Charm of Myths": {
+      "effects": {
+        "lifeRegen": 1
+      },
+      "notes": [
+        "Reduces the cooldown of healing potions by 25%"
+      ],
+      "reason": "Its page says it regenerates 1 health every second."
+    },
+    "Magic Cuffs": {
+      "effects": {
+        "manaMax": 20
+      },
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 increased its maximum mana from 20 to 40 and added 2 defense."
+    },
+    "Mana Cloak": {
+      "notes": [
+        "Automatically use mana potions when needed",
+        "Causes stars to fall after taking damage",
+        "Stars restore mana when collected"
+      ],
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 also drops a mana star on magic hits; these notes keep the 1.4.4.9 tooltip, with stars only after taking damage."
+    },
+    "Mana Regeneration Band": {
+      "effects": {
+        "manaMax": 20
+      },
+      "notes": [
+        "Increases mana regeneration rate"
+      ],
+      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 added the Band of Regeneration's life regeneration, and the Band of Starpower and Magic Cuffs histories put the maximum mana it shared with them at 20 before that release."
+    },
+    "Silencing Sheath": {
+      "effects": {
+        "stealth": 10
+      },
+      "notes": [
+        "Stealth generates 4% faster"
+      ],
+      "reason": "Splits \"+10 maximum stealth, and stealth generates 4% faster\" into the stealth bonus and a note."
+    }
+  }
 }

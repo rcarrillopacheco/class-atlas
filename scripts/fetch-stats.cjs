@@ -1,7 +1,7 @@
 // Rebuilds the loadout data from the Terraria and Calamity wikis:
-//   data/weapon-stats.json  base stats and modifier set for every atlas weapon
-//   data/armor-stats.json   full-set effects for every shared armor entry, per headpiece
-//   data/modifiers.json     weapon modifiers and the sets of them each weapon type can roll
+//   data/loadout/weapon-stats.json  base stats and modifier set for every atlas weapon
+//   data/loadout/armor-stats.json   full-set effects for every shared armor entry, per headpiece
+//   data/loadout/modifiers.json     weapon modifiers and the sets of them each weapon type can roll
 //
 //   node scripts/fetch-stats.cjs
 //
@@ -9,11 +9,10 @@
 // which the build applies on top, so they survive a re-fetch.
 const fs = require('node:fs');
 const path = require('node:path');
-const { WIKIS, api, chunks, pageFromUrl, cargoString, wikitexts, expandSnippets, templateParams, plainText, firstNumber } = require('./wiki.cjs');
-const { parseLine } = require('./effects.cjs');
+const { WIKIS, api, chunks, pageFromUrl, cargoString, wikitexts, templateParams, plainText, firstNumber } = require('./wiki.cjs');
+const { setBonusTabs, expandNumbers, variant } = require('./effects.cjs');
 
-const root = path.resolve(__dirname, '..');
-const readJson = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const { root, registry, damageTypes, readEquipment, readSharedArmor } = require('./catalog.cjs');
 const problems = [];
 
 // Weapon modifier groups each set can roll. Terraria 1.4.4 gives summon weapons the magic set;
@@ -33,10 +32,10 @@ const TAG_SETS = {
   summon: 'magic', summonnokb: 'magic', summonalt: 'magic', summonactive: 'magic', rogue: 'rogue',
 };
 const CLASS_DEFAULT_TAGS = new Set(['nokb', 'nokbalt', 'lowdamage']);
-function defaultSet(playerClass, kind) {
-  if (playerClass === 'melee') return kind === 'Sword' ? 'melee' : 'universal';
-  if (playerClass === 'summoner') return kind === 'Whip' ? 'melee' : 'magic';
-  return { ranged: 'ranged', mage: 'magic', rogue: 'rogue' }[playerClass] || 'universal';
+function defaultSet(damageType, kind) {
+  if (damageType === 'melee') return kind === 'Sword' ? 'melee' : 'universal';
+  if (damageType === 'summon') return kind === 'Whip' ? 'melee' : 'magic';
+  return damageType;
 }
 // Vanilla modifier groups by ID, following Terraria's PrefixID ranges.
 function modifierGroup(id) {
@@ -50,12 +49,10 @@ function modifierGroup(id) {
 }
 
 // "Magic", "True melee" or "Summon" from an infobox, as one of the damage classes armor bonuses name.
-const DAMAGE_CLASSES = new Set(['melee', 'ranged', 'magic', 'summon', 'rogue']);
 function damageClass(text) {
-  const word = (plainText(text || '').toLowerCase().match(/[a-z]+/g) || []).find(part => part === 'true' || DAMAGE_CLASSES.has(part));
+  const word = (plainText(text || '').toLowerCase().match(/[a-z]+/g) || []).find(part => part === 'true' || damageTypes.has(part));
   return word === 'true' ? 'melee' : word || null;
 }
-const CLASS_DAMAGE = { mage: 'magic', summoner: 'summon', ranged: 'ranged', melee: 'melee', rogue: 'rogue' };
 const compact = record => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== null && value !== undefined && value !== ''));
 // The first unnamed parameter of {{modifier|...}}, skipping ones like plural=y.
 function tagOf(text) {
@@ -83,9 +80,8 @@ async function cargoItems(names, fields) {
 
 async function fetchWeapons() {
   const weapons = new Map();
-  for (const file of fs.readdirSync(path.join(root, 'data')).filter(name => name.endsWith('-weapons.json')).sort()) {
-    const playerClass = file.replace('-weapons.json', '');
-    for (const item of readJson('data/' + file)) {
+  for (const playerClass of Object.keys(registry).sort()) {
+    for (const item of readEquipment(playerClass, 'weapons')) {
       if (!weapons.has(item.name)) weapons.set(item.name, { ...item, classes: [] });
       weapons.get(item.name).classes.push({ playerClass, kind: item.kind });
     }
@@ -123,11 +119,11 @@ async function fetchWeapons() {
     if (stats.useTime === null) problems.push('No use time for "' + item.name + '"');
     const tag = tagOf(calamity && calamity.text) || tagOf(terraria && terraria.text);
     const { playerClass, kind } = item.classes[0];
-    if (!stats.damageType) stats.damageType = CLASS_DAMAGE[playerClass];
+    if (!stats.damageType) stats.damageType = registry[playerClass].damageType;
     let modifiers = item.name === 'Terrarian' ? 'terrarian' : TAG_SETS[tag];
     if (!modifiers) {
       if (tag && !CLASS_DEFAULT_TAGS.has(tag)) problems.push('Unknown modifier tag "' + tag + '" on "' + item.name + '"');
-      modifiers = defaultSet(playerClass, kind);
+      modifiers = defaultSet(registry[playerClass].damageType, kind);
     }
     out[item.name] = compact({ ...stats, modifiers, source });
   }
@@ -135,45 +131,8 @@ async function fetchWeapons() {
   return out;
 }
 
-// Armor pages list what the full set grants, with one tab per headpiece where there are several.
-// Returns [{ name, lines }] with the bullet lines still in wikitext.
-function setBonusTabs(text) {
-  const start = text.search(/full set grants|grants the following effects while equipped/i);
-  if (start < 0) return null;
-  let rest = text.slice(start);
-  rest = rest.slice(rest.indexOf('\n') + 1);
-  const stop = rest.search(/^==|^\{\{\s*(?:item infobox|infobox wrapper)/m);
-  const block = stop >= 0 ? rest.slice(0, stop) : rest;
-  const bullets = part => part.split('\n').filter(line => /^\*(?!\*)/.test(line)).map(line => line.replace(/^\*\s*/, '').trim()).filter(Boolean);
-  const tabber = /<tabber>([\s\S]*?)<\/tabber>/i.exec(block);
-  const shared = bullets(tabber ? block.slice(0, tabber.index) + block.slice(tabber.index + tabber[0].length) : block);
-  if (!tabber) return [{ name: '', lines: shared }];
-  return tabber[1].split(/\|-\|/).map(tab => tab.trim()).filter(tab => tab.includes('=')).map(tab => {
-    const equals = tab.indexOf('=');
-    return { name: plainText(tab.slice(0, equals)).replace(/^with\s+/i, ''), lines: [...bullets(tab.slice(equals + 1)), ...shared] };
-  });
-}
-// Templates that stand in for a number, such as a set's total defense or a life regen amount.
-const NUMBER_TEMPLATE = /\{\{\s*(?:getsetinfo|equipinfo|iteminfo|life ?regen)\s*\|/i;
-async function expandNumbers(host, tabs) {
-  const lines = [...new Set(tabs.flatMap(tab => tab.lines).filter(line => NUMBER_TEMPLATE.test(line)))];
-  if (!lines.length) return;
-  const expanded = new Map((await expandSnippets(host, lines)).map((text, i) => [lines[i], text]));
-  for (const tab of tabs) tab.lines = tab.lines.map(line => expanded.get(line) ?? line);
-}
-function variant(name, lines, defense = null) {
-  const effects = {}, notes = [];
-  if (defense) effects.defense = defense;
-  for (const line of lines) {
-    const parsed = parseLine(line);
-    if (!parsed) { if (!/^'.*'$/.test(line)) notes.push(line); continue; }
-    for (const [key, value] of parsed) effects[key] = Math.round(((effects[key] || 0) + value) * 100) / 100;
-  }
-  return compact({ name, effects, notes: notes.length ? notes : null });
-}
-
 async function fetchArmor() {
-  const entries = readJson('data/mage-armor.json');
+  const entries = readSharedArmor();
   console.log('Looking up effects for ' + entries.length + ' armor entries.');
   const pages = {};
   for (const host of [WIKIS.Terraria.host, WIKIS.Calamity.host]) {
@@ -247,9 +206,9 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const about = 'Generated by scripts/fetch-stats.cjs on ' + today + '. Put manual fixes in stats-overrides.json.';
   const write = (file, body) => fs.writeFileSync(path.join(root, file), JSON.stringify({ about, ...body }, null, 2) + '\n');
-  write('data/weapon-stats.json', { weapons });
-  write('data/armor-stats.json', { armor });
-  write('data/modifiers.json', { sets: SETS, modifiers });
+  write('data/loadout/weapon-stats.json', { weapons });
+  write('data/loadout/armor-stats.json', { armor });
+  write('data/loadout/modifiers.json', { sets: SETS, modifiers });
   const unparsed = Object.values(armor).flatMap(entry => entry.variants.flatMap(item => item.notes || [])).length;
   console.log('Wrote stats for ' + Object.keys(weapons).length + ' weapons, ' + Object.keys(armor).length + ' armor entries (' + unparsed +
     ' bonus lines kept as notes) and ' + modifiers.length + ' modifiers.');

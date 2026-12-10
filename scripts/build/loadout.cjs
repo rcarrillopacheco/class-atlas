@@ -1,0 +1,87 @@
+const assert = require('node:assert/strict');
+const { readOptionalJson, origins, damageTypes } = require('../catalog.cjs');
+const { inlineSprite } = require('./sprites.cjs');
+const { EFFECT_KEY } = require('../effects.cjs');
+
+// Loadout data: weapon stats, armor set effects and modifiers from scripts/fetch-stats.cjs, with
+// stats-overrides.json applied on top. Only atlas weapons and armor are embedded.
+function loadLoadout(phases, classes) {
+  const overrides = readOptionalJson('data/stats-overrides.json');
+  const { sets = {}, modifiers = [] } = readOptionalJson('data/loadout/modifiers.json');
+  const groups = new Set(['universal', 'common', 'melee', 'ranged', 'magic', 'rogue', 'terrarian']);
+  for (const [key, list] of Object.entries(sets)) {
+    assert(Array.isArray(list) && list.every(group => groups.has(group)), 'Unknown modifier group in set ' + key);
+  }
+  const ids = new Set();
+  for (const modifier of modifiers) {
+    const id = 'Modifier ' + modifier.name;
+    assert(modifier.id && modifier.name && !ids.has(modifier.id), id + ' needs a unique id');
+    ids.add(modifier.id);
+    assert(groups.has(modifier.group), id + ' has an unknown group');
+    for (const field of ['damage', 'speed', 'knockback', 'mana', 'velocity', 'size', 'stealth']) {
+      assert(modifier[field] === undefined || modifier[field] > 0, id + ' needs a positive ' + field + ' multiplier');
+    }
+    assert(modifier.crit === undefined || Number.isFinite(modifier.crit), id + ' needs a numeric crit bonus');
+  }
+
+  const fetchedWeapons = readOptionalJson('data/loadout/weapon-stats.json').weapons || {};
+  const weaponStats = {};
+  for (const name of new Set(Object.values(classes).flatMap(data => data.weapons.map(item => item.name)))) {
+    const fix = overrides.weapons?.[name];
+    if (fix === null) continue;
+    const stats = { ...fetchedWeapons[name], ...fix };
+    if (fix) stats.corrected = true;
+    const id = 'Weapon stats for ' + name;
+    assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Run npm run fetch-stats or add one to stats-overrides.json.');
+    assert(Number.isFinite(stats.useTime) && stats.useTime > 0, id + ' need a use time');
+    assert(damageTypes.has(stats.damageType), id + ' need a damage class');
+    assert(Object.hasOwn(sets, stats.modifiers), id + ' name an unknown modifier set');
+    for (const field of ['knockback', 'crit', 'mana', 'velocity']) {
+      assert(stats[field] === undefined || Number.isFinite(stats[field]), id + ' need a numeric ' + field);
+    }
+    weaponStats[name] = stats;
+  }
+
+  const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};
+  const armorStats = {};
+  const armorNames = new Set(Object.values(classes).flatMap(data => data.armor.map(item => item.name)));
+  for (const name of armorNames) {
+    const fix = overrides.armor?.[name];
+    if (fix === null) continue;
+    const entry = fix ? { source: 'override', ...fix } : fetchedArmor[name];
+    const id = 'Armor effects for ' + name;
+    assert(entry && Array.isArray(entry.variants) && entry.variants.length, id + ' are missing. Run npm run fetch-stats or add them to stats-overrides.json.');
+    for (const variant of entry.variants) {
+      for (const [key, value] of Object.entries(variant.effects || {})) {
+        assert(EFFECT_KEY.test(key) && Number.isFinite(value), id + ' have an unknown effect ' + key);
+      }
+      assert(!variant.notes || variant.notes.every(note => typeof note === 'string'), id + ' need text notes');
+    }
+    assert(entry.variants.length === 1 || entry.variants.every(variant => variant.name), id + ' need a name for each headpiece');
+    armorStats[name] = { source: entry.source, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) => ({ name, effects, notes })) };
+  }
+  // Accessories: data/loadout/accessories.json from scripts/fetch-accessories.cjs. An override replaces the named
+  // fields, or adds a whole accessory when the fetch does not list it.
+  const accessories = new Map((readOptionalJson('data/loadout/accessories.json').accessories || []).map(item => [item.name, item]));
+  for (const [name, fix] of Object.entries(overrides.accessories || {})) {
+    if (fix === null) accessories.delete(name);
+    else accessories.set(name, { ...accessories.get(name), ...fix, name, corrected: true });
+  }
+  const phaseNames = Object.keys(phases);
+  const accessoryList = [...accessories.values()].map(item => {
+    const id = 'Accessory ' + item.name;
+    assert(origins.includes(item.origin), id + ' needs an origin');
+    assert(phaseNames.includes(item.phase), id + ' needs a phase from phases.json');
+    assert(/^https:\/\//.test(item.url || ''), id + ' needs an https wiki link');
+    assert(item.effects && typeof item.effects === 'object', id + ' needs effects');
+    for (const [key, value] of Object.entries(item.effects)) assert(EFFECT_KEY.test(key) && Number.isFinite(value), id + ' has an unknown effect ' + key);
+    assert(!item.notes || (Array.isArray(item.notes) && item.notes.every(note => typeof note === 'string')), id + ' needs text notes');
+    const out = { name: item.name, origin: item.origin, url: item.url, sprite: inlineSprite(item.sprite || '', id), phase: item.phase, effects: item.effects,
+      notes: item.notes || [], source: item.corrected ? 'override' : item.source };
+    if (item.wings) out.wings = true;
+    return out;
+  }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));
+  return { weapons: weaponStats, armor: armorStats, modifiers, sets, accessories: accessoryList };
+}
+
+module.exports = { loadLoadout };
