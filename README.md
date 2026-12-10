@@ -20,7 +20,7 @@ Use Node.js 20 or newer. No package installation is required. From the project d
 | src/app.js | Equipment rendering, filtering, milestone interactions, recipe dropdowns, and the crafting guide |
 | src/theme.js, src/art.js | Theme preference and decorative artwork |
 | data/mage-weapons.json, data/mage-armor.json | Item names, origins, acquisition notes, milestones, source links, and sprite paths; mage-armor.json also holds the armor sets shared by every class |
-| data/ranged-*.json, data/summoner-*.json | Weapons and class-specific armor notes for the other classes |
+| data/ranged-*.json, data/summoner-*.json, data/rogue-*.json | Weapons and class-specific armor notes for the other classes |
 | data/phases.json | Ordered phases and their milestones |
 | data/recipes.json, data/materials.json | Generated weapon recipes, and the ingredients and stations they use |
 | data/recipe-overrides.json | Manual recipe and material fixes, kept across re-fetches |
@@ -40,6 +40,10 @@ Edit summon weapons in `data/summoner-weapons.json`. Each weapon has a kind (Min
 ## Ranged data
 
 Edit ranged weapons in `data/ranged-weapons.json`. Each weapon has a kind (Bow, Gun, Launcher, Flamethrower, or Other), and repeaters count as bows. Their item sprites live in `assets/sprites/ranged/`. Edit `data/ranged-armor.json` for ranged notes on the shared armor sets, which works like `data/summoner-armor.json`. A new weapon kind also needs an entry in `weaponKinds` and `labels` in `src/app.js`, and in `weaponKinds` in the test.
+
+## Rogue data
+
+Edit `data/rogue-weapons.json` for the preliminary 84-weapon catalog (Bomb, Boomerang, Dagger, Javelin, Spiky Ball, or Other Rogue). Sprites are in `assets/sprites/rogue/`. The 20 armor entries in `data/rogue-armor.json` reference shared armor. The `approximate` flag identifies estimated unlock milestones; consult the linked wiki for exact acquisition requirements. Rogue recipes are not yet imported; the existing crafting guide remains available for the other classes.
 
 ## Recipes and the crafting guide
 
