@@ -1,6 +1,6 @@
 # Terraria Item Database
 
-Class Atlas is an offline Terraria and Calamity equipment guide. Open **dist/Class Atlas.html** in a browser to use it.
+Class Atlas is a Terraria and Calamity equipment guide. [Open Class Atlas on GitHub Pages](https://rcarrillopacheco.github.io/class-atlas/).
 
 ## Development
 
@@ -10,6 +10,10 @@ Use Node.js 20 or newer. No package installation is required. From the project d
 
 - `npm run build` to generate the self-contained HTML file.
 - `npm test` to rebuild and check the filters, milestone grouping, collapse controls, recipes, and crafting guide.
+
+For offline use, build the app and open `dist/Class Atlas.html` directly in your browser. Git ignores the generated `dist/` directory.
+
+On pushes to `main`, GitHub Actions builds and tests the app, then publishes the generated HTML to GitHub Pages.
 
 ## Where to make changes
 
@@ -28,7 +32,7 @@ Use Node.js 20 or newer. No package installation is required. From the project d
 | scripts/build.cjs | Catalog validation and offline packaging |
 | scripts/fetch-recipes.cjs | Refreshes the recipe data and material icons from the wikis |
 | tests/ | Regression checks |
-| dist/ | Generated app |
+| dist/ | Generated app for local preview and offline use (ignored by Git) |
 
 To add equipment, copy an existing entry in the matching JSON file, give it an existing milestone, and place its image in the appropriate sprite directory. Use lowercase, hyphenated sprite filenames. To add a milestone, insert it at the desired position in phases.json. Run the tests, then refresh the generated app. The HTML embeds the data and sprites, so it can be shared on its own.
 
