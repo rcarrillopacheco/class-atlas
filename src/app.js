@@ -30,8 +30,7 @@ function startAtlas() {
   const loadout = createLoadoutView(atlas, { equipmentClass: () => equipment.selectedClass(), setView });
   const equipment = createEquipmentView(atlas, {
     recipeDropdown: crafting.recipeDropdown,
-    equipWeapon: loadout.equipWeapon,
-    equipAccessory: loadout.equipAccessory,
+    equipItem: loadout.equipItem,
   });
 
   for (const name of names) buttons[name].addEventListener('click', () => setView(name));

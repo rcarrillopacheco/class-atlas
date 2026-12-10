@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { root, readJson, registry } = require('./catalog.cjs');
+const { root, readJson, registry, versions } = require('./catalog.cjs');
 const { loadEquipment } = require('./build/equipment.cjs');
 const { loadCrafting } = require('./build/crafting.cjs');
 const { loadLoadout } = require('./build/loadout.cjs');
@@ -10,7 +10,7 @@ const phases = readJson('data/phases.json');
 const classes = loadEquipment(phases, registry);
 const crafting = loadCrafting(classes);
 const loadout = loadLoadout(phases, classes);
-const catalog = { phases, classes, crafting, loadout, registry };
+const catalog = { phases, classes, crafting, loadout, registry, versions };
 const html = renderPage(catalog);
 
 const dist = path.join(root, 'dist');

@@ -1,0 +1,24 @@
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "terrariaRelease": "https://terraria.wiki.gg/wiki/1.4.4.9",
+  "calamityRelease": "https://calamitymod.wiki.gg/wiki/2.2.4",
+  "weaponSource": {
+    "version": "2.2.2",
+    "manifest": "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/build.txt",
+    "compatibilityNotes": [
+      "https://calamitymod.wiki.gg/wiki/2.2.3",
+      "https://calamitymod.wiki.gg/wiki/2.2.4"
+    ]
+  },
+  "wikiImports": {
+    "data/crafting/materials.json": "e919561e569b1cf8bde84b06c79962e6941f9375ea2bd56d5ac39c5a4cf8c419",
+    "data/crafting/recipes.json": "10ce59c145bc7842e7e563ca4157998b31a67fce1291c0568c29b144ada30b7f",
+    "data/loadout/accessories.json": "4e304916d6ab765b97f146665e2b8c94fd966d6bb451c44c18edb437b4672ca1",
+    "data/loadout/armor-stats.json": "49c713d4185c93842acf43df406f04b67c1968b1d7d3fee19aa274782378328a",
+    "data/loadout/modifiers.json": "ef16eddbde3f3ef8fe738f944fb3d16d3633a5b2f6147053351b4d95d84402ce",
+    "data/loadout/weapon-stats.json": "edae2d3c331a35491dcfae6713c9d62c09f8cb108ef053ffce9a7b89951033c9"
+  }
+}

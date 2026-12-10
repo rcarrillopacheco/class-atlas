@@ -14,7 +14,7 @@ Shell markup and navigation buttons live in [index.html](../src/index.html). Use
 
 ## Connect views through the app
 
-The [app entry point](../src/app.js) constructs the views and passes callbacks between them. For example, an Equipment row calls `equipWeapon`. Loadout owns the selection and updates the dock and results. A change to the Equip button’s placement belongs in Equipment. A change to what happens to the selected loadout milestone belongs in Loadout.
+The [app entry point](../src/app.js) constructs the views and passes callbacks between them. Equipment rows call `equipItem` for weapons, armor, and accessories. Loadout owns the selection and updates the dock and results. A change to the Equip button’s placement belongs in Equipment. A change to what happens to the selected loadout milestone belongs in Loadout.
 
 Follow that pattern when adding another interaction. Expose the action from the owning factory and pass it to the caller through the app. This keeps filters, selected items, focus, and return navigation under the control of the code that manages them.
 

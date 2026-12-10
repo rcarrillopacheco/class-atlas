@@ -34,12 +34,30 @@ function loadLoadout(phases, classes) {
     const id = 'Weapon stats for ' + name;
     assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Run npm run fetch-stats or add one to stats-overrides.json.');
     assert(Number.isFinite(stats.useTime) && stats.useTime > 0, id + ' need a use time');
+    for (const field of ['useAnimation', 'useLimitPerAnimation', 'reuseDelay']) {
+      assert(stats[field] === undefined || (Number.isInteger(stats[field]) && stats[field] >= (field === 'reuseDelay' ? 0 : 1)), id + ' have invalid ' + field);
+    }
+    if (stats.channelTiming !== undefined) {
+      assert(typeof stats.channelTiming === 'string' && stats.channelTiming.trim(), id + ' need a channel timing description');
+    }
+    if (stats.holdoutCooldownExtraFrames !== undefined) {
+      assert(!stats.channelTiming && Number.isInteger(stats.holdoutCooldownExtraFrames) && stats.holdoutCooldownExtraFrames >= 0,
+        id + ' need a nonnegative holdout cooldown with a fixed firing interval');
+    }
     assert(damageTypes.has(stats.damageType), id + ' need a damage class');
     assert(Object.hasOwn(sets, stats.modifiers), id + ' name an unknown modifier set');
     for (const field of ['knockback', 'crit', 'mana', 'velocity']) {
       assert(stats[field] === undefined || Number.isFinite(stats[field]), id + ' need a numeric ' + field);
     }
     weaponStats[name] = stats;
+  }
+  for (const review of overrides.weaponReviews || []) {
+    assert(review.sources.length && review.sources.every(url => /^https:\/\//.test(url)), 'Weapon reviews need source links');
+    for (const name of review.items) {
+      assert(weaponStats[name] && review.fields.every(field => Number.isFinite(overrides.weapons[name]?.[field])),
+        'Pin every reviewed value for ' + name + ' in the weapon overrides');
+      weaponStats[name].reviewSources = review.sources;
+    }
   }
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};

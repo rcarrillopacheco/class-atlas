@@ -1,9 +1,255 @@
 {
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
   "about": "Manual fixes the build applies on top of weapon-stats.json, armor-stats.json and accessories.json, so they survive a re-fetch. A weapon's fields replace the fetched ones. An armor entry replaces the fetched variants. An accessory's fields replace the fetched ones, and its reason, which the build ignores, records where the fix comes from. Use null to leave an entry out of the loadout tool.",
   "weapons": {
+    "Eternal Blizzard": {
+      "damage": 67,
+      "knockback": 3,
+      "useTime": 18,
+      "crit": 4,
+      "velocity": 11,
+      "note": "Each volley fires the selected arrow plus an icicle arrow at 70% of the shot's damage."
+    },
+    "Cobalt Repeater": {
+      "damage": 35,
+      "knockback": 1.5,
+      "useTime": 17
+    },
+    "Palladium Repeater": {
+      "damage": 48,
+      "knockback": 1.75,
+      "useTime": 22
+    },
+    "Mythril Repeater": {
+      "damage": 39,
+      "knockback": 2,
+      "useTime": 16
+    },
+    "Orichalcum Repeater": {
+      "damage": 50,
+      "knockback": 2,
+      "useTime": 19
+    },
+    "Adamantite Repeater": {
+      "damage": 42,
+      "knockback": 2.5,
+      "useTime": 14
+    },
+    "Titanium Repeater": {
+      "damage": 52,
+      "knockback": 2.5,
+      "useTime": 17
+    },
+    "Hallowed Repeater": {
+      "damage": 50,
+      "knockback": 2.5,
+      "useTime": 12
+    },
     "Coin Gun": {
       "damage": 0,
       "note": "All of its damage comes from the coins it fires, so damage bonuses and modifiers only change the coins."
+    },
+    "Chlorophyte Shotbow": {
+      "damage": 34,
+      "knockback": 2.75,
+      "useTime": 19
+    },
+    "Animosity": {
+      "damage": 39,
+      "knockback": 2,
+      "useTime": 31,
+      "reuseDelay": 10,
+      "note": "Primary fire releases six bullets per volley."
+    },
+    "Havoc's Breath": {
+      "damage": 62,
+      "knockback": 1.5,
+      "useTime": 5,
+      "useAnimation": 35,
+      "useLimitPerAnimation": 7,
+      "reuseDelay": 20,
+      "note": "Each firing pulse releases four flames."
+    },
+    "Stake Launcher": {
+      "damage": 75,
+      "knockback": 6.5,
+      "useTime": 12,
+      "crit": 14,
+      "velocity": 9
+    },
+    "Venus Magnum": {
+      "damage": 50,
+      "knockback": 5.5,
+      "useTime": 9,
+      "crit": 4,
+      "velocity": 13.5
+    },
+    "Tactical Shotgun": {
+      "damage": 34,
+      "knockback": 7,
+      "useTime": 34,
+      "crit": 4,
+      "velocity": 6
+    },
+    "Sniper Rifle": {
+      "damage": 185,
+      "knockback": 8,
+      "useTime": 36,
+      "crit": 29,
+      "velocity": 16
+    },
+    "Candy Corn Rifle": {
+      "damage": 80,
+      "knockback": 2,
+      "useTime": 9,
+      "crit": 10,
+      "velocity": 10
+    },
+    "Chain Gun": {
+      "damage": 35,
+      "knockback": 1.75,
+      "useTime": 4,
+      "crit": 4,
+      "velocity": 14
+    },
+    "Grenade Launcher": {
+      "damage": 105,
+      "knockback": 4,
+      "useTime": 20,
+      "crit": 4,
+      "velocity": 10
+    },
+    "Proximity Mine Launcher": {
+      "damage": 80,
+      "knockback": 4,
+      "useTime": 50,
+      "crit": 4,
+      "velocity": 12
+    },
+    "Rocket Launcher": {
+      "damage": 60,
+      "knockback": 4,
+      "useTime": 30,
+      "crit": 4,
+      "velocity": 9
+    },
+    "Snowman Cannon": {
+      "damage": 67,
+      "knockback": 4,
+      "useTime": 15,
+      "crit": 4,
+      "velocity": 15
+    },
+    "Jack O' Lantern Launcher": {
+      "damage": 65,
+      "knockback": 5,
+      "useTime": 25,
+      "crit": 10,
+      "velocity": 7
+    },
+    "Nail Gun": {
+      "damage": 77,
+      "knockback": 0,
+      "useTime": 15,
+      "crit": 4,
+      "velocity": 10
+    },
+    "Piranha Gun": {
+      "damage": 38,
+      "knockback": 1,
+      "useTime": 30,
+      "crit": 4,
+      "velocity": 14,
+      "channelTiming": "Hold to keep the piranhas attacking. Hit rate depends on when they reach and latch onto a target."
+    },
+    "Elf Melter": {
+      "damage": 53,
+      "knockback": 0.425,
+      "useTime": 6,
+      "crit": 4,
+      "velocity": 13.5,
+      "useAnimation": 30
+    },
+    "Arc Nova Diffuser": {
+      "damage": 125,
+      "knockback": 4,
+      "useTime": 9,
+      "crit": 4,
+      "velocity": 12,
+      "channelTiming": "Hold to load shots and release to fire. Charge stages occur at 156 and 308 frames. The full charge releases one shot at nine times base damage."
+    },
+    "Arietes 41": {
+      "damage": 77,
+      "knockback": 2.5,
+      "useTime": 13,
+      "crit": 4,
+      "velocity": 13
+    },
+    "Bladedge Railbow": {
+      "damage": 30,
+      "knockback": 3.5,
+      "useTime": 28,
+      "crit": 4,
+      "velocity": 14
+    },
+    "Blossom Flux": {
+      "damage": 18,
+      "knockback": 0.15,
+      "useTime": 3,
+      "crit": 4,
+      "velocity": 10,
+      "useAnimation": 15,
+      "useLimitPerAnimation": 5
+    },
+    "Hydra": {
+      "damage": 44,
+      "knockback": 10,
+      "useTime": 66,
+      "crit": 4,
+      "velocity": 10
+    },
+    "Marksman Bow": {
+      "damage": 39,
+      "knockback": 6,
+      "useTime": 5,
+      "crit": 14,
+      "velocity": 10,
+      "useAnimation": 15,
+      "useLimitPerAnimation": 3,
+      "reuseDelay": 10
+    },
+    "Sandblaster": {
+      "damage": 70,
+      "knockback": 5,
+      "useTime": 18,
+      "crit": 4,
+      "velocity": 12
+    },
+    "The Ballista": {
+      "damage": 88,
+      "knockback": 8,
+      "useTime": 28,
+      "crit": 4,
+      "velocity": 20
+    },
+    "Vernal Bolter": {
+      "damage": 35,
+      "knockback": 2.75,
+      "useTime": 20,
+      "crit": 4,
+      "velocity": 10
+    },
+    "Wildfire Bloom": {
+      "damage": 62,
+      "knockback": 3.25,
+      "useTime": 8,
+      "crit": 4,
+      "velocity": 10,
+      "holdoutCooldownExtraFrames": 1,
+      "note": "The first flame fires after a 60-frame warmup. The rate shown is for continuous fire after warmup."
     }
   },
   "armor": {},
@@ -96,5 +342,294 @@
       ],
       "reason": "Splits \"+10 maximum stealth, and stealth generates 4% faster\" into the stealth bonus and a note."
     }
-  }
+  },
+  "weaponReviews": [
+    {
+      "items": [
+        "Eternal Blizzard"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/EternalBlizzard.cs",
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Player.cs"
+      ]
+    },
+    {
+      "items": [
+        "Cobalt Repeater",
+        "Palladium Repeater",
+        "Mythril Repeater",
+        "Orichalcum Repeater",
+        "Adamantite Repeater",
+        "Titanium Repeater",
+        "Hallowed Repeater",
+        "Chlorophyte Shotbow"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime"
+      ],
+      "sources": [
+        "https://terraria.wiki.gg/wiki/Repeaters",
+        "https://terraria.wiki.gg/wiki/1.4.4",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/CalamityGlobalItemTweaks.cs"
+      ]
+    },
+    {
+      "items": [
+        "Animosity"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "reuseDelay"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Animosity.cs"
+      ]
+    },
+    {
+      "items": [
+        "Havoc's Breath"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "useLimitPerAnimation",
+        "reuseDelay"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/HavocsBreath.cs"
+      ]
+    },
+    {
+      "items": [
+        "Stake Launcher",
+        "Venus Magnum",
+        "Tactical Shotgun",
+        "Sniper Rifle",
+        "Candy Corn Rifle",
+        "Chain Gun",
+        "Grenade Launcher",
+        "Proximity Mine Launcher",
+        "Rocket Launcher",
+        "Snowman Cannon",
+        "Jack O' Lantern Launcher",
+        "Nail Gun"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Item.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/CalamityGlobalItemTweaks.cs"
+      ]
+    },
+    {
+      "items": [
+        "Piranha Gun"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Item.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/CalamityGlobalItemTweaks.cs",
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Projectile.cs"
+      ]
+    },
+    {
+      "items": [
+        "Elf Melter"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity",
+        "useAnimation"
+      ],
+      "sources": [
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Item.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/CalamityGlobalItemTweaks.cs"
+      ]
+    },
+    {
+      "items": [
+        "Arc Nova Diffuser"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/ArcNovaDiffuser.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/ArcNovaDiffuserHoldout.cs"
+      ]
+    },
+    {
+      "items": [
+        "Arietes 41"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Arietes41.cs"
+      ]
+    },
+    {
+      "items": [
+        "Bladedge Railbow"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/BladedgeRailbow.cs"
+      ]
+    },
+    {
+      "items": [
+        "Blossom Flux"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity",
+        "useAnimation",
+        "useLimitPerAnimation"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/BlossomFlux.cs"
+      ]
+    },
+    {
+      "items": [
+        "Hydra"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Hydra.cs"
+      ]
+    },
+    {
+      "items": [
+        "Marksman Bow"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity",
+        "useAnimation",
+        "useLimitPerAnimation",
+        "reuseDelay"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/MarksmanBow.cs"
+      ]
+    },
+    {
+      "items": [
+        "Sandblaster"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Sandblaster.cs"
+      ]
+    },
+    {
+      "items": [
+        "The Ballista"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/TheBallista.cs"
+      ]
+    },
+    {
+      "items": [
+        "Vernal Bolter"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/VernalBolter.cs"
+      ]
+    },
+    {
+      "items": [
+        "Wildfire Bloom"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "crit",
+        "velocity",
+        "holdoutCooldownExtraFrames"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/WildfireBloom.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/WildfireBloomHoldout.cs"
+      ]
+    }
+  ]
 }

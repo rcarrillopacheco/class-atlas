@@ -1,4 +1,4 @@
-function createEquipmentView(atlas, { recipeDropdown, equipWeapon, equipAccessory }) {
+function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   const { classes, phases, registry, loadout, phaseNames, classOptions, stageOptions, isAtlasWeapon } = atlas;
   const classFilter=document.querySelector('#player-class');
   const includeWeapons = document.querySelector('#include-weapons'), includeArmor = document.querySelector('#include-armor');
@@ -76,13 +76,11 @@ function createEquipmentView(atlas, { recipeDropdown, equipWeapon, equipAccessor
     if (recipes) note.append(recipes);
     const actions = element('div', 'equipment-actions');
     actions.append(element('span','origin'+(item.origin==='Calamity'?' mod':''),item.origin));
-    if (item.phase || isAtlasWeapon(item)) {
-      const button = element('button', 'equip-button', 'Equip');
-      button.type = 'button';
-      button.setAttribute('aria-label', 'Equip ' + item.name);
-      button.addEventListener('click', () => item.phase ? equipAccessory(item) : equipWeapon(item));
-      actions.append(button);
-    }
+    const button = element('button', 'equip-button', 'Equip');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Equip ' + item.name);
+    button.addEventListener('click', () => equipItem(item));
+    actions.append(button);
     row.append(identity,note,actions);
     return row;
   }

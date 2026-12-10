@@ -6,13 +6,25 @@ From the repository root, use Node.js 20 or newer and run `npm test`. This build
 
 ## Add or correct equipment
 
+Start with the Terraria and Calamity releases in [data/versions.json](data/versions.json). On a release upgrade, review the evidence for affected items before changing their catalog files’ `targetVersions`.
+
 1. Start with a neighboring entry in `data/equipment/<class>/weapons.json` or `data/equipment/<class>/armor.json`. Check the item's acquisition method against its official wiki page, including any Calamity changes. Set its stage to the earliest milestone where it can be obtained and explain the drop, purchase, or crafting requirement in the note.
 2. Copy the stage spelling from `data/phases.json`. Order in this file determines progression across the app. For a milestone rename, update every catalog reference in the same change.
 3. For a full item record, include its origin, wiki link, and local sprite path following the existing entries. Use lowercase, hyphenated sprite filenames and preserve wiki credits. Shared armor records live in `data/equipment/armor.json`. Each class’s armor file lists the sets it uses by exact name and origin, with a class-specific acquisition note.
-4. Every weapon and armor entry needs loadout stats, or the build stops. Run `npm run fetch-stats` and review the changes to the generated stat files, or add the entry to `data/stats-overrides.json`.
+4. Supply loadout stats for each new weapon or armor entry. For a weapon, follow the review below. For armor, check the set effects and each applicable headpiece variant. Include the recipe for a craftable addition covered by the crafting guide.
 5. For a new class, add its ID, display label, damage type, and weapon kinds to `data/classes.json`. Add its weapon and armor files under `data/equipment/<class>/`. The build, wiki importers, class selectors, and filter checks read the registry. A class with no weapon subtypes uses an empty `kinds` object.
 
 For a manual recipe or material fix, use `data/recipe-overrides.json` so the change survives the next wiki refresh. For a weapon stat, armor effect, or accessory fix, use `data/stats-overrides.json`.
+
+After refreshing imported records, compare the changed recipes, stats and effects with sources for the target releases. Add version-specific differences to the overrides. The build reports the new SHA-256 for each changed import. Record it under `wikiImports` in the version manifest after reviewing the diff. This pins the offline inputs across later wiki edits.
+
+### Review weapon stats
+
+1. For a progression pass, follow `data/phases.json` and list every weapon in the requested class or kind at the next applicable milestone. Compare the imported record and any existing override with the sources for each item.
+2. For a Terraria weapon, check the supported vanilla defaults and Calamity’s adjustments. For a Calamity weapon, check the item definition and any inherited Terraria defaults. Link the release or exact commit you used. If the source snapshot predates the target, check the intervening release notes in the manifest for relevant changes.
+3. Check base damage, knockback, use time, and applicable crit chance, projectile velocity and mana cost. For ranged weapons, trace primary fire through the firing method or held projectile when necessary. Count volleys separately from projectiles, include burst recovery in sustained rate, and describe charge or target-dependent timing. Keep ammo, modifiers and conditional damage out of the base value.
+4. Pin each verified numeric field under the exact item name in `weapons` in the [stat overrides](data/stats-overrides.json), including values that already matched. Add a `weaponReviews` entry with the item names, numeric field names and supporting source links. Use `note` for a short player-facing explanation of special behavior. If evidence is missing for a field, report the gap and leave it outside the review.
+5. Run `npm test`. In the built HTML, select the class, milestone and weapon, then check the unmodified Loadout values, displayed rate or timing explanation, and review links. Report the items covered, meaningful corrections and checks run.
 
 ## Work on a view
 

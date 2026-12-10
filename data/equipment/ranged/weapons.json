@@ -1,2351 +1,2357 @@
-[
-  {
-    "name": "Wooden Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Wood at a Work Bench.",
-    "url": "https://terraria.wiki.gg/wiki/Wooden_Bow",
-    "sprite": "assets/sprites/ranged/wooden-bow.png"
-  },
-  {
-    "name": "Boreal Wood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Boreal Wood at a Work Bench. Boreal trees grow in the Snow biome.",
-    "url": "https://terraria.wiki.gg/wiki/Boreal_Wood_Bow",
-    "sprite": "assets/sprites/ranged/boreal-wood-bow.png"
-  },
-  {
-    "name": "Palm Wood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Palm Wood at a Work Bench. Palm trees grow on Ocean beaches and in desert oases.",
-    "url": "https://terraria.wiki.gg/wiki/Palm_Wood_Bow",
-    "sprite": "assets/sprites/ranged/palm-wood-bow.png"
-  },
-  {
-    "name": "Rich Mahogany Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Rich Mahogany at a Work Bench. Mahogany trees grow in the Jungle.",
-    "url": "https://terraria.wiki.gg/wiki/Rich_Mahogany_Bow",
-    "sprite": "assets/sprites/ranged/rich-mahogany-bow.png"
-  },
-  {
-    "name": "Copper Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Copper Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Copper_Bow",
-    "sprite": "assets/sprites/ranged/copper-bow.png"
-  },
-  {
-    "name": "Tin Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Tin Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Tin_Bow",
-    "sprite": "assets/sprites/ranged/tin-bow.png"
-  },
-  {
-    "name": "Ebonwood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Ebonwood at a Work Bench. Cut it from trees in the Corruption.",
-    "url": "https://terraria.wiki.gg/wiki/Ebonwood_Bow",
-    "sprite": "assets/sprites/ranged/ebonwood-bow.png"
-  },
-  {
-    "name": "Shadewood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Shadewood at a Work Bench. Cut it from trees in the Crimson.",
-    "url": "https://terraria.wiki.gg/wiki/Shadewood_Bow",
-    "sprite": "assets/sprites/ranged/shadewood-bow.png"
-  },
-  {
-    "name": "Iron Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Iron Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Iron_Bow",
-    "sprite": "assets/sprites/ranged/iron-bow.png"
-  },
-  {
-    "name": "Lead Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Lead Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Lead_Bow",
-    "sprite": "assets/sprites/ranged/lead-bow.png"
-  },
-  {
-    "name": "Silver Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Silver Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Silver_Bow",
-    "sprite": "assets/sprites/ranged/silver-bow.png"
-  },
-  {
-    "name": "Tungsten Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Tungsten Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Tungsten_Bow",
-    "sprite": "assets/sprites/ranged/tungsten-bow.png"
-  },
-  {
-    "name": "Ash Wood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Ash Wood at a Work Bench. Ash Trees grow in the outer Underworld.",
-    "url": "https://terraria.wiki.gg/wiki/Ash_Wood_Bow",
-    "sprite": "assets/sprites/ranged/ash-wood-bow.png"
-  },
-  {
-    "name": "Gold Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Gold Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Gold_Bow",
-    "sprite": "assets/sprites/ranged/gold-bow.png"
-  },
-  {
-    "name": "Platinum Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 7 Platinum Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Platinum_Bow",
-    "sprite": "assets/sprites/ranged/platinum-bow.png"
-  },
-  {
-    "name": "Demon Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 8 Demonite Bars at an Iron or Lead Anvil. Mine the ore in the Corruption, or collect it from the Eye of Cthulhu in a Corruption world.",
-    "url": "https://terraria.wiki.gg/wiki/Demon_Bow",
-    "sprite": "assets/sprites/ranged/demon-bow.png"
-  },
-  {
-    "name": "Tendon Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 8 Crimtane Bars at an Iron or Lead Anvil. Mine the ore in the Crimson, or collect it from the Eye of Cthulhu in a Crimson world.",
-    "url": "https://terraria.wiki.gg/wiki/Tendon_Bow",
-    "sprite": "assets/sprites/ranged/tendon-bow.png"
-  },
-  {
-    "name": "Blood Rain Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Fish during a Blood Moon. Zombie Mermen and Wandering Eye Fish can drop it.",
-    "url": "https://terraria.wiki.gg/wiki/Blood_Rain_Bow",
-    "sprite": "assets/sprites/ranged/blood-rain-bow.png"
-  },
-  {
-    "name": "Molten Fury",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Eater of Worlds or Brain of Cthulhu",
-    "note": "Craft from 15 Hellstone Bars at an Iron or Lead Anvil. Mine Hellstone with a Nightmare or Deathbringer Pickaxe and smelt it at a Hellforge.",
-    "url": "https://terraria.wiki.gg/wiki/Molten_Fury",
-    "sprite": "assets/sprites/ranged/molten-fury.png"
-  },
-  {
-    "name": "The Bee's Knees",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Queen Bee",
-    "note": "Drops from Queen Bee or her treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/The_Bee%27s_Knees",
-    "sprite": "assets/sprites/ranged/the-bee-s-knees.png"
-  },
-  {
-    "name": "Hellwing Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Skeletron",
-    "note": "Open Underworld Shadow Chests or Obsidian Lock Boxes with a Shadow Key. The Dungeon holds a guaranteed key.",
-    "url": "https://terraria.wiki.gg/wiki/Hellwing_Bow",
-    "sprite": "assets/sprites/ranged/hellwing-bow.png"
-  },
-  {
-    "name": "Minishark",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Buy from the Arms Dealer for 35 gold. He moves in once a player carries a gun or bullets.",
-    "url": "https://terraria.wiki.gg/wiki/Minishark",
-    "sprite": "assets/sprites/ranged/minishark.png"
-  },
-  {
-    "name": "Flintlock Pistol",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Buy from the Arms Dealer. He moves in once a player carries a gun or bullets.",
-    "url": "https://terraria.wiki.gg/wiki/Flintlock_Pistol",
-    "sprite": "assets/sprites/ranged/flintlock-pistol.png"
-  },
-  {
-    "name": "Boomstick",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Loot Ivy Chests in the Underground Jungle, or open Jungle and Bramble Crates.",
-    "url": "https://terraria.wiki.gg/wiki/Boomstick",
-    "sprite": "assets/sprites/ranged/boomstick.png"
-  },
-  {
-    "name": "Revolver",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Buy from the Traveling Merchant when he stocks it. It can appear once a Shadow Orb or Crimson Heart has been broken.",
-    "url": "https://terraria.wiki.gg/wiki/Revolver",
-    "sprite": "assets/sprites/ranged/revolver.png"
-  },
-  {
-    "name": "Red Ryder",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Open Presents during the Christmas season. It is a rare find.",
-    "url": "https://terraria.wiki.gg/wiki/Red_Ryder",
-    "sprite": "assets/sprites/ranged/red-ryder.png"
-  },
-  {
-    "name": "Musket",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Smash Shadow Orbs in the Corruption. The first orb in a world always drops one, and Corrupt and Defiled Crates can hold it.",
-    "url": "https://terraria.wiki.gg/wiki/Musket",
-    "sprite": "assets/sprites/ranged/musket.png"
-  },
-  {
-    "name": "The Undertaker",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Smash Crimson Hearts in the Crimson. The first heart in a world always drops one, and Crimson and Hematic Crates can hold it.",
-    "url": "https://terraria.wiki.gg/wiki/The_Undertaker",
-    "sprite": "assets/sprites/ranged/the-undertaker.png"
-  },
-  {
-    "name": "Quad-Barrel Shotgun",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Skeletron",
-    "note": "Buy from the Arms Dealer while he stands in a Graveyard, after Skeletron is defeated.",
-    "url": "https://terraria.wiki.gg/wiki/Quad-Barrel_Shotgun",
-    "sprite": "assets/sprites/ranged/quad-barrel-shotgun.png"
-  },
-  {
-    "name": "Handgun",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Skeletron",
-    "note": "Use a Golden Key on a locked Dungeon Gold Chest, or open a Golden Lock Box from Dungeon fishing.",
-    "url": "https://terraria.wiki.gg/wiki/Handgun",
-    "sprite": "assets/sprites/ranged/handgun.png"
-  },
-  {
-    "name": "Pew-matic Horn",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Deerclops",
-    "note": "Drops from Deerclops or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Pew-matic_Horn",
-    "sprite": "assets/sprites/ranged/pew-matic-horn.png"
-  },
-  {
-    "name": "Phoenix Blaster",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Skeletron",
-    "note": "Combine a Handgun from the Dungeon with 10 Hellstone Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Phoenix_Blaster",
-    "sprite": "assets/sprites/ranged/phoenix-blaster.png"
-  },
-  {
-    "name": "Blowpipe",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Loot wooden Chests on the surface and underground.",
-    "url": "https://terraria.wiki.gg/wiki/Blowpipe",
-    "sprite": "assets/sprites/ranged/blowpipe.png"
-  },
-  {
-    "name": "Snowball Cannon",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Loot Frozen Chests in the Underground Snow biome, or open Frozen and Boreal Crates. It fires Snowballs.",
-    "url": "https://terraria.wiki.gg/wiki/Snowball_Cannon",
-    "sprite": "assets/sprites/ranged/snowball-cannon.png"
-  },
-  {
-    "name": "Sandgun",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine 10 Antlion Mandibles, Illegal Gun Parts and 5 Topaz at a Furnace. The Arms Dealer sells the gun parts at night.",
-    "url": "https://terraria.wiki.gg/wiki/Sandgun",
-    "sprite": "assets/sprites/ranged/sandgun.png"
-  },
-  {
-    "name": "Blowgun",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Queen Bee",
-    "note": "Buy from the Witch Doctor, who moves in after Queen Bee is defeated.",
-    "url": "https://terraria.wiki.gg/wiki/Blowgun",
-    "sprite": "assets/sprites/ranged/blowgun.png"
-  },
-  {
-    "name": "Paintball Gun",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "The Painter can drop it when he dies. He moves in once eight other townsfolk live in your world.",
-    "url": "https://terraria.wiki.gg/wiki/Paintball_Gun",
-    "sprite": "assets/sprites/ranged/paintball-gun.png"
-  },
-  {
-    "name": "Harpoon",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Goblin Army invaders can drop it. The army can arrive once a Shadow Orb or Crimson Heart has been broken.",
-    "url": "https://terraria.wiki.gg/wiki/Harpoon",
-    "sprite": "assets/sprites/ranged/harpoon.png"
-  },
-  {
-    "name": "Ale Tosser",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Eater of Worlds or Brain of Cthulhu",
-    "note": "The Tavernkeep can drop it when he dies. He arrives after the Eater of Worlds or Brain of Cthulhu.",
-    "url": "https://terraria.wiki.gg/wiki/Ale_Tosser",
-    "sprite": "assets/sprites/ranged/ale-tosser.png"
-  },
-  {
-    "name": "Star Cannon",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine a Minishark, 20 Meteorite Bars and 5 Fallen Stars at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
-    "url": "https://terraria.wiki.gg/wiki/Star_Cannon",
-    "sprite": "assets/sprites/ranged/star-cannon.png"
-  },
-  {
-    "name": "Pearlwood Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Craft from 10 Pearlwood at a Work Bench. Cut it from trees in the Hallow.",
-    "url": "https://terraria.wiki.gg/wiki/Pearlwood_Bow",
-    "sprite": "assets/sprites/ranged/pearlwood-bow.png"
-  },
-  {
-    "name": "Daedalus Stormbow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Defeat a Hallowed Mimic in the Underground Hallow.",
-    "url": "https://terraria.wiki.gg/wiki/Daedalus_Stormbow",
-    "sprite": "assets/sprites/ranged/daedalus-stormbow.png"
-  },
-  {
-    "name": "Ice Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Defeat naturally spawning Ice Mimics in the Underground Snow biome.",
-    "url": "https://terraria.wiki.gg/wiki/Ice_Bow",
-    "sprite": "assets/sprites/ranged/ice-bow.png"
-  },
-  {
-    "name": "Shadowflame Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Hunt Goblin Warlocks during a Hardmode Goblin Army.",
-    "url": "https://terraria.wiki.gg/wiki/Shadowflame_Bow",
-    "sprite": "assets/sprites/ranged/shadowflame-bow.png"
-  },
-  {
-    "name": "Marrow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Farm Skeleton Archers in the Hardmode Cavern layer.",
-    "url": "https://terraria.wiki.gg/wiki/Marrow",
-    "sprite": "assets/sprites/ranged/marrow.png"
-  },
-  {
-    "name": "Pulse Bow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "All three mechanical bosses",
-    "note": "Buy from the Traveling Merchant once all three mechanical bosses are defeated.",
-    "url": "https://terraria.wiki.gg/wiki/Pulse_Bow",
-    "sprite": "assets/sprites/ranged/pulse-bow.png"
-  },
-  {
-    "name": "Phantom Phoenix",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "First mechanical boss",
-    "note": "Defeat Ogres in the Old One’s Army. They appear from tier 2, which unlocks after a mechanical boss.",
-    "url": "https://terraria.wiki.gg/wiki/Phantom_Phoenix",
-    "sprite": "assets/sprites/ranged/phantom-phoenix.png"
-  },
-  {
-    "name": "Tsunami",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Duke Fishron",
-    "note": "Drops from Duke Fishron or his treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Tsunami",
-    "sprite": "assets/sprites/ranged/tsunami.png"
-  },
-  {
-    "name": "Aerial Bane",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Golem",
-    "note": "Defeat Betsy in tier 3 of the Old One’s Army, which unlocks after Golem.",
-    "url": "https://terraria.wiki.gg/wiki/Aerial_Bane",
-    "sprite": "assets/sprites/ranged/aerial-bane.png"
-  },
-  {
-    "name": "Eventide",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Empress of Light",
-    "note": "Drops from the Empress of Light or her treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Eventide",
-    "sprite": "assets/sprites/ranged/eventide.png"
-  },
-  {
-    "name": "Phantasm",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Lunatic Cultist",
-    "note": "Craft with 18 Vortex Fragments at an Ancient Manipulator. Defeat the Vortex Pillar for its fragments.",
-    "url": "https://terraria.wiki.gg/wiki/Phantasm",
-    "sprite": "assets/sprites/ranged/phantasm.png"
-  },
-  {
-    "name": "Cobalt Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Craft from 10 Cobalt Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Cobalt_Repeater",
-    "sprite": "assets/sprites/ranged/cobalt-repeater.png"
-  },
-  {
-    "name": "Palladium Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Craft from 12 Palladium Bars at an Iron or Lead Anvil.",
-    "url": "https://terraria.wiki.gg/wiki/Palladium_Repeater",
-    "sprite": "assets/sprites/ranged/palladium-repeater.png"
-  },
-  {
-    "name": "Mythril Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "First mechanical boss",
-    "note": "Craft from 10 Mythril Bars at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
-    "url": "https://terraria.wiki.gg/wiki/Mythril_Repeater",
-    "sprite": "assets/sprites/ranged/mythril-repeater.png"
-  },
-  {
-    "name": "Orichalcum Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "First mechanical boss",
-    "note": "Craft from 12 Orichalcum Bars at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Orichalcum after the first mechanical boss.",
-    "url": "https://terraria.wiki.gg/wiki/Orichalcum_Repeater",
-    "sprite": "assets/sprites/ranged/orichalcum-repeater.png"
-  },
-  {
-    "name": "Adamantite Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Second mechanical boss",
-    "note": "Craft from 12 Adamantite Bars at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
-    "url": "https://terraria.wiki.gg/wiki/Adamantite_Repeater",
-    "sprite": "assets/sprites/ranged/adamantite-repeater.png"
-  },
-  {
-    "name": "Titanium Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "Second mechanical boss",
-    "note": "Craft from 13 Titanium Bars at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
-    "url": "https://terraria.wiki.gg/wiki/Titanium_Repeater",
-    "sprite": "assets/sprites/ranged/titanium-repeater.png"
-  },
-  {
-    "name": "Hallowed Repeater",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "All three mechanical bosses",
-    "note": "Craft from 12 Hallowed Bars at a Mythril or Orichalcum Anvil. Calamity’s default ore rework unlocks Hallowed Bars after all three mechanical bosses.",
-    "url": "https://terraria.wiki.gg/wiki/Hallowed_Repeater",
-    "sprite": "assets/sprites/ranged/hallowed-repeater.png"
-  },
-  {
-    "name": "Chlorophyte Shotbow",
-    "origin": "Terraria",
-    "kind": "Bow",
-    "stage": "All three mechanical bosses",
-    "note": "Craft from 12 Chlorophyte Bars at a Mythril or Orichalcum Anvil. Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax.",
-    "url": "https://terraria.wiki.gg/wiki/Chlorophyte_Shotbow",
-    "sprite": "assets/sprites/ranged/chlorophyte-shotbow.png"
-  },
-  {
-    "name": "Stake Launcher",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Plantera",
-    "note": "Mourning Wood drops it during a Pumpkin Moon. The Pumpkin Moon Medallion needs Ectoplasm, so Plantera comes first.",
-    "url": "https://terraria.wiki.gg/wiki/Stake_Launcher",
-    "sprite": "assets/sprites/ranged/stake-launcher.png"
-  },
-  {
-    "name": "Clockwork Assault Rifle",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Drops from the Wall of Flesh or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Clockwork_Assault_Rifle",
-    "sprite": "assets/sprites/ranged/clockwork-assault-rifle.png"
-  },
-  {
-    "name": "Gatligator",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Buy from the Traveling Merchant in Hardmode when he stocks it.",
-    "url": "https://terraria.wiki.gg/wiki/Gatligator",
-    "sprite": "assets/sprites/ranged/gatligator.png"
-  },
-  {
-    "name": "Shotgun",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Buy from the Arms Dealer in Hardmode.",
-    "url": "https://terraria.wiki.gg/wiki/Shotgun",
-    "sprite": "assets/sprites/ranged/shotgun.png"
-  },
-  {
-    "name": "Onyx Blaster",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "First mechanical boss",
-    "note": "Upgrade a Shotgun with 2 Dark Shards and 10 Souls of Night at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
-    "url": "https://terraria.wiki.gg/wiki/Onyx_Blaster",
-    "sprite": "assets/sprites/ranged/onyx-blaster.png"
-  },
-  {
-    "name": "Uzi",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Farm Angry Trappers in the Hardmode Underground Jungle.",
-    "url": "https://terraria.wiki.gg/wiki/Uzi",
-    "sprite": "assets/sprites/ranged/uzi.png"
-  },
-  {
-    "name": "Megashark",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "The Destroyer",
-    "note": "Combine a Minishark, Illegal Gun Parts, 5 Shark Fins and 20 Souls of Might at a Mythril or Orichalcum Anvil. The Destroyer drops the souls.",
-    "url": "https://terraria.wiki.gg/wiki/Megashark",
-    "sprite": "assets/sprites/ranged/megashark.png"
-  },
-  {
-    "name": "Venus Magnum",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Drops from Plantera or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Venus_Magnum",
-    "sprite": "assets/sprites/ranged/venus-magnum.png"
-  },
-  {
-    "name": "Tactical Shotgun",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Farm Tactical Skeletons in the post-Plantera Dungeon.",
-    "url": "https://terraria.wiki.gg/wiki/Tactical_Shotgun",
-    "sprite": "assets/sprites/ranged/tactical-shotgun.png"
-  },
-  {
-    "name": "Sniper Rifle",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Farm Skeleton Snipers in the post-Plantera Dungeon.",
-    "url": "https://terraria.wiki.gg/wiki/Sniper_Rifle",
-    "sprite": "assets/sprites/ranged/sniper-rifle.png"
-  },
-  {
-    "name": "Candy Corn Rifle",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Pumpking drops it during a Pumpkin Moon after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Candy_Corn_Rifle",
-    "sprite": "assets/sprites/ranged/candy-corn-rifle.png"
-  },
-  {
-    "name": "Chain Gun",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Santa-NK1 drops it during a Frost Moon. The Naughty Present needs Ectoplasm, so Plantera comes first.",
-    "url": "https://terraria.wiki.gg/wiki/Chain_Gun",
-    "sprite": "assets/sprites/ranged/chain-gun.png"
-  },
-  {
-    "name": "Xenopopper",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Golem",
-    "note": "The Martian Saucer drops it during Martian Madness. A Martian Probe can start the invasion after Golem.",
-    "url": "https://terraria.wiki.gg/wiki/Xenopopper",
-    "sprite": "assets/sprites/ranged/xenopopper.png"
-  },
-  {
-    "name": "Vortex Beater",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Lunatic Cultist",
-    "note": "Craft with 18 Vortex Fragments at an Ancient Manipulator. Defeat the Vortex Pillar for its fragments.",
-    "url": "https://terraria.wiki.gg/wiki/Vortex_Beater",
-    "sprite": "assets/sprites/ranged/vortex-beater.png"
-  },
-  {
-    "name": "S.D.M.G.",
-    "origin": "Terraria",
-    "kind": "Gun",
-    "stage": "Moon Lord",
-    "note": "Drops from Moon Lord or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/S.D.M.G.",
-    "sprite": "assets/sprites/ranged/s-d-m-g.png"
-  },
-  {
-    "name": "Grenade Launcher",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "Drops from Plantera or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Grenade_Launcher",
-    "sprite": "assets/sprites/ranged/grenade-launcher.png"
-  },
-  {
-    "name": "Proximity Mine Launcher",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "Buy from the Cyborg, who moves in after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Proximity_Mine_Launcher",
-    "sprite": "assets/sprites/ranged/proximity-mine-launcher.png"
-  },
-  {
-    "name": "Rocket Launcher",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "Farm Skeleton Commandos in the post-Plantera Dungeon.",
-    "url": "https://terraria.wiki.gg/wiki/Rocket_Launcher",
-    "sprite": "assets/sprites/ranged/rocket-launcher.png"
-  },
-  {
-    "name": "Celebration",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Golem",
-    "note": "Buy from the Party Girl after Golem is defeated.",
-    "url": "https://terraria.wiki.gg/wiki/Celebration",
-    "sprite": "assets/sprites/ranged/celebration.png"
-  },
-  {
-    "name": "Snowman Cannon",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "The Ice Queen drops it during a Frost Moon after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Snowman_Cannon",
-    "sprite": "assets/sprites/ranged/snowman-cannon.png"
-  },
-  {
-    "name": "Electrosphere Launcher",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Golem",
-    "note": "The Martian Saucer drops it during Martian Madness, which can start after Golem.",
-    "url": "https://terraria.wiki.gg/wiki/Electrosphere_Launcher",
-    "sprite": "assets/sprites/ranged/electrosphere-launcher.png"
-  },
-  {
-    "name": "Celebration Mk2",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Moon Lord",
-    "note": "Drops from Moon Lord or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Celebration_Mk2",
-    "sprite": "assets/sprites/ranged/celebration-mk2.png"
-  },
-  {
-    "name": "Jack O' Lantern Launcher",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "Pumpking drops it during a Pumpkin Moon after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Jack_O%27_Lantern_Launcher",
-    "sprite": "assets/sprites/ranged/jack-o-lantern-launcher.png"
-  },
-  {
-    "name": "Stynger",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Golem",
-    "note": "Drops from Golem or its treasure bag.",
-    "url": "https://terraria.wiki.gg/wiki/Stynger",
-    "sprite": "assets/sprites/ranged/stynger.png"
-  },
-  {
-    "name": "Nail Gun",
-    "origin": "Terraria",
-    "kind": "Launcher",
-    "stage": "Plantera",
-    "note": "Nailheads drop it during a Solar Eclipse after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Nail_Gun",
-    "sprite": "assets/sprites/ranged/nail-gun.png"
-  },
-  {
-    "name": "Toxikarp",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Wall of Flesh",
-    "note": "Fish in the Corruption during Hardmode. It is a very rare catch.",
-    "url": "https://terraria.wiki.gg/wiki/Toxikarp",
-    "sprite": "assets/sprites/ranged/toxikarp.png"
-  },
-  {
-    "name": "Dart Rifle",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Wall of Flesh",
-    "note": "Defeat a Corrupt Mimic in the Underground Corruption.",
-    "url": "https://terraria.wiki.gg/wiki/Dart_Rifle",
-    "sprite": "assets/sprites/ranged/dart-rifle.png"
-  },
-  {
-    "name": "Dart Pistol",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Wall of Flesh",
-    "note": "Defeat a Crimson Mimic in the Underground Crimson.",
-    "url": "https://terraria.wiki.gg/wiki/Dart_Pistol",
-    "sprite": "assets/sprites/ranged/dart-pistol.png"
-  },
-  {
-    "name": "Coin Gun",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Wall of Flesh",
-    "note": "Pirates very rarely drop it during a Hardmode Pirate Invasion.",
-    "url": "https://terraria.wiki.gg/wiki/Coin_Gun",
-    "sprite": "assets/sprites/ranged/coin-gun.png"
-  },
-  {
-    "name": "Super Star Shooter",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "All three mechanical bosses",
-    "note": "Upgrade a Star Cannon with 12 Hallowed Bars at a Mythril or Orichalcum Anvil. Calamity’s default ore rework unlocks Hallowed Bars after all three mechanical bosses.",
-    "url": "https://terraria.wiki.gg/wiki/Super_Star_Shooter",
-    "sprite": "assets/sprites/ranged/super-star-shooter.png"
-  },
-  {
-    "name": "Flamethrower",
-    "origin": "Terraria",
-    "kind": "Flamethrower",
-    "stage": "Skeletron Prime",
-    "note": "Combine 20 Iron or Lead Bars, Illegal Gun Parts and 20 Souls of Fright at a Mythril or Orichalcum Anvil. Skeletron Prime drops the souls.",
-    "url": "https://terraria.wiki.gg/wiki/Flamethrower",
-    "sprite": "assets/sprites/ranged/flamethrower.png"
-  },
-  {
-    "name": "Piranha Gun",
-    "origin": "Terraria",
-    "kind": "Other",
-    "stage": "Plantera",
-    "note": "Open the Dungeon’s Jungle Chest with a Jungle Key after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Piranha_Gun",
-    "sprite": "assets/sprites/ranged/piranha-gun.png"
-  },
-  {
-    "name": "Elf Melter",
-    "origin": "Terraria",
-    "kind": "Flamethrower",
-    "stage": "Plantera",
-    "note": "Santa-NK1 drops it during a Frost Moon after Plantera.",
-    "url": "https://terraria.wiki.gg/wiki/Elf_Melter",
-    "sprite": "assets/sprites/ranged/elf-melter.png"
-  },
-  {
-    "name": "A-PLS: Pulse Rifle",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Devourer of Gods",
-    "note": "Decrypt the Ice schematic, then craft with Cosmilite Bars, Ascendant Spirit Essence, circuitry and plating at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/A-PLS:_Pulse_Rifle",
-    "sprite": "assets/sprites/ranged/a-pls-pulse-rifle.png"
-  },
-  {
-    "name": "Ace's High",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Yharon",
-    "note": "Combine a Revolver, Claret Cannon and Fantasy Talisman with 5 Auric Bars at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Ace%27s_High",
-    "sprite": "assets/sprites/ranged/ace-s-high.png"
-  },
-  {
-    "name": "Acidwood Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Acidwood at a Work Bench. Cut it from trees along the Sulphurous Sea.",
-    "url": "https://calamitymod.wiki.gg/wiki/Acidwood_Bow",
-    "sprite": "assets/sprites/ranged/acidwood-bow.png"
-  },
-  {
-    "name": "Adamantite Particle Accelerator",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Second mechanical boss",
-    "note": "Combine 10 Adamantite Bars with 3 Souls of Light and 3 Souls of Night at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
-    "url": "https://calamitymod.wiki.gg/wiki/Adamantite_Particle_Accelerator",
-    "sprite": "assets/sprites/ranged/adamantite-particle-accelerator.png"
-  },
-  {
-    "name": "Alluvion",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Monsoon with Cosmilite Bars, Endothermic Energy and Lumenyl at a Cosmic Anvil. Frost Moon enemies drop the energy after the Devourer.",
-    "url": "https://calamitymod.wiki.gg/wiki/Alluvion",
-    "sprite": "assets/sprites/ranged/alluvion.png"
-  },
-  {
-    "name": "Angelic Shotgun",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Providence",
-    "note": "Combine 15 Divine Geodes, 7 Essences of Sunlight and 75 Sunplate Blocks at a Mythril or Orichalcum Anvil. Providence drops the geodes.",
-    "url": "https://calamitymod.wiki.gg/wiki/Angelic_Shotgun",
-    "sprite": "assets/sprites/ranged/angelic-shotgun.png"
-  },
-  {
-    "name": "Animosity",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Calamitas Clone",
-    "note": "Drops from Calamitas Clone or her treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Animosity",
-    "sprite": "assets/sprites/ranged/animosity.png"
-  },
-  {
-    "name": "Anti-materiel Rifle",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Shroomer with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil. Pumpkin Moon enemies drop the fuel after the Devourer.",
-    "url": "https://calamitymod.wiki.gg/wiki/Anti-materiel_Rifle",
-    "sprite": "assets/sprites/ranged/anti-materiel-rifle.png"
-  },
-  {
-    "name": "Aquashard Shotgun",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Hive Mind or Perforators",
-    "note": "Combine a Boomstick, 2 Aerialite Bars and 10 Sea Prisms at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Aquashard_Shotgun",
-    "sprite": "assets/sprites/ranged/aquashard-shotgun.png"
-  },
-  {
-    "name": "Arbalest",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Twins",
-    "note": "Combine 10 Souls of Sight, 10 Mythril or Orichalcum Bars and 15 Cogs at a Mythril or Orichalcum Anvil. The Steampunker sells Cogs after a mechanical boss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Arbalest",
-    "sprite": "assets/sprites/ranged/arbalest.png"
-  },
-  {
-    "name": "Arc Nova Diffuser",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Plantera",
-    "note": "Combine a Magna Cannon, an Opal Striker and a Core of Calamity at a Mythril or Orichalcum Anvil. The core needs Ashes of Calamity and Dungeon Ectoplasm.",
-    "url": "https://calamitymod.wiki.gg/wiki/Arc_Nova_Diffuser",
-    "sprite": "assets/sprites/ranged/arc-nova-diffuser.png"
-  },
-  {
-    "name": "Archerfish",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Pre-boss",
-    "note": "Open Hydrothermal Crates, or loot Ancient Treasure Chests in the Abyss after Skeletron. Each has a 1 in 10 chance.",
-    "url": "https://calamitymod.wiki.gg/wiki/Archerfish",
-    "sprite": "assets/sprites/ranged/archerfish.png"
-  },
-  {
-    "name": "Arietes 41",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Upgrade a Thermocline Blaster with 3 Shroomite Bars and 3 Fallen Stars at a Mythril or Orichalcum Anvil. The Truffle sells the Autohammer for Shroomite after Plantera.",
-    "url": "https://calamitymod.wiki.gg/wiki/Arietes_41",
-    "sprite": "assets/sprites/ranged/arietes-41.png"
-  },
-  {
-    "name": "Arterial Assault",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Providence",
-    "note": "Combine 25 Bloodstone and 10 Blood Orbs at a Mythril or Orichalcum Anvil. Brimstone Crag enemies drop Bloodstone after Providence.",
-    "url": "https://calamitymod.wiki.gg/wiki/Arterial_Assault",
-    "sprite": "assets/sprites/ranged/arterial-assault.png"
-  },
-  {
-    "name": "Astral Blaster",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Astrum Deus",
-    "note": "Craft from 12 Astral Bars at an Ancient Manipulator. Astrum Deus unlocks Astral Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Astral_Blaster",
-    "sprite": "assets/sprites/ranged/astral-blaster.png"
-  },
-  {
-    "name": "Astreal Defeat",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Moon Lord",
-    "note": "Combine a Shadowflame Bow, Spirit Flame, Ashes of Calamity and Luminite Bars at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Astreal_Defeat",
-    "sprite": "assets/sprites/ranged/astreal-defeat.png"
-  },
-  {
-    "name": "Auralis",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Providence",
-    "note": "Upgrade a Sniper Rifle with Uelibloom Bars, an Aureus Cell and Starblight Soot at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Auralis",
-    "sprite": "assets/sprites/ranged/auralis.png"
-  },
-  {
-    "name": "Aurora Blazer",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Astrum Aureus",
-    "note": "Drops from Astrum Aureus or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Aurora_Blazer",
-    "sprite": "assets/sprites/ranged/aurora-blazer.png"
-  },
-  {
-    "name": "B-GSS: Nidhogg",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Decrypt the Jungle schematic and combine Infected Armor Plating with Life Alloys, circuitry and plating at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/B-GSS:_Nidhogg",
-    "sprite": "assets/sprites/ranged/b-gss-nidhogg.png"
-  },
-  {
-    "name": "Barinade",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Desert Scourge",
-    "note": "Drops from the Desert Scourge or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Barinade",
-    "sprite": "assets/sprites/ranged/barinade.png"
-  },
-  {
-    "name": "Barinautical",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Aquatic Scourge",
-    "note": "Drops from the Aquatic Scourge or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Barinautical",
-    "sprite": "assets/sprites/ranged/barinautical.png"
-  },
-  {
-    "name": "Barracuda Gun",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Moon Lord",
-    "note": "Upgrade a Piranha Gun with 5 Luminite Bars and 2 Shark Fins at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Barracuda_Gun",
-    "sprite": "assets/sprites/ranged/barracuda-gun.png"
-  },
-  {
-    "name": "Bladedge Railbow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Plantera",
-    "note": "Craft from 10 Perennial Bars at a Mythril or Orichalcum Anvil. Plantera unlocks Perennial Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Bladedge_Railbow",
-    "sprite": "assets/sprites/ranged/bladedge-railbow.png"
-  },
-  {
-    "name": "Blight Spewer",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Upgrade a Spark Spreader with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Blight_Spewer",
-    "sprite": "assets/sprites/ranged/blight-spewer.png"
-  },
-  {
-    "name": "Blissful Bombardier",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Providence",
-    "note": "Drops from Providence or her treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Blissful_Bombardier",
-    "sprite": "assets/sprites/ranged/blissful-bombardier.png"
-  },
-  {
-    "name": "Blood Boiler",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Providence",
-    "note": "Combine 25 Bloodstone and 10 Blood Orbs at a Mythril or Orichalcum Anvil. It spends your own life as ammo.",
-    "url": "https://calamitymod.wiki.gg/wiki/Blood_Boiler",
-    "sprite": "assets/sprites/ranged/blood-boiler.png"
-  },
-  {
-    "name": "Blossom Flux",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Plantera",
-    "note": "Drops from Plantera or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Blossom_Flux",
-    "sprite": "assets/sprites/ranged/blossom-flux.png"
-  },
-  {
-    "name": "Brimstone Fury",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "First mechanical boss",
-    "note": "Craft from 8 Unholy Cores at a Mythril or Orichalcum Anvil. Mine Infernal Suevite in the Brimstone Crag with a Mythril or Orichalcum Pickaxe.",
-    "url": "https://calamitymod.wiki.gg/wiki/Brimstone_Fury",
-    "sprite": "assets/sprites/ranged/brimstone-fury.png"
-  },
-  {
-    "name": "Bullet-Filled Shotgun",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Hive Mind or Perforators",
-    "note": "Combine 3 Aerialite Bars, 7 Iron or Lead Bars and 100 Musket Balls at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Bullet-Filled_Shotgun",
-    "sprite": "assets/sprites/ranged/bullet-filled-shotgun.png"
-  },
-  {
-    "name": "Buzzkill",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Skeletron Prime",
-    "note": "Combine Illegal Gun Parts, 15 Cogs and 10 Souls of Fright at a Mythril or Orichalcum Anvil. Skeletron Prime drops the souls.",
-    "url": "https://calamitymod.wiki.gg/wiki/Buzzkill",
-    "sprite": "assets/sprites/ranged/buzzkill.png"
-  },
-  {
-    "name": "Chicken Cannon",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Yharon",
-    "note": "Drops from Yharon or his treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Chicken_Cannon",
-    "sprite": "assets/sprites/ranged/chicken-cannon.png"
-  },
-  {
-    "name": "Chromatic Eruption",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Moon Lord",
-    "note": "Upgrade a Wildfire Bloom with Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Chromatic_Eruption",
-    "sprite": "assets/sprites/ranged/chromatic-eruption.png"
-  },
-  {
-    "name": "Clamor Rifle",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Defeat the Giant Clam in the Sunken Sea during Hardmode.",
-    "url": "https://calamitymod.wiki.gg/wiki/Clamor_Rifle",
-    "sprite": "assets/sprites/ranged/clamor-rifle.png"
-  },
-  {
-    "name": "Cleansing Blaze",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "The Devourer of Gods",
-    "note": "Craft from 10 Cosmilite Bars at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Cleansing_Blaze",
-    "sprite": "assets/sprites/ranged/cleansing-blaze.png"
-  },
-  {
-    "name": "Clockwork Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Moon Lord",
-    "note": "Combine 50 Cogs and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Clockwork_Bow",
-    "sprite": "assets/sprites/ranged/clockwork-bow.png"
-  },
-  {
-    "name": "Condemnation",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Supreme Calamitas",
-    "note": "Drops from Supreme Calamitas or her treasure coffer.",
-    "url": "https://calamitymod.wiki.gg/wiki/Condemnation",
-    "sprite": "assets/sprites/ranged/condemnation.png"
-  },
-  {
-    "name": "Conference Call",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Lunatic Cultist",
-    "note": "Upgrade a Tactical Shotgun with 12 Vortex Fragments at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Conference_Call",
-    "sprite": "assets/sprites/ranged/conference-call.png"
-  },
-  {
-    "name": "Contagion",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Exo Mechs and Supreme Calamitas",
-    "note": "Upgrade a Riftburst with Shadowspec Bars and Plague Cell Canisters at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Contagion",
-    "sprite": "assets/sprites/ranged/contagion.png"
-  },
-  {
-    "name": "Continental Greatbow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Golem",
-    "note": "Craft from 10 Scoria Bars at a Mythril or Orichalcum Anvil. Golem’s Picksaw can mine Scoria Ore in the Abyss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Continental_Greatbow",
-    "sprite": "assets/sprites/ranged/continental-greatbow.png"
-  },
-  {
-    "name": "Corinth Prime",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Storm Weaver",
-    "note": "Combine a Realm Ravager, a Vortex Beater, Illegal Gun Parts and Armored Shells at a Mythril or Orichalcum Anvil. Storm Weaver drops the shells.",
-    "url": "https://calamitymod.wiki.gg/wiki/Corinth_Prime",
-    "sprite": "assets/sprites/ranged/corinth-prime.png"
-  },
-  {
-    "name": "Corroded Caustibow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Aquatic Scourge",
-    "note": "Combine a Toxibow, a Shellshooter and 10 Corroded Fossils at an Iron or Lead Anvil. The upgraded Acid Rain drops the fossils.",
-    "url": "https://calamitymod.wiki.gg/wiki/Corroded_Caustibow",
-    "sprite": "assets/sprites/ranged/corroded-caustibow.png"
-  },
-  {
-    "name": "Crackshot Colt",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Eye of Cthulhu",
-    "note": "Combine 8 Gold or Platinum Bars, a Blood Orb, 4 Copper Coins and a Stormlion Mandible at an Iron or Lead Anvil. Blood Moon enemies drop Blood Orbs after the Eye of Cthulhu.",
-    "url": "https://calamitymod.wiki.gg/wiki/Crackshot_Colt",
-    "sprite": "assets/sprites/ranged/crackshot-colt.png"
-  },
-  {
-    "name": "Daemon's Flame",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Polterghast",
-    "note": "Drops from Polterghast or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Daemon%27s_Flame",
-    "sprite": "assets/sprites/ranged/daemon-s-flame.png"
-  },
-  {
-    "name": "Darkecho Greatbow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Second mechanical boss",
-    "note": "Also defeat Cryogen. Smelt 12 Cryonic Bars with the Adamantite-tier forge and craft at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Darkecho_Greatbow",
-    "sprite": "assets/sprites/ranged/darkecho-greatbow.png"
-  },
-  {
-    "name": "Dead Sun's Wind",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Lunatic Cultist",
-    "note": "Craft from 18 Meld Blobs at an Ancient Manipulator. Lunar Event enemies drop the blobs.",
-    "url": "https://calamitymod.wiki.gg/wiki/Dead_Sun%27s_Wind",
-    "sprite": "assets/sprites/ranged/dead-sun-s-wind.png"
-  },
-  {
-    "name": "Deepcore GK2",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "First mechanical boss",
-    "note": "Buy from the Demolitionist once any mechanical boss is defeated.",
-    "url": "https://calamitymod.wiki.gg/wiki/Deepcore_GK2",
-    "sprite": "assets/sprites/ranged/deepcore-gk2.png"
-  },
-  {
-    "name": "Dragon's Breath",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Yharon",
-    "note": "Drops from Yharon or his treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Dragon%27s_Breath",
-    "sprite": "assets/sprites/ranged/dragon-s-breath.png"
-  },
-  {
-    "name": "Dragoon Drizzlefish",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "A rare catch when fishing in the Brimstone Crag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Dragoon_Drizzlefish",
-    "sprite": "assets/sprites/ranged/dragoon-drizzlefish.png"
-  },
-  {
-    "name": "Drataliornus",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Yharon",
-    "note": "Upgrade a Blossom Flux with Auric Bars, Effulgent Feathers and Yharon Soul Fragments at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Drataliornus",
-    "sprite": "assets/sprites/ranged/drataliornus.png"
-  },
-  {
-    "name": "Driftwood Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Driftwood at a Work Bench. Fish it up in the Sunken Sea, or find it in Eutrophic and Prism Crates.",
-    "url": "https://calamitymod.wiki.gg/wiki/Driftwood_Bow",
-    "sprite": "assets/sprites/ranged/driftwood-bow.png"
-  },
-  {
-    "name": "Eternal Blizzard",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Frost Moon",
-    "note": "The Archmage sells it once you defeat all three Frost Moon minibosses. Cryogen frees him.",
-    "url": "https://calamitymod.wiki.gg/wiki/Eternal_Blizzard",
-    "sprite": "assets/sprites/ranged/eternal-blizzard.png"
-  },
-  {
-    "name": "Eviscerator",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Perforators",
-    "note": "Drops from The Perforators or their treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Eviscerator",
-    "sprite": "assets/sprites/ranged/eviscerator.png"
-  },
-  {
-    "name": "Fetid Emesis",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Old Duke",
-    "note": "Drops from The Old Duke or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Fetid_Emesis",
-    "sprite": "assets/sprites/ranged/fetid-emesis.png"
-  },
-  {
-    "name": "Firestorm Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine a Flare Gun, Illegal Gun Parts and 10 Hellstone Bars at an Iron or Lead Anvil. Brimstone Crag Ashen Chests can supply early bars.",
-    "url": "https://calamitymod.wiki.gg/wiki/Firestorm_Cannon",
-    "sprite": "assets/sprites/ranged/firestorm-cannon.png"
-  },
-  {
-    "name": "Flak Kraken",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Leviathan and Anahita",
-    "note": "Upgrade a Flak Toxicannon with 20 Depth Cells and 20 Voidstone at a Mythril or Orichalcum Anvil. Abyss enemies drop Depth Cells after the duo.",
-    "url": "https://calamitymod.wiki.gg/wiki/Flak_Kraken",
-    "sprite": "assets/sprites/ranged/flak-kraken.png"
-  },
-  {
-    "name": "Flak Toxicannon",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Aquatic Scourge",
-    "note": "Flak Crabs drop it during the upgraded Acid Rain that follows the Aquatic Scourge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Flak_Toxicannon",
-    "sprite": "assets/sprites/ranged/flak-toxicannon.png"
-  },
-  {
-    "name": "Flarewing Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Upgrade a Hellwing Bow with 5 Essences of Sunlight, 50 Living Fire Blocks and 10 Obsidian at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Flarewing_Bow",
-    "sprite": "assets/sprites/ranged/flarewing-bow.png"
-  },
-  {
-    "name": "Flurrystorm Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Skeletron",
-    "note": "Combine a Snowball Cannon, Illegal Gun Parts, Aerialite Bars, Pearl Shards and Dungeon Bones at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Flurrystorm_Cannon",
-    "sprite": "assets/sprites/ranged/flurrystorm-cannon.png"
-  },
-  {
-    "name": "Freedom Star",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Providence",
-    "note": "Combine Uelibloom Bars, Luminite Bars, circuitry and plating at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Freedom_Star",
-    "sprite": "assets/sprites/ranged/freedom-star.png"
-  },
-  {
-    "name": "Frostbite Blaster",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Cryogen",
-    "note": "Buy from the Archmage for 20 gold. Cryogen frees him.",
-    "url": "https://calamitymod.wiki.gg/wiki/Frostbite_Blaster",
-    "sprite": "assets/sprites/ranged/frostbite-blaster.png"
-  },
-  {
-    "name": "Fungicide",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Crabulon",
-    "note": "Drops from Crabulon or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Fungicide",
-    "sprite": "assets/sprites/ranged/fungicide.png"
-  },
-  {
-    "name": "Galeforce",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Hive Mind or Perforators",
-    "note": "Craft from 10 Aerialite Bars at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Galeforce",
-    "sprite": "assets/sprites/ranged/galeforce.png"
-  },
-  {
-    "name": "Golden Eagle",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Dragonfolly",
-    "note": "Drops from the Dragonfolly or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Golden_Eagle",
-    "sprite": "assets/sprites/ranged/golden-eagle.png"
-  },
-  {
-    "name": "Goobow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Slime God",
-    "note": "Combine 14 Purified Gel and 14 Blighted Gel at a Solidifier.",
-    "url": "https://calamitymod.wiki.gg/wiki/Goobow",
-    "sprite": "assets/sprites/ranged/goobow.png"
-  },
-  {
-    "name": "Gunk Shot",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Slime God",
-    "note": "Combine 14 Purified Gel and 14 Blighted Gel at a Solidifier.",
-    "url": "https://calamitymod.wiki.gg/wiki/Gunk_Shot",
-    "sprite": "assets/sprites/ranged/gunk-shot.png"
-  },
-  {
-    "name": "Halibut Cannon",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs and Supreme Calamitas",
-    "note": "The Primordial Wyrm in the deepest Abyss always drops it. The fight is as hard as the final bosses.",
-    "url": "https://calamitymod.wiki.gg/wiki/Halibut_Cannon",
-    "sprite": "assets/sprites/ranged/halibut-cannon.png"
-  },
-  {
-    "name": "Halley's Inferno",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Polterghast",
-    "note": "Upgrade an Elf Melter with Exodium Clusters, Lumenyl and Ruinous Souls at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Halley%27s_Inferno",
-    "sprite": "assets/sprites/ranged/halley-s-inferno.png"
-  },
-  {
-    "name": "Handheld Tank",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Providence",
-    "note": "Combine a Rocket Launcher, 50 Iron or Lead Bars and 5 Divine Geodes at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Handheld_Tank",
-    "sprite": "assets/sprites/ranged/handheld-tank.png"
-  },
-  {
-    "name": "Havoc's Breath",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Calamitas Clone",
-    "note": "The Cataclysmic Construct drops it during the Calamitas Clone fight.",
-    "url": "https://calamitymod.wiki.gg/wiki/Havoc%27s_Breath",
-    "sprite": "assets/sprites/ranged/havoc-s-breath.png"
-  },
-  {
-    "name": "Heavenly Gale",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Exo Mechs",
-    "note": "Combine a Clockwork Bow, Planetary Annihilation, Telluric Glare, The Ballista and Miracle Matter at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Heavenly_Gale",
-    "sprite": "assets/sprites/ranged/heavenly-gale.png"
-  },
-  {
-    "name": "Hellborn",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Brimstone Elemental",
-    "note": "Drops from the Brimstone Elemental or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Hellborn",
-    "sprite": "assets/sprites/ranged/hellborn.png"
-  },
-  {
-    "name": "Helstorm",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Golem",
-    "note": "Craft from 10 Scoria Bars at a Mythril or Orichalcum Anvil. Golem’s Picksaw can mine Scoria Ore in the Abyss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Helstorm",
-    "sprite": "assets/sprites/ranged/helstorm.png"
-  },
-  {
-    "name": "Hoarfrost Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Cryogen",
-    "note": "Drops from Cryogen or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Hoarfrost_Bow",
-    "sprite": "assets/sprites/ranged/hoarfrost-bow.png"
-  },
-  {
-    "name": "Hydra",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Plantera",
-    "note": "Combine a Quad-Barrel Shotgun, 25 Nanites and 25 Vials of Venom at a Mythril or Orichalcum Anvil. The Cyborg sells Nanites and the Witch Doctor sells the vials after Plantera.",
-    "url": "https://calamitymod.wiki.gg/wiki/Hydra",
-    "sprite": "assets/sprites/ranged/hydra.png"
-  },
-  {
-    "name": "Infinity",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Shredder with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Infinity",
-    "sprite": "assets/sprites/ranged/infinity.png"
-  },
-  {
-    "name": "Karasawa",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Combine Cosmilite Bars, Nightmare Fuel, a Large Ruby, circuitry and plating at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Karasawa",
-    "sprite": "assets/sprites/ranged/karasawa.png"
-  },
-  {
-    "name": "Kingsbane",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Yharon",
-    "note": "Combine a Chain Gun, a P90, Life Alloys and 5 Auric Bars at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Kingsbane",
-    "sprite": "assets/sprites/ranged/kingsbane.png"
-  },
-  {
-    "name": "Leviatitan",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Leviathan and Anahita",
-    "note": "Drops from the Leviathan and Anahita or their treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Leviatitan",
-    "sprite": "assets/sprites/ranged/leviatitan.png"
-  },
-  {
-    "name": "Lunarian Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Slime God",
-    "note": "Combine a Demon or Tendon Bow, Molten Fury, The Bee's Knees and 10 Purified Gel at a Demon or Crimson Altar.",
-    "url": "https://calamitymod.wiki.gg/wiki/Lunarian_Bow",
-    "sprite": "assets/sprites/ranged/lunarian-bow.png"
-  },
-  {
-    "name": "M1 Garand",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Skeletron",
-    "note": "Buy from the Arms Dealer after Skeletron is defeated.",
-    "url": "https://calamitymod.wiki.gg/wiki/M1_Garand",
-    "sprite": "assets/sprites/ranged/m1-garand.png"
-  },
-  {
-    "name": "Magna Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine 12 Meteorite Bars, 25 Granite Blocks, 3 Diamonds and 5 Sapphires at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Magna_Cannon",
-    "sprite": "assets/sprites/ranged/magna-cannon.png"
-  },
-  {
-    "name": "Magnomaly Cannon",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Exo Mechs",
-    "note": "Combine an Electrosphere Launcher, Scorched Earth, The Pack and Miracle Matter at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Magnomaly_Cannon",
-    "sprite": "assets/sprites/ranged/magnomaly-cannon.png"
-  },
-  {
-    "name": "Malevolence",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Drops from The Plaguebringer Goliath or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Malevolence",
-    "sprite": "assets/sprites/ranged/malevolence.png"
-  },
-  {
-    "name": "Marksman Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Plantera",
-    "note": "Craft from 13 Ectoplasm at a Mythril or Orichalcum Anvil. Dungeon spirits drop Ectoplasm after Plantera.",
-    "url": "https://calamitymod.wiki.gg/wiki/Marksman_Bow",
-    "sprite": "assets/sprites/ranged/marksman-bow.png"
-  },
-  {
-    "name": "Megalodon",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Leviathan and Anahita",
-    "note": "Combine a Megashark, an Archerfish, Depth Cells and Planty Mush at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Megalodon",
-    "sprite": "assets/sprites/ranged/megalodon.png"
-  },
-  {
-    "name": "Meowthrower",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Wall of Flesh",
-    "note": "Drops from the Wall of Flesh or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Meowthrower",
-    "sprite": "assets/sprites/ranged/meowthrower.png"
-  },
-  {
-    "name": "Midas Prime",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Pirate Deadeyes drop it during a Hardmode Pirate Invasion.",
-    "url": "https://calamitymod.wiki.gg/wiki/Midas_Prime",
-    "sprite": "assets/sprites/ranged/midas-prime.png"
-  },
-  {
-    "name": "Mineral Mortar",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Second mechanical boss",
-    "note": "Combine 13 Adamantite or Titanium Bars and 2 Forbidden Fragments at a Mythril or Orichalcum Anvil. Sand Elementals drop the fragments during sandstorms.",
-    "url": "https://calamitymod.wiki.gg/wiki/Mineral_Mortar",
-    "sprite": "assets/sprites/ranged/mineral-mortar.png"
-  },
-  {
-    "name": "Monolith Bow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Wall of Flesh",
-    "note": "Craft from 10 Astral Monolith at a Work Bench. Cut Monoliths in the Astral Infection.",
-    "url": "https://calamitymod.wiki.gg/wiki/Monolith_Bow",
-    "sprite": "assets/sprites/ranged/monolith-bow.png"
-  },
-  {
-    "name": "Monsoon",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Polterghast",
-    "note": "Combine a Tsunami, a Flarewing Bow, Depth Cells and Reaper Teeth at a Mythril or Orichalcum Anvil. Reaper Sharks drop the teeth after Polterghast.",
-    "url": "https://calamitymod.wiki.gg/wiki/Monsoon",
-    "sprite": "assets/sprites/ranged/monsoon.png"
-  },
-  {
-    "name": "Needler",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Farm Moss Hornets in the Hardmode Underground Jungle.",
-    "url": "https://calamitymod.wiki.gg/wiki/Needler",
-    "sprite": "assets/sprites/ranged/needler.png"
-  },
-  {
-    "name": "Nettlevine Greatbow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Providence",
-    "note": "Craft from 12 Uelibloom Bars at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
-    "url": "https://calamitymod.wiki.gg/wiki/Nettlevine_Greatbow",
-    "sprite": "assets/sprites/ranged/nettlevine-greatbow.png"
-  },
-  {
-    "name": "Nitro Express Rifle",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Upgrade a Musket or The Undertaker with Essences of Havoc and Sunlight and Explosive Powder at an Iron or Lead Anvil. The Demolitionist sells the powder in Hardmode.",
-    "url": "https://calamitymod.wiki.gg/wiki/Nitro_Express_Rifle",
-    "sprite": "assets/sprites/ranged/nitro-express-rifle.png"
-  },
-  {
-    "name": "Norfleet",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Stellar Cannon with Cosmilite Bars and Darksun Fragments at a Cosmic Anvil. Solar Eclipse enemies drop the fragments after the Devourer.",
-    "url": "https://calamitymod.wiki.gg/wiki/Norfleet",
-    "sprite": "assets/sprites/ranged/norfleet.png"
-  },
-  {
-    "name": "Nullification Pistol",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Golem",
-    "note": "Martian Walkers drop it during Martian Madness, and other Martians drop it rarely.",
-    "url": "https://calamitymod.wiki.gg/wiki/Nullification_Pistol",
-    "sprite": "assets/sprites/ranged/nullification-pistol.png"
-  },
-  {
-    "name": "Ontological Despoiler",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Ceaseless Void",
-    "note": "Combine a Nullification Pistol, an Arc Nova Diffuser, Illegal Gun Parts and Dark Plasma at a Mythril or Orichalcum Anvil. The Ceaseless Void drops Dark Plasma.",
-    "url": "https://calamitymod.wiki.gg/wiki/Ontological_Despoiler",
-    "sprite": "assets/sprites/ranged/ontological-despoiler.png"
-  },
-  {
-    "name": "Onyx Chain Blaster",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Moon Lord",
-    "note": "Combine an Onyx Blaster, a Chain Gun and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Onyx_Chain_Blaster",
-    "sprite": "assets/sprites/ranged/onyx-chain-blaster.png"
-  },
-  {
-    "name": "Onyxia",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade an Onyx Chain Blaster with Cosmilite Bars and Darksun Fragments at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Onyxia",
-    "sprite": "assets/sprites/ranged/onyxia.png"
-  },
-  {
-    "name": "Opal Striker",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine 10 Meteorite Bars, 25 Marble Blocks, 3 Amber and 3 Diamonds at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Opal_Striker",
-    "sprite": "assets/sprites/ranged/opal-striker.png"
-  },
-  {
-    "name": "Overloaded Blaster",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "The Slime God",
-    "note": "Drops from The Slime God or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Overloaded_Blaster",
-    "sprite": "assets/sprites/ranged/overloaded-blaster.png"
-  },
-  {
-    "name": "P-TSL: Short Circuit",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Hive Mind or Perforators",
-    "note": "Decrypt the Sunken Sea schematic. Combine Aerialite Bars, Sea Prisms, circuitry and plating at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/P-TSL:_Short_Circuit",
-    "sprite": "assets/sprites/ranged/p-tsl-short-circuit.png"
-  },
-  {
-    "name": "P90",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Buy from the Arms Dealer in Hardmode for 35 gold.",
-    "url": "https://calamitymod.wiki.gg/wiki/P90",
-    "sprite": "assets/sprites/ranged/p90.png"
-  },
-  {
-    "name": "Pearl God",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Polterghast",
-    "note": "Upgrade an Arietes 41 with Life Alloys, Ruinous Souls and a White Pearl at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Pearl_God",
-    "sprite": "assets/sprites/ranged/pearl-god.png"
-  },
-  {
-    "name": "Pestilent Defiler",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Upgrade a Slag Magnum with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Pestilent_Defiler",
-    "sprite": "assets/sprites/ranged/pestilent-defiler.png"
-  },
-  {
-    "name": "Photoviscerator",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Exo Mechs",
-    "note": "Combine Chromatic Eruption, Dead Sun's Wind, Halley's Inferno and Miracle Matter at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Photoviscerator",
-    "sprite": "assets/sprites/ranged/photoviscerator.png"
-  },
-  {
-    "name": "Plague Tainted SMG",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Combine an Uzi, a Helstorm, a Black Hawk Remote and Infected Armor Plating at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Plague_Tainted_SMG",
-    "sprite": "assets/sprites/ranged/plague-tainted-smg.png"
-  },
-  {
-    "name": "Planetary Annihilation",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Moon Lord",
-    "note": "Combine a Daedalus Stormbow, a Vernal Bolter, Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Planetary_Annihilation",
-    "sprite": "assets/sprites/ranged/planetary-annihilation.png"
-  },
-  {
-    "name": "Polaris Parrotfish",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Wall of Flesh",
-    "note": "Fish in the Astral Infection during Hardmode.",
-    "url": "https://calamitymod.wiki.gg/wiki/Polaris_Parrotfish",
-    "sprite": "assets/sprites/ranged/polaris-parrotfish.png"
-  },
-  {
-    "name": "Prideful Hunter's Planar Ripper",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Moon Lord",
-    "note": "Combine a P90, an Uzi, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Prideful_Hunter%27s_Planar_Ripper",
-    "sprite": "assets/sprites/ranged/prideful-hunter-s-planar-ripper.png"
-  },
-  {
-    "name": "Prismatic Breaker",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Devourer of Gods",
-    "note": "Combine a Solstice Claymore, a Cosmic Rainbow, Cosmilite Bars and Endothermic Energy at a Cosmic Anvil. It works as both a sword and a gun.",
-    "url": "https://calamitymod.wiki.gg/wiki/Prismatic_Breaker",
-    "sprite": "assets/sprites/ranged/prismatic-breaker.png"
-  },
-  {
-    "name": "Pristine Fury",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Providence",
-    "note": "Drops from Providence or her treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Pristine_Fury",
-    "sprite": "assets/sprites/ranged/pristine-fury.gif"
-  },
-  {
-    "name": "Pumpler",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Combine Illegal Gun Parts, 30 Pumpkins and 5 Pumpkin Seeds at an Iron or Lead Anvil. Pumpkins grow from seeds sold by the Dryad.",
-    "url": "https://calamitymod.wiki.gg/wiki/Pumpler",
-    "sprite": "assets/sprites/ranged/pumpler.png"
-  },
-  {
-    "name": "R-PMA: Holofibre Immolator",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Skeletron Prime",
-    "note": "Decrypt the Space schematic. Combine Mythril Bars, 20 Souls of Fright, circuitry and plating at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/R-PMA:_Holofibre_Immolator",
-    "sprite": "assets/sprites/ranged/r-pma-holofibre-immolator.png"
-  },
-  {
-    "name": "Realm Ravager",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Ravager",
-    "note": "Drops from the Ravager or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Realm_Ravager",
-    "sprite": "assets/sprites/ranged/realm-ravager.png"
-  },
-  {
-    "name": "Reed Blowgun",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Desert Scourge",
-    "note": "Craft from 2 Sea Remains at an Iron or Lead Anvil. Sea Remains use the Desert Scourge’s Pearl Shards.",
-    "url": "https://calamitymod.wiki.gg/wiki/Reed_Blowgun",
-    "sprite": "assets/sprites/ranged/reed-blowgun.png"
-  },
-  {
-    "name": "Riftburst",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Phantasm with Cosmilite Bars, Necroplasm and Nightmare Fuel at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Riftburst",
-    "sprite": "assets/sprites/ranged/riftburst.png"
-  },
-  {
-    "name": "Rubico Prime",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Golem",
-    "note": "Upgrade a Nitro Express Rifle with 8 Scoria Bars and Illegal Gun Parts at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Rubico_Prime",
-    "sprite": "assets/sprites/ranged/rubico-prime.png"
-  },
-  {
-    "name": "SDFMG",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade an S.D.M.G. with Cosmilite Bars and Endothermic Energy at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/SDFMG",
-    "sprite": "assets/sprites/ranged/sdfmg.png"
-  },
-  {
-    "name": "Sandblaster",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Plantera",
-    "note": "Upgrade a Sandgun with a Grand Scale and 2 Ancient Cloth at a Mythril or Orichalcum Anvil. The Great Sand Shark drops the scale after Plantera.",
-    "url": "https://calamitymod.wiki.gg/wiki/Sandblaster",
-    "sprite": "assets/sprites/ranged/sandblaster.png"
-  },
-  {
-    "name": "Scorched Earth",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Scorpio with Darksun Fragments, Solar Fragments and Adamantite or Titanium Bars at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Scorched_Earth",
-    "sprite": "assets/sprites/ranged/scorched-earth.png"
-  },
-  {
-    "name": "Scorpio",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Lunatic Cultist",
-    "note": "Upgrade a Snowman Cannon with 100 Nanites and 6 Nebula Fragments at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Scorpio",
-    "sprite": "assets/sprites/ranged/scorpio.png"
-  },
-  {
-    "name": "Sea's Searing",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Aquatic Scourge",
-    "note": "Drops from the Aquatic Scourge or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Sea%27s_Searing",
-    "sprite": "assets/sprites/ranged/sea-s-searing.png"
-  },
-  {
-    "name": "Seadragon",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Storm Weaver",
-    "note": "Upgrade a Megalodon with Armored Shells, Necroplasm and Sea Prisms at a Mythril or Orichalcum Anvil. Storm Weaver drops the shells.",
-    "url": "https://calamitymod.wiki.gg/wiki/Seadragon",
-    "sprite": "assets/sprites/ranged/seadragon.png"
-  },
-  {
-    "name": "Septic Skewer",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Old Duke",
-    "note": "Drops from The Old Duke or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Septic_Skewer",
-    "sprite": "assets/sprites/ranged/septic-skewer.png"
-  },
-  {
-    "name": "Shadethrower",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Hive Mind",
-    "note": "Drops from The Hive Mind or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Shadethrower",
-    "sprite": "assets/sprites/ranged/shadethrower.png"
-  },
-  {
-    "name": "Shellshooter",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Desert Scourge",
-    "note": "Free the Sea King by defeating a Giant Clam in the Sunken Sea, then buy it from him for two gold.",
-    "url": "https://calamitymod.wiki.gg/wiki/Shellshooter",
-    "sprite": "assets/sprites/ranged/shellshooter.png"
-  },
-  {
-    "name": "Shredder",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Moon Lord",
-    "note": "Combine a Bullet-Filled Shotgun, a Frostbite Blaster and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Shredder",
-    "sprite": "assets/sprites/ranged/shredder.png"
-  },
-  {
-    "name": "Shroomer",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Lunatic Cultist",
-    "note": "Combine a Sniper Rifle, a Fungicide and 6 Stardust Fragments at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Shroomer",
-    "sprite": "assets/sprites/ranged/shroomer.png"
-  },
-  {
-    "name": "Slag Magnum",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Rare Earth Elementals drop it in the Hardmode Cavern layer.",
-    "url": "https://calamitymod.wiki.gg/wiki/Slag_Magnum",
-    "sprite": "assets/sprites/ranged/slag-magnum.png"
-  },
-  {
-    "name": "Slagfire Douser",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Loot Ashen Chests in the Brimstone Crag, or open Slag and Brimstone Crates.",
-    "url": "https://calamitymod.wiki.gg/wiki/Slagfire_Douser",
-    "sprite": "assets/sprites/ranged/slagfire-douser.png"
-  },
-  {
-    "name": "Soma Prime",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs and Supreme Calamitas",
-    "note": "Upgrade a Kingsbane with a Venus Magnum and Shadowspec Bars at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Soma_Prime",
-    "sprite": "assets/sprites/ranged/soma-prime.png"
-  },
-  {
-    "name": "Spark Spreader",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Pre-boss",
-    "note": "Combine 10 Gold or Platinum Bars, 12 Gel and a Ruby at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Spark_Spreader",
-    "sprite": "assets/sprites/ranged/spark-spreader.png"
-  },
-  {
-    "name": "Spectralstorm Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Lunatic Cultist",
-    "note": "Upgrade a Firestorm Cannon with 10 Ectoplasm and 6 Solar Fragments at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Spectralstorm_Cannon",
-    "sprite": "assets/sprites/ranged/spectralstorm-cannon.png"
-  },
-  {
-    "name": "Speed Blaster",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "First mechanical boss",
-    "note": "Upgrade a Paintball Gun with 5 Mythril or Orichalcum Bars and Illegal Gun Parts at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
-    "url": "https://calamitymod.wiki.gg/wiki/Speed_Blaster",
-    "sprite": "assets/sprites/ranged/speed-blaster.png"
-  },
-  {
-    "name": "Spyker",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Providence",
-    "note": "Combine a Needler, a Stynger and 10 Uelibloom Bars at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Spyker",
-    "sprite": "assets/sprites/ranged/spyker.png"
-  },
-  {
-    "name": "Star Sputter",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Astrum Deus",
-    "note": "Drops from Astrum Deus or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Star_Sputter",
-    "sprite": "assets/sprites/ranged/star-sputter.png"
-  },
-  {
-    "name": "Starfleet",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Polterghast",
-    "note": "Upgrade a Super Star Shooter with Ruinous Souls, Stardust Fragments and 15 Fallen Stars at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Starfleet",
-    "sprite": "assets/sprites/ranged/starfleet.png"
-  },
-  {
-    "name": "Starmada",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Yharon",
-    "note": "Upgrade a Starfleet with 5 Auric Bars and 25 Exodium Clusters at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Starmada",
-    "sprite": "assets/sprites/ranged/starmada.png"
-  },
-  {
-    "name": "Starmageddon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Devourer of Gods",
-    "note": "Combine a Starfleet, a Barracuda Gun, Cosmilite Bars, Darksun Fragments and Exodium Clusters at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Starmageddon",
-    "sprite": "assets/sprites/ranged/starmageddon.png"
-  },
-  {
-    "name": "Stellar Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Astrum Aureus",
-    "note": "Novas in the surface Astral Infection drop it after Astrum Aureus.",
-    "url": "https://calamitymod.wiki.gg/wiki/Stellar_Cannon",
-    "sprite": "assets/sprites/ranged/stellar-cannon.png"
-  },
-  {
-    "name": "Storm Surge",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Desert Scourge",
-    "note": "Combine a Stormlion Mandible, 7 Sea Prisms, 3 Pearl Shards and 10 Navystone at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Storm_Surge",
-    "sprite": "assets/sprites/ranged/storm-surge.png"
-  },
-  {
-    "name": "Sulphuric Acid Cannon",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "Polterghast",
-    "note": "The Mauler drops it during the post-Polterghast Acid Rain.",
-    "url": "https://calamitymod.wiki.gg/wiki/Sulphuric_Acid_Cannon",
-    "sprite": "assets/sprites/ranged/sulphuric-acid-cannon.png"
-  },
-  {
-    "name": "Superradiant Slaughterer",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Moon Lord",
-    "note": "Combine a Buzzkill, a Speed Blaster, Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Superradiant_Slaughterer",
-    "sprite": "assets/sprites/ranged/superradiant-slaughterer.png"
-  },
-  {
-    "name": "Surge Driver",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs",
-    "note": "Drops when XS-01 Artemis and XS-03 Apollo are the last Exo Mechs destroyed.",
-    "url": "https://calamitymod.wiki.gg/wiki/Surge_Driver",
-    "sprite": "assets/sprites/ranged/surge-driver.png"
-  },
-  {
-    "name": "Svantechnical",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs and Supreme Calamitas",
-    "note": "Upgrade an Infinity with 5 Shadowspec Bars at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Svantechnical",
-    "sprite": "assets/sprites/ranged/svantechnical.png"
-  },
-  {
-    "name": "Tau Cannon",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Polterghast",
-    "note": "Combine an Arc Nova Diffuser, Astral Bars, Ruinous Souls, circuitry and plating at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Tau_Cannon",
-    "sprite": "assets/sprites/ranged/tau-cannon.png"
-  },
-  {
-    "name": "Telluric Glare",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Providence",
-    "note": "Drops from Providence or her treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Telluric_Glare",
-    "sprite": "assets/sprites/ranged/telluric-glare.gif"
-  },
-  {
-    "name": "The Anomaly's Nanogun",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "The Devourer of Gods",
-    "note": "Decrypt the Ice schematic, then craft with Cosmilite Bars, Ascendant Spirit Essence, circuitry and plating at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Anomaly%27s_Nanogun",
-    "sprite": "assets/sprites/ranged/the-anomaly-s-nanogun.png"
-  },
-  {
-    "name": "The Ballista",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Plantera",
-    "note": "Upgrade a Marrow with 5 Ectoplasm and a Forbidden Fragment at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Ballista",
-    "sprite": "assets/sprites/ranged/the-ballista.png"
-  },
-  {
-    "name": "The Hive",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "The Plaguebringer Goliath",
-    "note": "Upgrade a Mineral Mortar with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Hive",
-    "sprite": "assets/sprites/ranged/the-hive.png"
-  },
-  {
-    "name": "The Jailor",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs",
-    "note": "Drops when XF-09 Ares is the last Exo Mech destroyed.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Jailor",
-    "sprite": "assets/sprites/ranged/the-jailor.png"
-  },
-  {
-    "name": "The Maelstrom",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Polterghast",
-    "note": "Upgrade The Storm with Divine Geodes, Reaper Teeth and Voidstone at a Mythril or Orichalcum Anvil. Reaper Sharks drop the teeth after Polterghast.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Maelstrom",
-    "sprite": "assets/sprites/ranged/the-maelstrom.png"
-  },
-  {
-    "name": "The Omnigun",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Golem",
-    "note": "Buy from the Shady Salesman for 1 platinum after Golem. He visits for a night once you defeat the Horrible Hog.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Omnigun",
-    "sprite": "assets/sprites/ranged/the-omnigun.png"
-  },
-  {
-    "name": "The Pack",
-    "origin": "Calamity",
-    "kind": "Launcher",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Scorpio with Armored Shells, Cosmilite Bars, Endothermic Energy and Smooth Marble Blocks at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Pack",
-    "sprite": "assets/sprites/ranged/the-pack.png"
-  },
-  {
-    "name": "The Sevens Striker",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Signus",
-    "note": "Combine a Coin Gun, 7 Platinum Coins, 77 Gold Coins, Luminite Bars and Twisting Nether at a Mythril or Orichalcum Anvil. Signus drops the Twisting Nether.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Sevens_Striker",
-    "sprite": "assets/sprites/ranged/the-sevens-striker.png"
-  },
-  {
-    "name": "The Storm",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Storm Weaver",
-    "note": "Drops from the Storm Weaver or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/The_Storm",
-    "sprite": "assets/sprites/ranged/the-storm.gif"
-  },
-  {
-    "name": "Thermocline Blaster",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Wall of Flesh",
-    "note": "Upgrade a Phoenix Blaster with 5 Essences of Eleum and 5 Essences of Havoc at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Thermocline_Blaster",
-    "sprite": "assets/sprites/ranged/thermocline-blaster.png"
-  },
-  {
-    "name": "Thread of Eradication",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Devourer of Gods",
-    "note": "Drops from The Devourer of Gods or its treasure bag.",
-    "url": "https://calamitymod.wiki.gg/wiki/Thread_of_Eradication",
-    "sprite": "assets/sprites/ranged/thread-of-eradication.png"
-  },
-  {
-    "name": "Titanium Railgun",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Second mechanical boss",
-    "note": "Combine 10 Titanium Bars and 5 Crystal Shards at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
-    "url": "https://calamitymod.wiki.gg/wiki/Titanium_Railgun",
-    "sprite": "assets/sprites/ranged/titanium-railgun.png"
-  },
-  {
-    "name": "Toxibow",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Eye of Cthulhu",
-    "note": "Gather 12 Sulphuric Scales from the first Acid Rain and combine them with 15 Acidwood at an Iron or Lead Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Toxibow",
-    "sprite": "assets/sprites/ranged/toxibow.png"
-  },
-  {
-    "name": "Tyranny's End",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Yharon",
-    "note": "Combine an Anti-materiel Rifle, a Rubico Prime, Life Alloys and 5 Auric Bars at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Tyranny%27s_End",
-    "sprite": "assets/sprites/ranged/tyranny-s-end.png"
-  },
-  {
-    "name": "Ultima",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "The Devourer of Gods",
-    "note": "Combine The Storm, a Pulse Bow, a Laser Rifle, Cosmilite Bars, Darksun Fragments and Exodium Clusters at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Ultima",
-    "sprite": "assets/sprites/ranged/ultima.png"
-  },
-  {
-    "name": "Universal Genesis",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "The Devourer of Gods",
-    "note": "Upgrade a Conference Call with Ascendant Spirit Essence, Cosmilite Bars and Star Cloaks at a Cosmic Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/Universal_Genesis",
-    "sprite": "assets/sprites/ranged/universal-genesis.png"
-  },
-  {
-    "name": "Vernal Bolter",
-    "origin": "Calamity",
-    "kind": "Bow",
-    "stage": "Plantera",
-    "note": "Combine a Lunarian Bow, a Hallowed Repeater and 12 Living Shards at a Mythril or Orichalcum Anvil. Plantera drops the shards.",
-    "url": "https://calamitymod.wiki.gg/wiki/Vernal_Bolter",
-    "sprite": "assets/sprites/ranged/vernal-bolter.png"
-  },
-  {
-    "name": "Voidragon",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Exo Mechs and Supreme Calamitas",
-    "note": "Combine a Seadragon, Dragon's Breath and 5 Shadowspec Bars at Draedon’s Forge.",
-    "url": "https://calamitymod.wiki.gg/wiki/Voidragon",
-    "sprite": "assets/sprites/ranged/voidragon.png"
-  },
-  {
-    "name": "Vortexpopper",
-    "origin": "Calamity",
-    "kind": "Gun",
-    "stage": "Lunatic Cultist",
-    "note": "Upgrade a Xenopopper with 12 Vortex Fragments at an Ancient Manipulator.",
-    "url": "https://calamitymod.wiki.gg/wiki/Vortexpopper",
-    "sprite": "assets/sprites/ranged/vortexpopper.png"
-  },
-  {
-    "name": "W-LSR: Phalanx Surge",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Providence",
-    "note": "Decrypt the Underworld schematic, then craft with Uelibloom Bars, Luminite Bars, circuitry and plating at a Mythril or Orichalcum Anvil.",
-    "url": "https://calamitymod.wiki.gg/wiki/W-LSR:_Phalanx_Surge",
-    "sprite": "assets/sprites/ranged/w-lsr-phalanx-surge.png"
-  },
-  {
-    "name": "Wildfire Bloom",
-    "origin": "Calamity",
-    "kind": "Flamethrower",
-    "stage": "Plantera",
-    "note": "Combine a Flamethrower, a Meowthrower and 12 Living Shards at a Mythril or Orichalcum Anvil. Plantera drops the shards.",
-    "url": "https://calamitymod.wiki.gg/wiki/Wildfire_Bloom",
-    "sprite": "assets/sprites/ranged/wildfire-bloom.png"
-  },
-  {
-    "name": "Wulfrum Blunderbuss",
-    "origin": "Calamity",
-    "kind": "Other",
-    "stage": "Pre-boss",
-    "note": "Craft from 10 Wulfrum Metal Scraps at an Iron or Lead Anvil. It fires the scraps, or Silver Coins, as ammo.",
-    "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Blunderbuss",
-    "sprite": "assets/sprites/ranged/wulfrum-blunderbuss.png"
-  }
-]
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "entries": [
+    {
+      "name": "Wooden Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Wood at a Work Bench.",
+      "url": "https://terraria.wiki.gg/wiki/Wooden_Bow",
+      "sprite": "assets/sprites/ranged/wooden-bow.png"
+    },
+    {
+      "name": "Boreal Wood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Boreal Wood at a Work Bench. Boreal trees grow in the Snow biome.",
+      "url": "https://terraria.wiki.gg/wiki/Boreal_Wood_Bow",
+      "sprite": "assets/sprites/ranged/boreal-wood-bow.png"
+    },
+    {
+      "name": "Palm Wood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Palm Wood at a Work Bench. Palm trees grow on Ocean beaches and in desert oases.",
+      "url": "https://terraria.wiki.gg/wiki/Palm_Wood_Bow",
+      "sprite": "assets/sprites/ranged/palm-wood-bow.png"
+    },
+    {
+      "name": "Rich Mahogany Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Rich Mahogany at a Work Bench. Mahogany trees grow in the Jungle.",
+      "url": "https://terraria.wiki.gg/wiki/Rich_Mahogany_Bow",
+      "sprite": "assets/sprites/ranged/rich-mahogany-bow.png"
+    },
+    {
+      "name": "Copper Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Copper Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Copper_Bow",
+      "sprite": "assets/sprites/ranged/copper-bow.png"
+    },
+    {
+      "name": "Tin Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Tin Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Tin_Bow",
+      "sprite": "assets/sprites/ranged/tin-bow.png"
+    },
+    {
+      "name": "Ebonwood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Ebonwood at a Work Bench. Cut it from trees in the Corruption.",
+      "url": "https://terraria.wiki.gg/wiki/Ebonwood_Bow",
+      "sprite": "assets/sprites/ranged/ebonwood-bow.png"
+    },
+    {
+      "name": "Shadewood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Shadewood at a Work Bench. Cut it from trees in the Crimson.",
+      "url": "https://terraria.wiki.gg/wiki/Shadewood_Bow",
+      "sprite": "assets/sprites/ranged/shadewood-bow.png"
+    },
+    {
+      "name": "Iron Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Iron Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Iron_Bow",
+      "sprite": "assets/sprites/ranged/iron-bow.png"
+    },
+    {
+      "name": "Lead Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Lead Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Lead_Bow",
+      "sprite": "assets/sprites/ranged/lead-bow.png"
+    },
+    {
+      "name": "Silver Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Silver Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Silver_Bow",
+      "sprite": "assets/sprites/ranged/silver-bow.png"
+    },
+    {
+      "name": "Tungsten Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Tungsten Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Tungsten_Bow",
+      "sprite": "assets/sprites/ranged/tungsten-bow.png"
+    },
+    {
+      "name": "Ash Wood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Ash Wood at a Work Bench. Ash Trees grow in the outer Underworld.",
+      "url": "https://terraria.wiki.gg/wiki/Ash_Wood_Bow",
+      "sprite": "assets/sprites/ranged/ash-wood-bow.png"
+    },
+    {
+      "name": "Gold Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Gold Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Gold_Bow",
+      "sprite": "assets/sprites/ranged/gold-bow.png"
+    },
+    {
+      "name": "Platinum Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 7 Platinum Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Platinum_Bow",
+      "sprite": "assets/sprites/ranged/platinum-bow.png"
+    },
+    {
+      "name": "Demon Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 8 Demonite Bars at an Iron or Lead Anvil. Mine the ore in the Corruption, or collect it from the Eye of Cthulhu in a Corruption world.",
+      "url": "https://terraria.wiki.gg/wiki/Demon_Bow",
+      "sprite": "assets/sprites/ranged/demon-bow.png"
+    },
+    {
+      "name": "Tendon Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 8 Crimtane Bars at an Iron or Lead Anvil. Mine the ore in the Crimson, or collect it from the Eye of Cthulhu in a Crimson world.",
+      "url": "https://terraria.wiki.gg/wiki/Tendon_Bow",
+      "sprite": "assets/sprites/ranged/tendon-bow.png"
+    },
+    {
+      "name": "Blood Rain Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Fish during a Blood Moon. Zombie Mermen and Wandering Eye Fish can drop it.",
+      "url": "https://terraria.wiki.gg/wiki/Blood_Rain_Bow",
+      "sprite": "assets/sprites/ranged/blood-rain-bow.png"
+    },
+    {
+      "name": "Molten Fury",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Eater of Worlds or Brain of Cthulhu",
+      "note": "Craft from 15 Hellstone Bars at an Iron or Lead Anvil. Mine Hellstone with a Nightmare or Deathbringer Pickaxe and smelt it at a Hellforge.",
+      "url": "https://terraria.wiki.gg/wiki/Molten_Fury",
+      "sprite": "assets/sprites/ranged/molten-fury.png"
+    },
+    {
+      "name": "The Bee's Knees",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Queen Bee",
+      "note": "Drops from Queen Bee or her treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/The_Bee%27s_Knees",
+      "sprite": "assets/sprites/ranged/the-bee-s-knees.png"
+    },
+    {
+      "name": "Hellwing Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Skeletron",
+      "note": "Open Underworld Shadow Chests or Obsidian Lock Boxes with a Shadow Key. The Dungeon holds a guaranteed key.",
+      "url": "https://terraria.wiki.gg/wiki/Hellwing_Bow",
+      "sprite": "assets/sprites/ranged/hellwing-bow.png"
+    },
+    {
+      "name": "Minishark",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Buy from the Arms Dealer for 35 gold. He moves in once a player carries a gun or bullets.",
+      "url": "https://terraria.wiki.gg/wiki/Minishark",
+      "sprite": "assets/sprites/ranged/minishark.png"
+    },
+    {
+      "name": "Flintlock Pistol",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Buy from the Arms Dealer. He moves in once a player carries a gun or bullets.",
+      "url": "https://terraria.wiki.gg/wiki/Flintlock_Pistol",
+      "sprite": "assets/sprites/ranged/flintlock-pistol.png"
+    },
+    {
+      "name": "Boomstick",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Loot Ivy Chests in the Underground Jungle, or open Jungle and Bramble Crates.",
+      "url": "https://terraria.wiki.gg/wiki/Boomstick",
+      "sprite": "assets/sprites/ranged/boomstick.png"
+    },
+    {
+      "name": "Revolver",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Buy from the Traveling Merchant when he stocks it. It can appear once a Shadow Orb or Crimson Heart has been broken.",
+      "url": "https://terraria.wiki.gg/wiki/Revolver",
+      "sprite": "assets/sprites/ranged/revolver.png"
+    },
+    {
+      "name": "Red Ryder",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Open Presents during the Christmas season. It is a rare find.",
+      "url": "https://terraria.wiki.gg/wiki/Red_Ryder",
+      "sprite": "assets/sprites/ranged/red-ryder.png"
+    },
+    {
+      "name": "Musket",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Smash Shadow Orbs in the Corruption. The first orb in a world always drops one, and Corrupt and Defiled Crates can hold it.",
+      "url": "https://terraria.wiki.gg/wiki/Musket",
+      "sprite": "assets/sprites/ranged/musket.png"
+    },
+    {
+      "name": "The Undertaker",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Smash Crimson Hearts in the Crimson. The first heart in a world always drops one, and Crimson and Hematic Crates can hold it.",
+      "url": "https://terraria.wiki.gg/wiki/The_Undertaker",
+      "sprite": "assets/sprites/ranged/the-undertaker.png"
+    },
+    {
+      "name": "Quad-Barrel Shotgun",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Skeletron",
+      "note": "Buy from the Arms Dealer while he stands in a Graveyard, after Skeletron is defeated.",
+      "url": "https://terraria.wiki.gg/wiki/Quad-Barrel_Shotgun",
+      "sprite": "assets/sprites/ranged/quad-barrel-shotgun.png"
+    },
+    {
+      "name": "Handgun",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Skeletron",
+      "note": "Use a Golden Key on a locked Dungeon Gold Chest, or open a Golden Lock Box from Dungeon fishing.",
+      "url": "https://terraria.wiki.gg/wiki/Handgun",
+      "sprite": "assets/sprites/ranged/handgun.png"
+    },
+    {
+      "name": "Pew-matic Horn",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Deerclops",
+      "note": "Drops from Deerclops or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Pew-matic_Horn",
+      "sprite": "assets/sprites/ranged/pew-matic-horn.png"
+    },
+    {
+      "name": "Phoenix Blaster",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Skeletron",
+      "note": "Combine a Handgun from the Dungeon with 10 Hellstone Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Phoenix_Blaster",
+      "sprite": "assets/sprites/ranged/phoenix-blaster.png"
+    },
+    {
+      "name": "Blowpipe",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Loot wooden Chests on the surface and underground.",
+      "url": "https://terraria.wiki.gg/wiki/Blowpipe",
+      "sprite": "assets/sprites/ranged/blowpipe.png"
+    },
+    {
+      "name": "Snowball Cannon",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Loot Frozen Chests in the Underground Snow biome, or open Frozen and Boreal Crates. It fires Snowballs.",
+      "url": "https://terraria.wiki.gg/wiki/Snowball_Cannon",
+      "sprite": "assets/sprites/ranged/snowball-cannon.png"
+    },
+    {
+      "name": "Sandgun",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine 10 Antlion Mandibles, Illegal Gun Parts and 5 Topaz at a Furnace. The Arms Dealer sells the gun parts at night.",
+      "url": "https://terraria.wiki.gg/wiki/Sandgun",
+      "sprite": "assets/sprites/ranged/sandgun.png"
+    },
+    {
+      "name": "Blowgun",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Queen Bee",
+      "note": "Buy from the Witch Doctor, who moves in after Queen Bee is defeated.",
+      "url": "https://terraria.wiki.gg/wiki/Blowgun",
+      "sprite": "assets/sprites/ranged/blowgun.png"
+    },
+    {
+      "name": "Paintball Gun",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "The Painter can drop it when he dies. He moves in once eight other townsfolk live in your world.",
+      "url": "https://terraria.wiki.gg/wiki/Paintball_Gun",
+      "sprite": "assets/sprites/ranged/paintball-gun.png"
+    },
+    {
+      "name": "Harpoon",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Goblin Army invaders can drop it. The army can arrive once a Shadow Orb or Crimson Heart has been broken.",
+      "url": "https://terraria.wiki.gg/wiki/Harpoon",
+      "sprite": "assets/sprites/ranged/harpoon.png"
+    },
+    {
+      "name": "Ale Tosser",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Eater of Worlds or Brain of Cthulhu",
+      "note": "The Tavernkeep can drop it when he dies. He arrives after the Eater of Worlds or Brain of Cthulhu.",
+      "url": "https://terraria.wiki.gg/wiki/Ale_Tosser",
+      "sprite": "assets/sprites/ranged/ale-tosser.png"
+    },
+    {
+      "name": "Star Cannon",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine a Minishark, 20 Meteorite Bars and 5 Fallen Stars at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
+      "url": "https://terraria.wiki.gg/wiki/Star_Cannon",
+      "sprite": "assets/sprites/ranged/star-cannon.png"
+    },
+    {
+      "name": "Pearlwood Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Craft from 10 Pearlwood at a Work Bench. Cut it from trees in the Hallow.",
+      "url": "https://terraria.wiki.gg/wiki/Pearlwood_Bow",
+      "sprite": "assets/sprites/ranged/pearlwood-bow.png"
+    },
+    {
+      "name": "Daedalus Stormbow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Defeat a Hallowed Mimic in the Underground Hallow.",
+      "url": "https://terraria.wiki.gg/wiki/Daedalus_Stormbow",
+      "sprite": "assets/sprites/ranged/daedalus-stormbow.png"
+    },
+    {
+      "name": "Ice Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Defeat naturally spawning Ice Mimics in the Underground Snow biome.",
+      "url": "https://terraria.wiki.gg/wiki/Ice_Bow",
+      "sprite": "assets/sprites/ranged/ice-bow.png"
+    },
+    {
+      "name": "Shadowflame Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Hunt Goblin Warlocks during a Hardmode Goblin Army.",
+      "url": "https://terraria.wiki.gg/wiki/Shadowflame_Bow",
+      "sprite": "assets/sprites/ranged/shadowflame-bow.png"
+    },
+    {
+      "name": "Marrow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Farm Skeleton Archers in the Hardmode Cavern layer.",
+      "url": "https://terraria.wiki.gg/wiki/Marrow",
+      "sprite": "assets/sprites/ranged/marrow.png"
+    },
+    {
+      "name": "Pulse Bow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "All three mechanical bosses",
+      "note": "Buy from the Traveling Merchant once all three mechanical bosses are defeated.",
+      "url": "https://terraria.wiki.gg/wiki/Pulse_Bow",
+      "sprite": "assets/sprites/ranged/pulse-bow.png"
+    },
+    {
+      "name": "Phantom Phoenix",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "First mechanical boss",
+      "note": "Defeat Ogres in the Old One’s Army. They appear from tier 2, which unlocks after a mechanical boss.",
+      "url": "https://terraria.wiki.gg/wiki/Phantom_Phoenix",
+      "sprite": "assets/sprites/ranged/phantom-phoenix.png"
+    },
+    {
+      "name": "Tsunami",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Duke Fishron",
+      "note": "Drops from Duke Fishron or his treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Tsunami",
+      "sprite": "assets/sprites/ranged/tsunami.png"
+    },
+    {
+      "name": "Aerial Bane",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Golem",
+      "note": "Defeat Betsy in tier 3 of the Old One’s Army, which unlocks after Golem.",
+      "url": "https://terraria.wiki.gg/wiki/Aerial_Bane",
+      "sprite": "assets/sprites/ranged/aerial-bane.png"
+    },
+    {
+      "name": "Eventide",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Empress of Light",
+      "note": "Drops from the Empress of Light or her treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Eventide",
+      "sprite": "assets/sprites/ranged/eventide.png"
+    },
+    {
+      "name": "Phantasm",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Lunatic Cultist",
+      "note": "Craft with 18 Vortex Fragments at an Ancient Manipulator. Defeat the Vortex Pillar for its fragments.",
+      "url": "https://terraria.wiki.gg/wiki/Phantasm",
+      "sprite": "assets/sprites/ranged/phantasm.png"
+    },
+    {
+      "name": "Cobalt Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Craft from 10 Cobalt Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Cobalt_Repeater",
+      "sprite": "assets/sprites/ranged/cobalt-repeater.png"
+    },
+    {
+      "name": "Palladium Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Craft from 12 Palladium Bars at an Iron or Lead Anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Palladium_Repeater",
+      "sprite": "assets/sprites/ranged/palladium-repeater.png"
+    },
+    {
+      "name": "Mythril Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "First mechanical boss",
+      "note": "Craft from 10 Mythril Bars at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
+      "url": "https://terraria.wiki.gg/wiki/Mythril_Repeater",
+      "sprite": "assets/sprites/ranged/mythril-repeater.png"
+    },
+    {
+      "name": "Orichalcum Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "First mechanical boss",
+      "note": "Craft from 12 Orichalcum Bars at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Orichalcum after the first mechanical boss.",
+      "url": "https://terraria.wiki.gg/wiki/Orichalcum_Repeater",
+      "sprite": "assets/sprites/ranged/orichalcum-repeater.png"
+    },
+    {
+      "name": "Adamantite Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Second mechanical boss",
+      "note": "Craft from 12 Adamantite Bars at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
+      "url": "https://terraria.wiki.gg/wiki/Adamantite_Repeater",
+      "sprite": "assets/sprites/ranged/adamantite-repeater.png"
+    },
+    {
+      "name": "Titanium Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "Second mechanical boss",
+      "note": "Craft from 13 Titanium Bars at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
+      "url": "https://terraria.wiki.gg/wiki/Titanium_Repeater",
+      "sprite": "assets/sprites/ranged/titanium-repeater.png"
+    },
+    {
+      "name": "Hallowed Repeater",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "All three mechanical bosses",
+      "note": "Craft from 12 Hallowed Bars at a Mythril or Orichalcum Anvil. Calamity’s default ore rework unlocks Hallowed Bars after all three mechanical bosses.",
+      "url": "https://terraria.wiki.gg/wiki/Hallowed_Repeater",
+      "sprite": "assets/sprites/ranged/hallowed-repeater.png"
+    },
+    {
+      "name": "Chlorophyte Shotbow",
+      "origin": "Terraria",
+      "kind": "Bow",
+      "stage": "All three mechanical bosses",
+      "note": "Craft from 12 Chlorophyte Bars at a Mythril or Orichalcum Anvil. Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax.",
+      "url": "https://terraria.wiki.gg/wiki/Chlorophyte_Shotbow",
+      "sprite": "assets/sprites/ranged/chlorophyte-shotbow.png"
+    },
+    {
+      "name": "Stake Launcher",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Plantera",
+      "note": "Mourning Wood drops it during a Pumpkin Moon. The Pumpkin Moon Medallion needs Ectoplasm, so Plantera comes first.",
+      "url": "https://terraria.wiki.gg/wiki/Stake_Launcher",
+      "sprite": "assets/sprites/ranged/stake-launcher.png"
+    },
+    {
+      "name": "Clockwork Assault Rifle",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Drops from the Wall of Flesh or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Clockwork_Assault_Rifle",
+      "sprite": "assets/sprites/ranged/clockwork-assault-rifle.png"
+    },
+    {
+      "name": "Gatligator",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Buy from the Traveling Merchant in Hardmode when he stocks it.",
+      "url": "https://terraria.wiki.gg/wiki/Gatligator",
+      "sprite": "assets/sprites/ranged/gatligator.png"
+    },
+    {
+      "name": "Shotgun",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Buy from the Arms Dealer in Hardmode.",
+      "url": "https://terraria.wiki.gg/wiki/Shotgun",
+      "sprite": "assets/sprites/ranged/shotgun.png"
+    },
+    {
+      "name": "Onyx Blaster",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "First mechanical boss",
+      "note": "Upgrade a Shotgun with 2 Dark Shards and 10 Souls of Night at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
+      "url": "https://terraria.wiki.gg/wiki/Onyx_Blaster",
+      "sprite": "assets/sprites/ranged/onyx-blaster.png"
+    },
+    {
+      "name": "Uzi",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Farm Angry Trappers in the Hardmode Underground Jungle.",
+      "url": "https://terraria.wiki.gg/wiki/Uzi",
+      "sprite": "assets/sprites/ranged/uzi.png"
+    },
+    {
+      "name": "Megashark",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "The Destroyer",
+      "note": "Combine a Minishark, Illegal Gun Parts, 5 Shark Fins and 20 Souls of Might at a Mythril or Orichalcum Anvil. The Destroyer drops the souls.",
+      "url": "https://terraria.wiki.gg/wiki/Megashark",
+      "sprite": "assets/sprites/ranged/megashark.png"
+    },
+    {
+      "name": "Venus Magnum",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Drops from Plantera or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Venus_Magnum",
+      "sprite": "assets/sprites/ranged/venus-magnum.png"
+    },
+    {
+      "name": "Tactical Shotgun",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Farm Tactical Skeletons in the post-Plantera Dungeon.",
+      "url": "https://terraria.wiki.gg/wiki/Tactical_Shotgun",
+      "sprite": "assets/sprites/ranged/tactical-shotgun.png"
+    },
+    {
+      "name": "Sniper Rifle",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Farm Skeleton Snipers in the post-Plantera Dungeon.",
+      "url": "https://terraria.wiki.gg/wiki/Sniper_Rifle",
+      "sprite": "assets/sprites/ranged/sniper-rifle.png"
+    },
+    {
+      "name": "Candy Corn Rifle",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Pumpking drops it during a Pumpkin Moon after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Candy_Corn_Rifle",
+      "sprite": "assets/sprites/ranged/candy-corn-rifle.png"
+    },
+    {
+      "name": "Chain Gun",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Santa-NK1 drops it during a Frost Moon. The Naughty Present needs Ectoplasm, so Plantera comes first.",
+      "url": "https://terraria.wiki.gg/wiki/Chain_Gun",
+      "sprite": "assets/sprites/ranged/chain-gun.png"
+    },
+    {
+      "name": "Xenopopper",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Golem",
+      "note": "The Martian Saucer drops it during Martian Madness. A Martian Probe can start the invasion after Golem.",
+      "url": "https://terraria.wiki.gg/wiki/Xenopopper",
+      "sprite": "assets/sprites/ranged/xenopopper.png"
+    },
+    {
+      "name": "Vortex Beater",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Lunatic Cultist",
+      "note": "Craft with 18 Vortex Fragments at an Ancient Manipulator. Defeat the Vortex Pillar for its fragments.",
+      "url": "https://terraria.wiki.gg/wiki/Vortex_Beater",
+      "sprite": "assets/sprites/ranged/vortex-beater.png"
+    },
+    {
+      "name": "S.D.M.G.",
+      "origin": "Terraria",
+      "kind": "Gun",
+      "stage": "Moon Lord",
+      "note": "Drops from Moon Lord or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/S.D.M.G.",
+      "sprite": "assets/sprites/ranged/s-d-m-g.png"
+    },
+    {
+      "name": "Grenade Launcher",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "Drops from Plantera or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Grenade_Launcher",
+      "sprite": "assets/sprites/ranged/grenade-launcher.png"
+    },
+    {
+      "name": "Proximity Mine Launcher",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "Buy from the Cyborg, who moves in after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Proximity_Mine_Launcher",
+      "sprite": "assets/sprites/ranged/proximity-mine-launcher.png"
+    },
+    {
+      "name": "Rocket Launcher",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "Farm Skeleton Commandos in the post-Plantera Dungeon.",
+      "url": "https://terraria.wiki.gg/wiki/Rocket_Launcher",
+      "sprite": "assets/sprites/ranged/rocket-launcher.png"
+    },
+    {
+      "name": "Celebration",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Golem",
+      "note": "Buy from the Party Girl after Golem is defeated.",
+      "url": "https://terraria.wiki.gg/wiki/Celebration",
+      "sprite": "assets/sprites/ranged/celebration.png"
+    },
+    {
+      "name": "Snowman Cannon",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "The Ice Queen drops it during a Frost Moon after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Snowman_Cannon",
+      "sprite": "assets/sprites/ranged/snowman-cannon.png"
+    },
+    {
+      "name": "Electrosphere Launcher",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Golem",
+      "note": "The Martian Saucer drops it during Martian Madness, which can start after Golem.",
+      "url": "https://terraria.wiki.gg/wiki/Electrosphere_Launcher",
+      "sprite": "assets/sprites/ranged/electrosphere-launcher.png"
+    },
+    {
+      "name": "Celebration Mk2",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Moon Lord",
+      "note": "Drops from Moon Lord or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Celebration_Mk2",
+      "sprite": "assets/sprites/ranged/celebration-mk2.png"
+    },
+    {
+      "name": "Jack O' Lantern Launcher",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "Pumpking drops it during a Pumpkin Moon after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Jack_O%27_Lantern_Launcher",
+      "sprite": "assets/sprites/ranged/jack-o-lantern-launcher.png"
+    },
+    {
+      "name": "Stynger",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Golem",
+      "note": "Drops from Golem or its treasure bag.",
+      "url": "https://terraria.wiki.gg/wiki/Stynger",
+      "sprite": "assets/sprites/ranged/stynger.png"
+    },
+    {
+      "name": "Nail Gun",
+      "origin": "Terraria",
+      "kind": "Launcher",
+      "stage": "Plantera",
+      "note": "Nailheads drop it during a Solar Eclipse after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Nail_Gun",
+      "sprite": "assets/sprites/ranged/nail-gun.png"
+    },
+    {
+      "name": "Toxikarp",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Wall of Flesh",
+      "note": "Fish in the Corruption during Hardmode. It is a very rare catch.",
+      "url": "https://terraria.wiki.gg/wiki/Toxikarp",
+      "sprite": "assets/sprites/ranged/toxikarp.png"
+    },
+    {
+      "name": "Dart Rifle",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Wall of Flesh",
+      "note": "Defeat a Corrupt Mimic in the Underground Corruption.",
+      "url": "https://terraria.wiki.gg/wiki/Dart_Rifle",
+      "sprite": "assets/sprites/ranged/dart-rifle.png"
+    },
+    {
+      "name": "Dart Pistol",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Wall of Flesh",
+      "note": "Defeat a Crimson Mimic in the Underground Crimson.",
+      "url": "https://terraria.wiki.gg/wiki/Dart_Pistol",
+      "sprite": "assets/sprites/ranged/dart-pistol.png"
+    },
+    {
+      "name": "Coin Gun",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Wall of Flesh",
+      "note": "Pirates very rarely drop it during a Hardmode Pirate Invasion.",
+      "url": "https://terraria.wiki.gg/wiki/Coin_Gun",
+      "sprite": "assets/sprites/ranged/coin-gun.png"
+    },
+    {
+      "name": "Super Star Shooter",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "All three mechanical bosses",
+      "note": "Upgrade a Star Cannon with 12 Hallowed Bars at a Mythril or Orichalcum Anvil. Calamity’s default ore rework unlocks Hallowed Bars after all three mechanical bosses.",
+      "url": "https://terraria.wiki.gg/wiki/Super_Star_Shooter",
+      "sprite": "assets/sprites/ranged/super-star-shooter.png"
+    },
+    {
+      "name": "Flamethrower",
+      "origin": "Terraria",
+      "kind": "Flamethrower",
+      "stage": "Skeletron Prime",
+      "note": "Combine 20 Iron or Lead Bars, Illegal Gun Parts and 20 Souls of Fright at a Mythril or Orichalcum Anvil. Skeletron Prime drops the souls.",
+      "url": "https://terraria.wiki.gg/wiki/Flamethrower",
+      "sprite": "assets/sprites/ranged/flamethrower.png"
+    },
+    {
+      "name": "Piranha Gun",
+      "origin": "Terraria",
+      "kind": "Other",
+      "stage": "Plantera",
+      "note": "Open the Dungeon’s Jungle Chest with a Jungle Key after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Piranha_Gun",
+      "sprite": "assets/sprites/ranged/piranha-gun.png"
+    },
+    {
+      "name": "Elf Melter",
+      "origin": "Terraria",
+      "kind": "Flamethrower",
+      "stage": "Plantera",
+      "note": "Santa-NK1 drops it during a Frost Moon after Plantera.",
+      "url": "https://terraria.wiki.gg/wiki/Elf_Melter",
+      "sprite": "assets/sprites/ranged/elf-melter.png"
+    },
+    {
+      "name": "A-PLS: Pulse Rifle",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Devourer of Gods",
+      "note": "Decrypt the Ice schematic, then craft with Cosmilite Bars, Ascendant Spirit Essence, circuitry and plating at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/A-PLS:_Pulse_Rifle",
+      "sprite": "assets/sprites/ranged/a-pls-pulse-rifle.png"
+    },
+    {
+      "name": "Ace's High",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Yharon",
+      "note": "Combine a Revolver, Claret Cannon and Fantasy Talisman with 5 Auric Bars at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Ace%27s_High",
+      "sprite": "assets/sprites/ranged/ace-s-high.png"
+    },
+    {
+      "name": "Acidwood Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Acidwood at a Work Bench. Cut it from trees along the Sulphurous Sea.",
+      "url": "https://calamitymod.wiki.gg/wiki/Acidwood_Bow",
+      "sprite": "assets/sprites/ranged/acidwood-bow.png"
+    },
+    {
+      "name": "Adamantite Particle Accelerator",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Second mechanical boss",
+      "note": "Combine 10 Adamantite Bars with 3 Souls of Light and 3 Souls of Night at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
+      "url": "https://calamitymod.wiki.gg/wiki/Adamantite_Particle_Accelerator",
+      "sprite": "assets/sprites/ranged/adamantite-particle-accelerator.png"
+    },
+    {
+      "name": "Alluvion",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Monsoon with Cosmilite Bars, Endothermic Energy and Lumenyl at a Cosmic Anvil. Frost Moon enemies drop the energy after the Devourer.",
+      "url": "https://calamitymod.wiki.gg/wiki/Alluvion",
+      "sprite": "assets/sprites/ranged/alluvion.png"
+    },
+    {
+      "name": "Angelic Shotgun",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Providence",
+      "note": "Combine 15 Divine Geodes, 7 Essences of Sunlight and 75 Sunplate Blocks at a Mythril or Orichalcum Anvil. Providence drops the geodes.",
+      "url": "https://calamitymod.wiki.gg/wiki/Angelic_Shotgun",
+      "sprite": "assets/sprites/ranged/angelic-shotgun.png"
+    },
+    {
+      "name": "Animosity",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Calamitas Clone",
+      "note": "Drops from Calamitas Clone or her treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Animosity",
+      "sprite": "assets/sprites/ranged/animosity.png"
+    },
+    {
+      "name": "Anti-materiel Rifle",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Shroomer with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil. Pumpkin Moon enemies drop the fuel after the Devourer.",
+      "url": "https://calamitymod.wiki.gg/wiki/Anti-materiel_Rifle",
+      "sprite": "assets/sprites/ranged/anti-materiel-rifle.png"
+    },
+    {
+      "name": "Aquashard Shotgun",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Hive Mind or Perforators",
+      "note": "Combine a Boomstick, 2 Aerialite Bars and 10 Sea Prisms at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Aquashard_Shotgun",
+      "sprite": "assets/sprites/ranged/aquashard-shotgun.png"
+    },
+    {
+      "name": "Arbalest",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Twins",
+      "note": "Combine 10 Souls of Sight, 10 Mythril or Orichalcum Bars and 15 Cogs at a Mythril or Orichalcum Anvil. The Steampunker sells Cogs after a mechanical boss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Arbalest",
+      "sprite": "assets/sprites/ranged/arbalest.png"
+    },
+    {
+      "name": "Arc Nova Diffuser",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Plantera",
+      "note": "Combine a Magna Cannon, an Opal Striker and a Core of Calamity at a Mythril or Orichalcum Anvil. The core needs Ashes of Calamity and Dungeon Ectoplasm.",
+      "url": "https://calamitymod.wiki.gg/wiki/Arc_Nova_Diffuser",
+      "sprite": "assets/sprites/ranged/arc-nova-diffuser.png"
+    },
+    {
+      "name": "Archerfish",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Pre-boss",
+      "note": "Open Hydrothermal Crates, or loot Ancient Treasure Chests in the Abyss after Skeletron. Each has a 1 in 10 chance.",
+      "url": "https://calamitymod.wiki.gg/wiki/Archerfish",
+      "sprite": "assets/sprites/ranged/archerfish.png"
+    },
+    {
+      "name": "Arietes 41",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Upgrade a Thermocline Blaster with 3 Shroomite Bars and 3 Fallen Stars at a Mythril or Orichalcum Anvil. The Truffle sells the Autohammer for Shroomite after Plantera.",
+      "url": "https://calamitymod.wiki.gg/wiki/Arietes_41",
+      "sprite": "assets/sprites/ranged/arietes-41.png"
+    },
+    {
+      "name": "Arterial Assault",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Providence",
+      "note": "Combine 25 Bloodstone and 10 Blood Orbs at a Mythril or Orichalcum Anvil. Brimstone Crag enemies drop Bloodstone after Providence.",
+      "url": "https://calamitymod.wiki.gg/wiki/Arterial_Assault",
+      "sprite": "assets/sprites/ranged/arterial-assault.png"
+    },
+    {
+      "name": "Astral Blaster",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Astrum Deus",
+      "note": "Craft from 12 Astral Bars at an Ancient Manipulator. Astrum Deus unlocks Astral Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Astral_Blaster",
+      "sprite": "assets/sprites/ranged/astral-blaster.png"
+    },
+    {
+      "name": "Astreal Defeat",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Moon Lord",
+      "note": "Combine a Shadowflame Bow, Spirit Flame, Ashes of Calamity and Luminite Bars at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Astreal_Defeat",
+      "sprite": "assets/sprites/ranged/astreal-defeat.png"
+    },
+    {
+      "name": "Auralis",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Providence",
+      "note": "Upgrade a Sniper Rifle with Uelibloom Bars, an Aureus Cell and Starblight Soot at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Auralis",
+      "sprite": "assets/sprites/ranged/auralis.png"
+    },
+    {
+      "name": "Aurora Blazer",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Astrum Aureus",
+      "note": "Drops from Astrum Aureus or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Aurora_Blazer",
+      "sprite": "assets/sprites/ranged/aurora-blazer.png"
+    },
+    {
+      "name": "B-GSS: Nidhogg",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Decrypt the Jungle schematic and combine Infected Armor Plating with Life Alloys, circuitry and plating at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/B-GSS:_Nidhogg",
+      "sprite": "assets/sprites/ranged/b-gss-nidhogg.png"
+    },
+    {
+      "name": "Barinade",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Desert Scourge",
+      "note": "Drops from the Desert Scourge or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Barinade",
+      "sprite": "assets/sprites/ranged/barinade.png"
+    },
+    {
+      "name": "Barinautical",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Aquatic Scourge",
+      "note": "Drops from the Aquatic Scourge or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Barinautical",
+      "sprite": "assets/sprites/ranged/barinautical.png"
+    },
+    {
+      "name": "Barracuda Gun",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Moon Lord",
+      "note": "Upgrade a Piranha Gun with 5 Luminite Bars and 2 Shark Fins at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Barracuda_Gun",
+      "sprite": "assets/sprites/ranged/barracuda-gun.png"
+    },
+    {
+      "name": "Bladedge Railbow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Plantera",
+      "note": "Craft from 10 Perennial Bars at a Mythril or Orichalcum Anvil. Plantera unlocks Perennial Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Bladedge_Railbow",
+      "sprite": "assets/sprites/ranged/bladedge-railbow.png"
+    },
+    {
+      "name": "Blight Spewer",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Upgrade a Spark Spreader with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Blight_Spewer",
+      "sprite": "assets/sprites/ranged/blight-spewer.png"
+    },
+    {
+      "name": "Blissful Bombardier",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Providence",
+      "note": "Drops from Providence or her treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Blissful_Bombardier",
+      "sprite": "assets/sprites/ranged/blissful-bombardier.png"
+    },
+    {
+      "name": "Blood Boiler",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Providence",
+      "note": "Combine 25 Bloodstone and 10 Blood Orbs at a Mythril or Orichalcum Anvil. It spends your own life as ammo.",
+      "url": "https://calamitymod.wiki.gg/wiki/Blood_Boiler",
+      "sprite": "assets/sprites/ranged/blood-boiler.png"
+    },
+    {
+      "name": "Blossom Flux",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Plantera",
+      "note": "Drops from Plantera or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Blossom_Flux",
+      "sprite": "assets/sprites/ranged/blossom-flux.png"
+    },
+    {
+      "name": "Brimstone Fury",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "First mechanical boss",
+      "note": "Craft from 8 Unholy Cores at a Mythril or Orichalcum Anvil. Mine Infernal Suevite in the Brimstone Crag with a Mythril or Orichalcum Pickaxe.",
+      "url": "https://calamitymod.wiki.gg/wiki/Brimstone_Fury",
+      "sprite": "assets/sprites/ranged/brimstone-fury.png"
+    },
+    {
+      "name": "Bullet-Filled Shotgun",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Hive Mind or Perforators",
+      "note": "Combine 3 Aerialite Bars, 7 Iron or Lead Bars and 100 Musket Balls at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Bullet-Filled_Shotgun",
+      "sprite": "assets/sprites/ranged/bullet-filled-shotgun.png"
+    },
+    {
+      "name": "Buzzkill",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Skeletron Prime",
+      "note": "Combine Illegal Gun Parts, 15 Cogs and 10 Souls of Fright at a Mythril or Orichalcum Anvil. Skeletron Prime drops the souls.",
+      "url": "https://calamitymod.wiki.gg/wiki/Buzzkill",
+      "sprite": "assets/sprites/ranged/buzzkill.png"
+    },
+    {
+      "name": "Chicken Cannon",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Yharon",
+      "note": "Drops from Yharon or his treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Chicken_Cannon",
+      "sprite": "assets/sprites/ranged/chicken-cannon.png"
+    },
+    {
+      "name": "Chromatic Eruption",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Moon Lord",
+      "note": "Upgrade a Wildfire Bloom with Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Chromatic_Eruption",
+      "sprite": "assets/sprites/ranged/chromatic-eruption.png"
+    },
+    {
+      "name": "Clamor Rifle",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Defeat the Giant Clam in the Sunken Sea during Hardmode.",
+      "url": "https://calamitymod.wiki.gg/wiki/Clamor_Rifle",
+      "sprite": "assets/sprites/ranged/clamor-rifle.png"
+    },
+    {
+      "name": "Cleansing Blaze",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "The Devourer of Gods",
+      "note": "Craft from 10 Cosmilite Bars at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Cleansing_Blaze",
+      "sprite": "assets/sprites/ranged/cleansing-blaze.png"
+    },
+    {
+      "name": "Clockwork Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Moon Lord",
+      "note": "Combine 50 Cogs and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Clockwork_Bow",
+      "sprite": "assets/sprites/ranged/clockwork-bow.png"
+    },
+    {
+      "name": "Condemnation",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Supreme Calamitas",
+      "note": "Drops from Supreme Calamitas or her treasure coffer.",
+      "url": "https://calamitymod.wiki.gg/wiki/Condemnation",
+      "sprite": "assets/sprites/ranged/condemnation.png"
+    },
+    {
+      "name": "Conference Call",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Lunatic Cultist",
+      "note": "Upgrade a Tactical Shotgun with 12 Vortex Fragments at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Conference_Call",
+      "sprite": "assets/sprites/ranged/conference-call.png"
+    },
+    {
+      "name": "Contagion",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Exo Mechs and Supreme Calamitas",
+      "note": "Upgrade a Riftburst with Shadowspec Bars and Plague Cell Canisters at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Contagion",
+      "sprite": "assets/sprites/ranged/contagion.png"
+    },
+    {
+      "name": "Continental Greatbow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Golem",
+      "note": "Craft from 10 Scoria Bars at a Mythril or Orichalcum Anvil. Golem’s Picksaw can mine Scoria Ore in the Abyss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Continental_Greatbow",
+      "sprite": "assets/sprites/ranged/continental-greatbow.png"
+    },
+    {
+      "name": "Corinth Prime",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Storm Weaver",
+      "note": "Combine a Realm Ravager, a Vortex Beater, Illegal Gun Parts and Armored Shells at a Mythril or Orichalcum Anvil. Storm Weaver drops the shells.",
+      "url": "https://calamitymod.wiki.gg/wiki/Corinth_Prime",
+      "sprite": "assets/sprites/ranged/corinth-prime.png"
+    },
+    {
+      "name": "Corroded Caustibow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Aquatic Scourge",
+      "note": "Combine a Toxibow, a Shellshooter and 10 Corroded Fossils at an Iron or Lead Anvil. The upgraded Acid Rain drops the fossils.",
+      "url": "https://calamitymod.wiki.gg/wiki/Corroded_Caustibow",
+      "sprite": "assets/sprites/ranged/corroded-caustibow.png"
+    },
+    {
+      "name": "Crackshot Colt",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Eye of Cthulhu",
+      "note": "Combine 8 Gold or Platinum Bars, a Blood Orb, 4 Copper Coins and a Stormlion Mandible at an Iron or Lead Anvil. Blood Moon enemies drop Blood Orbs after the Eye of Cthulhu.",
+      "url": "https://calamitymod.wiki.gg/wiki/Crackshot_Colt",
+      "sprite": "assets/sprites/ranged/crackshot-colt.png"
+    },
+    {
+      "name": "Daemon's Flame",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Polterghast",
+      "note": "Drops from Polterghast or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Daemon%27s_Flame",
+      "sprite": "assets/sprites/ranged/daemon-s-flame.png"
+    },
+    {
+      "name": "Darkecho Greatbow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Second mechanical boss",
+      "note": "Also defeat Cryogen. Smelt 12 Cryonic Bars with the Adamantite-tier forge and craft at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Darkecho_Greatbow",
+      "sprite": "assets/sprites/ranged/darkecho-greatbow.png"
+    },
+    {
+      "name": "Dead Sun's Wind",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Lunatic Cultist",
+      "note": "Craft from 18 Meld Blobs at an Ancient Manipulator. Lunar Event enemies drop the blobs.",
+      "url": "https://calamitymod.wiki.gg/wiki/Dead_Sun%27s_Wind",
+      "sprite": "assets/sprites/ranged/dead-sun-s-wind.png"
+    },
+    {
+      "name": "Deepcore GK2",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "First mechanical boss",
+      "note": "Buy from the Demolitionist once any mechanical boss is defeated.",
+      "url": "https://calamitymod.wiki.gg/wiki/Deepcore_GK2",
+      "sprite": "assets/sprites/ranged/deepcore-gk2.png"
+    },
+    {
+      "name": "Dragon's Breath",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Yharon",
+      "note": "Drops from Yharon or his treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Dragon%27s_Breath",
+      "sprite": "assets/sprites/ranged/dragon-s-breath.png"
+    },
+    {
+      "name": "Dragoon Drizzlefish",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "A rare catch when fishing in the Brimstone Crag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Dragoon_Drizzlefish",
+      "sprite": "assets/sprites/ranged/dragoon-drizzlefish.png"
+    },
+    {
+      "name": "Drataliornus",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Yharon",
+      "note": "Upgrade a Blossom Flux with Auric Bars, Effulgent Feathers and Yharon Soul Fragments at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Drataliornus",
+      "sprite": "assets/sprites/ranged/drataliornus.png"
+    },
+    {
+      "name": "Driftwood Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Driftwood at a Work Bench. Fish it up in the Sunken Sea, or find it in Eutrophic and Prism Crates.",
+      "url": "https://calamitymod.wiki.gg/wiki/Driftwood_Bow",
+      "sprite": "assets/sprites/ranged/driftwood-bow.png"
+    },
+    {
+      "name": "Eternal Blizzard",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Frost Moon",
+      "note": "The Archmage sells it once you defeat all three Frost Moon minibosses. Cryogen frees him.",
+      "url": "https://calamitymod.wiki.gg/wiki/Eternal_Blizzard",
+      "sprite": "assets/sprites/ranged/eternal-blizzard.png"
+    },
+    {
+      "name": "Eviscerator",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Perforators",
+      "note": "Drops from The Perforators or their treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Eviscerator",
+      "sprite": "assets/sprites/ranged/eviscerator.png"
+    },
+    {
+      "name": "Fetid Emesis",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Old Duke",
+      "note": "Drops from The Old Duke or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Fetid_Emesis",
+      "sprite": "assets/sprites/ranged/fetid-emesis.png"
+    },
+    {
+      "name": "Firestorm Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine a Flare Gun, Illegal Gun Parts and 10 Hellstone Bars at an Iron or Lead Anvil. Brimstone Crag Ashen Chests can supply early bars.",
+      "url": "https://calamitymod.wiki.gg/wiki/Firestorm_Cannon",
+      "sprite": "assets/sprites/ranged/firestorm-cannon.png"
+    },
+    {
+      "name": "Flak Kraken",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Leviathan and Anahita",
+      "note": "Upgrade a Flak Toxicannon with 20 Depth Cells and 20 Voidstone at a Mythril or Orichalcum Anvil. Abyss enemies drop Depth Cells after the duo.",
+      "url": "https://calamitymod.wiki.gg/wiki/Flak_Kraken",
+      "sprite": "assets/sprites/ranged/flak-kraken.png"
+    },
+    {
+      "name": "Flak Toxicannon",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Aquatic Scourge",
+      "note": "Flak Crabs drop it during the upgraded Acid Rain that follows the Aquatic Scourge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Flak_Toxicannon",
+      "sprite": "assets/sprites/ranged/flak-toxicannon.png"
+    },
+    {
+      "name": "Flarewing Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Upgrade a Hellwing Bow with 5 Essences of Sunlight, 50 Living Fire Blocks and 10 Obsidian at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Flarewing_Bow",
+      "sprite": "assets/sprites/ranged/flarewing-bow.png"
+    },
+    {
+      "name": "Flurrystorm Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Skeletron",
+      "note": "Combine a Snowball Cannon, Illegal Gun Parts, Aerialite Bars, Pearl Shards and Dungeon Bones at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Flurrystorm_Cannon",
+      "sprite": "assets/sprites/ranged/flurrystorm-cannon.png"
+    },
+    {
+      "name": "Freedom Star",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Providence",
+      "note": "Combine Uelibloom Bars, Luminite Bars, circuitry and plating at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Freedom_Star",
+      "sprite": "assets/sprites/ranged/freedom-star.png"
+    },
+    {
+      "name": "Frostbite Blaster",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Cryogen",
+      "note": "Buy from the Archmage for 20 gold. Cryogen frees him.",
+      "url": "https://calamitymod.wiki.gg/wiki/Frostbite_Blaster",
+      "sprite": "assets/sprites/ranged/frostbite-blaster.png"
+    },
+    {
+      "name": "Fungicide",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Crabulon",
+      "note": "Drops from Crabulon or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Fungicide",
+      "sprite": "assets/sprites/ranged/fungicide.png"
+    },
+    {
+      "name": "Galeforce",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Hive Mind or Perforators",
+      "note": "Craft from 10 Aerialite Bars at an Iron or Lead Anvil. Hive Mind or the Perforators activates Aerialite Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Galeforce",
+      "sprite": "assets/sprites/ranged/galeforce.png"
+    },
+    {
+      "name": "Golden Eagle",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Dragonfolly",
+      "note": "Drops from the Dragonfolly or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Golden_Eagle",
+      "sprite": "assets/sprites/ranged/golden-eagle.png"
+    },
+    {
+      "name": "Goobow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Slime God",
+      "note": "Combine 14 Purified Gel and 14 Blighted Gel at a Solidifier.",
+      "url": "https://calamitymod.wiki.gg/wiki/Goobow",
+      "sprite": "assets/sprites/ranged/goobow.png"
+    },
+    {
+      "name": "Gunk Shot",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Slime God",
+      "note": "Combine 14 Purified Gel and 14 Blighted Gel at a Solidifier.",
+      "url": "https://calamitymod.wiki.gg/wiki/Gunk_Shot",
+      "sprite": "assets/sprites/ranged/gunk-shot.png"
+    },
+    {
+      "name": "Halibut Cannon",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs and Supreme Calamitas",
+      "note": "The Primordial Wyrm in the deepest Abyss always drops it. The fight is as hard as the final bosses.",
+      "url": "https://calamitymod.wiki.gg/wiki/Halibut_Cannon",
+      "sprite": "assets/sprites/ranged/halibut-cannon.png"
+    },
+    {
+      "name": "Halley's Inferno",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Polterghast",
+      "note": "Upgrade an Elf Melter with Exodium Clusters, Lumenyl and Ruinous Souls at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Halley%27s_Inferno",
+      "sprite": "assets/sprites/ranged/halley-s-inferno.png"
+    },
+    {
+      "name": "Handheld Tank",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Providence",
+      "note": "Combine a Rocket Launcher, 50 Iron or Lead Bars and 5 Divine Geodes at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Handheld_Tank",
+      "sprite": "assets/sprites/ranged/handheld-tank.png"
+    },
+    {
+      "name": "Havoc's Breath",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Calamitas Clone",
+      "note": "The Cataclysmic Construct drops it during the Calamitas Clone fight.",
+      "url": "https://calamitymod.wiki.gg/wiki/Havoc%27s_Breath",
+      "sprite": "assets/sprites/ranged/havoc-s-breath.png"
+    },
+    {
+      "name": "Heavenly Gale",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Exo Mechs",
+      "note": "Combine a Clockwork Bow, Planetary Annihilation, Telluric Glare, The Ballista and Miracle Matter at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Heavenly_Gale",
+      "sprite": "assets/sprites/ranged/heavenly-gale.png"
+    },
+    {
+      "name": "Hellborn",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Brimstone Elemental",
+      "note": "Drops from the Brimstone Elemental or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Hellborn",
+      "sprite": "assets/sprites/ranged/hellborn.png"
+    },
+    {
+      "name": "Helstorm",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Golem",
+      "note": "Craft from 10 Scoria Bars at a Mythril or Orichalcum Anvil. Golem’s Picksaw can mine Scoria Ore in the Abyss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Helstorm",
+      "sprite": "assets/sprites/ranged/helstorm.png"
+    },
+    {
+      "name": "Hoarfrost Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Cryogen",
+      "note": "Drops from Cryogen or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Hoarfrost_Bow",
+      "sprite": "assets/sprites/ranged/hoarfrost-bow.png"
+    },
+    {
+      "name": "Hydra",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Plantera",
+      "note": "Combine a Quad-Barrel Shotgun, 25 Nanites and 25 Vials of Venom at a Mythril or Orichalcum Anvil. The Cyborg sells Nanites and the Witch Doctor sells the vials after Plantera.",
+      "url": "https://calamitymod.wiki.gg/wiki/Hydra",
+      "sprite": "assets/sprites/ranged/hydra.png"
+    },
+    {
+      "name": "Infinity",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Shredder with Cosmilite Bars and Nightmare Fuel at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Infinity",
+      "sprite": "assets/sprites/ranged/infinity.png"
+    },
+    {
+      "name": "Karasawa",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Combine Cosmilite Bars, Nightmare Fuel, a Large Ruby, circuitry and plating at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Karasawa",
+      "sprite": "assets/sprites/ranged/karasawa.png"
+    },
+    {
+      "name": "Kingsbane",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Yharon",
+      "note": "Combine a Chain Gun, a P90, Life Alloys and 5 Auric Bars at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Kingsbane",
+      "sprite": "assets/sprites/ranged/kingsbane.png"
+    },
+    {
+      "name": "Leviatitan",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Leviathan and Anahita",
+      "note": "Drops from the Leviathan and Anahita or their treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Leviatitan",
+      "sprite": "assets/sprites/ranged/leviatitan.png"
+    },
+    {
+      "name": "Lunarian Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Slime God",
+      "note": "Combine a Demon or Tendon Bow, Molten Fury, The Bee's Knees and 10 Purified Gel at a Demon or Crimson Altar.",
+      "url": "https://calamitymod.wiki.gg/wiki/Lunarian_Bow",
+      "sprite": "assets/sprites/ranged/lunarian-bow.png"
+    },
+    {
+      "name": "M1 Garand",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Skeletron",
+      "note": "Buy from the Arms Dealer after Skeletron is defeated.",
+      "url": "https://calamitymod.wiki.gg/wiki/M1_Garand",
+      "sprite": "assets/sprites/ranged/m1-garand.png"
+    },
+    {
+      "name": "Magna Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine 12 Meteorite Bars, 25 Granite Blocks, 3 Diamonds and 5 Sapphires at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Magna_Cannon",
+      "sprite": "assets/sprites/ranged/magna-cannon.png"
+    },
+    {
+      "name": "Magnomaly Cannon",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Exo Mechs",
+      "note": "Combine an Electrosphere Launcher, Scorched Earth, The Pack and Miracle Matter at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Magnomaly_Cannon",
+      "sprite": "assets/sprites/ranged/magnomaly-cannon.png"
+    },
+    {
+      "name": "Malevolence",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Drops from The Plaguebringer Goliath or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Malevolence",
+      "sprite": "assets/sprites/ranged/malevolence.png"
+    },
+    {
+      "name": "Marksman Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Plantera",
+      "note": "Craft from 13 Ectoplasm at a Mythril or Orichalcum Anvil. Dungeon spirits drop Ectoplasm after Plantera.",
+      "url": "https://calamitymod.wiki.gg/wiki/Marksman_Bow",
+      "sprite": "assets/sprites/ranged/marksman-bow.png"
+    },
+    {
+      "name": "Megalodon",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Leviathan and Anahita",
+      "note": "Combine a Megashark, an Archerfish, Depth Cells and Planty Mush at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Megalodon",
+      "sprite": "assets/sprites/ranged/megalodon.png"
+    },
+    {
+      "name": "Meowthrower",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Wall of Flesh",
+      "note": "Drops from the Wall of Flesh or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Meowthrower",
+      "sprite": "assets/sprites/ranged/meowthrower.png"
+    },
+    {
+      "name": "Midas Prime",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Pirate Deadeyes drop it during a Hardmode Pirate Invasion.",
+      "url": "https://calamitymod.wiki.gg/wiki/Midas_Prime",
+      "sprite": "assets/sprites/ranged/midas-prime.png"
+    },
+    {
+      "name": "Mineral Mortar",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Second mechanical boss",
+      "note": "Combine 13 Adamantite or Titanium Bars and 2 Forbidden Fragments at a Mythril or Orichalcum Anvil. Sand Elementals drop the fragments during sandstorms.",
+      "url": "https://calamitymod.wiki.gg/wiki/Mineral_Mortar",
+      "sprite": "assets/sprites/ranged/mineral-mortar.png"
+    },
+    {
+      "name": "Monolith Bow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Wall of Flesh",
+      "note": "Craft from 10 Astral Monolith at a Work Bench. Cut Monoliths in the Astral Infection.",
+      "url": "https://calamitymod.wiki.gg/wiki/Monolith_Bow",
+      "sprite": "assets/sprites/ranged/monolith-bow.png"
+    },
+    {
+      "name": "Monsoon",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Polterghast",
+      "note": "Combine a Tsunami, a Flarewing Bow, Depth Cells and Reaper Teeth at a Mythril or Orichalcum Anvil. Reaper Sharks drop the teeth after Polterghast.",
+      "url": "https://calamitymod.wiki.gg/wiki/Monsoon",
+      "sprite": "assets/sprites/ranged/monsoon.png"
+    },
+    {
+      "name": "Needler",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Farm Moss Hornets in the Hardmode Underground Jungle.",
+      "url": "https://calamitymod.wiki.gg/wiki/Needler",
+      "sprite": "assets/sprites/ranged/needler.png"
+    },
+    {
+      "name": "Nettlevine Greatbow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Providence",
+      "note": "Craft from 12 Uelibloom Bars at a Mythril or Orichalcum Anvil. Providence unlocks Uelibloom Ore.",
+      "url": "https://calamitymod.wiki.gg/wiki/Nettlevine_Greatbow",
+      "sprite": "assets/sprites/ranged/nettlevine-greatbow.png"
+    },
+    {
+      "name": "Nitro Express Rifle",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Upgrade a Musket or The Undertaker with Essences of Havoc and Sunlight and Explosive Powder at an Iron or Lead Anvil. The Demolitionist sells the powder in Hardmode.",
+      "url": "https://calamitymod.wiki.gg/wiki/Nitro_Express_Rifle",
+      "sprite": "assets/sprites/ranged/nitro-express-rifle.png"
+    },
+    {
+      "name": "Norfleet",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Stellar Cannon with Cosmilite Bars and Darksun Fragments at a Cosmic Anvil. Solar Eclipse enemies drop the fragments after the Devourer.",
+      "url": "https://calamitymod.wiki.gg/wiki/Norfleet",
+      "sprite": "assets/sprites/ranged/norfleet.png"
+    },
+    {
+      "name": "Nullification Pistol",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Golem",
+      "note": "Martian Walkers drop it during Martian Madness, and other Martians drop it rarely.",
+      "url": "https://calamitymod.wiki.gg/wiki/Nullification_Pistol",
+      "sprite": "assets/sprites/ranged/nullification-pistol.png"
+    },
+    {
+      "name": "Ontological Despoiler",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Ceaseless Void",
+      "note": "Combine a Nullification Pistol, an Arc Nova Diffuser, Illegal Gun Parts and Dark Plasma at a Mythril or Orichalcum Anvil. The Ceaseless Void drops Dark Plasma.",
+      "url": "https://calamitymod.wiki.gg/wiki/Ontological_Despoiler",
+      "sprite": "assets/sprites/ranged/ontological-despoiler.png"
+    },
+    {
+      "name": "Onyx Chain Blaster",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Moon Lord",
+      "note": "Combine an Onyx Blaster, a Chain Gun and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Onyx_Chain_Blaster",
+      "sprite": "assets/sprites/ranged/onyx-chain-blaster.png"
+    },
+    {
+      "name": "Onyxia",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade an Onyx Chain Blaster with Cosmilite Bars and Darksun Fragments at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Onyxia",
+      "sprite": "assets/sprites/ranged/onyxia.png"
+    },
+    {
+      "name": "Opal Striker",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine 10 Meteorite Bars, 25 Marble Blocks, 3 Amber and 3 Diamonds at an Iron or Lead Anvil. Deep Gold Chests can hold Meteorite Bars, and meteorites fall after the evil boss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Opal_Striker",
+      "sprite": "assets/sprites/ranged/opal-striker.png"
+    },
+    {
+      "name": "Overloaded Blaster",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "The Slime God",
+      "note": "Drops from The Slime God or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Overloaded_Blaster",
+      "sprite": "assets/sprites/ranged/overloaded-blaster.png"
+    },
+    {
+      "name": "P-TSL: Short Circuit",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Hive Mind or Perforators",
+      "note": "Decrypt the Sunken Sea schematic. Combine Aerialite Bars, Sea Prisms, circuitry and plating at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/P-TSL:_Short_Circuit",
+      "sprite": "assets/sprites/ranged/p-tsl-short-circuit.png"
+    },
+    {
+      "name": "P90",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Buy from the Arms Dealer in Hardmode for 35 gold.",
+      "url": "https://calamitymod.wiki.gg/wiki/P90",
+      "sprite": "assets/sprites/ranged/p90.png"
+    },
+    {
+      "name": "Pearl God",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Polterghast",
+      "note": "Upgrade an Arietes 41 with Life Alloys, Ruinous Souls and a White Pearl at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Pearl_God",
+      "sprite": "assets/sprites/ranged/pearl-god.png"
+    },
+    {
+      "name": "Pestilent Defiler",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Upgrade a Slag Magnum with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Pestilent_Defiler",
+      "sprite": "assets/sprites/ranged/pestilent-defiler.png"
+    },
+    {
+      "name": "Photoviscerator",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Exo Mechs",
+      "note": "Combine Chromatic Eruption, Dead Sun's Wind, Halley's Inferno and Miracle Matter at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Photoviscerator",
+      "sprite": "assets/sprites/ranged/photoviscerator.png"
+    },
+    {
+      "name": "Plague Tainted SMG",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Combine an Uzi, a Helstorm, a Black Hawk Remote and Infected Armor Plating at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Plague_Tainted_SMG",
+      "sprite": "assets/sprites/ranged/plague-tainted-smg.png"
+    },
+    {
+      "name": "Planetary Annihilation",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Moon Lord",
+      "note": "Combine a Daedalus Stormbow, a Vernal Bolter, Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Planetary_Annihilation",
+      "sprite": "assets/sprites/ranged/planetary-annihilation.png"
+    },
+    {
+      "name": "Polaris Parrotfish",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Wall of Flesh",
+      "note": "Fish in the Astral Infection during Hardmode.",
+      "url": "https://calamitymod.wiki.gg/wiki/Polaris_Parrotfish",
+      "sprite": "assets/sprites/ranged/polaris-parrotfish.png"
+    },
+    {
+      "name": "Prideful Hunter's Planar Ripper",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Moon Lord",
+      "note": "Combine a P90, an Uzi, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Prideful_Hunter%27s_Planar_Ripper",
+      "sprite": "assets/sprites/ranged/prideful-hunter-s-planar-ripper.png"
+    },
+    {
+      "name": "Prismatic Breaker",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Devourer of Gods",
+      "note": "Combine a Solstice Claymore, a Cosmic Rainbow, Cosmilite Bars and Endothermic Energy at a Cosmic Anvil. It works as both a sword and a gun.",
+      "url": "https://calamitymod.wiki.gg/wiki/Prismatic_Breaker",
+      "sprite": "assets/sprites/ranged/prismatic-breaker.png"
+    },
+    {
+      "name": "Pristine Fury",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Providence",
+      "note": "Drops from Providence or her treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Pristine_Fury",
+      "sprite": "assets/sprites/ranged/pristine-fury.gif"
+    },
+    {
+      "name": "Pumpler",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Combine Illegal Gun Parts, 30 Pumpkins and 5 Pumpkin Seeds at an Iron or Lead Anvil. Pumpkins grow from seeds sold by the Dryad.",
+      "url": "https://calamitymod.wiki.gg/wiki/Pumpler",
+      "sprite": "assets/sprites/ranged/pumpler.png"
+    },
+    {
+      "name": "R-PMA: Holofibre Immolator",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Skeletron Prime",
+      "note": "Decrypt the Space schematic. Combine Mythril Bars, 20 Souls of Fright, circuitry and plating at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/R-PMA:_Holofibre_Immolator",
+      "sprite": "assets/sprites/ranged/r-pma-holofibre-immolator.png"
+    },
+    {
+      "name": "Realm Ravager",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Ravager",
+      "note": "Drops from the Ravager or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Realm_Ravager",
+      "sprite": "assets/sprites/ranged/realm-ravager.png"
+    },
+    {
+      "name": "Reed Blowgun",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Desert Scourge",
+      "note": "Craft from 2 Sea Remains at an Iron or Lead Anvil. Sea Remains use the Desert Scourge’s Pearl Shards.",
+      "url": "https://calamitymod.wiki.gg/wiki/Reed_Blowgun",
+      "sprite": "assets/sprites/ranged/reed-blowgun.png"
+    },
+    {
+      "name": "Riftburst",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Phantasm with Cosmilite Bars, Necroplasm and Nightmare Fuel at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Riftburst",
+      "sprite": "assets/sprites/ranged/riftburst.png"
+    },
+    {
+      "name": "Rubico Prime",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Golem",
+      "note": "Upgrade a Nitro Express Rifle with 8 Scoria Bars and Illegal Gun Parts at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Rubico_Prime",
+      "sprite": "assets/sprites/ranged/rubico-prime.png"
+    },
+    {
+      "name": "SDFMG",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade an S.D.M.G. with Cosmilite Bars and Endothermic Energy at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/SDFMG",
+      "sprite": "assets/sprites/ranged/sdfmg.png"
+    },
+    {
+      "name": "Sandblaster",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Plantera",
+      "note": "Upgrade a Sandgun with a Grand Scale and 2 Ancient Cloth at a Mythril or Orichalcum Anvil. The Great Sand Shark drops the scale after Plantera.",
+      "url": "https://calamitymod.wiki.gg/wiki/Sandblaster",
+      "sprite": "assets/sprites/ranged/sandblaster.png"
+    },
+    {
+      "name": "Scorched Earth",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Scorpio with Darksun Fragments, Solar Fragments and Adamantite or Titanium Bars at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Scorched_Earth",
+      "sprite": "assets/sprites/ranged/scorched-earth.png"
+    },
+    {
+      "name": "Scorpio",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Lunatic Cultist",
+      "note": "Upgrade a Snowman Cannon with 100 Nanites and 6 Nebula Fragments at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Scorpio",
+      "sprite": "assets/sprites/ranged/scorpio.png"
+    },
+    {
+      "name": "Sea's Searing",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Aquatic Scourge",
+      "note": "Drops from the Aquatic Scourge or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Sea%27s_Searing",
+      "sprite": "assets/sprites/ranged/sea-s-searing.png"
+    },
+    {
+      "name": "Seadragon",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Storm Weaver",
+      "note": "Upgrade a Megalodon with Armored Shells, Necroplasm and Sea Prisms at a Mythril or Orichalcum Anvil. Storm Weaver drops the shells.",
+      "url": "https://calamitymod.wiki.gg/wiki/Seadragon",
+      "sprite": "assets/sprites/ranged/seadragon.png"
+    },
+    {
+      "name": "Septic Skewer",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Old Duke",
+      "note": "Drops from The Old Duke or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Septic_Skewer",
+      "sprite": "assets/sprites/ranged/septic-skewer.png"
+    },
+    {
+      "name": "Shadethrower",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Hive Mind",
+      "note": "Drops from The Hive Mind or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Shadethrower",
+      "sprite": "assets/sprites/ranged/shadethrower.png"
+    },
+    {
+      "name": "Shellshooter",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Desert Scourge",
+      "note": "Free the Sea King by defeating a Giant Clam in the Sunken Sea, then buy it from him for two gold.",
+      "url": "https://calamitymod.wiki.gg/wiki/Shellshooter",
+      "sprite": "assets/sprites/ranged/shellshooter.png"
+    },
+    {
+      "name": "Shredder",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Moon Lord",
+      "note": "Combine a Bullet-Filled Shotgun, a Frostbite Blaster and 5 Luminite Bars at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Shredder",
+      "sprite": "assets/sprites/ranged/shredder.png"
+    },
+    {
+      "name": "Shroomer",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Lunatic Cultist",
+      "note": "Combine a Sniper Rifle, a Fungicide and 6 Stardust Fragments at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Shroomer",
+      "sprite": "assets/sprites/ranged/shroomer.png"
+    },
+    {
+      "name": "Slag Magnum",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Rare Earth Elementals drop it in the Hardmode Cavern layer.",
+      "url": "https://calamitymod.wiki.gg/wiki/Slag_Magnum",
+      "sprite": "assets/sprites/ranged/slag-magnum.png"
+    },
+    {
+      "name": "Slagfire Douser",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Loot Ashen Chests in the Brimstone Crag, or open Slag and Brimstone Crates.",
+      "url": "https://calamitymod.wiki.gg/wiki/Slagfire_Douser",
+      "sprite": "assets/sprites/ranged/slagfire-douser.png"
+    },
+    {
+      "name": "Soma Prime",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs and Supreme Calamitas",
+      "note": "Upgrade a Kingsbane with a Venus Magnum and Shadowspec Bars at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Soma_Prime",
+      "sprite": "assets/sprites/ranged/soma-prime.png"
+    },
+    {
+      "name": "Spark Spreader",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Pre-boss",
+      "note": "Combine 10 Gold or Platinum Bars, 12 Gel and a Ruby at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Spark_Spreader",
+      "sprite": "assets/sprites/ranged/spark-spreader.png"
+    },
+    {
+      "name": "Spectralstorm Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Lunatic Cultist",
+      "note": "Upgrade a Firestorm Cannon with 10 Ectoplasm and 6 Solar Fragments at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Spectralstorm_Cannon",
+      "sprite": "assets/sprites/ranged/spectralstorm-cannon.png"
+    },
+    {
+      "name": "Speed Blaster",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "First mechanical boss",
+      "note": "Upgrade a Paintball Gun with 5 Mythril or Orichalcum Bars and Illegal Gun Parts at a Mythril or Orichalcum Anvil. Calamity’s ore rework unlocks Mythril after the first mechanical boss.",
+      "url": "https://calamitymod.wiki.gg/wiki/Speed_Blaster",
+      "sprite": "assets/sprites/ranged/speed-blaster.png"
+    },
+    {
+      "name": "Spyker",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Providence",
+      "note": "Combine a Needler, a Stynger and 10 Uelibloom Bars at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Spyker",
+      "sprite": "assets/sprites/ranged/spyker.png"
+    },
+    {
+      "name": "Star Sputter",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Astrum Deus",
+      "note": "Drops from Astrum Deus or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Star_Sputter",
+      "sprite": "assets/sprites/ranged/star-sputter.png"
+    },
+    {
+      "name": "Starfleet",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Polterghast",
+      "note": "Upgrade a Super Star Shooter with Ruinous Souls, Stardust Fragments and 15 Fallen Stars at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Starfleet",
+      "sprite": "assets/sprites/ranged/starfleet.png"
+    },
+    {
+      "name": "Starmada",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Yharon",
+      "note": "Upgrade a Starfleet with 5 Auric Bars and 25 Exodium Clusters at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Starmada",
+      "sprite": "assets/sprites/ranged/starmada.png"
+    },
+    {
+      "name": "Starmageddon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Devourer of Gods",
+      "note": "Combine a Starfleet, a Barracuda Gun, Cosmilite Bars, Darksun Fragments and Exodium Clusters at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Starmageddon",
+      "sprite": "assets/sprites/ranged/starmageddon.png"
+    },
+    {
+      "name": "Stellar Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Astrum Aureus",
+      "note": "Novas in the surface Astral Infection drop it after Astrum Aureus.",
+      "url": "https://calamitymod.wiki.gg/wiki/Stellar_Cannon",
+      "sprite": "assets/sprites/ranged/stellar-cannon.png"
+    },
+    {
+      "name": "Storm Surge",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Desert Scourge",
+      "note": "Combine a Stormlion Mandible, 7 Sea Prisms, 3 Pearl Shards and 10 Navystone at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Storm_Surge",
+      "sprite": "assets/sprites/ranged/storm-surge.png"
+    },
+    {
+      "name": "Sulphuric Acid Cannon",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "Polterghast",
+      "note": "The Mauler drops it during the post-Polterghast Acid Rain.",
+      "url": "https://calamitymod.wiki.gg/wiki/Sulphuric_Acid_Cannon",
+      "sprite": "assets/sprites/ranged/sulphuric-acid-cannon.png"
+    },
+    {
+      "name": "Superradiant Slaughterer",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Moon Lord",
+      "note": "Combine a Buzzkill, a Speed Blaster, Life Alloys, Luminite Bars and Vortex Fragments at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Superradiant_Slaughterer",
+      "sprite": "assets/sprites/ranged/superradiant-slaughterer.png"
+    },
+    {
+      "name": "Surge Driver",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs",
+      "note": "Drops when XS-01 Artemis and XS-03 Apollo are the last Exo Mechs destroyed.",
+      "url": "https://calamitymod.wiki.gg/wiki/Surge_Driver",
+      "sprite": "assets/sprites/ranged/surge-driver.png"
+    },
+    {
+      "name": "Svantechnical",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs and Supreme Calamitas",
+      "note": "Upgrade an Infinity with 5 Shadowspec Bars at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Svantechnical",
+      "sprite": "assets/sprites/ranged/svantechnical.png"
+    },
+    {
+      "name": "Tau Cannon",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Polterghast",
+      "note": "Combine an Arc Nova Diffuser, Astral Bars, Ruinous Souls, circuitry and plating at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Tau_Cannon",
+      "sprite": "assets/sprites/ranged/tau-cannon.png"
+    },
+    {
+      "name": "Telluric Glare",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Providence",
+      "note": "Drops from Providence or her treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Telluric_Glare",
+      "sprite": "assets/sprites/ranged/telluric-glare.gif"
+    },
+    {
+      "name": "The Anomaly's Nanogun",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "The Devourer of Gods",
+      "note": "Decrypt the Ice schematic, then craft with Cosmilite Bars, Ascendant Spirit Essence, circuitry and plating at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Anomaly%27s_Nanogun",
+      "sprite": "assets/sprites/ranged/the-anomaly-s-nanogun.png"
+    },
+    {
+      "name": "The Ballista",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Plantera",
+      "note": "Upgrade a Marrow with 5 Ectoplasm and a Forbidden Fragment at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Ballista",
+      "sprite": "assets/sprites/ranged/the-ballista.png"
+    },
+    {
+      "name": "The Hive",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "The Plaguebringer Goliath",
+      "note": "Upgrade a Mineral Mortar with Infected Armor Plating and Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Hive",
+      "sprite": "assets/sprites/ranged/the-hive.png"
+    },
+    {
+      "name": "The Jailor",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs",
+      "note": "Drops when XF-09 Ares is the last Exo Mech destroyed.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Jailor",
+      "sprite": "assets/sprites/ranged/the-jailor.png"
+    },
+    {
+      "name": "The Maelstrom",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Polterghast",
+      "note": "Upgrade The Storm with Divine Geodes, Reaper Teeth and Voidstone at a Mythril or Orichalcum Anvil. Reaper Sharks drop the teeth after Polterghast.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Maelstrom",
+      "sprite": "assets/sprites/ranged/the-maelstrom.png"
+    },
+    {
+      "name": "The Omnigun",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Golem",
+      "note": "Buy from the Shady Salesman for 1 platinum after Golem. He visits for a night once you defeat the Horrible Hog.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Omnigun",
+      "sprite": "assets/sprites/ranged/the-omnigun.png"
+    },
+    {
+      "name": "The Pack",
+      "origin": "Calamity",
+      "kind": "Launcher",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Scorpio with Armored Shells, Cosmilite Bars, Endothermic Energy and Smooth Marble Blocks at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Pack",
+      "sprite": "assets/sprites/ranged/the-pack.png"
+    },
+    {
+      "name": "The Sevens Striker",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Signus",
+      "note": "Combine a Coin Gun, 7 Platinum Coins, 77 Gold Coins, Luminite Bars and Twisting Nether at a Mythril or Orichalcum Anvil. Signus drops the Twisting Nether.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Sevens_Striker",
+      "sprite": "assets/sprites/ranged/the-sevens-striker.png"
+    },
+    {
+      "name": "The Storm",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Storm Weaver",
+      "note": "Drops from the Storm Weaver or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/The_Storm",
+      "sprite": "assets/sprites/ranged/the-storm.gif"
+    },
+    {
+      "name": "Thermocline Blaster",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Wall of Flesh",
+      "note": "Upgrade a Phoenix Blaster with 5 Essences of Eleum and 5 Essences of Havoc at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Thermocline_Blaster",
+      "sprite": "assets/sprites/ranged/thermocline-blaster.png"
+    },
+    {
+      "name": "Thread of Eradication",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Devourer of Gods",
+      "note": "Drops from The Devourer of Gods or its treasure bag.",
+      "url": "https://calamitymod.wiki.gg/wiki/Thread_of_Eradication",
+      "sprite": "assets/sprites/ranged/thread-of-eradication.png"
+    },
+    {
+      "name": "Titanium Railgun",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Second mechanical boss",
+      "note": "Combine 10 Titanium Bars and 5 Crystal Shards at a Mythril or Orichalcum Anvil. The second mechanical boss unlocks Adamantite and Titanium by default.",
+      "url": "https://calamitymod.wiki.gg/wiki/Titanium_Railgun",
+      "sprite": "assets/sprites/ranged/titanium-railgun.png"
+    },
+    {
+      "name": "Toxibow",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Eye of Cthulhu",
+      "note": "Gather 12 Sulphuric Scales from the first Acid Rain and combine them with 15 Acidwood at an Iron or Lead Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Toxibow",
+      "sprite": "assets/sprites/ranged/toxibow.png"
+    },
+    {
+      "name": "Tyranny's End",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Yharon",
+      "note": "Combine an Anti-materiel Rifle, a Rubico Prime, Life Alloys and 5 Auric Bars at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Tyranny%27s_End",
+      "sprite": "assets/sprites/ranged/tyranny-s-end.png"
+    },
+    {
+      "name": "Ultima",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "The Devourer of Gods",
+      "note": "Combine The Storm, a Pulse Bow, a Laser Rifle, Cosmilite Bars, Darksun Fragments and Exodium Clusters at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Ultima",
+      "sprite": "assets/sprites/ranged/ultima.png"
+    },
+    {
+      "name": "Universal Genesis",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "The Devourer of Gods",
+      "note": "Upgrade a Conference Call with Ascendant Spirit Essence, Cosmilite Bars and Star Cloaks at a Cosmic Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/Universal_Genesis",
+      "sprite": "assets/sprites/ranged/universal-genesis.png"
+    },
+    {
+      "name": "Vernal Bolter",
+      "origin": "Calamity",
+      "kind": "Bow",
+      "stage": "Plantera",
+      "note": "Combine a Lunarian Bow, a Hallowed Repeater and 12 Living Shards at a Mythril or Orichalcum Anvil. Plantera drops the shards.",
+      "url": "https://calamitymod.wiki.gg/wiki/Vernal_Bolter",
+      "sprite": "assets/sprites/ranged/vernal-bolter.png"
+    },
+    {
+      "name": "Voidragon",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Exo Mechs and Supreme Calamitas",
+      "note": "Combine a Seadragon, Dragon's Breath and 5 Shadowspec Bars at Draedon’s Forge.",
+      "url": "https://calamitymod.wiki.gg/wiki/Voidragon",
+      "sprite": "assets/sprites/ranged/voidragon.png"
+    },
+    {
+      "name": "Vortexpopper",
+      "origin": "Calamity",
+      "kind": "Gun",
+      "stage": "Lunatic Cultist",
+      "note": "Upgrade a Xenopopper with 12 Vortex Fragments at an Ancient Manipulator.",
+      "url": "https://calamitymod.wiki.gg/wiki/Vortexpopper",
+      "sprite": "assets/sprites/ranged/vortexpopper.png"
+    },
+    {
+      "name": "W-LSR: Phalanx Surge",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Providence",
+      "note": "Decrypt the Underworld schematic, then craft with Uelibloom Bars, Luminite Bars, circuitry and plating at a Mythril or Orichalcum Anvil.",
+      "url": "https://calamitymod.wiki.gg/wiki/W-LSR:_Phalanx_Surge",
+      "sprite": "assets/sprites/ranged/w-lsr-phalanx-surge.png"
+    },
+    {
+      "name": "Wildfire Bloom",
+      "origin": "Calamity",
+      "kind": "Flamethrower",
+      "stage": "Plantera",
+      "note": "Combine a Flamethrower, a Meowthrower and 12 Living Shards at a Mythril or Orichalcum Anvil. Plantera drops the shards.",
+      "url": "https://calamitymod.wiki.gg/wiki/Wildfire_Bloom",
+      "sprite": "assets/sprites/ranged/wildfire-bloom.png"
+    },
+    {
+      "name": "Wulfrum Blunderbuss",
+      "origin": "Calamity",
+      "kind": "Other",
+      "stage": "Pre-boss",
+      "note": "Craft from 10 Wulfrum Metal Scraps at an Iron or Lead Anvil. It fires the scraps, or Silver Coins, as ammo.",
+      "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Blunderbuss",
+      "sprite": "assets/sprites/ranged/wulfrum-blunderbuss.png"
+    }
+  ]
+}

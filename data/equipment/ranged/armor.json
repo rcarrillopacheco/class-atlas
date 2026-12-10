@@ -1,147 +1,153 @@
-[
-  {
-    "name": "Fossil armor",
-    "origin": "Terraria",
-    "note": "Process Desert Fossils in an Extractinator or farm Tomb Crawlers for Sturdy Fossils, then craft at an anvil. The set saves ammo."
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
   },
-  {
-    "name": "Snow Ruffian armor",
-    "origin": "Calamity",
-    "note": "Combine Boreal Wood, Silk and Flinx Fur at an anvil. The set lets you glide, and ranged critical hits inflict Frostburn."
-  },
-  {
-    "name": "Victide armor",
-    "origin": "Calamity",
-    "note": "Make Sea Remains with the Desert Scourge’s Pearl Shards and craft at an anvil. The Victide Coral Turban is the ranged headpiece."
-  },
-  {
-    "name": "Aerospec armor",
-    "origin": "Calamity",
-    "note": "Combine Aerialite Bars and Feathers at an anvil after either evil boss activates Aerialite. The Aerospec Hood is the ranged headpiece."
-  },
-  {
-    "name": "Necro armor",
-    "origin": "Terraria",
-    "note": "Combine Dungeon Bones and Cobwebs at a Work Bench. An Ancient Necro Helmet from Angry Bones also completes the set."
-  },
-  {
-    "name": "Statigel armor",
-    "origin": "Calamity",
-    "note": "Combine Purified Gel from the Slime God with Blighted Gel at a Solidifier. The Statigel Headgear is the ranged headpiece."
-  },
-  {
-    "name": "Cobalt armor",
-    "origin": "Terraria",
-    "note": "Craft with Cobalt Bars at an Iron or Lead Anvil. The Cobalt Mask is the ranged headpiece."
-  },
-  {
-    "name": "Palladium armor",
-    "origin": "Terraria",
-    "note": "Craft with Palladium Bars at an Iron or Lead Anvil. The Palladium Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Mythril armor",
-    "origin": "Terraria",
-    "note": "Craft with Mythril Bars at a Mythril or Orichalcum Anvil. The Mythril Hat is the ranged headpiece."
-  },
-  {
-    "name": "Orichalcum armor",
-    "origin": "Terraria",
-    "note": "Craft with Orichalcum Bars at a Mythril or Orichalcum Anvil. The Orichalcum Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Huntress armor",
-    "origin": "Terraria",
-    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks. It pairs ranged attacks with Explosive Trap sentries."
-  },
-  {
-    "name": "Adamantite armor",
-    "origin": "Terraria",
-    "note": "Craft with Adamantite Bars at a Mythril or Orichalcum Anvil. The Adamantite Mask is the ranged headpiece."
-  },
-  {
-    "name": "Titanium armor",
-    "origin": "Terraria",
-    "note": "Craft with Titanium Bars at a Mythril or Orichalcum Anvil. The Titanium Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Frost armor",
-    "origin": "Terraria",
-    "note": "Craft with Adamantite or Titanium Bars and Frost Cores from Ice Golems during blizzards. The set supports melee and ranged attacks."
-  },
-  {
-    "name": "Daedalus armor",
-    "origin": "Calamity",
-    "note": "Defeat Cryogen for Cryonic Ore, then smelt it with the Adamantite-tier forge. The Daedalus Headgear is the ranged headpiece."
-  },
-  {
-    "name": "Hallowed armor",
-    "origin": "Terraria",
-    "note": "Craft from Hallowed Bars at a Hardmode anvil. The Hallowed Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Ancient Hallowed armor",
-    "origin": "Terraria",
-    "note": "Craft from Hallowed Bars at a Demon or Crimson Altar. The Ancient Hallowed Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Chlorophyte armor",
-    "origin": "Terraria",
-    "note": "Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax, then craft at a Hardmode anvil. The Chlorophyte Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Shroomite armor",
-    "origin": "Terraria",
-    "note": "Buy the Autohammer from the Truffle after Plantera and make Shroomite Bars. Each of the three headpieces boosts arrows, bullets or rockets."
-  },
-  {
-    "name": "Red Riding armor",
-    "origin": "Terraria",
-    "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks. It pairs ranged attacks with Explosive Trap sentries."
-  },
-  {
-    "name": "Hydrothermic armor",
-    "origin": "Calamity",
-    "note": "Use Scoria Bars from the Abyss at a Hardmode anvil; Golem’s Picksaw can mine the ore. The Hydrothermic Headgear is the ranged headpiece."
-  },
-  {
-    "name": "Plague Reaper armor",
-    "origin": "Calamity",
-    "note": "Upgrade Necro armor with Nanites and Plague Cell Canisters at a Hardmode anvil. Plague enemies drop the canisters after Golem."
-  },
-  {
-    "name": "Lunic Corps armor",
-    "origin": "Calamity",
-    "note": "Craft at the Ancient Manipulator with Astral and Chlorophyte Bars, a Night Vision Helmet, Glass and a Rover Drive. It favors guns and launchers over bows."
-  },
-  {
-    "name": "Vortex armor",
-    "origin": "Terraria",
-    "note": "Craft with Luminite Bars from Moon Lord and Vortex Fragments at an Ancient Manipulator."
-  },
-  {
-    "name": "Tarragon armor",
-    "origin": "Calamity",
-    "note": "Craft with Divine Geodes and Uelibloom Bars at a Hardmode anvil. The Tarragon Visage is the ranged headpiece."
-  },
-  {
-    "name": "Bloodflare armor",
-    "origin": "Calamity",
-    "note": "Combine Ruinous Souls, Bloodstone and Blood Orbs at a Hardmode anvil. The Bloodflare Demon Helm is the ranged headpiece."
-  },
-  {
-    "name": "God Slayer armor",
-    "origin": "Calamity",
-    "note": "Use Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. The God Slayer Helmet is the ranged headpiece."
-  },
-  {
-    "name": "Auric Tesla armor",
-    "origin": "Calamity",
-    "note": "Upgrade Tarragon, Bloodflare and God Slayer pieces with Auric Bars at a Cosmic Anvil. The Auric Tesla Hooded Facemask is the ranged headpiece."
-  },
-  {
-    "name": "Gem Tech armor",
-    "origin": "Calamity",
-    "note": "Use Exo Prisms, Lunar Fragments, Meld Blobs and Cores of Calamity at Draedon’s Forge. One of its gems boosts ranged damage and saves ammo."
-  }
-]
+  "entries": [
+    {
+      "name": "Fossil armor",
+      "origin": "Terraria",
+      "note": "Process Desert Fossils in an Extractinator or farm Tomb Crawlers for Sturdy Fossils, then craft at an anvil. The set saves ammo."
+    },
+    {
+      "name": "Snow Ruffian armor",
+      "origin": "Calamity",
+      "note": "Combine Boreal Wood, Silk and Flinx Fur at an anvil. The set lets you glide, and ranged critical hits inflict Frostburn."
+    },
+    {
+      "name": "Victide armor",
+      "origin": "Calamity",
+      "note": "Make Sea Remains with the Desert Scourge’s Pearl Shards and craft at an anvil. The Victide Coral Turban is the ranged headpiece."
+    },
+    {
+      "name": "Aerospec armor",
+      "origin": "Calamity",
+      "note": "Combine Aerialite Bars and Feathers at an anvil after either evil boss activates Aerialite. The Aerospec Hood is the ranged headpiece."
+    },
+    {
+      "name": "Necro armor",
+      "origin": "Terraria",
+      "note": "Combine Dungeon Bones and Cobwebs at a Work Bench. An Ancient Necro Helmet from Angry Bones also completes the set."
+    },
+    {
+      "name": "Statigel armor",
+      "origin": "Calamity",
+      "note": "Combine Purified Gel from the Slime God with Blighted Gel at a Solidifier. The Statigel Headgear is the ranged headpiece."
+    },
+    {
+      "name": "Cobalt armor",
+      "origin": "Terraria",
+      "note": "Craft with Cobalt Bars at an Iron or Lead Anvil. The Cobalt Mask is the ranged headpiece."
+    },
+    {
+      "name": "Palladium armor",
+      "origin": "Terraria",
+      "note": "Craft with Palladium Bars at an Iron or Lead Anvil. The Palladium Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Mythril armor",
+      "origin": "Terraria",
+      "note": "Craft with Mythril Bars at a Mythril or Orichalcum Anvil. The Mythril Hat is the ranged headpiece."
+    },
+    {
+      "name": "Orichalcum armor",
+      "origin": "Terraria",
+      "note": "Craft with Orichalcum Bars at a Mythril or Orichalcum Anvil. The Orichalcum Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Huntress armor",
+      "origin": "Terraria",
+      "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 2 unlocks. It pairs ranged attacks with Explosive Trap sentries."
+    },
+    {
+      "name": "Adamantite armor",
+      "origin": "Terraria",
+      "note": "Craft with Adamantite Bars at a Mythril or Orichalcum Anvil. The Adamantite Mask is the ranged headpiece."
+    },
+    {
+      "name": "Titanium armor",
+      "origin": "Terraria",
+      "note": "Craft with Titanium Bars at a Mythril or Orichalcum Anvil. The Titanium Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Frost armor",
+      "origin": "Terraria",
+      "note": "Craft with Adamantite or Titanium Bars and Frost Cores from Ice Golems during blizzards. The set supports melee and ranged attacks."
+    },
+    {
+      "name": "Daedalus armor",
+      "origin": "Calamity",
+      "note": "Defeat Cryogen for Cryonic Ore, then smelt it with the Adamantite-tier forge. The Daedalus Headgear is the ranged headpiece."
+    },
+    {
+      "name": "Hallowed armor",
+      "origin": "Terraria",
+      "note": "Craft from Hallowed Bars at a Hardmode anvil. The Hallowed Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Ancient Hallowed armor",
+      "origin": "Terraria",
+      "note": "Craft from Hallowed Bars at a Demon or Crimson Altar. The Ancient Hallowed Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Chlorophyte armor",
+      "origin": "Terraria",
+      "note": "Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax, then craft at a Hardmode anvil. The Chlorophyte Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Shroomite armor",
+      "origin": "Terraria",
+      "note": "Buy the Autohammer from the Truffle after Plantera and make Shroomite Bars. Each of the three headpieces boosts arrows, bullets or rockets."
+    },
+    {
+      "name": "Red Riding armor",
+      "origin": "Terraria",
+      "note": "Buy from the Tavernkeep with Defender Medals once Old One’s Army tier 3 unlocks. It pairs ranged attacks with Explosive Trap sentries."
+    },
+    {
+      "name": "Hydrothermic armor",
+      "origin": "Calamity",
+      "note": "Use Scoria Bars from the Abyss at a Hardmode anvil; Golem’s Picksaw can mine the ore. The Hydrothermic Headgear is the ranged headpiece."
+    },
+    {
+      "name": "Plague Reaper armor",
+      "origin": "Calamity",
+      "note": "Upgrade Necro armor with Nanites and Plague Cell Canisters at a Hardmode anvil. Plague enemies drop the canisters after Golem."
+    },
+    {
+      "name": "Lunic Corps armor",
+      "origin": "Calamity",
+      "note": "Craft at the Ancient Manipulator with Astral and Chlorophyte Bars, a Night Vision Helmet, Glass and a Rover Drive. It favors guns and launchers over bows."
+    },
+    {
+      "name": "Vortex armor",
+      "origin": "Terraria",
+      "note": "Craft with Luminite Bars from Moon Lord and Vortex Fragments at an Ancient Manipulator."
+    },
+    {
+      "name": "Tarragon armor",
+      "origin": "Calamity",
+      "note": "Craft with Divine Geodes and Uelibloom Bars at a Hardmode anvil. The Tarragon Visage is the ranged headpiece."
+    },
+    {
+      "name": "Bloodflare armor",
+      "origin": "Calamity",
+      "note": "Combine Ruinous Souls, Bloodstone and Blood Orbs at a Hardmode anvil. The Bloodflare Demon Helm is the ranged headpiece."
+    },
+    {
+      "name": "God Slayer armor",
+      "origin": "Calamity",
+      "note": "Use Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. The God Slayer Helmet is the ranged headpiece."
+    },
+    {
+      "name": "Auric Tesla armor",
+      "origin": "Calamity",
+      "note": "Upgrade Tarragon, Bloodflare and God Slayer pieces with Auric Bars at a Cosmic Anvil. The Auric Tesla Hooded Facemask is the ranged headpiece."
+    },
+    {
+      "name": "Gem Tech armor",
+      "origin": "Calamity",
+      "note": "Use Exo Prisms, Lunar Fragments, Meld Blobs and Cores of Calamity at Draedon’s Forge. One of its gems boosts ranged damage and saves ammo."
+    }
+  ]
+}

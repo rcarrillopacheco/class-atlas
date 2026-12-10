@@ -1,4 +1,4 @@
-function createLoadoutResults({ loadout }, { modifiersFor, finalStats }, selectModifier) {
+function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats }, selectModifier) {
   const loadoutResult = document.querySelector('#loadout-result'), loadoutBonuses = document.querySelector('#loadout-bonuses');
   const loadoutCompare = document.querySelector('#loadout-compare'), compareNote = document.querySelector('#compare-note');
 
@@ -26,14 +26,15 @@ function createLoadoutResults({ loadout }, { modifiersFor, finalStats }, selectM
     const grid = element('dl', 'stat-grid');
     grid.append(statBox('Damage', String(result.damage), result.damage !== stats.damage ? stats.damage + ' base' : 'Base'));
     if (result.canCrit) grid.append(statBox('Critical chance', round(result.crit) + '%', result.crit !== result.baseCrit ? result.baseCrit + '% base' : 'Base'));
-    grid.append(statBox('Use time', result.useTime + ' frames', round(60 / result.useTime) + ' uses per second' + (result.useTime !== stats.useTime ? ' · ' + stats.useTime + ' base' : '')));
+    const rate = result.usesPerSecond === null ? 'Channeled attack' : round(result.usesPerSecond) + ' uses per second';
+    grid.append(statBox('Use time', result.useTime + ' frames', rate + (result.useTime !== stats.useTime ? ' · ' + stats.useTime + ' base' : '')));
     grid.append(statBox('Knockback', round(result.knockback), result.knockback !== stats.knockback ? round(stats.knockback) + ' base' : 'Base'));
     if (result.mana !== null) grid.append(statBox('Mana cost', String(result.mana), result.mana !== stats.mana ? stats.mana + ' base' : 'Base'));
     if (result.velocity !== null) grid.append(statBox('Velocity', round(result.velocity), result.velocity !== stats.velocity ? round(stats.velocity) + ' base' : 'Base'));
     if (modifier?.size) grid.append(statBox('Size', signed(Math.round((modifier.size - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
     if (modifier?.stealth) grid.append(statBox('Stealth generation', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
     const estimate = element('div', 'estimate');
-    if (result.estimate === null) estimate.append(element('p', null, 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
+    if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
       estimate.append(element('p', null, 'Counts expected critical strikes. Assumes one hit per use against an enemy with no defense' +
@@ -58,6 +59,18 @@ function createLoadoutResults({ loadout }, { modifiersFor, finalStats }, selectM
         (result.mana !== result.itemMana ? ', then ' + signed(-result.manaCost, '%') + ' mana cost = ' + result.mana : ''));
     }
     const source = element('p', 'recipe-source', 'Stats from ' + (sourceLabels[stats.source] || 'the wikis') + (stats.corrected ? ', with a manual correction' : '') + '.');
+    if (stats.reviewSources) {
+      const { terraria, calamity } = versions.targetVersions;
+      source.append(' Damage, knockback and primary fire rate checked for Terraria ' + terraria + ' and Calamity ' + calamity + '.');
+      for (const url of stats.reviewSources) {
+        const title = decodeURIComponent(url.split('/').pop()).replaceAll('_', ' ');
+        const link = element('a', null, title);
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        source.append(' ', link);
+      }
+    }
     loadoutResult.append(head);
     if (stats.note) loadoutResult.append(element('p', 'loadout-note', stats.note));
     loadoutResult.append(grid, estimate);

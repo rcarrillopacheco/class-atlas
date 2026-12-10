@@ -86,9 +86,22 @@ function createStatCalculator(loadout) {
     const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
     const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
     const velocity = stats.velocity === undefined ? null : stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100);
-    const estimate = selfAttacking.has(weapon.kind) ? null : damage * (1 + Math.min(crit || 0, 100) / 100) * 60 / useTime;
+    const itemAnimation = stats.useAnimation ?? stats.useTime;
+    const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
+    const speed = 1 + speedBonus / 100;
+    // tModLoader scales the animation in proportion to the rounded use time.
+    const animationFrames = Math.max(1, Math.floor(useTime * animation / itemUseTime));
+    const uses = Math.min(stats.useLimitPerAnimation ?? Infinity, Math.ceil(animationFrames / useTime));
+    const cycleFrames = animationFrames + Math.floor((stats.reuseDelay || 0) / speed + 1e-6);
+    let usesPerSecond = 60 * uses / cycleFrames;
+    if (stats.channelTiming) usesPerSecond = null;
+    if (stats.holdoutCooldownExtraFrames !== undefined) {
+      // The held projectile reads the prefixed item time directly for its own cooldown.
+      usesPerSecond = 60 / (itemUseTime + stats.holdoutCooldownExtraFrames);
+    }
+    const estimate = selfAttacking.has(weapon.kind) || usesPerSecond === null ? null : damage * (1 + Math.min(crit || 0, 100) / 100) * usesPerSecond;
     return { stats, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
-      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, estimate };
+      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, estimate };
   }
 
   return { modifiersFor, totals, finalStats };

@@ -15,9 +15,15 @@ The README describes the record formats and override behavior in detail. Use tho
 
 ## Follow a record into the offline file
 
+[Game versions](../data/versions.json) identifies the supported releases and the Calamity source revision used for weapon reviews. The catalog reader checks each input’s `targetVersions` against this manifest. The packaged catalog includes the manifest as `versions`. Wiki imports retain their generation dates and per-record source information.
+
 The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scripts/catalog.cjs) and runs the feature loaders in order. Put checks for item identity, milestones, class membership, and weapon kinds in the [equipment loader](../scripts/build/equipment.cjs). The [crafting loader](../scripts/build/crafting.cjs) resolves recipe results, ingredients, groups, and stations. The [loadout loader](../scripts/build/loadout.cjs) validates stats, modifiers, armor variants, and accessories.
 
 The loaders supply the `classes`, `crafting`, and `loadout` fields of the embedded catalog alongside `phases` and `registry`. The [sprite helper](../scripts/build/sprites.cjs) embeds local images. The [page packager](../scripts/build/page.cjs) combines those inputs with the browser sources. A normal build uses the checked-in data. Run a wiki fetch when refreshing that data is part of the task.
+
+## Example — a reviewed weapon
+
+Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) pin five numeric fields. The Calamity item definition supplies damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The override’s `note` explains the extra icicle arrow and its damage multiplier. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.
 
 ## Example — a weapon used by two classes
 

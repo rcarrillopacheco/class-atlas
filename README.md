@@ -2,6 +2,10 @@
 
 Class Atlas is a Terraria and Calamity equipment guide. [Open Class Atlas on GitHub Pages](https://rcarrillopacheco.github.io/class-atlas/).
 
+The catalog targets Terraria **1.4.4.9** and Calamity **2.2.4**. Guide notes in the offline app show the supported pair. Each catalog file records both numbers in `targetVersions`. The build checks them against the [release manifest](data/versions.json). Equipment, class and phase files keep their records under `entries`.
+
+The [weapon reviews](data/stats-overrides.json) identify which fields have been checked for that pair and link their supporting sources. The Calamity code snapshot is version 2.2.2. The two subsequent hotfixes addressed Providence crashes. Other imported records retain their wiki sources and may still reflect newer Terraria values.
+
 ## Development
 
 Start with the [architecture guide](docs/architecture.md) to decide where a change belongs. See the [contributing guide](CONTRIBUTING.md) for catalog edits and pull requests. Coding agents should also read the [repository instructions](AGENTS.md).
@@ -41,7 +45,7 @@ On pushes to `main`, GitHub Actions builds and tests the app, then publishes the
 | tests/ | Regression checks |
 | dist/ | Generated app for local preview and offline use (ignored by Git) |
 
-To add equipment, copy an existing entry in the matching JSON file, give it an existing milestone, and place its image in the appropriate sprite directory. New weapons and armor also need loadout stats: run `npm run fetch-stats`, or add them to `data/stats-overrides.json`. Use lowercase, hyphenated sprite filenames. To add a milestone, insert it at the desired position in phases.json. Run the tests, then refresh the generated app. The HTML embeds the data and sprites, so it can be shared on its own.
+To add equipment, follow the [catalog editing steps](CONTRIBUTING.md#add-or-correct-equipment). For a weapon, verify its base stats and primary attack timing against the supported releases, then link the evidence in its [weapon review](CONTRIBUTING.md#review-weapon-stats). Run `npm test` to rebuild the offline app and check the change.
 
 
 ## Summoner data
@@ -75,6 +79,8 @@ Run `node scripts/fetch-recipes.cjs` (or `npm run fetch-recipes`) to refresh the
 The Loadout view combines one weapon with a modifier, an armor set, and accessories, then shows the final damage, critical strike chance, use time, knockback, mana cost, velocity, and an estimate of damage per second. Its data lives in five files:
 
 - `data/loadout/weapon-stats.json` maps each atlas weapon to its base `damage`, `useTime`, `knockback`, `crit`, `mana`, and `velocity`, its `damageType` (`melee`, `ranged`, `magic`, `summon`, or `rogue`), the `modifiers` set it can roll, and its `source`. A missing `crit` means the usual 4%.
+- For reviewed primary attacks, `useTime` measures frames between uses within an animation. Optional `useAnimation`, `useLimitPerAnimation`, and `reuseDelay` describe burst duration, maximum uses per burst, and the recovery in frames. Loadout includes recovery in sustained uses per second. A single use can release several projectiles.
+- Some held weapons control their own firing interval. For a fixed projectile cooldown, `holdoutCooldownExtraFrames` gives the additional frames after the weapon’s modified item time. For variable attacks, `channelTiming` explains how charge or target contact affects the rate. Loadout shows that explanation and compares modifiers by damage per hit.
 - `data/loadout/armor-stats.json` maps each shared armor entry to its `variants`, one per headpiece for multi-class sets. A variant has a `name`, its full-set `effects`, and `notes` for bonus lines that are not plain stat changes.
 - `data/loadout/modifiers.json` lists weapon modifiers with their multipliers (`damage`, `speed` as a use-time multiplier, `knockback`, `mana`, `velocity`, `size`, `stealth`) and flat `crit` bonus, plus the `sets` of modifier groups each weapon type can roll. Vanilla modifiers follow Terraria 1.4.4.9, where summon weapons roll magic modifiers. Rogue modifiers come from the Calamity wiki.
 - `data/loadout/accessories.json` lists combat accessories. Each has a `name`, `origin`, `url`, `phase`, `wings` when it is a pair of wings, its `effects` and `notes`, the wiki it came from as `source`, and an icon in `assets/sprites/accessories/` as `sprite`.

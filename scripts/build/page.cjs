@@ -13,6 +13,7 @@ function renderPage(catalog) {
   const styles = ['styles', ...views.map(view => view + '/styles')].map(name => read('src/' + name + '.css'));
   const app = appScripts.map(name => read('src/' + name + '.js')).join('\n');
   const blocks = {
+    VERSIONS: 'Terraria ' + catalog.versions.targetVersions.terraria + ' and Calamity ' + catalog.versions.targetVersions.calamity,
     STYLES: '<style>' + styles.join('\n') + '</style>',
     THEME: '<script>' + read('src/theme.js') + '</script>',
     ART: '<script>' + read('src/art.js') + '</script>',

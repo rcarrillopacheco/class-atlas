@@ -260,6 +260,24 @@ assert.equal(slots()[0].value,'Destroyer Emblem');
 select('loadout-sort','progression');
 click('dock-return');assert.equal(get('equipment-view').hidden,false);
 assert.equal(get('include-accessories').checked,true);assert.equal(get('equipment-sort').value,'defense');
+chooseEquipment('Armor');
+select('query','Hallowed armor','input');
+const previousWeapon=get('loadout-weapon').value;
+const previousModifier=get('loadout-modifier').value;
+equipFromIndex('Hallowed armor');
+assert.equal(get('loadout-stage').value,'All three mechanical bosses');
+assert.equal(get('loadout-armor').value,'Hallowed armor');
+assert.equal(get('dock-armor').textContent,'Hallowed armor');
+assert.equal(options('loadout-head')[Number(get('loadout-head').value)].text,'Mask');
+assert.equal(get('loadout-weapon').value,previousWeapon);
+assert.equal(get('loadout-modifier').value,previousModifier);
+assert.equal(slots()[0].value,'Destroyer Emblem');
+assert.match(get('dock-status').textContent,/Equipped Hallowed armor/);
+assert.equal(get('equipment-view').hidden,false);
+assert.equal(get('query').value,'Hallowed armor');
+select('loadout-head','1');
+equipFromIndex('Hallowed armor');
+assert.equal(get('loadout-head').value,'1');
 click('view-loadout');
 select('loadout-stage','');
 for(let i=0;i<slots().length;i++){
@@ -272,6 +290,21 @@ get('accessory-relevant').dispatchEvent(new Event('change'));
 console.log('Equipment-to-loadout and sorting checks passed.');
 
 // Every weapon in every class renders without missing numbers.
+select('loadout-class','ranged');
+for (const [name, frames, rate] of [['Animosity',31,'1.46'], ["Havoc's Breath",5,'7.64'],
+ ['Marksman Bow',5,'7.2'], ['Blossom Flux',3,'20'], ['Elf Melter',6,'10'], ['Wildfire Bloom',8,'6.67']]) {
+ select('loadout-weapon', name);
+ select('loadout-modifier', '');
+ assert.equal(stat('Use time'), frames + ' frames');
+ assert(walk(get('loadout-result')).some(node => node.textContent === rate + ' uses per second'), 'Sustained rate for ' + name);
+}
+for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
+ select('loadout-weapon',name);
+ assert(walk(get('loadout-result')).some(node=>node.textContent===loadout.weapons[name].channelTiming));
+ assert(!walk(get('loadout-result')).some(node=>node.textContent==='Estimated damage per second'));
+ assert(get('compare-note').textContent.includes('sorted by damage.'));
+}
+
 let rendered=0;
 for(const playerClass of Object.keys(classes)){
  select('loadout-class',playerClass);

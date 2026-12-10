@@ -44,13 +44,13 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   }
   const loadoutWeaponItem = () => classes[loadoutClass.value].weapons.find(item => item.name === loadoutWeapon.value && loadout.weapons[item.name]);
   // keepHead keeps the chosen headpiece when the armor set stays the same.
-  function fillLoadout(keepHead = true, preferredWeapon = loadoutWeapon.value) {
+  function fillLoadout(keepHead = true, { weapon: preferredWeapon = loadoutWeapon.value, armor: preferredArmor = loadoutArmor.value } = {}) {
     const weapons = loadoutItems('weapons', loadout.weapons), armor = loadoutItems('armor', loadout.armor);
     const previousArmor = loadoutArmor.value;
     loadoutOptions(loadoutWeapon, weapons, stageOrder, 'stage');
     loadoutWeapon.value = weapons.some(item => item.name === preferredWeapon) ? preferredWeapon : weapons[0]?.name || '';
     loadoutOptions(loadoutArmor, armor, stageOrder, 'stage', new Option('No armor', ''));
-    loadoutArmor.value = armor.some(item => item.name === previousArmor) ? previousArmor : '';
+    loadoutArmor.value = armor.some(item => item.name === preferredArmor) ? preferredArmor : '';
     document.querySelector('#loadout-summary').textContent = weapons.length + ' weapons and ' + armor.length + ' armor choices';
     fillModifiers();
     fillHeads(keepHead && loadoutArmor.value === previousArmor);
@@ -102,26 +102,29 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   const dockStatus = document.querySelector('#dock-status'), dockEditor = document.querySelector('#dock-editor');
   const dockReturn = document.querySelector('#dock-return');
   const dockWeapon = document.querySelector('#dock-weapon'), dockAccessories = document.querySelector('#dock-accessories');
+  const dockArmor = document.querySelector('#dock-armor');
   let equipmentScroll = 0;
   let equipped = [];
   const accessoryCapacity = () => Number(slotCount.value) || 5;
   function updateDock(weapon) {
     const count = accessoryCapacity(), filled = equipped.filter(Boolean).length;
     dockWeapon.textContent = weapon?.name || 'No weapon selected';
+    dockArmor.textContent = loadoutArmor.value || 'No armor';
     dockAccessories.textContent = filled + ' of ' + count + ' accessories';
     const previousTarget = dockTarget.value;
     dockTarget.replaceChildren(new Option(filled === count ? 'All slots full' : 'First empty slot', ''),
       ...Array.from({ length: count }, (_, i) => new Option('Slot ' + (i + 1) + ' · ' + (equipped[i] || 'Empty'), String(i))));
     dockTarget.value = previousTarget && Number(previousTarget) < count ? previousTarget : '';
   }
-  function equipWeapon(item) {
+  function equipItem(item) {
+    if (item.phase) return equipAccessory(item);
     prepareLoadout();
     const classChanged = loadoutClass.value !== equipmentClass();
     loadoutClass.value = equipmentClass();
     const reached = reachedStages(loadoutStage.value);
     const later = reached && !reached.has(item.stage);
     if (later) loadoutStage.value = item.stage;
-    fillLoadout(!classChanged, item.name);
+    fillLoadout(!classChanged, atlas.isAtlasWeapon(item) ? { weapon: item.name } : { armor: item.name });
     dockStatus.textContent = 'Equipped ' + item.name + (later ? '. Loadout milestone moved to ' + item.stage : '') + '.';
   }
   function equipAccessory(item) {
@@ -239,5 +242,5 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   dockReturn.hidden = true;
   updateDock();
 
-  return { equipWeapon, equipAccessory, viewChanged };
+  return { equipItem, viewChanged };
 }
