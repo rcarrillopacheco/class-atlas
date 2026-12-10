@@ -8,13 +8,6 @@ const phases = JSON.parse(read('data/phases.json'));
 const stages = Object.values(phases).flat();
 assert.equal(new Set(stages).size, stages.length, 'Milestone names must be unique');
 
-const origins = ['Terraria', 'Calamity'];
-function inlineSprite(file, id) {
-  assert(/^assets\/sprites\/[a-z]+\/[a-z0-9-]+\.(gif|webp|png)$/.test(file), 'Bad sprite path for ' + id);
-  const bytes = fs.readFileSync(path.join(root, file));
-  return 'data:image/' + path.extname(file).slice(1) + ';base64,' + bytes.toString('base64');
-}
-
 function loadItems(category) {
   const items = JSON.parse(read('data/' + category + '.json'));
   const names = new Set();
@@ -23,8 +16,13 @@ function loadItems(category) {
     assert(!names.has(id), 'Duplicate entry: ' + id);
     names.add(id);
     assert(stages.includes(item.stage), 'Unknown milestone for ' + id);
-    assert(item.note && item.name && origins.includes(item.origin), id);
-    item.sprite = inlineSprite(item.sprite, id);
+    assert(item.note && item.name && ['Terraria', 'Calamity'].includes(item.origin), id);
+    // A missing Rogue weapon sprite is explicit; never borrow an unrelated image.
+    if (category === 'rogue-weapons' && item.sprite === null) continue;
+    assert(/^assets\/sprites\/[a-z]+\/[a-z0-9-]+\.(gif|webp|png)$/.test(item.sprite), id);
+    const format = path.extname(item.sprite).slice(1);
+    const bytes = fs.readFileSync(path.join(root, item.sprite));
+    item.sprite = 'data:image/' + format + ';base64,' + bytes.toString('base64');
   }
   return items.sort((a,b) => stages.indexOf(a.stage) - stages.indexOf(b.stage) || a.name.localeCompare(b.name, 'en'));
 }
@@ -40,71 +38,8 @@ function sharedArmor(category) {
 }
 const summoner = { weapons: loadItems('summoner-weapons'), armor: sharedArmor('summoner-armor') };
 const ranged = { weapons: loadItems('ranged-weapons'), armor: sharedArmor('ranged-armor') };
-const classes = { mage, ranged, summoner };
-
-// Crafting data: fetched recipes and materials, with recipe-overrides.json applied on top.
-// Only recipes for atlas weapons are embedded; others can stay in the data for later use.
-function loadCrafting() {
-  const optional = (file, fallback) => fs.existsSync(path.join(root, file)) ? JSON.parse(read(file)) : fallback;
-  const atlas = new Map();
-  for (const data of Object.values(classes)) {
-    for (const item of data.weapons) {
-      assert(!atlas.has(item.name) || atlas.get(item.name).origin === item.origin, 'Two atlas weapons are named ' + item.name);
-      atlas.set(item.name, item);
-    }
-  }
-  const overrides = optional('data/recipe-overrides.json', {});
-  const materials = { ...optional('data/materials.json', {}).materials };
-  for (const [name, fields] of Object.entries(overrides.materials || {})) materials[name] = { ...materials[name], ...fields };
-  const byResult = {};
-  for (const recipe of optional('data/recipes.json', {}).recipes || []) (byResult[recipe.result] ??= []).push(recipe);
-  for (const [result, list] of Object.entries(overrides.recipes || {})) {
-    if (list === null) delete byResult[result];
-    else byResult[result] = list.map(recipe => ({ source: 'override', ...recipe, result }));
-  }
-  const recipes = {};
-  const used = [];
-  for (const [result, list] of Object.entries(byResult)) {
-    const shown = list.map(({ amount = 1, station, ingredients, source }) => {
-      const id = 'Recipe for ' + result;
-      assert(Number.isInteger(amount) && amount > 0, id + ' needs a positive whole amount');
-      // A station is one name, or a list when the recipe needs several, such as an anvil inside Ecto Mist.
-      const stations = [].concat(station);
-      assert(stations.length && stations.every(name => typeof name === 'string' && name), id + ' needs a station');
-      assert(Array.isArray(ingredients) && ingredients.length, id + ' needs ingredients');
-      for (const entry of ingredients) {
-        const names = entry.any || [entry.name];
-        assert(Array.isArray(names) && names.length && names.every(name => typeof name === 'string' && name), id + ' has an unnamed ingredient');
-        assert(Number.isInteger(entry.amount) && entry.amount > 0, id + ' needs whole ingredient amounts');
-      }
-      return { amount, stations, ingredients, source: source || 'unknown' };
-    });
-    if (!atlas.has(result)) continue;
-    recipes[result] = shown;
-    for (const recipe of shown) used.push(...recipe.stations, ...recipe.ingredients.flatMap(entry => entry.any || [entry.name]));
-  }
-  const embedded = {};
-  for (const name of used) {
-    if (atlas.has(name) || embedded[name]) continue;
-    const entry = materials[name];
-    assert(entry, 'Unknown recipe material or station: ' + name + '. Add it to materials in recipe-overrides.json.');
-    const out = {};
-    if (entry.label) out.label = String(entry.label);
-    if (entry.verb) out.verb = String(entry.verb);
-    if (entry.origin) { assert(origins.includes(entry.origin), 'Unknown origin for material ' + name); out.origin = entry.origin; }
-    if (entry.url) { assert(/^https:\/\//.test(entry.url), 'Material links must use https: ' + name); out.url = entry.url; }
-    if (entry.members) {
-      assert(Array.isArray(entry.members) && entry.members.length, 'Recipe group needs members: ' + name);
-      out.members = entry.members;
-      used.push(...entry.members);
-    }
-    if (entry.sprite) out.sprite = inlineSprite(entry.sprite, name);
-    embedded[name] = out;
-  }
-  return { recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
-}
-const crafting = loadCrafting();
-const catalog = { phases, classes, crafting };
+const rogue = { weapons: loadItems('rogue-weapons'), armor: sharedArmor('rogue-armor') };
+const catalog = { phases, classes: { mage, ranged, summoner, rogue } };
 const blocks = {
   STYLES: '<style>' + read('src/styles.css') + '</style>',
   CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'
@@ -122,7 +57,3 @@ const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, {recursive:true});
 fs.writeFileSync(path.join(dist, 'Class Atlas.html'), html);
 console.log('Built Class Atlas for ' + Object.keys(catalog.classes).join(', ') + '.');
-const recipeCount = Object.values(crafting.recipes).flat().length;
-const iconCount = Object.values(crafting.materials).filter(entry => entry.sprite).length;
-console.log('Embedded ' + recipeCount + ' recipes for ' + Object.keys(crafting.recipes).length + ' weapons, using ' +
-  Object.keys(crafting.materials).length + ' materials and stations (' + iconCount + ' with icons).');
