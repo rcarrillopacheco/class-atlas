@@ -106,7 +106,69 @@ function loadCrafting() {
   return { recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
 }
 const crafting = loadCrafting();
-const catalog = { phases, classes, crafting };
+
+// Loadout data: weapon stats, armor set effects and modifiers from scripts/fetch-stats.cjs, with
+// stats-overrides.json applied on top. Only atlas weapons and armor are embedded.
+function loadLoadout() {
+  const { EFFECT_KEY } = require('./effects.cjs');
+  const optional = (file, fallback) => fs.existsSync(path.join(root, file)) ? JSON.parse(read(file)) : fallback;
+  const overrides = optional('data/stats-overrides.json', {});
+  const { sets = {}, modifiers = [] } = optional('data/modifiers.json', {});
+  const groups = new Set(['universal', 'common', 'melee', 'ranged', 'magic', 'rogue', 'terrarian']);
+  for (const [key, list] of Object.entries(sets)) {
+    assert(Array.isArray(list) && list.every(group => groups.has(group)), 'Unknown modifier group in set ' + key);
+  }
+  const ids = new Set();
+  for (const modifier of modifiers) {
+    const id = 'Modifier ' + modifier.name;
+    assert(modifier.id && modifier.name && !ids.has(modifier.id), id + ' needs a unique id');
+    ids.add(modifier.id);
+    assert(groups.has(modifier.group), id + ' has an unknown group');
+    for (const field of ['damage', 'speed', 'knockback', 'mana', 'velocity', 'size', 'stealth']) {
+      assert(modifier[field] === undefined || modifier[field] > 0, id + ' needs a positive ' + field + ' multiplier');
+    }
+    assert(modifier.crit === undefined || Number.isFinite(modifier.crit), id + ' needs a numeric crit bonus');
+  }
+
+  const fetchedWeapons = optional('data/weapon-stats.json', {}).weapons || {};
+  const weaponStats = {};
+  for (const name of new Set(Object.values(classes).flatMap(data => data.weapons.map(item => item.name)))) {
+    const fix = overrides.weapons?.[name];
+    if (fix === null) continue;
+    const stats = { ...fetchedWeapons[name], ...fix };
+    if (fix) stats.corrected = true;
+    const id = 'Weapon stats for ' + name;
+    assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Run npm run fetch-stats or add one to stats-overrides.json.');
+    assert(Number.isFinite(stats.useTime) && stats.useTime > 0, id + ' need a use time');
+    assert(['melee', 'ranged', 'magic', 'summon', 'rogue'].includes(stats.damageType), id + ' need a damage class');
+    assert(Object.hasOwn(sets, stats.modifiers), id + ' name an unknown modifier set');
+    for (const field of ['knockback', 'crit', 'mana', 'velocity']) {
+      assert(stats[field] === undefined || Number.isFinite(stats[field]), id + ' need a numeric ' + field);
+    }
+    weaponStats[name] = stats;
+  }
+
+  const fetchedArmor = optional('data/armor-stats.json', {}).armor || {};
+  const armorStats = {};
+  for (const item of mage.armor) {
+    const fix = overrides.armor?.[item.name];
+    if (fix === null) continue;
+    const entry = fix ? { source: 'override', ...fix } : fetchedArmor[item.name];
+    const id = 'Armor effects for ' + item.name;
+    assert(entry && Array.isArray(entry.variants) && entry.variants.length, id + ' are missing. Run npm run fetch-stats or add them to stats-overrides.json.');
+    for (const variant of entry.variants) {
+      for (const [key, value] of Object.entries(variant.effects || {})) {
+        assert(EFFECT_KEY.test(key) && Number.isFinite(value), id + ' have an unknown effect ' + key);
+      }
+      assert(!variant.notes || variant.notes.every(note => typeof note === 'string'), id + ' need text notes');
+    }
+    assert(entry.variants.length === 1 || entry.variants.every(variant => variant.name), id + ' need a name for each headpiece');
+    armorStats[item.name] = { source: entry.source, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) => ({ name, effects, notes })) };
+  }
+  return { weapons: weaponStats, armor: armorStats, modifiers, sets };
+}
+const loadout = loadLoadout();
+const catalog = { phases, classes, crafting, loadout };
 const blocks = {
   STYLES: '<style>' + read('src/styles.css') + '</style>',
   CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>'
@@ -128,3 +190,5 @@ const recipeCount = Object.values(crafting.recipes).flat().length;
 const iconCount = Object.values(crafting.materials).filter(entry => entry.sprite).length;
 console.log('Embedded ' + recipeCount + ' recipes for ' + Object.keys(crafting.recipes).length + ' weapons, using ' +
   Object.keys(crafting.materials).length + ' materials and stations (' + iconCount + ' with icons).');
+console.log('Embedded loadout stats for ' + Object.keys(loadout.weapons).length + ' weapons, ' + Object.keys(loadout.armor).length +
+  ' armor entries and ' + loadout.modifiers.length + ' modifiers.');

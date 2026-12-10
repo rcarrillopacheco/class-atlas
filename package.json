@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "fetch-recipes": "node scripts/fetch-recipes.cjs",
+    "fetch-stats": "node scripts/fetch-stats.cjs",
     "test": "node scripts/build.cjs && node --test tests/equipment.test.cjs"
   }
 }

@@ -193,3 +193,116 @@ assert(names().includes(sampleName));
 const reopened=find(get('list'),node=>node.className==='recipes'&&node.open);
 assert(reopened.length>=1&&find(reopened[0],node=>node.className==='recipe').length,'The weapon recipe opens after Show in atlas');
 console.log('Recipe and crafting guide checks passed.',{recipes:Object.values(recipes).flat().length,crafted:Object.keys(recipes).length,materials:Object.keys(materials).length,materialChecks:checked});
+
+// Loadout: bundled stats, modifier rules, the stat math and the view's controls.
+const {loadout}=JSON.parse(encoded);
+for(const [playerClass,data] of Object.entries(classes)){
+ for(const item of data.weapons){
+  const stats=loadout.weapons[item.name];
+  assert(stats,'Loadout stats for '+item.name);
+  assert(Number.isFinite(stats.damage)&&stats.useTime>0&&loadout.sets[stats.modifiers],'Usable stats for '+item.name);
+ }
+ for(const item of data.armor) assert(loadout.armor[item.name]?.variants.length,'Armor effects for '+item.name+' ('+playerClass+')');
+}
+const roundEven=value=>{const floor=Math.floor(value),rest=value-floor;return rest>0.5||(rest===0.5&&floor%2)?floor+1:floor};
+const scaled=(base,multiplier)=>roundEven(Math.fround(base*Math.fround(multiplier)));
+const unchanged=(base=0,multiplier)=>multiplier!==undefined&&multiplier!==1&&scaled(base,multiplier)===base;
+const rollable=stats=>loadout.modifiers.filter(m=>loadout.sets[stats.modifiers].includes(m.group)&&(m.group==='rogue'||
+ (!unchanged(stats.damage,m.damage)&&!unchanged(stats.useTime,m.speed)&&!unchanged(stats.mana,m.mana)&&!(m.knockback!==undefined&&m.knockback!==1&&!stats.knockback))));
+const modifier=(name,group)=>loadout.modifiers.find(m=>m.name===name&&(!group||m.group===group));
+assert.equal(loadout.weapons.Terrarian.modifiers,'terrarian');
+assert(rollable(loadout.weapons.Terrarian).some(m=>m.id==='84')&&!rollable(loadout.weapons.Terrarian).some(m=>m.id==='81'));
+assert.deepEqual(new Set(rollable(loadout.weapons['Wulfrum Knife']).map(m=>m.group)),new Set(['rogue']));
+assert(rollable(loadout.weapons["Night's Edge"]).some(m=>m.id==='81'),'Swords roll melee modifiers');
+assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.knockback),'No knockback modifiers without knockback');
+assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.mana),'No mana modifiers that would round to no change');
+assert.equal(loadout.weapons['Coin Gun'].damage,0);assert(loadout.weapons['Coin Gun'].corrected);
+// Terraria 1.4.4.9 summon staves cost mana (1.4.5 removed it), so they can roll mana modifiers. Tavernkeep sentries never did.
+assert.deepEqual(['Imp Staff','Pygmy Staff','Flinx Staff'].map(name=>loadout.weapons[name].mana),[10,10,5]);
+assert(rollable(loadout.weapons['Imp Staff']).some(m=>m.name==='Mythical'));
+assert.equal(loadout.weapons['Ballista Cane'].mana,undefined);
+
+const options=id=>get(id).children.flatMap(child=>child.tag==='optgroup'?child.children:[child]);
+const stat=label=>find(get('loadout-result'),node=>node.className==='stat').find(node=>node.children[0].textContent===label)?.children[1].children[0].textContent;
+const tableRows=()=>walk(get('loadout-compare')).filter(node=>node.tag==='tr'&&node.dataset.modifier!==undefined);
+select('player-class','mage');
+get('view-loadout').dispatchEvent(new Event('click'));
+assert.equal(get('loadout-view').hidden,false);assert.equal(get('equipment-view').hidden,true);assert.equal(get('crafting-view').hidden,true);
+assert.equal(get('loadout-class').value,'mage');
+assert.deepEqual(options('loadout-weapon').map(o=>o.value).sort(),classes.mage.weapons.map(i=>i.name).sort());
+select('loadout-weapon','Spectre Staff');
+const staff=loadout.weapons['Spectre Staff'];
+assert.deepEqual(options('loadout-modifier').slice(1).map(o=>o.value).sort(),rollable(staff).map(m=>m.id).sort());
+const mythical=modifier('Mythical');
+select('loadout-modifier',mythical.id);
+select('loadout-armor','Spectre armor');
+assert.equal(get('loadout-head-field').hidden,false);
+assert.deepEqual(options('loadout-head').map(o=>o.text),['Mask','Hood']);
+assert.equal(get('loadout-head').value,'0','Magic weapons start on the Spectre Mask');
+// Mythical Spectre Staff with the Spectre Mask set, worked by hand: damage 65 x 1.15 = 74.75 -> 75, then +25% magic = 93.
+// Mana 15 x 0.9 is exactly 13.5 in single precision, which rounds to even (14), then 13% cheaper = 12.18 -> 12.
+assert.deepEqual([staff.damage,staff.useTime,staff.mana,staff.crit],[65,24,15,4],'The worked example below assumes these base stats');
+assert.equal(stat('Damage'),'93');
+assert.equal(stat('Critical chance'),'26%');
+assert.equal(stat('Use time'),'22 frames');
+assert.equal(stat('Mana cost'),'12');
+assert.equal(stat('Knockback'),'6.9');
+const estimate=find(get('loadout-result'),node=>node.className==='estimate')[0];
+assert.equal(estimate.children[1].textContent,String(Math.round(93*1.26*60/22)));
+const effectRows=walk(get('loadout-bonuses')).filter(node=>node.tag==='li'&&node.dataset.effect);
+assert.equal(effectRows.find(node=>node.dataset.effect==='damage.magic').className,'applies');
+assert.notEqual(effectRows.find(node=>node.dataset.effect==='defense').className,'applies');
+// The compare table lists the unmodified weapon and every rollable modifier, best estimate first.
+let compared=tableRows();
+assert.equal(compared.length,rollable(staff).length+1);
+const scores=compared.map(row=>Number(find(row,node=>node.className==='score')[0].children[0].textContent));
+assert.deepEqual(scores,[...scores].sort((a,b)=>b-a));
+assert.equal(compared.find(row=>row.className==='current').dataset.modifier,mythical.id);
+const other=compared.find(row=>row.dataset.modifier&&row.dataset.modifier!==mythical.id);
+find(other,node=>node.className==='pick')[0].dispatchEvent(new Event('click'));
+assert.equal(get('loadout-modifier').value,other.dataset.modifier);
+assert.equal(tableRows().find(row=>row.className==='current').dataset.modifier,other.dataset.modifier);
+select('loadout-head','1');
+assert(find(get('loadout-bonuses'),node=>node.className==='loadout-armor-name')[0].textContent.endsWith('with Hood'));
+select('loadout-armor','');
+assert.equal(get('loadout-head-field').hidden,true);
+assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').length);
+const picked=loadout.modifiers.find(m=>m.id===get('loadout-modifier').value);
+assert.equal(stat('Damage'),String(picked.damage?scaled(65,picked.damage):65),'Without armor only the modifier changes damage');
+
+// A shared set stays equipped across classes and switches to that class's headpiece.
+select('loadout-armor','Hallowed armor');
+select('loadout-class','melee');
+assert.equal(get('loadout-armor').value,'Hallowed armor');
+assert.equal(options('loadout-head')[Number(get('loadout-head').value)].text,'Mask');
+// Milestones limit the weapons and armor on offer.
+const reachedBy=stageName=>new Set([...stageOrder.slice(0,stageOrder.indexOf(stageName)+1),completes[stageName]]);
+select('loadout-stage','Plantera');
+assert(options('loadout-weapon').every(o=>reachedBy('Plantera').has(classes.melee.weapons.find(i=>i.name===o.value).stage)));
+assert(options('loadout-armor').slice(1).every(o=>reachedBy('Plantera').has(classes.melee.armor.find(i=>i.name===o.value).stage)));
+select('loadout-stage','');
+// Minions cannot crit and attack on their own; whips take melee modifiers.
+select('loadout-class','summoner');
+const minion=classes.summoner.weapons.find(i=>i.kind==='Minion').name;
+select('loadout-weapon',minion);
+assert.equal(stat('Critical chance'),undefined);
+assert(!find(get('loadout-result'),node=>node.className==='estimate-label').length);
+assert.equal(walk(get('loadout-compare')).filter(node=>node.tag==='th').at(-1).textContent,'Change');
+select('loadout-weapon','Leather Whip');
+assert.deepEqual(options('loadout-modifier').slice(1).map(o=>o.value).sort(),rollable(loadout.weapons['Leather Whip']).map(m=>m.id).sort());
+assert(options('loadout-modifier').some(o=>o.value==='81'),'Whips can be Legendary');
+select('loadout-class','rogue');
+select('loadout-weapon','Wulfrum Knife');
+assert(options('loadout-modifier').slice(1).every(o=>o.value.startsWith('rogue-')));
+// Every weapon in every class renders without missing numbers.
+let rendered=0;
+for(const playerClass of Object.keys(classes)){
+ select('loadout-class',playerClass);
+ for(const option of options('loadout-weapon')){
+  select('loadout-weapon',option.value);
+  const text=walk(get('loadout-result')).map(node=>node.textContent||'').join(' ')+walk(get('loadout-compare')).map(node=>typeof node==='string'?node:node.textContent||'').join(' ');
+  assert(!/\b(?:undefined|NaN|null)\b/.test(text),'Loadout for '+option.value+' shows: '+(text.match(/.{0,60}\b(?:undefined|NaN|null)\b.{0,30}/)||[])[0]);
+  rendered++;
+ }
+}
+console.log('Loadout checks passed.',{weapons:Object.keys(loadout.weapons).length,armor:Object.keys(loadout.armor).length,modifiers:loadout.modifiers.length,rendered});

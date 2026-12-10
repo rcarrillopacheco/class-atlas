@@ -1,5 +1,6 @@
 (() => {
-  const { phases, classes, crafting = { recipes: {}, materials: {} } } = JSON.parse(document.querySelector('#catalog').textContent);
+  const { phases, classes, crafting = { recipes: {}, materials: {} }, loadout = { weapons: {}, armor: {}, modifiers: [], sets: {} } } =
+    JSON.parse(document.querySelector('#catalog').textContent);
   const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
   const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons',
@@ -238,9 +239,9 @@
     render();
   }
 
-  // Views: the equipment index and the crafting guide.
-  const views = { equipment: document.querySelector('#equipment-view'), crafting: document.querySelector('#crafting-view') };
-  const viewButtons = { equipment: document.querySelector('#view-equipment'), crafting: document.querySelector('#view-crafting') };
+  // Views: the equipment index, the crafting guide and the loadout tool.
+  const views = { equipment: document.querySelector('#equipment-view'), crafting: document.querySelector('#crafting-view'), loadout: document.querySelector('#loadout-view') };
+  const viewButtons = { equipment: document.querySelector('#view-equipment'), crafting: document.querySelector('#view-crafting'), loadout: document.querySelector('#view-loadout') };
   const viewSwitch = document.querySelector('#views');
   function setView(name) {
     for (const key of Object.keys(views)) {
@@ -248,6 +249,12 @@
       viewButtons[key].setAttribute('aria-pressed', String(key === name));
     }
     if (name === 'crafting') renderCrafting();
+    if (name === 'loadout' && !loadoutClass.dataset.ready) {
+      // The first visit starts from the class shown in the equipment index.
+      loadoutClass.dataset.ready = 'true';
+      loadoutClass.value = classFilter.value;
+      fillLoadout(false);
+    }
   }
   const craftingQuery = document.querySelector('#material-query');
   const craftingClass = document.querySelector('#crafting-class'), craftingStage = document.querySelector('#crafting-stage');
@@ -256,8 +263,8 @@
   stageOptions(craftingStage, 'Any milestone');
   let selectedMaterial = '';
   // Milestones reached by the chosen one, including the combined milestones it completes.
-  function reachedStages() {
-    const selected = craftingStage.value;
+  function reachedStages(select = craftingStage) {
+    const selected = select.value;
     if (!selected) return null;
     const reached = new Set(stageOrder.slice(0, stageOrder.indexOf(selected) + 1));
     if (selected in mechOrder) reached.add(mechOrder[selected]);
@@ -391,6 +398,310 @@
     viewSwitch.scrollIntoView?.({ block: 'start' });
   }
 
+  // Loadout: one weapon with a modifier and an armor set. Armor bonuses use the same flat effect keys
+  // that accessories will use, so later equipment only has to add its effects to the totals.
+  const loadoutClass = document.querySelector('#loadout-class'), loadoutStage = document.querySelector('#loadout-stage');
+  const loadoutWeapon = document.querySelector('#loadout-weapon'), loadoutModifier = document.querySelector('#loadout-modifier');
+  const loadoutArmor = document.querySelector('#loadout-armor'), loadoutHead = document.querySelector('#loadout-head');
+  const headField = document.querySelector('#loadout-head-field');
+  const loadoutResult = document.querySelector('#loadout-result'), loadoutBonuses = document.querySelector('#loadout-bonuses');
+  const loadoutCompare = document.querySelector('#loadout-compare'), compareNote = document.querySelector('#compare-note');
+  loadoutClass.replaceChildren(...Object.keys(classes).map(key => new Option(classLabel(key), key)));
+  stageOptions(loadoutStage, 'Any milestone');
+  const modifierById = new Map(loadout.modifiers.map(modifier => [modifier.id, modifier]));
+  const classDamage = { mage: 'magic', summoner: 'summon', ranged: 'ranged', melee: 'melee', rogue: 'rogue' };
+  const selfAttacking = new Set(['Minion', 'Sentry', 'Special']);
+
+  // Terraria applies modifiers in single precision and rounds with .NET Math.Round, which rounds halves to even.
+  function roundEven(value) {
+    const floor = Math.floor(value), rest = value - floor;
+    return rest > 0.5 || (rest === 0.5 && floor % 2) ? floor + 1 : floor;
+  }
+  const scaled = (base, multiplier) => roundEven(Math.fround(base * Math.fround(multiplier)));
+  // Terraria rerolls a modifier that would change nothing, such as a knockback modifier on a weapon without knockback.
+  function canRoll(stats, modifier) {
+    if (modifier.group === 'rogue') return true;
+    const unchanged = (base = 0, multiplier) => multiplier !== undefined && multiplier !== 1 && scaled(base, multiplier) === base;
+    return !unchanged(stats.damage, modifier.damage) && !unchanged(stats.useTime, modifier.speed) && !unchanged(stats.mana, modifier.mana) &&
+      !(modifier.knockback !== undefined && modifier.knockback !== 1 && !stats.knockback);
+  }
+  const modifiersFor = stats => loadout.modifiers.filter(modifier => (loadout.sets[stats.modifiers] || []).includes(modifier.group) && canRoll(stats, modifier))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  function totals(sources) {
+    const sum = {};
+    for (const effects of sources) for (const [key, value] of Object.entries(effects)) sum[key] = (sum[key] || 0) + value;
+    return sum;
+  }
+  // Final stats for a weapon with an optional modifier and the summed equipment effects.
+  function finalStats(weapon, modifier, effects) {
+    const stats = loadout.weapons[weapon.name], type = stats.damageType, bonus = key => effects[key] || 0, mod = modifier || {};
+    const whip = weapon.kind === 'Whip';
+    const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
+    const damageBonus = bonus('damage.all') + bonus('damage.' + type);
+    const damage = Math.floor(itemDamage * (1 + damageBonus / 100) + 1e-6);
+    // Summon damage, whips included, cannot critically strike. Infoboxes leave out the usual 4%.
+    const canCrit = type !== 'summon', baseCrit = stats.crit ?? 4;
+    const critBonus = bonus('crit.all') + bonus('crit.' + type);
+    const crit = canCrit ? baseCrit + (mod.crit || 0) + critBonus : null;
+    const itemUseTime = mod.speed ? scaled(stats.useTime, mod.speed) : stats.useTime;
+    const speedBonus = bonus('speed.all') + (type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
+    const useTime = Math.max(1, Math.floor(itemUseTime / (1 + speedBonus / 100) + 1e-6));
+    const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;
+    const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
+    const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
+    const velocity = stats.velocity === undefined ? null : stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100);
+    const estimate = selfAttacking.has(weapon.kind) ? null : damage * (1 + Math.min(crit || 0, 100) / 100) * 60 / useTime;
+    return { stats, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
+      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, estimate };
+  }
+  const round = (value, digits = 2) => String(Math.round(value * 10 ** digits) / 10 ** digits);
+  const signed = (value, unit = '') => (value > 0 ? '+' : value < 0 ? '−' : '') + round(Math.abs(value)) + unit;
+  function modifierSummary(modifier, fields = ['damage', 'speed', 'crit', 'mana', 'knockback', 'velocity', 'size', 'stealth']) {
+    const labels = { damage: 'damage', speed: 'speed', crit: 'crit', mana: 'mana cost', knockback: 'knockback', velocity: 'velocity', size: 'size', stealth: 'stealth' };
+    return fields.filter(field => modifier[field] !== undefined).map(field => {
+      const change = field === 'crit' ? modifier.crit : Math.round((field === 'speed' ? 1 - modifier.speed : modifier[field] - 1) * 1000) / 10;
+      return change ? signed(change, '%') + ' ' + labels[field] : '';
+    }).filter(Boolean).join(', ');
+  }
+  const effectNames = { defense: 'Defense', manaMax: 'Maximum mana', manaCost: 'Mana cost', minions: 'Minion slots', sentries: 'Sentry slots',
+    stealth: 'Maximum stealth', ammoSave: 'Chance to save ammo', whipRange: 'Whip range', moveSpeed: 'Movement speed', lifeMax: 'Maximum life',
+    lifeRegen: 'Life regeneration', damageReduction: 'Damage reduction', armorPenetration: 'Armor penetration', aggro: 'Aggro',
+    'speed.all': 'Attack speed', 'speed.melee': 'Melee speed', 'speed.whip': 'Whip speed', 'velocity.all': 'Projectile velocity', 'velocity.rogue': 'Rogue velocity' };
+  const effectOrder = ['defense', 'damage', 'crit', 'speed', 'manaMax', 'manaCost', 'minions', 'sentries', 'stealth', 'ammoSave', 'velocity', 'whipRange',
+    'moveSpeed', 'lifeMax', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro'];
+  const scopeOrder = ['all', 'melee', 'ranged', 'magic', 'summon', 'rogue', 'whip'];
+  function effectLabel(key) {
+    const [stat, scope] = key.split('.');
+    if (stat === 'damage') return scope === 'all' ? 'Damage' : classLabel(scope) + ' damage';
+    if (stat === 'crit') return (scope === 'all' ? 'Critical' : classLabel(scope) + ' critical') + ' strike chance';
+    return effectNames[key] || key;
+  }
+  function effectValue(key, value) {
+    if (key === 'defense') return round(value);
+    if (key === 'manaCost') return signed(-value, '%');
+    return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|whipRange)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
+  }
+  const effectRank = key => {
+    const [stat, scope = 'all'] = key.split('.');
+    return effectOrder.indexOf(stat) * 10 + scopeOrder.indexOf(scope);
+  };
+  // Effects that change the shown weapon's numbers.
+  function affectsWeapon(key, result) {
+    const [stat, scope] = key.split('.');
+    if (stat === 'damage' || stat === 'crit') return (scope === 'all' || scope === result.type) && (stat === 'damage' || result.canCrit);
+    if (stat === 'speed') return scope === 'all' || (scope === 'melee' && (result.type === 'melee' || result.whip)) || (scope === 'whip' && result.whip);
+    if (stat === 'velocity') return result.velocity !== null && (scope === 'all' || scope === result.type);
+    return key === 'manaCost' && result.mana !== null;
+  }
+
+  function loadoutItems(kind, table) {
+    const reached = reachedStages(loadoutStage);
+    return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)));
+  }
+  function groupedOptions(select, items, first) {
+    select.replaceChildren(...(first ? [first] : []));
+    for (const name of stageOrder) {
+      const rows = items.filter(item => item.stage === name);
+      if (!rows.length) continue;
+      const group = document.createElement('optgroup');
+      group.label = name;
+      for (const item of rows) group.append(new Option(item.name, item.name));
+      select.append(group);
+    }
+  }
+  const loadoutWeaponItem = () => classes[loadoutClass.value].weapons.find(item => item.name === loadoutWeapon.value && loadout.weapons[item.name]);
+  // keepHead keeps the chosen headpiece when the armor set stays the same.
+  function fillLoadout(keepHead = true) {
+    const weapons = loadoutItems('weapons', loadout.weapons), armor = loadoutItems('armor', loadout.armor);
+    const previousWeapon = loadoutWeapon.value, previousArmor = loadoutArmor.value;
+    groupedOptions(loadoutWeapon, weapons);
+    loadoutWeapon.value = weapons.some(item => item.name === previousWeapon) ? previousWeapon : weapons[0]?.name || '';
+    groupedOptions(loadoutArmor, armor, new Option('No armor', ''));
+    loadoutArmor.value = armor.some(item => item.name === previousArmor) ? previousArmor : '';
+    document.querySelector('#loadout-summary').textContent = weapons.length + ' weapons and ' + armor.length + ' armor choices';
+    fillModifiers();
+    fillHeads(keepHead && loadoutArmor.value === previousArmor);
+    renderLoadout();
+  }
+  function fillModifiers() {
+    const weapon = loadoutWeaponItem();
+    const previous = modifierById.get(loadoutModifier.value)?.name;
+    const options = weapon ? modifiersFor(loadout.weapons[weapon.name]) : [];
+    loadoutModifier.replaceChildren(new Option(weapon && !options.length ? 'Cannot have modifiers' : 'No modifier', ''),
+      ...options.map(modifier => new Option(modifier.name + ' · ' + modifierSummary(modifier), modifier.id)));
+    loadoutModifier.value = options.find(modifier => modifier.name === previous)?.id || '';
+    loadoutModifier.disabled = !options.length;
+  }
+  // Multi-class sets open on the headpiece that suits the weapon's damage class.
+  function suitedVariant(variants) {
+    const weapon = loadoutWeaponItem();
+    const type = weapon ? loadout.weapons[weapon.name].damageType : classDamage[loadoutClass.value];
+    const extras = { magic: ['manaMax', 'manaCost'], summon: ['minions', 'sentries', 'speed.whip', 'whipRange'], ranged: ['ammoSave'], rogue: ['stealth', 'velocity.rogue'], melee: ['speed.melee'] };
+    const score = variant => Object.entries(variant.effects).filter(([, value]) => value > 0)
+      .reduce((sum, [key]) => sum + (key.endsWith('.' + type) ? 3 : 0) + (extras[type].includes(key) ? 1 : 0), 0);
+    return variants.reduce((best, variant, i) => score(variant) > score(variants[best]) ? i : best, 0);
+  }
+  function fillHeads(keep) {
+    const variants = loadout.armor[loadoutArmor.value]?.variants || [];
+    const previous = loadoutHead.value;
+    headField.hidden = variants.length < 2;
+    loadoutHead.replaceChildren(...variants.map((variant, i) => new Option(variant.name || 'Full set', String(i))));
+    loadoutHead.value = keep && Number(previous) < variants.length && previous !== '' ? previous : String(suitedVariant(variants));
+  }
+  function currentArmor() {
+    const entry = loadout.armor[loadoutArmor.value];
+    return entry ? { name: loadoutArmor.value, entry, variant: entry.variants[Number(loadoutHead.value) || 0] } : null;
+  }
+
+  function statBox(label, value, detail) {
+    const box = element('div', 'stat');
+    const dd = element('dd');
+    dd.append(element('strong', null, value));
+    if (detail) dd.append(element('span', 'stat-detail', detail));
+    box.append(element('dt', null, label), dd);
+    return box;
+  }
+  function renderLoadout() {
+    const weapon = loadoutWeaponItem(), armor = currentArmor();
+    // Accessories will add their effects to this list.
+    const effects = totals(armor ? [armor.variant.effects] : []);
+    const modifier = modifierById.get(loadoutModifier.value);
+    const result = weapon ? finalStats(weapon, modifier, effects) : null;
+    renderResult(weapon, modifier, result);
+    renderBonuses(armor, effects, result);
+    renderCompare(weapon, modifier, effects);
+  }
+  function renderResult(weapon, modifier, result) {
+    loadoutResult.replaceChildren();
+    if (!weapon) {
+      loadoutResult.append(element('p', 'uses-empty', 'No weapons with stats are obtainable by this milestone. Choose a later milestone.'));
+      return;
+    }
+    const head = element('div', 'loadout-weapon'), title = element('div');
+    const tile = element('span', 'tile'); tile.setAttribute('aria-hidden', 'true');
+    const img = element('img'); img.alt = ''; img.src = weapon.sprite; tile.append(img);
+    const link = element('a', null, (modifier ? modifier.name + ' ' : '') + weapon.name); link.href = weapon.url; link.target = '_blank'; link.rel = 'noopener';
+    title.append(link, element('small', 'item-kind', [weapon.kind, classLabel(result.type) + ' damage', weapon.stage].filter(Boolean).join(' · ')));
+    head.append(tile, title, element('span', 'origin' + (weapon.origin === 'Calamity' ? ' mod' : ''), weapon.origin));
+    const { stats } = result;
+    const grid = element('dl', 'stat-grid');
+    grid.append(statBox('Damage', String(result.damage), result.damage !== stats.damage ? stats.damage + ' base' : 'Base'));
+    if (result.canCrit) grid.append(statBox('Critical chance', round(result.crit) + '%', result.crit !== result.baseCrit ? result.baseCrit + '% base' : 'Base'));
+    grid.append(statBox('Use time', result.useTime + ' frames', round(60 / result.useTime) + ' uses per second' + (result.useTime !== stats.useTime ? ' · ' + stats.useTime + ' base' : '')));
+    grid.append(statBox('Knockback', round(result.knockback), result.knockback !== stats.knockback ? round(stats.knockback) + ' base' : 'Base'));
+    if (result.mana !== null) grid.append(statBox('Mana cost', String(result.mana), result.mana !== stats.mana ? stats.mana + ' base' : 'Base'));
+    if (result.velocity !== null) grid.append(statBox('Velocity', round(result.velocity), result.velocity !== stats.velocity ? round(stats.velocity) + ' base' : 'Base'));
+    if (modifier?.size) grid.append(statBox('Size', signed(Math.round((modifier.size - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
+    if (modifier?.stealth) grid.append(statBox('Stealth generation', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
+    const estimate = element('div', 'estimate');
+    if (result.estimate === null) estimate.append(element('p', null, 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
+    else {
+      estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
+      estimate.append(element('p', null, 'Counts expected critical strikes. Assumes one hit per use against an enemy with no defense' +
+        (result.type === 'ranged' ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.')));
+    }
+    const steps = element('ul', 'breakdown');
+    const step = text => steps.append(element('li', null, text));
+    if (modifier?.damage || result.damageBonus) {
+      step('Damage: ' + stats.damage + (modifier?.damage ? ' × ' + modifier.damage + ' (' + modifier.name + ') = ' + result.itemDamage : '') +
+        (result.damageBonus ? ', then ' + signed(result.damageBonus, '%') + ' ' + result.type + ' damage = ' + result.damage : ''));
+    }
+    if (result.canCrit && result.crit !== result.baseCrit) {
+      step('Critical chance: ' + result.baseCrit + '% base' + (modifier?.crit ? ' ' + signed(modifier.crit, '%') + ' ' + modifier.name : '') +
+        (result.critBonus ? ' ' + signed(result.critBonus, '%') + ' armor' : '') + ' = ' + round(result.crit) + '%');
+    }
+    if (modifier?.speed || result.speedBonus) {
+      step('Use time: ' + stats.useTime + (modifier?.speed ? ' × ' + modifier.speed + ' (' + modifier.name + ') = ' + result.itemUseTime : '') +
+        (result.speedBonus ? ', then ÷ ' + round(1 + result.speedBonus / 100) + ' for ' + signed(result.speedBonus, '%') + ' speed = ' + result.useTime : '') + ' frames');
+    }
+    if (result.mana !== null && result.mana !== stats.mana) {
+      step('Mana cost: ' + stats.mana + (modifier?.mana ? ' × ' + modifier.mana + ' (' + modifier.name + ') = ' + result.itemMana : '') +
+        (result.mana !== result.itemMana ? ', then ' + signed(-result.manaCost, '%') + ' mana cost = ' + result.mana : ''));
+    }
+    const source = element('p', 'recipe-source', 'Stats from ' + (sourceLabels[stats.source] || 'the wikis') + (stats.corrected ? ', with a manual correction' : '') + '.');
+    loadoutResult.append(head);
+    if (stats.note) loadoutResult.append(element('p', 'loadout-note', stats.note));
+    loadoutResult.append(grid, estimate);
+    if (steps.children.length) loadoutResult.append(steps);
+    loadoutResult.append(source);
+  }
+  function renderBonuses(armor, effects, result) {
+    loadoutBonuses.replaceChildren(element('h3', null, 'Armor bonuses'));
+    if (!armor) loadoutBonuses.append(element('p', 'loadout-empty', 'No armor selected. Choose a set to add its full-set bonuses.'));
+    else {
+      loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? ' · with ' + armor.variant.name : '')));
+      const keys = Object.keys(effects).filter(key => effects[key]).sort((a, b) => effectRank(a) - effectRank(b));
+      if (keys.length) {
+        const ul = element('ul', 'effects');
+        for (const key of keys) {
+          const li = element('li', result && affectsWeapon(key, result) ? 'applies' : null);
+          li.dataset.effect = key;
+          li.append(element('span', null, effectLabel(key)), element('strong', null, effectValue(key, effects[key])));
+          ul.append(li);
+        }
+        loadoutBonuses.append(ul);
+        if (result && keys.some(key => affectsWeapon(key, result))) loadoutBonuses.append(element('p', 'effects-key', 'Highlighted bonuses change this weapon’s stats.'));
+      }
+      if (armor.variant.notes.length) {
+        loadoutBonuses.append(element('h4', null, 'Other effects'));
+        const notes = element('ul', 'armor-notes');
+        for (const note of armor.variant.notes) notes.append(element('li', null, note));
+        loadoutBonuses.append(notes);
+      }
+      loadoutBonuses.append(element('p', 'recipe-source', 'Set bonuses from ' + (sourceLabels[armor.entry.source] || 'the wikis') + '.'));
+    }
+    loadoutBonuses.append(element('p', 'loadout-later', 'Accessories are not included yet.'));
+  }
+  function renderCompare(weapon, current, effects) {
+    loadoutCompare.replaceChildren();
+    if (!weapon) { compareNote.textContent = ''; return; }
+    const options = modifiersFor(loadout.weapons[weapon.name]);
+    if (!options.length) {
+      compareNote.textContent = 'This weapon cannot have modifiers.';
+      return;
+    }
+    const rows = [null, ...options].map(modifier => ({ modifier, result: finalStats(weapon, modifier, effects) }));
+    const perSecond = rows[0].result.estimate !== null;
+    const score = row => perSecond ? row.result.estimate : row.result.damage;
+    const baseline = score(rows[0]);
+    rows.sort((a, b) => score(b) - score(a) || (a.modifier?.name || '').localeCompare(b.modifier?.name || '', 'en'));
+    compareNote.textContent = options.length + ' modifiers this weapon can roll, with the armor above, sorted by ' +
+      (perSecond ? 'estimated damage per second.' : 'damage.') + ' Select one to equip it.';
+    const canCrit = rows[0].result.canCrit, mana = rows[0].result.mana !== null;
+    const otherFields = ['velocity', 'size', 'stealth'], other = options.some(modifier => modifierSummary(modifier, otherFields));
+    const table = element('table', 'compare-table'), head = element('tr');
+    for (const label of ['Modifier', 'Damage', ...(canCrit ? ['Crit'] : []), 'Use time', 'Knockback', ...(mana ? ['Mana'] : []), ...(other ? ['Other'] : []),
+      perSecond ? 'Est. DPS' : 'Change']) {
+      const th = element('th', label === 'Other' ? 'other' : null, label); th.scope = 'col'; head.append(th);
+    }
+    const thead = element('thead'); thead.append(head);
+    const tbody = element('tbody');
+    for (const { modifier, result } of rows) {
+      const tr = element('tr', (modifier?.id || '') === (current?.id || '') ? 'current' : null);
+      tr.dataset.modifier = modifier?.id || '';
+      const pick = element('button', 'pick', modifier ? modifier.name : 'None');
+      pick.type = 'button';
+      pick.title = modifier ? modifierSummary(modifier) : 'No modifier';
+      pick.addEventListener('click', () => { loadoutModifier.value = modifier?.id || ''; renderLoadout(); });
+      const name = element('td'); name.append(pick); tr.append(name);
+      const cell = text => tr.append(element('td', null, text));
+      cell(String(result.damage));
+      if (canCrit) cell(round(result.crit) + '%');
+      cell(String(result.useTime));
+      cell(round(result.knockback));
+      if (mana) cell(String(result.mana));
+      if (other) tr.append(element('td', 'other', (modifier && modifierSummary(modifier, otherFields)) || '—'));
+      const change = baseline ? Math.round((score({ result }) / baseline - 1) * 1000) / 10 : 0;
+      const last = element('td', 'score');
+      if (perSecond) last.append(element('strong', null, String(Math.round(result.estimate))), ' ');
+      last.append(element('span', 'change' + (change > 0 ? ' up' : change < 0 ? ' down' : ''), change ? signed(change, '%') : '±0%'));
+      tr.append(last);
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    loadoutCompare.append(table);
+  }
+
   stage.addEventListener('change',stageChanged);
   typeFilter.addEventListener('change',render);
   phaseFilter.addEventListener('change',phaseChanged);
@@ -400,6 +711,12 @@
   craftingQuery.addEventListener('input', renderCrafting);
   craftingClass.addEventListener('change', renderCrafting);
   craftingStage.addEventListener('change', renderCrafting);
+  loadoutClass.addEventListener('change', () => fillLoadout(false));
+  loadoutStage.addEventListener('change', () => fillLoadout());
+  loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderLoadout(); });
+  loadoutModifier.addEventListener('change', renderLoadout);
+  loadoutArmor.addEventListener('change', () => { fillHeads(false); renderLoadout(); });
+  loadoutHead.addEventListener('change', renderLoadout);
   const guide=document.querySelector('#guide');
   document.querySelector('#notes').addEventListener('click',()=>guide.showModal());
   guide.querySelector('.close').addEventListener('click',()=>guide.close());
