@@ -7035,6 +7035,3835 @@
         }
       ],
       "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Abyss Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Depth Cells",
+          "amount": 20
+        },
+        {
+          "name": "Depth Crusher",
+          "amount": 1
+        },
+        {
+          "name": "Voidstone",
+          "amount": 20
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Acidwood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Acidwood",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Adamantite Glaive",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Adamantite Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Adamantite Sword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Adamantite Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Air Spinner",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Amazon",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Jungle Spores",
+          "amount": 9
+        },
+        {
+          "name": "Rich Mahogany",
+          "amount": 8
+        },
+        {
+          "name": "Stinger",
+          "amount": 12
+        },
+        {
+          "name": "Vine",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Anarchy Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Breaker Blade",
+          "amount": 1
+        },
+        {
+          "name": "Core of Calamity",
+          "amount": 1
+        },
+        {
+          "name": "Unholy Core",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ark of the Ancients",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Broken Hero Sword",
+          "amount": 1
+        },
+        {
+          "name": "Fractured Ark",
+          "amount": 1
+        },
+        {
+          "name": "Starfury",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ark of the Cosmos",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Ark of the Elements",
+          "amount": 1
+        },
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Galaxia",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ark of the Elements",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Ark of the Ancients",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Artery",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Crimtane Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ash Wood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Ash Wood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Astral Pike",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Astral Bar",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ataraxia",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Ascendant Spirit Essence",
+          "amount": 2
+        },
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Broken Hero Sword",
+          "amount": 1
+        },
+        {
+          "name": "Cosmilite Bar",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Axe of Purity",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 10
+        },
+        {
+          "name": "Feller of Evergreens",
+          "amount": 1
+        },
+        {
+          "name": "Pixie Dust",
+          "amount": 20
+        },
+        {
+          "name": "Purification Powder",
+          "amount": 20
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Baleful Harvester",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Stardust Fragment",
+          "amount": 12
+        },
+        {
+          "name": "The Horseman's Blade",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ball O' Hurt",
+      "amount": 1,
+      "station": [
+        "Iron Anvil",
+        "Ecto Mist"
+      ],
+      "ingredients": [
+        {
+          "name": "The Rotted Fork",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Basher",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Acidwood",
+          "amount": 15
+        },
+        {
+          "name": "Sulphuric Scale",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Biome Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Broken Biome Blade",
+          "amount": 1
+        },
+        {
+          "name": "Pixie Dust",
+          "amount": 2
+        },
+        {
+          "name": "Soul of Fright",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Might",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Sight",
+          "amount": 1
+        },
+        {
+          "name": "Starblight Soot",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Blade of Grass",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Jungle Spores",
+          "amount": 15
+        },
+        {
+          "name": "Stinger",
+          "amount": 12
+        },
+        {
+          "name": "Vine",
+          "amount": 3
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Blighted Cleaver",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Broken Hero Sword",
+          "amount": 1
+        },
+        {
+          "name": "Caustic Edge",
+          "amount": 1
+        },
+        {
+          "name": "Chlorophyte Bar",
+          "amount": 10
+        },
+        {
+          "name": "Vial of Venom",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Blood Butcherer",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Crimtane Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Blue Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        },
+        {
+          "name": "Sapphire",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Blue Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blue Phaseblade",
+          "amount": 1
+        },
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Bonebreaker",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Bone Javelin",
+          "amount": 150
+        },
+        {
+          "name": "Corroded Fossil",
+          "amount": 15
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Boreal Wood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Boreal Wood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Botanic Piercer",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Chlorophyte Partisan",
+          "amount": 1
+        },
+        {
+          "name": "Dark Lance",
+          "amount": 1
+        },
+        {
+          "name": "Gungnir",
+          "amount": 1
+        },
+        {
+          "name": "Living Shard",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Brimlash",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Ashes of Calamity",
+          "amount": 8
+        },
+        {
+          "name": "Unholy Core",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Brimstone Sword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Unholy Core",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Broken Biome Blade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 10
+        },
+        {
+          "name": "Any Stone Block",
+          "amount": 50
+        },
+        {
+          "name": "Any Wooden Sword",
+          "amount": 1
+        },
+        {
+          "name": "Dirt Block",
+          "amount": 50
+        },
+        {
+          "name": "Hellstone Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Cactus Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Cactus",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Cascade",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Hel-Fire",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Caustic Edge",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Hardmode Evil Component",
+          "amount": 8
+        },
+        {
+          "name": "Spider Fang",
+          "amount": 8
+        },
+        {
+          "name": "Tainted Blade",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Chain Guillotines",
+      "amount": 1,
+      "station": [
+        "Iron Anvil",
+        "Ecto Mist"
+      ],
+      "ingredients": [
+        {
+          "name": "Fetid Baghnakhs",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Chik",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 15
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 10
+        },
+        {
+          "name": "Wooden Yoyo",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Chlorophyte Claymore",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Chlorophyte Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Chlorophyte Partisan",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Chlorophyte Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Chlorophyte Saber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Chlorophyte Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Cobalt Naginata",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Cobalt Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Cobalt Sword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Cobalt Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Comet Quasher",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Essence of Sunlight",
+          "amount": 4
+        },
+        {
+          "name": "Fallen Star",
+          "amount": 5
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 20
+        },
+        {
+          "name": "Starblight Soot",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Copper Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Copper Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Copper Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Copper Bar",
+          "amount": 5
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Cosmic Shiv",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Cosmilite Bar",
+          "amount": 10
+        },
+        {
+          "name": "Lightspeed",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Crescent Moon",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blue Moon",
+          "amount": 1
+        },
+        {
+          "name": "Exodium Cluster",
+          "amount": 20
+        },
+        {
+          "name": "Lumenyl",
+          "amount": 8
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 4
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Dao of Pow",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Dark Shard",
+          "amount": 1
+        },
+        {
+          "name": "Light Shard",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 7
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Darklight Greatsword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Cryonic Bar",
+          "amount": 12
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Daybreak",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Solar Fragment",
+          "amount": 18
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Death's Ascension",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Death Sickle",
+          "amount": 1
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 4
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 15
+        },
+        {
+          "name": "Twisting Nether",
+          "amount": 3
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Defiled Greatsword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blighted Cleaver",
+          "amount": 1
+        },
+        {
+          "name": "Core of Calamity",
+          "amount": 5
+        },
+        {
+          "name": "Uelibloom Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Devil's Devastation",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Cosmilite Bar",
+          "amount": 8
+        },
+        {
+          "name": "Exalted Oathblade",
+          "amount": 1
+        },
+        {
+          "name": "Nightmare Fuel",
+          "amount": 20
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Devil's Sunrise",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Bloodstone",
+          "amount": 50
+        },
+        {
+          "name": "Scorched Bone",
+          "amount": 10
+        },
+        {
+          "name": "Terragrim",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Draconic Destruction",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Essence of Eleum",
+          "amount": 3
+        },
+        {
+          "name": "Essence of Sunlight",
+          "amount": 3
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Dragon Pow",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Ball O' Fugu",
+          "amount": 1
+        },
+        {
+          "name": "Dao of Pow",
+          "amount": 1
+        },
+        {
+          "name": "Flairon",
+          "amount": 1
+        },
+        {
+          "name": "Flower Pow",
+          "amount": 1
+        },
+        {
+          "name": "Mourningstar",
+          "amount": 1
+        },
+        {
+          "name": "Tumbleweed",
+          "amount": 1
+        },
+        {
+          "name": "Yharon Soul Fragment",
+          "amount": 4
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Driftwood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Driftwood",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Earth",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Grand Guardian",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        },
+        {
+          "name": "Stellar Striker",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ebonwood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Ebonwood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Empyrean Knives",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Monstrous Knives",
+          "amount": 1
+        },
+        {
+          "name": "Twisting Nether",
+          "amount": 3
+        },
+        {
+          "name": "Vampire Knives",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Enchanted Boomerang",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Gold Bar",
+          "amount": 8
+        },
+        {
+          "name": "Fallen Star",
+          "amount": 6
+        },
+        {
+          "name": "Wooden Boomerang",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Enchanted Sword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Gold Bar",
+          "amount": 12
+        },
+        {
+          "name": "Diamond",
+          "amount": 1
+        },
+        {
+          "name": "Pearl Shard",
+          "amount": 10
+        },
+        {
+          "name": "Ruby",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Enchanted Sword",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Terragrim",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Entropic Claymore",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Meld Blob",
+          "amount": 18
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Essence Flayer",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Cosmilite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Exalted Oathblade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Broken Hero Sword",
+          "amount": 1
+        },
+        {
+          "name": "Forbidden Oathblade",
+          "amount": 1
+        },
+        {
+          "name": "Scoria Bar",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Excalibur",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hallowed Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Exoblade",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Entropic Claymore",
+          "amount": 1
+        },
+        {
+          "name": "Flarefrost Blade",
+          "amount": 1
+        },
+        {
+          "name": "Lightspeed",
+          "amount": 1
+        },
+        {
+          "name": "Miracle Matter",
+          "amount": 1
+        },
+        {
+          "name": "Terratomere",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Fallen Paladin's Hammer",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Ashes of Calamity",
+          "amount": 8
+        },
+        {
+          "name": "Paladin's Hammer",
+          "amount": 1
+        },
+        {
+          "name": "Pwnagehammer",
+          "amount": 1
+        },
+        {
+          "name": "Scoria Bar",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Fault Line",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Scoria Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Feller of Evergreens",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Silver Bar",
+          "amount": 18
+        },
+        {
+          "name": "Rich Mahogany",
+          "amount": 18
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Feralthorn Claymore",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Perennial Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Fetid Baghnakhs",
+      "amount": 1,
+      "station": [
+        "Iron Anvil",
+        "Ecto Mist"
+      ],
+      "ingredients": [
+        {
+          "name": "Chain Guillotines",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Flamarang",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Enchanted Boomerang",
+          "amount": 1
+        },
+        {
+          "name": "Hellstone Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flaming Mace",
+      "amount": 1,
+      "station": "By Hand",
+      "ingredients": [
+        {
+          "name": "Mace",
+          "amount": 1
+        },
+        {
+          "name": "Torch",
+          "amount": 99
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flarefrost Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Cryonic Bar",
+          "amount": 10
+        },
+        {
+          "name": "Hellstone Bar",
+          "amount": 10
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Floodtide",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Depth Cells",
+          "amount": 10
+        },
+        {
+          "name": "Sea Remains",
+          "amount": 12
+        },
+        {
+          "name": "Shark Fin",
+          "amount": 2
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Flymeal",
+      "amount": 1,
+      "station": "Honey",
+      "ingredients": [
+        {
+          "name": "Gold Broadsword",
+          "amount": 1
+        },
+        {
+          "name": "Stinkbug",
+          "amount": 5
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flymeal",
+      "amount": 1,
+      "station": "Honey",
+      "ingredients": [
+        {
+          "name": "Platinum Broadsword",
+          "amount": 1
+        },
+        {
+          "name": "Stinkbug",
+          "amount": 5
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Forbidden Oathblade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Bladecrest Oathsword",
+          "amount": 1
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 8
+        },
+        {
+          "name": "Old Lord Claymore",
+          "amount": 1
+        },
+        {
+          "name": "Unholy Core",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Forsaken Saber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Any Adamantite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Forbidden Fragment",
+          "amount": 2
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Fractured Ark",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Copper Bar",
+          "amount": 10
+        },
+        {
+          "any": [
+            "Enchanted Sword",
+            "Terragrim"
+          ],
+          "amount": 1
+        },
+        {
+          "name": "Purified Gel",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Galactus Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Divine Geode",
+          "amount": 10
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Star Wrath",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Galaxia",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Armored Shell",
+          "amount": 1
+        },
+        {
+          "name": "Dark Plasma",
+          "amount": 1
+        },
+        {
+          "name": "True Biome Blade",
+          "amount": 1
+        },
+        {
+          "name": "Twisting Nether",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Galaxy Smasher",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Cosmilite Bar",
+          "amount": 10
+        },
+        {
+          "name": "Stellar Contempt",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Galileo Gladius",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Exodium Cluster",
+          "amount": 20
+        },
+        {
+          "name": "Gladius",
+          "amount": 1
+        },
+        {
+          "name": "Lumenyl",
+          "amount": 8
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 4
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Galvanizing Glaive",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Dubious Plating",
+          "amount": 18
+        },
+        {
+          "name": "Infected Armor Plating",
+          "amount": 10
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Mysterious Circuitry",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Gelitic Blade",
+      "amount": 1,
+      "station": "Solidifier",
+      "ingredients": [
+        {
+          "name": "Blighted Gel",
+          "amount": 14
+        },
+        {
+          "name": "Purified Gel",
+          "amount": 14
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Gold Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Gold Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Gold Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Gold Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Goldplume Spear",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Grand Guardian",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Majestic Guard",
+          "amount": 1
+        },
+        {
+          "name": "Nebula Fragment",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Grax",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Any Lunar Hamaxe",
+          "amount": 1
+        },
+        {
+          "name": "Inferna Cutter",
+          "amount": 1
+        },
+        {
+          "name": "Uelibloom Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Greatsword of Judgement",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Aetherium Block",
+          "amount": 10
+        },
+        {
+          "name": "Core of Calamity",
+          "amount": 1
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Green Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Emerald",
+          "amount": 15
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Green Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "Green Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Gungnir",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hallowed Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Hallowed Jousting Lance",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hallowed Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Hellfire Flamberge",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Scoria Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Hellion Flower Spear",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Perennial Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Hive-Five",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Bee Wax",
+          "amount": 14
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ice Blade",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Glacier Fang",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Illustrious Knives",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Core of Calamity",
+          "amount": 2
+        },
+        {
+          "name": "Empyrean Knives",
+          "amount": 1
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Inferna Cutter",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Axe of Purity",
+          "amount": 1
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Fright",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Iron Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Iron Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Iron Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Iron Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lacerator",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blood Orb",
+          "amount": 10
+        },
+        {
+          "name": "Bloodstone",
+          "amount": 25
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Lead Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Lead Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lead Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Lead Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lifehunt Scythe",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Uelibloom Bar",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Light Disc",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hallowed Bar",
+          "amount": 20
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 15
+        },
+        {
+          "name": "Soul of Might",
+          "amount": 25
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Light's Bane",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Demonite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lightspeed",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Lucrecia",
+          "amount": 1
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 5
+        },
+        {
+          "name": "Starlight",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Lucrecia",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Fallen Star",
+          "amount": 10
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 5
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Majestic Guard",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Any Mythril Bar",
+          "amount": 15
+        },
+        {
+          "name": "Essence of Eleum",
+          "amount": 3
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 3
+        },
+        {
+          "name": "Essence of Sunlight",
+          "amount": 3
+        },
+        {
+          "any": [
+            "Gold Broadsword",
+            "Platinum Broadsword"
+          ],
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Malaise",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Demonite Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Monolith Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Astral Monolith",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Monstrous Knives",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Lesser Healing Potion",
+          "amount": 5
+        },
+        {
+          "name": "Life Crystal",
+          "amount": 1
+        },
+        {
+          "name": "Throwing Knife",
+          "amount": 50
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Mourningstar",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Divine Geode",
+          "amount": 6
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 6
+        },
+        {
+          "name": "Essence of Sunlight",
+          "amount": 6
+        },
+        {
+          "name": "Solar Eruption",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Muramasa",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 7
+        },
+        {
+          "name": "Bone",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Mythril Halberd",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Mythril Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Mythril Sword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Mythril Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Nadir",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Darksun Fragment",
+          "amount": 8
+        },
+        {
+          "name": "Twisting Nether",
+          "amount": 5
+        },
+        {
+          "name": "Vanishing Point",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Neptune's Bounty",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Abyss Blade",
+          "amount": 1
+        },
+        {
+          "name": "Reaper Tooth",
+          "amount": 6
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Night's Edge",
+      "amount": 1,
+      "station": "Demon Altar",
+      "ingredients": [
+        {
+          "name": "Blade of Grass",
+          "amount": 1
+        },
+        {
+          "any": [
+            "Light's Bane",
+            "Blood Butcherer"
+          ],
+          "amount": 1
+        },
+        {
+          "name": "Muramasa",
+          "amount": 1
+        },
+        {
+          "name": "Purified Gel",
+          "amount": 10
+        },
+        {
+          "name": "Volcano",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Omniblade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Core of Calamity",
+          "amount": 2
+        },
+        {
+          "name": "Katana",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Orange Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Amber",
+          "amount": 15
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Orange Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "Orange Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Orderbringer",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Greatsword of Judgement",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Orichalcum Halberd",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Orichalcum Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Orichalcum Sword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Orichalcum Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ozzathoth",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Core of Calamity",
+          "amount": 2
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        },
+        {
+          "name": "Terrarian",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "P-GSS: Auger",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 4
+        },
+        {
+          "name": "Dubious Plating",
+          "amount": 7
+        },
+        {
+          "name": "Mysterious Circuitry",
+          "amount": 5
+        },
+        {
+          "name": "Sea Prism",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Palladium Pike",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Palladium Bar",
+          "amount": 12
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Palladium Sword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Palladium Bar",
+          "amount": 10
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Palm Wood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Palm Wood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Pandemic",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hive-Five",
+          "amount": 1
+        },
+        {
+          "name": "Infected Armor Plating",
+          "amount": 6
+        },
+        {
+          "name": "Plague Cell Canister",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Pearlwood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Pearlwood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Phaseslayer",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Ascendant Spirit Essence",
+          "amount": 2
+        },
+        {
+          "name": "Cosmilite Bar",
+          "amount": 8
+        },
+        {
+          "name": "Dubious Plating",
+          "amount": 25
+        },
+        {
+          "name": "Mysterious Circuitry",
+          "amount": 15
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Platinum Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Platinum Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Platinum Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Platinum Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Pulse Dragon",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Dubious Plating",
+          "amount": 18
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 4
+        },
+        {
+          "name": "Mysterious Circuitry",
+          "amount": 12
+        },
+        {
+          "name": "Uelibloom Bar",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Purple Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Amethyst",
+          "amount": 15
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Purple Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "Purple Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Pwnagehammer",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hallowed Bar",
+          "amount": 7
+        },
+        {
+          "name": "Pwnhammer",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Fright",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Might",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Sight",
+          "amount": 3
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Quagmire",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Perennial Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Red Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        },
+        {
+          "name": "Ruby",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Red Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "Red Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Red Sun",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Essence of Sunlight",
+          "amount": 5
+        },
+        {
+          "name": "Forsaken Saber",
+          "amount": 1
+        },
+        {
+          "name": "Mandible Blade",
+          "amount": 1
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Rem's Revenge",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blue Moon",
+          "amount": 1
+        },
+        {
+          "name": "Lumenyl",
+          "amount": 10
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Respiteblock",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Butcher's Chainsaw",
+          "amount": 1
+        },
+        {
+          "name": "Essence of Sunlight",
+          "amount": 13
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 4
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Rich Mahogany Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Rich Mahogany",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Riptide",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Navystone",
+          "amount": 10
+        },
+        {
+          "name": "Pearl Shard",
+          "amount": 3
+        },
+        {
+          "name": "Sea Prism",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Roxcalibur",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Amethyst",
+          "amount": 2
+        },
+        {
+          "name": "Any Stone Block",
+          "amount": 100
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 5
+        },
+        {
+          "name": "Hellstone Bar",
+          "amount": 25
+        },
+        {
+          "name": "Obsidian",
+          "amount": 10
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Scourge of the Cosmos",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Bonebreaker",
+          "amount": 1
+        },
+        {
+          "name": "Cosmilite Bar",
+          "amount": 10
+        },
+        {
+          "name": "Scourge of the Corruptor",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Seashine Sword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Navystone",
+          "amount": 10
+        },
+        {
+          "name": "Pearl Shard",
+          "amount": 3
+        },
+        {
+          "name": "Sea Prism",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Seeking Scorcher",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Divine Geode",
+          "amount": 5
+        },
+        {
+          "name": "Possessed Hatchet",
+          "amount": 1
+        },
+        {
+          "name": "Unholy Essence",
+          "amount": 8
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Sergeant United Shield",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Any Cobalt Bar",
+          "amount": 12
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 4
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Shadewood Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Shadewood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Shimmerspark",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Cryonic Bar",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Silver Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Silver Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Silver Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Silver Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Smoking Comet",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Amethyst",
+          "amount": 5
+        },
+        {
+          "name": "Diamond",
+          "amount": 5
+        },
+        {
+          "name": "Fallen Star",
+          "amount": 15
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 10
+        },
+        {
+          "name": "Pink Gel",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Solar Eruption",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Solar Fragment",
+          "amount": 18
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Solstice Claymore",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Astral Bar",
+          "amount": 18
+        },
+        {
+          "name": "Beam Sword",
+          "amount": 1
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 5
+        },
+        {
+          "name": "Stardust Fragment",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Soul Harvester",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Cursed Flame",
+          "amount": 20
+        },
+        {
+          "name": "Death Sickle",
+          "amount": 1
+        },
+        {
+          "name": "Plague Cell Canister",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Starfury",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 7
+        },
+        {
+          "name": "Fallen Star",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Starnight Lance",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Cryonic Bar",
+          "amount": 12
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Stellar Contempt",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Core of Calamity",
+          "amount": 2
+        },
+        {
+          "name": "Fallen Paladin's Hammer",
+          "amount": 1
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Stellar Striker",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Comet Quasher",
+          "amount": 1
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Storm Ruler",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Storm Saber",
+          "amount": 1
+        },
+        {
+          "name": "Vortex Fragment",
+          "amount": 6
+        },
+        {
+          "name": "Wind Blade",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Stream Gouge",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Cosmilite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Stygian Shield",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hellstone Bar",
+          "amount": 6
+        },
+        {
+          "name": "Living Shard",
+          "amount": 6
+        },
+        {
+          "name": "Ornate Shield",
+          "amount": 1
+        },
+        {
+          "name": "Scoria Bar",
+          "amount": 6
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Swordsplosion",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Effulgent Feather",
+          "amount": 15
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 10
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Tainted Blade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Acidwood",
+          "amount": 10
+        },
+        {
+          "name": "Any Evil Flesh",
+          "amount": 8
+        },
+        {
+          "name": "Deathweed",
+          "amount": 2
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Tenebreus Tides",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Amidias' Trident",
+          "amount": 1
+        },
+        {
+          "name": "Atlantis",
+          "amount": 1
+        },
+        {
+          "name": "Influx Waver",
+          "amount": 1
+        },
+        {
+          "name": "Lumenyl",
+          "amount": 50
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Terra Blade",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Broken Hero Sword",
+          "amount": 1
+        },
+        {
+          "name": "Living Shard",
+          "amount": 12
+        },
+        {
+          "name": "True Excalibur",
+          "amount": 1
+        },
+        {
+          "name": "True Night's Edge",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Terragrim",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Enchanted Sword",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Terratomere",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Terra Blade",
+          "amount": 1
+        },
+        {
+          "name": "Uelibloom Bar",
+          "amount": 18
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The Dark Master",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Beam Sword",
+          "amount": 1
+        },
+        {
+          "name": "Essence of Havoc",
+          "amount": 3
+        },
+        {
+          "name": "Light's Bane",
+          "amount": 1
+        },
+        {
+          "name": "Ruby",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 20
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The God's Gambit",
+      "amount": 1,
+      "station": "Solidifier",
+      "ingredients": [
+        {
+          "name": "Blighted Gel",
+          "amount": 14
+        },
+        {
+          "name": "Purified Gel",
+          "amount": 14
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The Last Mourning",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Reaper Tooth",
+          "amount": 5
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 30
+        },
+        {
+          "name": "The Horseman's Blade",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The Meatball",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Crimtane Bar",
+          "amount": 10
+        },
+        {
+          "name": "Tissue Sample",
+          "amount": 5
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "The Mutilator",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Blood Orb",
+          "amount": 10
+        },
+        {
+          "name": "Bloodstone",
+          "amount": 25
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The Oracle",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Burning Revelation",
+          "amount": 1
+        },
+        {
+          "name": "The Obliterator",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "The Rotted Fork",
+      "amount": 1,
+      "station": [
+        "Iron Anvil",
+        "Ecto Mist"
+      ],
+      "ingredients": [
+        {
+          "name": "Ball O' Hurt",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Thorn Chakram",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Jungle Spores",
+          "amount": 6
+        },
+        {
+          "name": "Stinger",
+          "amount": 9
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Tin Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Tin Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Tin Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Tin Bar",
+          "amount": 5
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Titanium Sword",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Titanium Bar",
+          "amount": 13
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Titanium Trident",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Titanium Bar",
+          "amount": 13
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Triactis' True Paladinian Mage-Hammer of Might",
+      "amount": 1,
+      "station": "Draedon's Forge",
+      "ingredients": [
+        {
+          "name": "Galaxy Smasher",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Shadowspec Bar",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Trident",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Spear",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Trimarang",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Enchanted Boomerang",
+          "amount": 1
+        },
+        {
+          "name": "Ice Boomerang",
+          "amount": 1
+        },
+        {
+          "name": "Pearl Shard",
+          "amount": 5
+        },
+        {
+          "name": "Shroomerang",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "True Biome Blade",
+      "amount": 1,
+      "station": "Ancient Manipulator",
+      "ingredients": [
+        {
+          "name": "Astral Bar",
+          "amount": 18
+        },
+        {
+          "name": "Biome Blade",
+          "amount": 1
+        },
+        {
+          "name": "Core of Calamity",
+          "amount": 3
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 6
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "True Excalibur",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Chlorophyte Bar",
+          "amount": 12
+        },
+        {
+          "name": "Excalibur",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "True Night's Edge",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Night's Edge",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Fright",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Might",
+          "amount": 3
+        },
+        {
+          "name": "Soul of Sight",
+          "amount": 3
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Tumbleweed",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Ancient Cloth",
+          "amount": 2
+        },
+        {
+          "name": "Grand Scale",
+          "amount": 1
+        },
+        {
+          "name": "Sunfury",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Tungsten Broadsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Tungsten Bar",
+          "amount": 8
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Tungsten Shortsword",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Tungsten Bar",
+          "amount": 6
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Typhon's Greed",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Depth Cells",
+          "amount": 30
+        },
+        {
+          "name": "Voidstone",
+          "amount": 30
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Umbrella",
+      "amount": 1,
+      "station": "Loom",
+      "ingredients": [
+        {
+          "name": "Any Copper Bar",
+          "amount": 2
+        },
+        {
+          "name": "Silk",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Urchin Mace",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Sea Remains",
+          "amount": 3
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Vanishing Point",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Botanic Piercer",
+          "amount": 1
+        },
+        {
+          "name": "Life Alloy",
+          "amount": 5
+        },
+        {
+          "name": "Luminite Bar",
+          "amount": 5
+        },
+        {
+          "name": "Solar Fragment",
+          "amount": 5
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Void Edge",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Hellfire Flamberge",
+          "amount": 1
+        },
+        {
+          "name": "Necroplasm",
+          "amount": 15
+        },
+        {
+          "name": "Ruinous Soul",
+          "amount": 3
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Volcano",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Hellstone Bar",
+          "amount": 20
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Vulcanite Lance",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Scoria Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "White Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Diamond",
+          "amount": 15
+        },
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "White Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "White Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Wind Blade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Aerialite Bar",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Wooden Boomerang",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Any Wood",
+          "amount": 7
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Wooden Sword",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Wood",
+          "amount": 7
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Wooden Yoyo",
+      "amount": 1,
+      "station": "Work Bench",
+      "ingredients": [
+        {
+          "name": "Any Wood",
+          "amount": 10
+        },
+        {
+          "name": "Cobweb",
+          "amount": 20
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Wulfrum Screwdriver",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Wulfrum Metal Scrap",
+          "amount": 10
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Yateveo Bloom",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Jungle Rose",
+          "amount": 1
+        },
+        {
+          "name": "Jungle Spores",
+          "amount": 12
+        },
+        {
+          "name": "Rich Mahogany",
+          "amount": 15
+        },
+        {
+          "name": "Stinger",
+          "amount": 4
+        },
+        {
+          "name": "Vine",
+          "amount": 2
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Yellow Phaseblade",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Meteorite Bar",
+          "amount": 15
+        },
+        {
+          "name": "Topaz",
+          "amount": 15
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Yellow Phasesaber",
+      "amount": 1,
+      "station": "Mythril Anvil",
+      "ingredients": [
+        {
+          "name": "Crystal Shard",
+          "amount": 25
+        },
+        {
+          "name": "Yellow Phaseblade",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Yin-Yo",
+      "amount": 1,
+      "station": "Iron Anvil",
+      "ingredients": [
+        {
+          "name": "Dark Shard",
+          "amount": 1
+        },
+        {
+          "name": "Light Shard",
+          "amount": 1
+        },
+        {
+          "name": "Soul of Light",
+          "amount": 7
+        },
+        {
+          "name": "Soul of Night",
+          "amount": 7
+        },
+        {
+          "name": "Valor",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Zenith",
+      "amount": 1,
+      "station": "Cosmic Anvil",
+      "ingredients": [
+        {
+          "name": "Auric Bar",
+          "amount": 5
+        },
+        {
+          "name": "Bee Keeper",
+          "amount": 1
+        },
+        {
+          "name": "Copper Shortsword",
+          "amount": 1
+        },
+        {
+          "name": "Enchanted Sword",
+          "amount": 1
+        },
+        {
+          "name": "Influx Waver",
+          "amount": 1
+        },
+        {
+          "name": "Meowmere",
+          "amount": 1
+        },
+        {
+          "name": "Seedler",
+          "amount": 1
+        },
+        {
+          "name": "Star Wrath",
+          "amount": 1
+        },
+        {
+          "name": "Starfury",
+          "amount": 1
+        },
+        {
+          "name": "Terra Blade",
+          "amount": 1
+        },
+        {
+          "name": "The Horseman's Blade",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
     }
   ]
 }

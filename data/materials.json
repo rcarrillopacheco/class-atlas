@@ -68,6 +68,13 @@
         "Titanium Bar"
       ]
     },
+    "Any Cobalt Bar": {
+      "label": "Cobalt or Palladium Bar",
+      "members": [
+        "Cobalt Bar",
+        "Palladium Bar"
+      ]
+    },
     "Any Copper Bar": {
       "label": "Copper or Tin Bar",
       "members": [
@@ -80,6 +87,13 @@
       "members": [
         "Demonite Bar",
         "Crimtane Bar"
+      ]
+    },
+    "Any Evil Flesh": {
+      "label": "Shadow Scale or Tissue Sample Bar",
+      "members": [
+        "Shadow Scale",
+        "Tissue Sample"
       ]
     },
     "Any Gold Bar": {
@@ -113,6 +127,14 @@
         "Lead Bar"
       ]
     },
+    "Any Lunar Hamaxe": {
+      "members": [
+        "Solar Flare Hamaxe",
+        "Vortex Hamaxe",
+        "Nebula Hamaxe",
+        "Stardust Hamaxe"
+      ]
+    },
     "Any Mythril Bar": {
       "label": "Mythril or Orichalcum Bar",
       "members": [
@@ -120,11 +142,27 @@
         "Orichalcum Bar"
       ]
     },
+    "Any Silver Bar": {
+      "label": "Silver or Tungsten Bar",
+      "members": [
+        "Silver Bar",
+        "Tungsten Bar"
+      ]
+    },
     "Any Snow Block": {
       "label": "Snow Block or Astral Snow",
       "members": [
         "Snow Block",
         "Astral Snow"
+      ]
+    },
+    "Any Stone Block": {
+      "members": [
+        "Stone Block",
+        "Ebonstone Block",
+        "Crimstone Block",
+        "Pearlstone Block",
+        "Astral Stone"
       ]
     },
     "Any Wood": {
@@ -141,6 +179,20 @@
         "Ash Wood",
         "Acidwood",
         "Driftwood"
+      ]
+    },
+    "Any Wooden Sword": {
+      "members": [
+        "Wooden Sword",
+        "Boreal Wood Sword",
+        "Rich Mahogany Sword",
+        "Palm Wood Sword",
+        "Ebonwood Sword",
+        "Shadewood Sword",
+        "Pearlwood Sword",
+        "Ash Wood Sword",
+        "Acidwood Sword",
+        "Driftwood Sword"
       ]
     },
     "Armored Shell": {
@@ -188,6 +240,14 @@
       "url": "https://calamitymod.wiki.gg/wiki/Astral_Snow",
       "sprite": "assets/sprites/materials/astral-snow.png"
     },
+    "Astral Stone": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Astral_Stone"
+    },
+    "Atlantis": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Atlantis"
+    },
     "Aureus Cell": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Aureus_Cell",
@@ -233,6 +293,10 @@
       "url": "https://terraria.wiki.gg/wiki/Bone",
       "sprite": "assets/sprites/materials/bone.png"
     },
+    "Bone Javelin": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Bone_Javelin"
+    },
     "Bookcase": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Bookcase",
@@ -248,10 +312,19 @@
       "url": "https://terraria.wiki.gg/wiki/Bottled_Water",
       "sprite": "assets/sprites/materials/bottled-water.png"
     },
+    "Broken Hero Sword": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Broken_Hero_Sword",
+      "sprite": "assets/sprites/materials/broken-hero-sword.webp"
+    },
     "Burrower Beacon": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Burrower_Beacon",
       "sprite": "assets/sprites/materials/burrower-beacon.png"
+    },
+    "Butcher's Chainsaw": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Butcher%27s_Chainsaw"
     },
     "Butterfly Dust": {
       "origin": "Terraria",
@@ -260,6 +333,11 @@
     },
     "By Hand": {
       "label": "By hand"
+    },
+    "Cactus": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Cactus",
+      "sprite": "assets/sprites/materials/cactus.webp"
     },
     "Chlorophyte Bar": {
       "origin": "Terraria",
@@ -341,10 +419,18 @@
       "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Discharge",
       "sprite": "assets/sprites/materials/cosmic-discharge.png"
     },
+    "Cosmic Rainbow": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Cosmic_Rainbow"
+    },
     "Cosmilite Bar": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Cosmilite_Bar",
       "sprite": "assets/sprites/materials/cosmilite-bar.png"
+    },
+    "Crimstone Block": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Crimstone_Block"
     },
     "Crimtane Bar": {
       "origin": "Terraria",
@@ -381,6 +467,11 @@
       "url": "https://calamitymod.wiki.gg/wiki/Darksun_Fragment",
       "sprite": "assets/sprites/materials/darksun-fragment.png"
     },
+    "Deathweed": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Deathweed",
+      "sprite": "assets/sprites/materials/deathweed.webp"
+    },
     "Demon Altar": {
       "label": "Demon or Crimson Altar",
       "origin": "Terraria",
@@ -407,6 +498,10 @@
       "url": "https://terraria.wiki.gg/wiki/Diamond",
       "sprite": "assets/sprites/materials/diamond.png"
     },
+    "Dirt Block": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Dirt_Block"
+    },
     "Divine Geode": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Divine_Geode",
@@ -426,6 +521,10 @@
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Dubious_Plating",
       "sprite": "assets/sprites/materials/dubious-plating.png"
+    },
+    "Ebonstone Block": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Ebonstone_Block"
     },
     "Ebonwood": {
       "origin": "Terraria",
@@ -553,6 +652,10 @@
       "url": "https://terraria.wiki.gg/wiki/Gender_Change_Potion",
       "sprite": "assets/sprites/materials/gender-change-potion.png"
     },
+    "Glacier Fang": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Glacier_Fang"
+    },
     "Gold Bar": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Gold_Bar",
@@ -597,6 +700,12 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Holy_Water",
       "sprite": "assets/sprites/materials/holy-water.png"
+    },
+    "Honey": {
+      "verb": "Craft in",
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Honey",
+      "sprite": "assets/sprites/materials/honey.webp"
     },
     "Ice Block": {
       "origin": "Terraria",
@@ -684,10 +793,18 @@
       "url": "https://terraria.wiki.gg/wiki/Lens",
       "sprite": "assets/sprites/materials/lens.png"
     },
+    "Lesser Healing Potion": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Lesser_Healing_Potion"
+    },
     "Life Alloy": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Life_Alloy",
       "sprite": "assets/sprites/materials/life-alloy.png"
+    },
+    "Life Crystal": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Life_Crystal"
     },
     "Light Shard": {
       "origin": "Terraria",
@@ -805,6 +922,10 @@
       "url": "https://terraria.wiki.gg/wiki/Nebula_Fragment",
       "sprite": "assets/sprites/materials/nebula-fragment.png"
     },
+    "Nebula Hamaxe": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Nebula_Hamaxe"
+    },
     "Necroplasm": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Necroplasm",
@@ -825,6 +946,10 @@
       "url": "https://terraria.wiki.gg/wiki/Orichalcum_Bar",
       "sprite": "assets/sprites/materials/orichalcum-bar.png"
     },
+    "Ornate Shield": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Ornate_Shield"
+    },
     "Palladium Bar": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Palladium_Bar",
@@ -840,6 +965,10 @@
       "url": "https://calamitymod.wiki.gg/wiki/Pearl_Shard",
       "sprite": "assets/sprites/materials/pearl-shard.png"
     },
+    "Pearlstone Block": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Pearlstone_Block"
+    },
     "Pearlwood": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Pearlwood",
@@ -849,6 +978,10 @@
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Perennial_Bar",
       "sprite": "assets/sprites/materials/perennial-bar.png"
+    },
+    "Pink Gel": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Pink_Gel"
     },
     "Pink Ice Block": {
       "origin": "Terraria",
@@ -900,6 +1033,10 @@
       "url": "https://terraria.wiki.gg/wiki/Pumpkin_Seed",
       "sprite": "assets/sprites/materials/pumpkin-seed.png"
     },
+    "Purification Powder": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Purification_Powder"
+    },
     "Purified Gel": {
       "origin": "Calamity",
       "url": "https://calamitymod.wiki.gg/wiki/Purified_Gel",
@@ -909,6 +1046,10 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Purple_Ice_Block",
       "sprite": "assets/sprites/materials/purple-ice-block.png"
+    },
+    "Pwnhammer": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Pwnhammer"
     },
     "Reaper Tooth": {
       "origin": "Calamity",
@@ -939,6 +1080,10 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Sapphire",
       "sprite": "assets/sprites/materials/sapphire.png"
+    },
+    "Scorched Bone": {
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Scorched_Bone"
     },
     "Scoria Bar": {
       "origin": "Calamity",
@@ -1010,6 +1155,10 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Snow_Block",
       "sprite": "assets/sprites/materials/snow-block.png"
+    },
+    "Solar Flare Hamaxe": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Solar_Flare_Hamaxe"
     },
     "Solar Fragment": {
       "origin": "Terraria",
@@ -1086,10 +1235,23 @@
       "url": "https://terraria.wiki.gg/wiki/Stardust_Fragment",
       "sprite": "assets/sprites/materials/stardust-fragment.png"
     },
+    "Stardust Hamaxe": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Stardust_Hamaxe"
+    },
     "Stinger": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Stinger",
       "sprite": "assets/sprites/materials/stinger.png"
+    },
+    "Stinkbug": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Stinkbug",
+      "sprite": "assets/sprites/materials/stinkbug.webp"
+    },
+    "Stone Block": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Stone_Block"
     },
     "Stormlion Mandible": {
       "origin": "Calamity",
@@ -1120,6 +1282,10 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/The_Axe",
       "sprite": "assets/sprites/materials/the-axe.png"
+    },
+    "Throwing Knife": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Throwing_Knife"
     },
     "Tin Bar": {
       "origin": "Terraria",
@@ -1220,6 +1386,10 @@
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Vortex_Fragment",
       "sprite": "assets/sprites/materials/vortex-fragment.png"
+    },
+    "Vortex Hamaxe": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Vortex_Hamaxe"
     },
     "Water Candle": {
       "origin": "Terraria",

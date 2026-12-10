@@ -41,7 +41,8 @@ assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
 
 select('phase','');select('query','','input');select('source','');
-const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other'],rogue:['Bomb','Boomerang','Dagger','Javelin','Spiky Ball','Other Rogue']};
+const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other'],rogue:['Bomb','Boomerang','Dagger','Javelin','Spiky Ball','Other Rogue'],
+ melee:['Sword','Yoyo','Spear','Boomerang','Flail','Thrown','Other Melee']};
 for(const [playerClass,kinds] of Object.entries(weaponKinds)){
  select('player-class',playerClass);
  const data=classes[playerClass];
@@ -89,7 +90,10 @@ console.log('Rogue checks passed.',{weapons:rogue.weapons.length,armor:rogue.arm
 const {recipes,materials}=crafting;
 const stageOrder=Object.values(phases).flat();
 const atlas=new Map();
-for(const [playerClass,data] of Object.entries(classes)) for(const item of data.weapons) if(!atlas.has(item.name)) atlas.set(item.name,{item,playerClass});
+for(const [playerClass,data] of Object.entries(classes)) for(const item of data.weapons){
+ if(!atlas.has(item.name)) atlas.set(item.name,[]);
+ atlas.get(item.name).push({item,playerClass});
+}
 const namesIn=recipe=>[...recipe.stations,...recipe.ingredients.flatMap(entry=>entry.any||[entry.name])];
 assert(Object.keys(recipes).length>0,'Expected embedded recipes');
 for(const [result,list] of Object.entries(recipes)){
@@ -97,6 +101,21 @@ for(const [result,list] of Object.entries(recipes)){
  for(const recipe of list) for(const name of namesIn(recipe)) assert(atlas.has(name)||materials[name],'Unresolved recipe material '+name+' in '+result);
 }
 for(const entry of Object.values(materials)) for(const member of entry.members||[]) assert(atlas.has(member)||materials[member],'Unresolved group member '+member);
+assert.match(html, /<option value="melee">Melee<\/option>/);
+const melee=classes.melee;
+assert.equal(melee.weapons.length,360);
+assert.equal(melee.armor.length,39);
+assert(melee.weapons.every(item=>item.sprite.startsWith('data:image/')));
+assert.equal(melee.weapons.find(item=>item.name==='Zenith').stage,'Yharon');
+assert.equal(melee.weapons.find(item=>item.name==="True Night's Edge").stage,'All three mechanical bosses');
+assert(!melee.weapons.some(item=>['Flint','Slime Spear','True Copper Shortsword'].includes(item.name)));
+assert(recipes['Orange Phasesaber'][0].ingredients.some(ingredient=>ingredient.name==='Orange Phaseblade'));
+assert(!recipes['Format:C']);
+assert(!recipes['Ice Boomerang']);
+assert(melee.weapons.filter(item=>/^(Craft with|Combine .* by hand|Transmute )/.test(item.note)).every(item=>recipes[item.name]?.length));
+select('player-class','melee');select('category','Sword');select('source','Terraria');select('stage','Pre-boss');
+assert(names().includes('Copper Shortsword')&&!names().includes('Zenith')&&!names().includes('Acidwood Sword'));
+select('source','');select('stage','');
 const walk=(node,found=[])=>{if(node&&typeof node==='object'){found.push(node);for(const child of node.children||[])walk(child,found)}return found};
 const find=(root,test)=>walk(root).filter(node=>typeof node.className==='string'&&test(node));
 const chipsIn=root=>find(root,node=>node.tag==='button'&&/^chip( |$)/.test(node.className));
@@ -104,7 +123,7 @@ const chipsIn=root=>find(root,node=>node.tag==='button'&&/^chip( |$)/.test(node.
 select('stage','');select('query','','input');select('source','');
 for(const playerClass of Object.keys(classes)){
  select('player-class',playerClass);select('category','Weapons');
- const crafted=classes[playerClass].weapons.filter(item=>recipes[item.name]&&atlas.get(item.name).playerClass===playerClass);
+ const crafted=classes[playerClass].weapons.filter(item=>recipes[item.name]);
  const dropdowns=find(get('list'),node=>node.className==='recipes');
  assert.equal(dropdowns.length,crafted.length,playerClass+' rows with a recipe dropdown');
 }
@@ -128,8 +147,8 @@ const completes={'The Twins':'First mechanical boss','The Destroyer':'Second mec
 function expectedUses(name,playerClass='',stage=''){
  const reached=new Set([...stageOrder.slice(0,stageOrder.indexOf(stage)+1),completes[stage]]);
  return Object.entries(recipes).filter(([result,list])=>{
-  const owner=atlas.get(result);
-  return (!playerClass||owner.playerClass===playerClass)&&(!stage||reached.has(owner.item.stage))&&
+  const owners=atlas.get(result);
+  return owners.some(owner=>(!playerClass||owner.playerClass===playerClass)&&(!stage||reached.has(owner.item.stage)))&&
    list.some(recipe=>recipe.stations.includes(name)||recipe.ingredients.some(entry=>(entry.any||[entry.name]).some(n=>n===name||(materials[n]?.members||[]).includes(name))));
  }).map(([result])=>result).sort();
 }
@@ -138,7 +157,7 @@ assert.deepEqual(shownUses(),expectedUses(firstChip.dataset.material));
 assert(shownUses().includes(sampleName));
 const listed=()=>find(get('material-list'),node=>node.className==='material');
 let checked=0;
-for(const [playerClass,stage] of [['',''],['summoner',''],['rogue',''],['','Skeletron'],['mage','Plantera'],['','The Twins'],['ranged','Hive Mind']]){
+for(const [playerClass,stage] of [['',''],['summoner',''],['rogue',''],['','Skeletron'],['mage','Plantera'],['','The Twins'],['ranged','Hive Mind'],['melee',''],['melee','Plantera']]){
  select('crafting-class',playerClass);select('crafting-stage',stage);
  const buttons=listed();
  const all=[...new Set(Object.values(recipes).flat().flatMap(namesIn).flatMap(name=>materials[name]?.members||[name]))].filter(name=>name!=='By Hand');
@@ -151,6 +170,14 @@ for(const [playerClass,stage] of [['',''],['summoner',''],['rogue',''],['','Skel
   checked++;
  }
 }
+select('crafting-class','melee');select('crafting-stage','');
+listed().find(button=>button.dataset.material==='Endothermic Energy').dispatchEvent(new Event('click'));
+const hybrid=find(get('uses'),node=>node.className==='use'&&node.dataset.result==='Prismatic Breaker')[0];
+assert(hybrid,'The melee crafting filter includes the hybrid weapon');
+find(hybrid,node=>node.className==='show-in-atlas')[0].dispatchEvent(new Event('click'));
+assert.equal(get('player-class').value,'melee');
+assert.deepEqual(names(),['Prismatic Breaker']);
+assert(find(get('list'),node=>node.className==='recipes'&&node.open).length);
 select('crafting-class','');select('crafting-stage','');
 select('material-query','bar','input');
 assert(listed().length&&listed().every(button=>/bar/i.test(button.children[1].textContent)));
