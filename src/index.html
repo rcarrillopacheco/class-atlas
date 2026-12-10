@@ -16,13 +16,25 @@
 <div id="equipment-view">
 <section aria-label="Filter equipment" class="controls">
 <div class="field"><label for="player-class">Class</label><div class="control select"><select id="player-class"><option value="mage">Mage</option><option value="ranged">Ranged</option><option value="summoner">Summoner</option><option value="rogue">Rogue</option><option value="melee">Melee</option></select></div></div>
-<div class="field"><label for="category">Equipment</label><div class="control select"><select id="category"><option>Combined</option><option>Weapons</option><option>Armor</option></select></div></div>
+<fieldset class="equipment-types"><legend>Equipment</legend><div class="equipment-choices">
+<label><input id="include-weapons" type="checkbox" checked> Weapons</label>
+<label><input id="include-armor" type="checkbox" checked> Armor</label>
+<label><input id="include-accessories" type="checkbox"> Accessories</label>
+</div></fieldset>
+<div class="field" id="weapon-kind-field" hidden><label for="weapon-kind">Weapon type</label><div class="control select"><select id="weapon-kind"><option value="">All weapon types</option></select></div></div>
 <div class="field"><label for="phase">Progression phase</label><div class="control select"><select id="phase"><option value="">All phases</option></select></div></div>
-<div class="field"><label for="stage">Progression milestone</label><div class="control select"><select id="stage"></select></div></div>
+<div class="field" id="equipment-stage-field"><label for="stage">Progression milestone</label><div class="control select"><select id="stage"></select></div></div>
 <div class="field"><label for="source">Item source</label><div class="control select"><select id="source"><option value="">Terraria + Calamity</option><option>Terraria</option><option>Calamity</option></select></div></div>
 <div class="field"><label for="query">Find an item</label><div class="control search"><input id="query" type="search" autocomplete="off" placeholder="Search by name…"></div></div>
 <div class="field" id="order-field" hidden><label for="mech-order">This was my…</label><div class="control select"><select id="mech-order"><option value="First mechanical boss">First mechanical boss</option><option value="Second mechanical boss">Second mechanical boss</option><option value="All three mechanical bosses">Third mechanical boss</option></select></div></div>
 <label class="additional" id="endgame-field" hidden><input id="both" type="checkbox"><span id="other-boss"></span></label>
+<div class="field"><label for="equipment-sort">Sort equipment</label><div class="control select"><select id="equipment-sort"><option value="progression">Progression</option><option value="name">Name A–Z</option></select></div></div>
+</section>
+<section class="loadout-dock" aria-label="Quick loadout">
+<div class="dock-current"><strong id="dock-weapon">No weapon selected</strong><span id="dock-accessories">0 of 5 accessories</span></div>
+<div class="dock-target" id="dock-target-field" hidden><label class="visually-hidden" for="dock-target">Accessory slot to equip</label><div class="control select"><select id="dock-target"></select></div></div>
+<button class="equip-button" id="dock-editor" type="button">Open loadout</button>
+<p class="dock-status" id="dock-status" role="status"></p>
 </section>
 <div class="results-head"><h2 id="heading">Equipment index</h2><div class="index-tools"><span class="summary" id="summary" role="status"></span><button type="button" id="fold-all" hidden>Collapse all</button></div></div>
 <div id="list"></div><noscript>Enable JavaScript to browse the weapon index.</noscript>
@@ -38,6 +50,7 @@
 <div class="crafting-layout"><div class="material-box" id="material-list"></div><section class="uses" id="uses" aria-label="Weapons that use the selected material"></section></div>
 </div>
 <div id="loadout-view" hidden>
+<button class="equip-button" id="dock-return" type="button" hidden>Back to equipment</button>
 <section aria-label="Choose a loadout" class="controls">
 <div class="field"><label for="loadout-class">Class</label><div class="control select"><select id="loadout-class"><option value="mage">Mage</option></select></div></div>
 <div class="field"><label for="loadout-stage">Obtainable by</label><div class="control select"><select id="loadout-stage"><option value="">Any milestone</option></select></div></div>
@@ -45,6 +58,7 @@
 <div class="field"><label for="loadout-modifier">Modifier</label><div class="control select"><select id="loadout-modifier"></select></div></div>
 <div class="field"><label for="loadout-armor">Armor</label><div class="control select"><select id="loadout-armor"></select></div></div>
 <div class="field" id="loadout-head-field" hidden><label for="loadout-head">Headpiece</label><div class="control select"><select id="loadout-head"></select></div></div>
+<div class="field"><label for="loadout-sort">Sort loadout choices</label><div class="control select"><select id="loadout-sort"><option value="progression">Progression</option><option value="name">Name A–Z</option></select></div></div>
 </section>
 <section class="accessory-panel" aria-labelledby="accessories-heading">
 <div class="accessory-head"><h3 id="accessories-heading">Accessories</h3>
@@ -61,6 +75,7 @@
 </main>
 <dialog id="guide"><div class="top"><h2>Guide notes</h2><button class="close" type="button" aria-label="Close guide notes">×</button></div>
 <h3>Reading the progression</h3><p>Choose a milestone to show its new equipment. The full index follows a typical fresh-world Calamity playthrough with the default ore progression. Optional bosses and events can happen in a different order. Check each item’s acquisition note for extra requirements.</p>
+<p>Check any combination of weapons, armor, and accessories. When you select a milestone with accessories and other equipment, the accessory list shows that milestone's phase. Select Equip next to a weapon or combat accessory to add it to your loadout. Accessories go in the first empty slot unless you choose a slot in the loadout bar. Equipping a later item advances the loadout's milestone when a limit is set.</p>
 <h3>Recipes and the crafting guide</h3><p>Open a weapon’s Recipe list to see its ingredients and crafting station. Select any ingredient or station to see which other atlas weapons use it. The Crafting guide covers atlas weapons only, and you can filter it by class and by the latest milestone you have reached. Recipes come from the current Calamity wiki. Unchanged vanilla recipes come from the Terraria wiki, which documents Terraria 1.4.5, so a few may differ from 1.4.4.9. Where a station or ingredient group has variants, such as Mythril or Orichalcum Anvil, either one works.</p>
 <h3>Loadout</h3><p>The Loadout tab combines a weapon, a modifier and an armor set and shows the weapon’s final damage, critical strike chance, use time, knockback, mana cost and velocity. Compare modifiers lists every modifier the weapon can roll, with the estimated damage per second for each. The estimate counts expected critical strikes and assumes one hit per use against an enemy with no defense. Ranged damage leaves out ammo, and rogue figures leave out stealth strikes. Weapon stats come from the item infoboxes on the Calamity wiki, or from the Terraria wiki for weapons that Calamity leaves unchanged. The Terraria wiki documents Terraria 1.4.5, so a few vanilla numbers may differ from 1.4.4.9. Armor bonuses come from each set’s full-set summary. Effects that are not plain stat bonuses, such as Spectre’s healing orbs, are listed as text. Modifiers follow Terraria 1.4.4.9, where summon weapons roll magic modifiers, and rogue weapons use Calamity’s rogue modifiers.</p>
 <p>Accessory slots list combat accessories from both wikis: those with stat bonuses, and those whose effects concern combat but are not plain numbers, such as arrow damage, which are shown as text. Each accessory can be equipped once. Wings and utility accessories, such as those for flight, fall damage or fishing, are left out. Obtainable by limits accessories to the chosen milestone’s game phase, because accessories do not have exact milestones. Every bonus is added up, even where the game does not stack an accessory with its own upgrades. Calamity’s changes to vanilla accessories are only included where the Calamity wiki has its own page for the item. Where Terraria 1.4.5 changed a vanilla accessory’s numbers, it shows the 1.4.4.9 numbers instead, because Calamity runs on that version.</p>

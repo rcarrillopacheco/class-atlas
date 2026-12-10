@@ -16,16 +16,25 @@ class Element extends EventTarget {
 const nodes=new Map();
 const document={createElement:t=>new Element(t),querySelector(id){if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id)}};
 const get=id=>document.querySelector('#'+id);
-get('catalog').textContent=encoded;get('category').value='Combined';get('player-class').value='mage';
+get('catalog').textContent=encoded;get('player-class').value='mage';
+get('include-weapons').checked=get('include-armor').checked=true;
+get('include-accessories').checked=false;
 get('accessory-slots').value='5';get('accessory-relevant').checked=true;
 // A browser-saved copy can already contain the dynamically generated options.
 get('phase').append(...['',...Object.keys(phases)].map(value=>({value})));
 vm.runInNewContext(html.split('<script>').at(-1).split('</script>')[0],{document,Option:class{constructor(label,value){this.text=label;this.value=value}}});
 function select(id,value,type='change'){const e=get(id);e.value=value;e.dispatchEvent(new Event(type))}
+function chooseEquipment(category){
+ const kind=!['Combined','Weapons','Armor','Accessories'].includes(category);
+ get('include-weapons').checked=kind||category==='Combined'||category==='Weapons';
+ get('include-armor').checked=category==='Combined'||category==='Armor';
+ get('include-accessories').checked=category==='Accessories';
+ select('weapon-kind',kind?category:'');
+}
 assert.deepEqual(get('phase').children.map(option=>option.value),['',...Object.keys(phases)]);
-function names(){return get('list').children.filter(g=>g.className==='group').flatMap(g=>g.children[1].children.map(r=>r.children[0].children[1].textContent))}
+function names(){return get('list').children.filter(g=>g.className==='group').flatMap(g=>g.children.at(-1).children.map(r=>r.children[0].children[1].textContent))}
 for(const [category,all] of Object.entries({Armor:armor,Weapons:weapons,Combined:[...weapons,...armor]})){
- select('category',category);
+ chooseEquipment(category);
  for(const phase of ['',...Object.keys(phases)]){
   select('phase',phase);
   for(const origin of ['','Calamity','Terraria']){
@@ -35,7 +44,7 @@ for(const [category,all] of Object.entries({Armor:armor,Weapons:weapons,Combined
   }
  }
 }
-select('phase','');select('source','');select('category','Armor');
+select('phase','');select('source','');chooseEquipment('Armor');
 const sample=armor[0];select('stage',sample.stage);select('query',sample.name,'input');assert(names().includes(sample.name));
 select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get('list').children.every(g=>!g.open));
 assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
@@ -48,14 +57,14 @@ for(const [playerClass,kinds] of Object.entries(weaponKinds)){
  select('player-class',playerClass);
  const data=classes[playerClass];
  assert(data.weapons.every(i=>kinds.includes(i.kind)),'Every '+playerClass+' weapon needs a known kind');
- assert.deepEqual(get('category').children.map(option=>option.value),['Combined','Weapons','Armor',...kinds]);
+ assert.deepEqual(get('weapon-kind').children.map(option=>option.value),['',...kinds]);
  for(const category of ['Combined','Weapons','Armor',...kinds]){
-  select('category',category);
+  chooseEquipment(category);
   const expected=category==='Combined'?[...data.weapons,...data.armor]:category==='Weapons'?data.weapons:category==='Armor'?data.armor:data.weapons.filter(i=>i.kind===category);
   assert.deepEqual(names().sort(),expected.map(i=>i.name).sort());
  }
 }
-select('player-class','mage');assert.equal(get('category').value,'Combined');assert.equal(names().length,weapons.length+armor.length);
+select('player-class','mage');assert.equal(get('weapon-kind').value,'');assert.equal(names().length,weapons.length);
 console.log('Class checks passed.',{ranged:classes.ranged.weapons.length+' weapons, '+classes.ranged.armor.length+' armor',summoner:classes.summoner.weapons.length+' weapons, '+classes.summoner.armor.length+' armor'});
 
 // Rogue: check the real selector option, catalog metadata, all filters and embedded PNG sprites.
@@ -66,7 +75,7 @@ assert.equal(rogue.armor.length,20);
 assert(rogue.weapons.every(i=>typeof i.approximate==='boolean' && (!i.approximate || i.note.includes('Earliest unlock not verified.'))));
 assert(rogue.weapons.every(i=>typeof i.sprite==='string' && i.sprite.startsWith('data:image/png;base64,')));
 assert(rogue.armor.every(i=>i.sprite.startsWith('data:image/')));
-select('player-class','rogue');select('category','Combined');
+select('player-class','rogue');chooseEquipment('Combined');
 for(const phase of ['',...Object.keys(phases)]){
  select('phase',phase);
  for(const origin of ['','Calamity','Terraria']){
@@ -75,7 +84,7 @@ for(const phase of ['',...Object.keys(phases)]){
   assert.deepEqual(names().sort(),expected.map(i=>i.name).sort());
  }
 }
-select('source','');select('phase','');select('category','Weapons');
+select('source','');select('phase','');chooseEquipment('Weapons');
 select('stage','Queen Bee');assert(names().includes('Hardened Honeycomb'));
 select('stage','');select('query','wulfrum knife','input');assert.deepEqual(names(),['Wulfrum Knife']);
 const group=get('list').children[0];const tile=group.children[1].children[0].children[0].children[0];
@@ -84,7 +93,7 @@ select('query','','input');
 if(get('list').children.some(g=>g.open)) get('fold-all').dispatchEvent(new Event('click'));
 assert(get('list').children.every(g=>!g.open));
 get('fold-all').dispatchEvent(new Event('click'));assert(get('list').children.every(g=>g.open));
-select('category','Dagger');select('player-class','ranged');assert.equal(get('category').value,'Combined');
+chooseEquipment('Dagger');select('player-class','ranged');assert.equal(get('weapon-kind').value,'');assert.equal(get('include-armor').checked,false);
 console.log('Rogue checks passed.',{weapons:rogue.weapons.length,armor:rogue.armor.length,estimatedMilestones:rogue.weapons.filter(i=>i.approximate).length});
 
 // Recipes and the crafting guide.
@@ -114,7 +123,7 @@ assert(recipes['Orange Phasesaber'][0].ingredients.some(ingredient=>ingredient.n
 assert(!recipes['Format:C']);
 assert(!recipes['Ice Boomerang']);
 assert(melee.weapons.filter(item=>/^(Craft with|Combine .* by hand|Transmute )/.test(item.note)).every(item=>recipes[item.name]?.length));
-select('player-class','melee');select('category','Sword');select('source','Terraria');select('stage','Pre-boss');
+select('player-class','melee');chooseEquipment('Sword');select('source','Terraria');select('stage','Pre-boss');
 assert(names().includes('Copper Shortsword')&&!names().includes('Zenith')&&!names().includes('Acidwood Sword'));
 select('source','');select('stage','');
 const walk=(node,found=[])=>{if(node&&typeof node==='object'){found.push(node);for(const child of node.children||[])walk(child,found)}return found};
@@ -123,12 +132,12 @@ const chipsIn=root=>find(root,node=>node.tag==='button'&&/^chip( |$)/.test(node.
 
 select('stage','');select('query','','input');select('source','');
 for(const playerClass of Object.keys(classes)){
- select('player-class',playerClass);select('category','Weapons');
+ select('player-class',playerClass);chooseEquipment('Weapons');
  const crafted=classes[playerClass].weapons.filter(item=>recipes[item.name]);
  const dropdowns=find(get('list'),node=>node.className==='recipes');
  assert.equal(dropdowns.length,crafted.length,playerClass+' rows with a recipe dropdown');
 }
-select('player-class','ranged');select('category','Weapons');
+select('player-class','ranged');chooseEquipment('Weapons');
 const rows=find(get('list'),node=>node.className==='row');
 const sampleRow=rows.find(row=>find(row,node=>node.className==='recipes').length);
 const sampleName=sampleRow.children[0].children[1].textContent;
@@ -355,6 +364,114 @@ select('accessory-slots','5');assert.equal(slots().length,5);
 assert(!totalRow('damage.magic'),'The seventh slot is gone with its emblem');
 assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').length);
 console.log('Accessory checks passed.',{accessories:accessories.length,withStats:accessories.filter(item=>Object.keys(item.effects).length).length,wings:wings.length});
+
+// Equipment can change the same loadout while preserving its catalog filters.
+const click=id=>get(id).dispatchEvent(new Event('click'));
+const equipmentRows=()=>find(get('list'),node=>node.className==='row');
+const rowNames=()=>equipmentRows().map(row=>row.children[0].children[1].textContent);
+const checkEquipment=(id,checked)=>{
+ get('include-'+id).checked=checked;
+ get('include-'+id).dispatchEvent(new Event('change'));
+};
+const equipFromIndex=name=>{
+ const row=equipmentRows().find(row=>row.children[0].children[1].textContent===name);
+ const button=find(row,node=>node.className==='equip-button')[0];
+ assert(button,'Equipment action for '+name);
+ button.dispatchEvent(new Event('click'));
+};
+click('view-equipment');
+select('player-class','melee');
+select('phase','');select('source','');select('query','','input');
+chooseEquipment('Sword');
+checkEquipment('accessories',true);
+assert.equal(get('dock-target-field').hidden,false);
+assert.equal(get('weapon-kind-field').hidden,false);
+const meleeSwords=classes.melee.weapons.filter(item=>item.kind==='Sword');
+assert.deepEqual(rowNames().sort(),[...meleeSwords,...accessories].map(item=>item.name).sort());
+select('stage','Skeletron');
+assert.deepEqual(rowNames().sort(),[...meleeSwords.filter(item=>item.stage==='Skeletron'),
+ ...accessories.filter(item=>item.phase==='Pre-Hardmode')].map(item=>item.name).sort());
+select('stage','');
+select('equipment-sort','speed');
+const sortedSwords=[...meleeSwords].sort((a,b)=>loadout.weapons[a.name].useTime-loadout.weapons[b.name].useTime||a.name.localeCompare(b.name,'en'));
+assert.deepEqual(rowNames().slice(0,meleeSwords.length),sortedSwords.map(item=>item.name));
+assert.equal(rowNames().length,meleeSwords.length+accessories.length);
+checkEquipment('weapons',false);
+assert.equal(get('equipment-stage-field').hidden,true);
+assert.equal(get('weapon-kind-field').hidden,true);
+assert.deepEqual(rowNames().sort(),accessories.map(item=>item.name).sort());
+checkEquipment('accessories',false);
+assert.deepEqual(rowNames(),[]);
+find(get('list'),node=>node.className==='reset')[0].dispatchEvent(new Event('click'));
+assert(get('include-weapons').checked&&get('include-armor').checked&&!get('include-accessories').checked);
+chooseEquipment('Weapons');
+select('equipment-sort','damage');
+const meleeNames=classes.melee.weapons.map(item=>item.name);
+const alphabetical=(a,b)=>a.localeCompare(b,'en');
+assert.deepEqual(rowNames(),[...meleeNames].sort((a,b)=>loadout.weapons[b].damage-loadout.weapons[a].damage||alphabetical(a,b)));
+select('equipment-sort','speed');
+assert.deepEqual(rowNames(),[...meleeNames].sort((a,b)=>loadout.weapons[a].useTime-loadout.weapons[b].useTime||alphabetical(a,b)));
+select('loadout-class','mage');select('loadout-stage','Skeletron');
+select('query','terrarian','input');
+equipFromIndex('Terrarian');
+assert.equal(get('equipment-view').hidden,false);
+assert.equal(get('query').value,'terrarian');
+assert.equal(get('loadout-class').value,'melee');
+assert.equal(get('loadout-stage').value,classes.melee.weapons.find(item=>item.name==='Terrarian').stage);
+assert.equal(get('loadout-weapon').value,'Terrarian');
+assert.equal(get('dock-weapon').textContent,'Terrarian');
+
+select('query','','input');chooseEquipment('Accessories');
+assert.equal(get('equipment-stage-field').hidden,true);
+assert.equal(get('dock-target-field').hidden,false);
+select('phase','Hardmode');select('source','Terraria');
+assert.deepEqual(rowNames().sort(),accessories.filter(item=>item.phase==='Hardmode'&&item.origin==='Terraria').map(item=>item.name).sort());
+select('equipment-sort','bonus');
+const meleeBonus=item=>(item.effects['damage.all']||0)+(item.effects['damage.melee']||0);
+assert.deepEqual(rowNames(),accessories.filter(item=>item.phase==='Hardmode'&&item.origin==='Terraria')
+ .sort((a,b)=>meleeBonus(b)-meleeBonus(a)||alphabetical(a.name,b.name)).map(item=>item.name));
+select('loadout-stage','Skeletron');
+equipFromIndex('Warrior Emblem');
+assert.equal(get('loadout-stage').value,phases.Hardmode[0]);
+assert.equal(slots()[0].value,'Warrior Emblem');
+assert.equal(totalRow('damage.melee').children[1].textContent,'+15%');
+equipFromIndex('Warrior Emblem');
+assert.match(get('dock-status').textContent,/already in slot 1/);
+assert.equal(get('dock-accessories').textContent,'1 of 5 accessories');
+select('dock-target','0');
+equipFromIndex('Destroyer Emblem');
+assert.equal(slots()[0].value,'Destroyer Emblem');
+assert.equal(get('dock-target').value,'');
+get('accessory-relevant').checked=false;
+get('accessory-relevant').dispatchEvent(new Event('change'));
+select('phase','');select('source','');
+select('equipment-sort','defense');
+assert.deepEqual(rowNames(),[...accessories].sort((a,b)=>(b.effects.defense||0)-(a.effects.defense||0)||alphabetical(a.name,b.name)).map(item=>item.name));
+for(const name of ['Aglet','Anklet of the Wind','Band of Starpower','Warrior Emblem']) equipFromIndex(name);
+assert.equal(get('dock-accessories').textContent,'5 of 5 accessories');
+equipFromIndex('Magic Quiver');
+assert.match(get('dock-status').textContent,/All accessory slots are full/);
+assert(!slots().some(node=>node.value==='Magic Quiver'));
+
+click('dock-editor');assert.equal(get('loadout-view').hidden,false);
+assert.equal(get('dock-return').hidden,false);
+select('loadout-sort','name');
+assert.deepEqual(options('loadout-weapon').map(o=>o.value),options('loadout-weapon').map(o=>o.value).sort(alphabetical));
+assert.deepEqual(slotOptions(slots()[0]).slice(1),slotOptions(slots()[0]).slice(1).sort(alphabetical));
+assert.equal(slots()[0].value,'Destroyer Emblem');
+select('loadout-sort','progression');
+click('dock-return');assert.equal(get('equipment-view').hidden,false);
+assert.equal(get('include-accessories').checked,true);assert.equal(get('equipment-sort').value,'defense');
+click('view-loadout');
+select('loadout-stage','');
+for(let i=0;i<slots().length;i++){
+ const slot=slots()[i];
+ slot.value='';
+ slot.dispatchEvent(new Event('change'));
+}
+get('accessory-relevant').checked=true;
+get('accessory-relevant').dispatchEvent(new Event('change'));
+console.log('Equipment-to-loadout and sorting checks passed.');
 
 // Every weapon in every class renders without missing numbers.
 let rendered=0;

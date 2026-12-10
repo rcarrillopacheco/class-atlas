@@ -1,28 +1,36 @@
 (() => {
   const { phases, classes, crafting = { recipes: {}, materials: {} }, loadout = { weapons: {}, armor: {}, modifiers: [], sets: {}, accessories: [] } } =
     JSON.parse(document.querySelector('#catalog').textContent);
-  const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
-  const labels={Combined:'Combined',Weapons:'Weapons',Armor:'Armor',Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons',
+  const includeWeapons = document.querySelector('#include-weapons'), includeArmor = document.querySelector('#include-armor');
+  const includeAccessories = document.querySelector('#include-accessories');
+  const weaponKind = document.querySelector('#weapon-kind'), weaponKindField = document.querySelector('#weapon-kind-field');
+  const labels={Minion:'Minions',Sentry:'Sentries',Whip:'Whips',Special:'Special summons',
     Bow:'Bows and repeaters',Gun:'Guns',Launcher:'Launchers',Flamethrower:'Flamethrowers',Other:'Other ranged',Bomb:'Bombs',Boomerang:'Boomerangs',Dagger:'Daggers',Javelin:'Javelins','Spiky Ball':'Spiky balls','Other Rogue':'Other rogue',
     Sword:'Swords',Yoyo:'Yoyos',Spear:'Spears',Flail:'Flails',Thrown:'Thrown melee','Other Melee':'Other melee'};
   const weaponKinds={summoner:['Minion','Sentry','Whip','Special'],ranged:['Bow','Gun','Launcher','Flamethrower','Other'],rogue:['Bomb','Boomerang','Dagger','Javelin','Spiky Ball','Other Rogue'],
     melee:['Sword','Yoyo','Spear','Boomerang','Flail','Thrown','Other Melee']};
   const classLabel = key => key[0].toUpperCase() + key.slice(1);
   const stageOrder = Object.values(phases).flat();
-  let catalogs;
+  const phaseNames = Object.keys(phases);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'en');
+  function resetEquipmentTypes() {
+    includeWeapons.checked = includeArmor.checked = true;
+    includeAccessories.checked = false;
+    weaponKind.value = '';
+  }
   function changeClass() {
-    const items=classes[classFilter.value];
-    catalogs={Combined:[...items.weapons,...items.armor].sort((a,b)=>a.name.localeCompare(b.name,'en')),Weapons:items.weapons,Armor:items.armor};
-    for(const kind of weaponKinds[classFilter.value]||[]) catalogs[kind]=items.weapons.filter(item=>item.kind===kind);
-    const previous=typeFilter.value;
-    typeFilter.replaceChildren(...Object.keys(catalogs).map(key=>new Option(labels[key],key)));
-    typeFilter.value=Object.hasOwn(catalogs,previous)?previous:'Combined';
+    const kinds = weaponKinds[classFilter.value] || [];
+    const previous = weaponKind.value;
+    weaponKind.replaceChildren(new Option('All weapon types', ''), ...kinds.map(kind => new Option(labels[kind], kind)));
+    weaponKind.value = kinds.includes(previous) ? previous : '';
     render();
   }
   const phaseFilter = document.querySelector('#phase');
   const stage = document.querySelector('#stage'), source = document.querySelector('#source');
   const query = document.querySelector('#query'), list = document.querySelector('#list');
+  const equipmentSort = document.querySelector('#equipment-sort');
+  const equipmentStageField = document.querySelector('#equipment-stage-field');
   const foldAll = document.querySelector('#fold-all');
   const collapsed = new Set();
   function updateFoldAll() {
@@ -168,67 +176,144 @@
     return details;
   }
 
-  function rowFor(weapon) {
+  function rowFor(item, sort = 'progression') {
     const row = element('li','row'), identity = element('div','weapon');
-    const tile=element('span','tile');tile.setAttribute('aria-hidden','true');
-    const img=element('img');img.alt='';img.src=weapon.sprite;tile.append(img);
-    const link=element('a',null,weapon.name);link.href=weapon.url;link.target='_blank';link.rel='noopener';
+    const tile = icon({ label: item.name, sprite: item.sprite }, 'tile');
+    const link=element('a',null,item.name);link.href=item.url;link.target='_blank';link.rel='noopener';
     identity.append(tile,link);
-    if(weapon.kind) identity.append(element('small','item-kind',weapon.kind));
-    const note=element('div','route',weapon.note);
-    if(weapon.reference && weapon.reference!==weapon.url){
-      const ref=element('a',null,'Source');ref.href=weapon.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
+    const meta = [item.kind, sort !== 'progression' && (item.stage || item.phase)].filter(Boolean);
+    const metric = equipmentSorts[sort]?.metric?.(item);
+    if (metric !== undefined) meta.push(equipmentSorts[sort].format(metric));
+    if (meta.length) identity.append(element('small','item-kind',meta.join(' · ')));
+    const note=element('div','route',item.phase ? accessorySummary(item) : item.note);
+    if (item.reference && item.reference !== item.url) {
+      const ref=element('a',null,'Source');ref.href=item.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
     }
-    const recipes = recipeDropdown(weapon);
+    const recipes = recipeDropdown(item);
     if (recipes) note.append(recipes);
-    row.append(identity,note,element('span','origin'+(weapon.origin==='Calamity'?' mod':''),weapon.origin));
+    const actions = element('div', 'equipment-actions');
+    actions.append(element('span','origin'+(item.origin==='Calamity'?' mod':''),item.origin));
+    if (item.phase || isAtlasWeapon(item)) {
+      const button = element('button', 'equip-button', 'Equip');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Equip ' + item.name);
+      button.addEventListener('click', () => item.phase ? equipAccessory(item) : equipWeapon(item));
+      actions.append(button);
+    }
+    row.append(identity,note,actions);
     return row;
+  }
+  const isAtlasWeapon = item => atlasItems.get(item.name)?.some(owner => owner.item === item);
+  const weaponStats = item => isAtlasWeapon(item) ? loadout.weapons[item.name] : undefined;
+  const accessoryDamage = item => (item.effects['damage.all'] || 0) + (item.effects['damage.' + classDamage[classFilter.value]] || 0);
+  const equipmentSorts = {
+    name: { label: 'Name A-Z' },
+    damage: { label: 'Base damage (highest first)', metric: item => weaponStats(item)?.damage, format: value => value + ' base damage' },
+    speed: { label: 'Use time (fastest first)', metric: item => weaponStats(item)?.useTime, format: value => value + ' frames' },
+    bonus: { label: 'Class damage bonus (highest first)', metric: item => item.phase ? accessoryDamage(item) : undefined,
+      format: value => signed(value, '%') + ' damage' },
+    defense: { label: 'Defense bonus (highest first)', metric: item => item.phase ? item.effects.defense || 0 : undefined,
+      format: value => value + ' defense' }
+  };
+  function updateEquipmentSort(weapons, accessories) {
+    const keys = ['name', ...(weapons ? ['damage', 'speed'] : []), ...(accessories ? ['bonus', 'defense'] : [])];
+    const kinds = keys.join(',');
+    if (equipmentSort.dataset.kinds === kinds) return;
+    const previous = equipmentSort.value;
+    equipmentSort.replaceChildren(new Option('Progression', 'progression'), ...keys.map(key => new Option(equipmentSorts[key].label, key)));
+    equipmentSort.value = keys.includes(previous) ? previous : 'progression';
+    equipmentSort.dataset.kinds = kinds;
   }
   const normalize = value => value.normalize('NFKD').replace(/[‘’']/g,'').toLowerCase().trim();
   function render() {
-    const selected=stage.value, term=normalize(query.value);
+    const weapons = includeWeapons.checked, armor = includeArmor.checked, accessories = includeAccessories.checked;
+    const hasMilestoneItems = weapons || armor;
+    const selected = hasMilestoneItems ? stage.value : '', term = normalize(query.value);
+    weaponKindField.hidden = !weapons || !weaponKinds[classFilter.value]?.length;
+    equipmentStageField.hidden = !hasMilestoneItems;
+    dockTargetField.hidden = !accessories;
+    orderField.hidden = !(selected in mechOrder);
+    endgame.hidden = !['Supreme Calamitas','Exo Mechs'].includes(selected);
+    updateEquipmentSort(weapons, accessories);
+    const sort = equipmentSort.value;
     const included=new Set([selected]);
     if(selected in mechOrder) included.add(order.value);
     if(!endgame.hidden && both.checked) included.add('Exo Mechs and Supreme Calamitas');
     if(selected==='Hive Mind' || selected==='The Perforators') included.add('Hive Mind or Perforators');
-    const phaseStages=phases[phaseFilter.value];
-    const catalog=catalogs[typeFilter.value];
-    const matches=catalog.filter(w=>(!phaseStages || phaseStages.includes(w.stage)) && (!selected || included.has(w.stage)) &&
-      (!source.value || w.origin===source.value) && normalize(w.name).includes(term));
-    document.querySelector('#heading').textContent=selected?(classFilter.value==='rogue'?'Rogue progression (some estimates)':'Newly obtainable'):typeFilter.value==='Combined'?'Equipment index':typeFilter.value;
+    const phaseStages = phases[phaseFilter.value];
+    const accessoryPhase = phaseFilter.value || phaseNames.find(phase => phases[phase].includes(selected));
+    const items = classes[classFilter.value];
+    const catalog = [
+      ...(weapons ? items.weapons.filter(item => !weaponKind.value || item.kind === weaponKind.value) : []),
+      ...(armor ? items.armor : []),
+      ...(accessories ? loadout.accessories : [])
+    ];
+    const matches = catalog.filter(item => {
+      const progressionMatches = item.phase ? !accessoryPhase || item.phase === accessoryPhase :
+        (!phaseStages || phaseStages.includes(item.stage)) && (!selected || included.has(item.stage));
+      return progressionMatches && (!source.value || item.origin === source.value) && normalize(item.name).includes(term);
+    });
+    document.querySelector('#heading').textContent = selected && !accessories ?
+      (classFilter.value === 'rogue' ? 'Rogue progression (some estimates)' : 'Newly obtainable') : 'Equipment index';
     document.querySelector('#summary').textContent=matches.length+' of '+catalog.length+' entries';
     list.replaceChildren();
-    for(const [phase,stages] of Object.entries(phases)) {
-      for(const name of stages) {
-        const rows=matches.filter(w=>w.stage===name);
-        if(!rows.length)continue;
-        const group=element(selected?'section':'details','group');
-        const head=element(selected?'div':'summary','group-head'), left=element('div');
-        if (!selected) {
-          group.dataset.milestone=name;
-          group.open=!collapsed.has(name);
-          group.addEventListener('toggle', () => {
-            if (!group.isConnected) return;
-            rememberFold(group);
-            updateFoldAll();
-          });
+    if (sort !== 'progression' && matches.length) {
+      const { metric } = equipmentSorts[sort];
+      const direction = sort === 'speed' ? -1 : 1;
+      const score = item => {
+        const value = metric?.(item);
+        return value === undefined ? -Infinity : direction * value;
+      };
+      matches.sort((a, b) => score(b) - score(a) || byName(a, b));
+      const group = element('section', 'group');
+      const ul = element('ul', 'weapons');
+      ul.append(...matches.map(item => rowFor(item, sort)));
+      group.append(ul);
+      list.append(group);
+    }
+    if (sort === 'progression') {
+      matches.sort(byName);
+      for (const [phase, stages] of Object.entries(phases)) {
+        for (const name of stages) {
+          appendEquipmentGroup(matches.filter(item => item.stage === name), name, phase, selected ? '' : name);
         }
-        left.append(element('span',selected?'gem':'chevron'),element('h3',null,name));
-        head.append(left,element('span','phase',phase));
-        const ul=element('ul','weapons');
-        ul.append(...rows.map(rowFor));group.append(head,ul);list.append(group);
+        appendEquipmentGroup(matches.filter(item => item.phase === phase), hasMilestoneItems ? 'Accessories' : phase,
+          hasMilestoneItems ? phase : '', 'accessories:' + phase);
       }
     }
     expandRecipe = '';
     updateFoldAll();
     if(!matches.length) {
       const empty=element('div','empty');
-      const stageOnly=selected && !source.value && !term;
-      empty.append(element('strong',null,stageOnly?'No new equipment here':'No items found'),element('p',null,stageOnly?'This catalog has no new equipment at this milestone.':'No items in this catalog match your current filters.'));
+      const stageOnly=selected && !accessories && !source.value && !term;
+      empty.append(element('strong',null,stageOnly?'No new equipment here':'No items found'),element('p',null,
+        !hasMilestoneItems && !accessories ? 'Select at least one equipment type.' :
+          stageOnly ? 'This catalog has no new equipment at this milestone.' : 'No items in this catalog match your current filters.'));
       const reset=element('button','reset','Clear filters');
-      reset.addEventListener('click',()=>{typeFilter.value='Combined';phaseFilter.value='';source.value='';query.value='';phaseChanged();phaseFilter.focus()});
+      reset.addEventListener('click',()=>{resetEquipmentTypes();phaseFilter.value='';source.value='';query.value='';phaseChanged();phaseFilter.focus()});
       empty.append(reset);list.append(empty);
     }
+  }
+  function appendEquipmentGroup(rows, title, phase, foldKey) {
+    if (!rows.length) return;
+    const group = element(foldKey ? 'details' : 'section', 'group');
+    const head = element(foldKey ? 'summary' : 'div', 'group-head'), left = element('div');
+    if (foldKey) {
+      group.dataset.milestone = foldKey;
+      group.open = !collapsed.has(foldKey);
+      group.addEventListener('toggle', () => {
+        if (!group.isConnected) return;
+        rememberFold(group);
+        updateFoldAll();
+      });
+    }
+    left.append(element('span', foldKey ? 'chevron' : 'gem'), element('h3', null, title));
+    head.append(left);
+    if (phase) head.append(element('span', 'phase', phase));
+    const ul = element('ul', 'weapons');
+    ul.append(...rows.map(item => rowFor(item)));
+    group.append(head, ul);
+    list.append(group);
   }
   function stageChanged() {
     orderField.hidden=!(stage.value in mechOrder);
@@ -243,17 +328,26 @@
   const views = { equipment: document.querySelector('#equipment-view'), crafting: document.querySelector('#crafting-view'), loadout: document.querySelector('#loadout-view') };
   const viewButtons = { equipment: document.querySelector('#view-equipment'), crafting: document.querySelector('#view-crafting'), loadout: document.querySelector('#view-loadout') };
   const viewSwitch = document.querySelector('#views');
+  function prepareLoadout() {
+    if (loadoutClass.dataset.ready) return false;
+    loadoutClass.dataset.ready = 'true';
+    loadoutClass.value = classFilter.value;
+    return true;
+  }
   function setView(name) {
     for (const key of Object.keys(views)) {
       views[key].hidden = key !== name;
       viewButtons[key].setAttribute('aria-pressed', String(key === name));
     }
     if (name === 'crafting') renderCrafting();
-    if (name === 'loadout' && !loadoutClass.dataset.ready) {
-      // The first visit starts from the class shown in the equipment index.
-      loadoutClass.dataset.ready = 'true';
-      loadoutClass.value = classFilter.value;
-      fillLoadout(false);
+    if (name === 'loadout' && prepareLoadout()) fillLoadout(false);
+    if (name !== 'equipment') dockStatus.textContent = '';
+    if (name !== 'loadout' && !dockReturn.hidden) {
+      dockReturn.hidden = true;
+      if (name === 'equipment') {
+        dockEditor.focus({ preventScroll: true });
+        if (document.scrollingElement) document.scrollingElement.scrollTop = equipmentScroll;
+      }
     }
   }
   const craftingQuery = document.querySelector('#material-query');
@@ -390,8 +484,9 @@
   }
   function showInAtlas(owner) {
     classFilter.value = owner.playerClass;
+    resetEquipmentTypes();
     changeClass();
-    typeFilter.value = 'Combined'; phaseFilter.value = ''; source.value = ''; query.value = owner.item.name;
+    phaseFilter.value = ''; source.value = ''; query.value = owner.item.name;
     expandRecipe = owner.item.name;
     setView('equipment');
     phaseChanged();
@@ -406,6 +501,7 @@
   const headField = document.querySelector('#loadout-head-field');
   const loadoutResult = document.querySelector('#loadout-result'), loadoutBonuses = document.querySelector('#loadout-bonuses');
   const loadoutCompare = document.querySelector('#loadout-compare'), compareNote = document.querySelector('#compare-note');
+  const loadoutSort = document.querySelector('#loadout-sort');
   loadoutClass.replaceChildren(...Object.keys(classes).map(key => new Option(classLabel(key), key)));
   stageOptions(loadoutStage, 'Any milestone');
   const modifierById = new Map(loadout.modifiers.map(modifier => [modifier.id, modifier]));
@@ -498,25 +594,30 @@
     const reached = reachedStages(loadoutStage);
     return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)));
   }
-  function groupedOptions(select, items, first) {
+  function loadoutOptions(select, items, groups, groupKey, first) {
     select.replaceChildren(...(first ? [first] : []));
-    for (const name of stageOrder) {
-      const rows = items.filter(item => item.stage === name);
+    const option = item => new Option(item.name, item.name);
+    if (loadoutSort.value === 'name') {
+      select.append(...[...items].sort(byName).map(option));
+      return;
+    }
+    for (const name of groups) {
+      const rows = items.filter(item => item[groupKey] === name);
       if (!rows.length) continue;
       const group = document.createElement('optgroup');
       group.label = name;
-      for (const item of rows) group.append(new Option(item.name, item.name));
+      group.append(...rows.map(option));
       select.append(group);
     }
   }
   const loadoutWeaponItem = () => classes[loadoutClass.value].weapons.find(item => item.name === loadoutWeapon.value && loadout.weapons[item.name]);
   // keepHead keeps the chosen headpiece when the armor set stays the same.
-  function fillLoadout(keepHead = true) {
+  function fillLoadout(keepHead = true, preferredWeapon = loadoutWeapon.value) {
     const weapons = loadoutItems('weapons', loadout.weapons), armor = loadoutItems('armor', loadout.armor);
-    const previousWeapon = loadoutWeapon.value, previousArmor = loadoutArmor.value;
-    groupedOptions(loadoutWeapon, weapons);
-    loadoutWeapon.value = weapons.some(item => item.name === previousWeapon) ? previousWeapon : weapons[0]?.name || '';
-    groupedOptions(loadoutArmor, armor, new Option('No armor', ''));
+    const previousArmor = loadoutArmor.value;
+    loadoutOptions(loadoutWeapon, weapons, stageOrder, 'stage');
+    loadoutWeapon.value = weapons.some(item => item.name === preferredWeapon) ? preferredWeapon : weapons[0]?.name || '';
+    loadoutOptions(loadoutArmor, armor, stageOrder, 'stage', new Option('No armor', ''));
     loadoutArmor.value = armor.some(item => item.name === previousArmor) ? previousArmor : '';
     document.querySelector('#loadout-summary').textContent = weapons.length + ' weapons and ' + armor.length + ' armor choices';
     fillModifiers();
@@ -565,8 +666,58 @@
   const accessoryByName = new Map(loadout.accessories.map(item => [item.name, item]));
   const slotCount = document.querySelector('#accessory-slots'), relevantOnly = document.querySelector('#accessory-relevant');
   const slotList = document.querySelector('#accessory-list');
+  const dockTarget = document.querySelector('#dock-target'), dockTargetField = document.querySelector('#dock-target-field');
+  const dockStatus = document.querySelector('#dock-status'), dockEditor = document.querySelector('#dock-editor');
+  const dockReturn = document.querySelector('#dock-return');
+  const dockWeapon = document.querySelector('#dock-weapon'), dockAccessories = document.querySelector('#dock-accessories');
+  let equipmentScroll = 0;
   let equipped = [];
-  const phaseNames = Object.keys(phases);
+  const accessoryCapacity = () => Number(slotCount.value) || 5;
+  function updateDock(weapon) {
+    const count = accessoryCapacity(), filled = equipped.filter(Boolean).length;
+    dockWeapon.textContent = weapon?.name || 'No weapon selected';
+    dockAccessories.textContent = filled + ' of ' + count + ' accessories';
+    const previousTarget = dockTarget.value;
+    dockTarget.replaceChildren(new Option(filled === count ? 'All slots full' : 'First empty slot', ''),
+      ...Array.from({ length: count }, (_, i) => new Option('Slot ' + (i + 1) + ' · ' + (equipped[i] || 'Empty'), String(i))));
+    dockTarget.value = previousTarget && Number(previousTarget) < count ? previousTarget : '';
+  }
+  function equipWeapon(item) {
+    prepareLoadout();
+    const classChanged = loadoutClass.value !== classFilter.value;
+    loadoutClass.value = classFilter.value;
+    const reached = reachedStages(loadoutStage);
+    const later = reached && !reached.has(item.stage);
+    if (later) loadoutStage.value = item.stage;
+    fillLoadout(!classChanged, item.name);
+    dockStatus.textContent = 'Equipped ' + item.name + (later ? '. Loadout milestone moved to ' + item.stage : '') + '.';
+  }
+  function equipAccessory(item) {
+    const existing = equipped.indexOf(item.name);
+    if (existing >= 0) {
+      dockStatus.textContent = item.name + ' is already in slot ' + (existing + 1) + '.';
+      return;
+    }
+    const slots = Array.from({ length: accessoryCapacity() }, (_, i) => equipped[i] || '');
+    const target = dockTarget.value === '' ? slots.indexOf('') : Number(dockTarget.value);
+    if (target < 0) {
+      dockStatus.textContent = 'All accessory slots are full. Choose a slot to replace.';
+      return;
+    }
+    if (item.wings && slots.some((name, i) => i !== target && accessoryByName.get(name)?.wings)) {
+      dockStatus.textContent = 'Only one pair of wings can be equipped. Choose the slot that holds your wings.';
+      return;
+    }
+    const firstVisit = prepareLoadout();
+    const later = !phaseAllowed(item);
+    if (later) loadoutStage.value = phases[item.phase][0];
+    slots[target] = item.name;
+    equipped = slots;
+    dockTarget.value = '';
+    fillLoadout(!firstVisit);
+    dockStatus.textContent = 'Equipped ' + item.name + ' in slot ' + (target + 1) +
+      (later ? '. Loadout milestone moved to ' + loadoutStage.value : '') + '.';
+  }
   // Accessories have a game phase rather than a milestone, so a milestone allows its whole phase.
   function phaseAllowed(item) {
     if (!item) return false;
@@ -588,7 +739,7 @@
     return parts.join(', ') + (keys.length > 3 ? ', and more' : '');
   }
   function renderSlots(focus = -1) {
-    const count = Number(slotCount.value) || 5;
+    const count = accessoryCapacity();
     equipped = Array.from({ length: count }, (_, i) => equipped[i] || '');
     const weapon = loadoutWeaponItem(), type = loadoutType();
     const probe = weapon ? finalStats(weapon, null, {}) : null;
@@ -600,15 +751,7 @@
         !(item.wings && wingsElsewhere) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
       const select = element('select');
       select.id = 'accessory-slot-' + (i + 1);
-      select.replaceChildren(new Option('Empty', ''));
-      for (const phase of phaseNames) {
-        const rows = options.filter(item => item.phase === phase);
-        if (!rows.length) continue;
-        const group = document.createElement('optgroup');
-        group.label = phase;
-        for (const item of rows) group.append(new Option(item.name, item.name));
-        select.append(group);
-      }
+      loadoutOptions(select, options, phaseNames, 'phase', new Option('Empty', ''));
       select.value = name;
       select.addEventListener('change', () => { equipped[i] = select.value; renderSlots(i); renderLoadout(); });
       const label = element('label', null, 'Slot ' + (i + 1));
@@ -637,6 +780,7 @@
   }
   function renderLoadout() {
     const weapon = loadoutWeaponItem(), armor = currentArmor();
+    updateDock(weapon);
     const accessories = equipped.map(name => accessoryByName.get(name)).filter(Boolean);
     const effects = totals([...(armor ? [armor.variant.effects] : []), ...accessories.map(item => item.effects)]);
     const modifier = modifierById.get(loadoutModifier.value);
@@ -783,7 +927,8 @@
   }
 
   stage.addEventListener('change',stageChanged);
-  typeFilter.addEventListener('change',render);
+  for (const filter of [includeWeapons, includeArmor, includeAccessories, weaponKind]) filter.addEventListener('change', render);
+  equipmentSort.addEventListener('change',render);
   phaseFilter.addEventListener('change',phaseChanged);
   both.addEventListener('change',render);
   source.addEventListener('change',render);order.addEventListener('change',render);query.addEventListener('input',render);
@@ -793,12 +938,22 @@
   craftingStage.addEventListener('change', renderCrafting);
   loadoutClass.addEventListener('change', () => fillLoadout(false));
   loadoutStage.addEventListener('change', () => fillLoadout());
+  loadoutSort.addEventListener('change', () => fillLoadout());
   loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderSlots(); renderLoadout(); });
   loadoutModifier.addEventListener('change', renderLoadout);
   loadoutArmor.addEventListener('change', () => { fillHeads(false); renderLoadout(); });
   loadoutHead.addEventListener('change', renderLoadout);
   slotCount.addEventListener('change', () => { renderSlots(); renderLoadout(); });
   relevantOnly.addEventListener('change', () => renderSlots());
+  dockEditor.addEventListener('click', () => {
+    equipmentScroll = document.scrollingElement?.scrollTop || 0;
+    dockReturn.hidden = false;
+    setView('loadout');
+    dockReturn.focus();
+  });
+  dockReturn.addEventListener('click', () => setView('equipment'));
+  dockReturn.hidden = true;
+  updateDock();
   const guide=document.querySelector('#guide');
   document.querySelector('#notes').addEventListener('click',()=>guide.showModal());
   guide.querySelector('.close').addEventListener('click',()=>guide.close());
