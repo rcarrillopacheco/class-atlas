@@ -1,0 +1,99 @@
+<div id="equipment-view">
+  <section aria-label="Filter equipment" class="controls">
+    <div class="field">
+      <label for="player-class">Class</label>
+      <div class="control select">
+        <select id="player-class"></select>
+      </div>
+    </div>
+    <fieldset class="equipment-types">
+      <legend>Equipment</legend>
+      <div class="equipment-choices">
+        <label><input id="include-weapons" type="checkbox" checked> Weapons</label>
+        <label><input id="include-armor" type="checkbox" checked> Armor</label>
+        <label><input id="include-accessories" type="checkbox"> Accessories</label>
+      </div>
+    </fieldset>
+    <div class="field" id="weapon-kind-field" hidden>
+      <label for="weapon-kind">Weapon type</label>
+      <div class="control select">
+        <select id="weapon-kind">
+          <option value="">All weapon types</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="phase">Progression phase</label>
+      <div class="control select">
+        <select id="phase">
+          <option value="">All phases</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="equipment-stage-field">
+      <label for="stage">Progression milestone</label>
+      <div class="control select">
+        <select id="stage"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="source">Item source</label>
+      <div class="control select">
+        <select id="source">
+          <option value="">Terraria + Calamity</option>
+          <option>Terraria</option>
+          <option>Calamity</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="query">Find an item</label>
+      <div class="control search">
+        <input id="query" type="search" autocomplete="off" placeholder="Search by name…">
+      </div>
+    </div>
+    <div class="field" id="order-field" hidden>
+      <label for="mech-order">This was my…</label>
+      <div class="control select">
+        <select id="mech-order">
+          <option value="First mechanical boss">First mechanical boss</option>
+          <option value="Second mechanical boss">Second mechanical boss</option>
+          <option value="All three mechanical bosses">Third mechanical boss</option>
+        </select>
+      </div>
+    </div>
+    <label class="additional" id="endgame-field" hidden>
+      <input id="both" type="checkbox"><span id="other-boss"></span>
+    </label>
+    <div class="field">
+      <label for="equipment-sort">Sort equipment</label>
+      <div class="control select">
+        <select id="equipment-sort">
+          <option value="progression">Progression</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  <section class="loadout-dock" aria-label="Quick loadout">
+    <div class="dock-current"><strong id="dock-weapon">No weapon selected</strong><span id="dock-accessories">0 of 5 accessories</span>
+    </div>
+    <div class="dock-target" id="dock-target-field" hidden>
+      <label class="visually-hidden" for="dock-target">Accessory slot to equip</label>
+      <div class="control select">
+        <select id="dock-target"></select>
+      </div>
+    </div>
+    <button class="equip-button" id="dock-editor" type="button">Open loadout</button>
+    <p class="dock-status" id="dock-status" role="status">
+    </p>
+  </section>
+  <div class="results-head">
+    <h2 id="heading">Equipment index</h2>
+    <div class="index-tools"><span class="summary" id="summary" role="status"></span>
+      <button type="button" id="fold-all" hidden>Collapse all</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <noscript>Enable JavaScript to browse the weapon index.</noscript>
+</div>

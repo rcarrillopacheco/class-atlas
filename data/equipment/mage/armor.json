@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Amber Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 amber gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Amethyst Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 amethyst gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Ancient Cobalt armor",
+    "origin": "Terraria",
+    "note": "Farm Hornets and Man Eaters in the Underground Jungle, or Shimmer Jungle armor pieces. The two magic sets can be mixed."
+  },
+  {
+    "name": "Ancient Shadow armor",
+    "origin": "Terraria",
+    "note": "Farm Eaters of Souls in the Corruption for each piece. Later, Shadow armor can be swapped into its ancient appearance with Shimmer."
+  },
+  {
+    "name": "Angler armor",
+    "origin": "Terraria",
+    "note": "Rescue the Angler at the Ocean and complete fishing quests. Calamity awards the full fishing set on the tenth quest."
+  },
+  {
+    "name": "Ash Wood armor",
+    "origin": "Terraria",
+    "note": "Chop Ash Trees in the outer Underworld and craft the three Ash Wood pieces at a Work Bench."
+  },
+  {
+    "name": "Boreal Wood armor",
+    "origin": "Terraria",
+    "note": "Chop Snow biome trees and craft the three Boreal Wood pieces at a Work Bench."
+  },
+  {
+    "name": "Cactus armor",
+    "origin": "Terraria",
+    "note": "Harvest cactus in a Desert, then craft the three pieces at a Work Bench."
+  },
+  {
+    "name": "Copper armor",
+    "origin": "Terraria",
+    "note": "Smelt Copper Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Desert Prowler armor",
+    "origin": "Calamity",
+    "note": "Weave Stormlion Mandibles from the Underground Desert with Silk at a Loom to make this rogue set."
+  },
+  {
+    "name": "Diamond Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 diamond gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Diving Helmet",
+    "origin": "Terraria",
+    "note": "Farm Sharks in the Ocean for this underwater breathing helmet."
+  },
+  {
+    "name": "Ebonwood armor",
+    "origin": "Terraria",
+    "note": "Chop Corruption trees and craft the three Ebonwood pieces at a Work Bench."
+  },
+  {
+    "name": "Emerald Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 emerald gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Empty Bucket",
+    "origin": "Terraria",
+    "note": "Craft an Empty Bucket with iron or lead bars at an anvil. It can be worn in the head slot."
+  },
+  {
+    "name": "Flinx Fur Coat",
+    "origin": "Terraria",
+    "note": "Combine Silk, Flinx Fur and Gold or Platinum Bars at a Loom. This standalone chest piece benefits summoners."
+  },
+  {
+    "name": "Fossil armor",
+    "origin": "Terraria",
+    "note": "Process Desert Fossils in an Extractinator or farm Tomb Crawlers. Craft this ranged set from the resulting Sturdy Fossils at an anvil."
+  },
+  {
+    "name": "Gi",
+    "origin": "Terraria",
+    "note": "Buy the Gi when the Traveling Merchant stocks it."
+  },
+  {
+    "name": "Gladiator armor",
+    "origin": "Terraria",
+    "note": "Farm Hoplites in Marble Caves for the three pieces. In Calamity, this set boosts rogue attacks."
+  },
+  {
+    "name": "Goggles",
+    "origin": "Terraria",
+    "note": "Collect two Lenses from Demon Eyes. On Terraria 1.4.4.9, craft them at a Work Bench with a chair nearby."
+  },
+  {
+    "name": "Gold armor",
+    "origin": "Terraria",
+    "note": "Smelt Gold Ore into bars and craft the set at an iron or lead anvil. Skeletons can also drop an interchangeable Ancient Gold Helmet."
+  },
+  {
+    "name": "Green Cap",
+    "origin": "Terraria",
+    "note": "A Guide named Andrew drops his cap when he dies. The drop depends on his name."
+  },
+  {
+    "name": "Iron armor",
+    "origin": "Terraria",
+    "note": "Smelt Iron Ore into bars and craft the set at an iron or lead anvil. Skeletons can also drop an interchangeable Ancient Iron Helmet."
+  },
+  {
+    "name": "Jungle armor",
+    "origin": "Terraria",
+    "note": "Craft this magic set at an anvil with Jungle Spores, Stingers and Vines from the Underground Jungle."
+  },
+  {
+    "name": "Lead armor",
+    "origin": "Terraria",
+    "note": "Smelt Lead Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Magic Hat",
+    "origin": "Terraria",
+    "note": "Buy it when the Traveling Merchant stocks it. Pair it with a gem robe or Mystic Robe for the wizard set bonus."
+  },
+  {
+    "name": "Marnite Architect armor",
+    "origin": "Calamity",
+    "note": "Craft the two builder pieces at an anvil using a Gold or Platinum Crown, matching-tier bars, Silk, Granite and Marble."
+  },
+  {
+    "name": "Meteor armor",
+    "origin": "Terraria",
+    "note": "Find Meteorite Bars in deep Gold Chests near the Underworld and craft the set at an anvil. Meteor falls offer a second route after the evil boss."
+  },
+  {
+    "name": "Mining armor",
+    "origin": "Terraria",
+    "note": "Farm Undead Miners underground for the shirt and pants. They can also drop the helmet, which the Merchant sells."
+  },
+  {
+    "name": "Moon Lord Legs",
+    "origin": "Terraria",
+    "note": "Secret seeds only. Find the legs in chests in a Drunk world or Get fixed boi world."
+  },
+  {
+    "name": "Mystic Robe",
+    "origin": "Terraria",
+    "note": "Buy the robe when it appears in the Traveling Merchant’s stock. Pair it with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Night Vision Helmet",
+    "origin": "Terraria",
+    "note": "Farm Granite Elementals in Granite Caves for this helmet."
+  },
+  {
+    "name": "Palm Wood armor",
+    "origin": "Terraria",
+    "note": "Chop Ocean palm trees and craft the three Palm Wood pieces at a Work Bench."
+  },
+  {
+    "name": "Platinum armor",
+    "origin": "Terraria",
+    "note": "Smelt Platinum Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Pumpkin armor",
+    "origin": "Terraria",
+    "note": "Craft at a Work Bench with pumpkins. They grow naturally during Halloween. Outside the season, buy Pumpkin Seeds from the Dryad after a qualifying boss."
+  },
+  {
+    "name": "Rain armor",
+    "origin": "Terraria",
+    "note": "Farm Raincoat Zombies on the surface during rainy nights for the Rain Hat and Rain Coat."
+  },
+  {
+    "name": "Rich Mahogany armor",
+    "origin": "Terraria",
+    "note": "Chop Jungle trees and craft the three Rich Mahogany pieces at a Work Bench."
+  },
+  {
+    "name": "Ruby Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 ruby gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Sapphire Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 sapphire gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Shadewood armor",
+    "origin": "Terraria",
+    "note": "Chop Crimson trees and craft the three Shadewood pieces at a Work Bench."
+  },
+  {
+    "name": "Shadow armor",
+    "origin": "Terraria",
+    "note": "Shimmer Ancient Shadow pieces dropped by Eaters of Souls. After the Eater of Worlds, Demonite Bars and Shadow Scales provide the usual crafting route."
+  },
+  {
+    "name": "Silver armor",
+    "origin": "Terraria",
+    "note": "Smelt Silver Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Snow armor",
+    "origin": "Terraria",
+    "note": "Collect the hood, coat and pants from Frozen Zombies on the surface of the Snow biome at night."
+  },
+  {
+    "name": "Snow Ruffian armor",
+    "origin": "Calamity",
+    "note": "Collect Boreal Wood, Silk and Snow Flinx fur, then craft the ranged set at an anvil."
+  },
+  {
+    "name": "Tin armor",
+    "origin": "Terraria",
+    "note": "Smelt Tin Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Topaz Robe",
+    "origin": "Terraria",
+    "note": "Craft a Robe from Silk, then combine it with 10 topaz gems at a Loom. Pair with the Magic Hat or Wizard Hat."
+  },
+  {
+    "name": "Tungsten armor",
+    "origin": "Terraria",
+    "note": "Smelt Tungsten Ore into bars and craft the set at an iron or lead anvil."
+  },
+  {
+    "name": "Ultrabright Helmet",
+    "origin": "Terraria",
+    "note": "Defeat a Goblin Army and rescue the Goblin Tinkerer. Combine the Mining Helmet and Night Vision Helmet at his Tinkerer’s Workshop."
+  },
+  {
+    "name": "Viking Helmet",
+    "origin": "Terraria",
+    "note": "Defeat Undead Vikings in the Underground Snow biome for this helmet."
+  },
+  {
+    "name": "Wizard Hat",
+    "origin": "Terraria",
+    "note": "Defeat Tim in the Cavern layer. It can pair with a gem robe or Mystic Robe for a magic set bonus."
+  },
+  {
+    "name": "Wood armor",
+    "origin": "Terraria",
+    "note": "Chop Forest trees and craft the three Wood pieces at a Work Bench."
+  },
+  {
+    "name": "Wulfrum armor",
+    "origin": "Calamity",
+    "note": "Craft the summoner set at an anvil with Wulfrum Metal Scraps and Energy Cores from surface Wulfrum enemies."
+  },
+  {
+    "name": "Ninja armor",
+    "origin": "Terraria",
+    "note": "Defeat King Slime repeatedly to collect the hood, shirt and pants."
+  },
+  {
+    "name": "Victide armor",
+    "origin": "Calamity",
+    "note": "Make Sea Remains with the boss’s Pearl Shards and craft the set at an anvil. Five class headpieces are available, including the Hermit Helmet for magic."
+  },
+  {
+    "name": "Sulphurous armor",
+    "origin": "Calamity",
+    "note": "Use Acidwood and Sulphuric Scales at an anvil. First-tier Acid Rain enemies drop the scales needed for this rogue set."
+  },
+  {
+    "name": "Crimson armor",
+    "origin": "Terraria",
+    "note": "Combine Crimtane Bars and Tissue Samples from the Brain of Cthulhu encounter at an iron or lead anvil. Drops from individual Creepers depend on difficulty."
+  },
+  {
+    "name": "Molten armor",
+    "origin": "Terraria",
+    "note": "Mine Hellstone using a Nightmare or Deathbringer Pickaxe, smelt it with Obsidian in a Hellforge, then craft this melee set at an anvil."
+  },
+  {
+    "name": "Obsidian armor",
+    "origin": "Terraria",
+    "note": "Combine Obsidian, Silk and Shadow Scales or Tissue Samples at a Hellforge for this whip-focused summoner set."
+  },
+  {
+    "name": "Aerospec armor",
+    "origin": "Calamity",
+    "note": "Combine Aerialite Bars and Feathers at an anvil after either boss activates Aerialite. Of the five class headpieces, the Aerospec Hat is for magic."
+  },
+  {
+    "name": "Bee armor",
+    "origin": "Terraria",
+    "note": "Use Bee Wax from Queen Bee to craft this summoner set at an iron or lead anvil."
+  },
+  {
+    "name": "Necro armor",
+    "origin": "Terraria",
+    "note": "Combine Dungeon Bones and Cobwebs at a Work Bench for this ranged set. An Ancient Necro Helmet from Angry Bones also completes it."
+  },
+  {
+    "name": "Pink Snow armor",
+    "origin": "Terraria",
+    "note": "Buy Pink Thread from the Clothier after Skeletron. At a Work Bench, combine each Snow armor piece with the thread."
+  },
+  {
+    "name": "Statigel armor",
+    "origin": "Calamity",
+    "note": "Combine the boss’s Purified Gel with Blighted Gel at a Solidifier. The five class variants include the Statigel Cap for magic."
+  },
+  {
+    "name": "Cobalt armor",
+    "origin": "Terraria",
+    "note": "Craft with Cobalt Bars at an iron or lead anvil. Use the Cobalt Hat for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Djinn's Curse",
+    "origin": "Terraria",
+    "note": "Farm Desert Spirits in a Corrupted or Crimson Underground Desert for this leg-slot item."
+  },
+  {
+    "name": "Mollusk armor",
+    "origin": "Calamity",
+    "note": "Farm Mollusk Husks from Hardmode Clams or Giant Clam in the Sunken Sea. Combine the husks with Sea Prisms at an anvil."
+  },
+  {
+    "name": "Palladium armor",
+    "origin": "Terraria",
+    "note": "Craft with Palladium Bars at an iron or lead anvil. Use the Palladium Headgear for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Pearlwood armor",
+    "origin": "Terraria",
+    "note": "Harvest Pearlwood from surface Hallow trees, then craft all three pieces at a Work Bench."
+  },
+  {
+    "name": "Spider armor",
+    "origin": "Terraria",
+    "note": "Farm Black Recluses in Spider Caves for Spider Fangs. In Terraria 1.4.4.9, craft the summoner set at an iron or lead anvil."
+  },
+  {
+    "name": "Titan Heart armor",
+    "origin": "Calamity",
+    "note": "Cut Astral Monoliths and collect three Titan Hearts from Atlases in the Astral Infection. Craft the rogue set at an anvil."
+  },
+  {
+    "name": "Crystal Assassin armor",
+    "origin": "Terraria",
+    "note": "Defeat Queen Slime to collect the head, chest and leg pieces of this all-class set."
+  },
+  {
+    "name": "Apprentice armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs magic attacks with Flameburst sentries."
+  },
+  {
+    "name": "Huntress armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs ranged attacks with Explosive Trap sentries."
+  },
+  {
+    "name": "Monk armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Lightning Aura sentries."
+  },
+  {
+    "name": "Mythril armor",
+    "origin": "Terraria",
+    "note": "Craft with Mythril Bars at a Mythril or Orichalcum Anvil. Use the Mythril Hood for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Orichalcum armor",
+    "origin": "Terraria",
+    "note": "Craft with Orichalcum Bars at a Mythril or Orichalcum Anvil. Use the Orichalcum Headgear for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Squire armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 2 unlocks. It pairs melee attacks with Ballista sentries."
+  },
+  {
+    "name": "Adamantite armor",
+    "origin": "Terraria",
+    "note": "Craft with Adamantite Bars at a Mythril or Orichalcum Anvil. Use the Adamantite Headgear for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Daedalus armor",
+    "origin": "Calamity",
+    "note": "Defeat Cryogen to generate Cryonic Ore. The second mechanical boss unlocks the Adamantite or Titanium tools and forge for the bars. Five helmet options include the Daedalus Hood for magic."
+  },
+  {
+    "name": "Forbidden armor",
+    "origin": "Terraria",
+    "note": "Craft with Adamantite or Titanium Bars and Forbidden Fragments from Sand Elementals during sandstorms. The set supports magic and summoning."
+  },
+  {
+    "name": "Forbidden Circlet",
+    "origin": "Calamity",
+    "note": "Combine ten Adamantite or Titanium Bars and a Forbidden Fragment at a Hardmode anvil. Sand Elementals drop the fragment during Hardmode sandstorms."
+  },
+  {
+    "name": "Frost armor",
+    "origin": "Terraria",
+    "note": "Craft with Adamantite or Titanium Bars and Frost Cores from Ice Golems during blizzards. The set supports melee and ranged attacks."
+  },
+  {
+    "name": "Titanium armor",
+    "origin": "Terraria",
+    "note": "Craft with Titanium Bars at a Mythril or Orichalcum Anvil. Use the Titanium Headgear for magic, or choose the melee or ranged headpiece."
+  },
+  {
+    "name": "Ancient Hallowed armor",
+    "origin": "Terraria",
+    "note": "Craft Hallowed Bars at a Demon or Crimson Altar. The Headgear, Helmet, Mask and Hood support magic, ranged, melee and summoning respectively."
+  },
+  {
+    "name": "Chlorophyte armor",
+    "origin": "Terraria",
+    "note": "Mine Chlorophyte in the Underground Jungle with a Pickaxe Axe or Drax. Craft the set at a Hardmode anvil. Use Headgear for magic, Helmet for ranged or Mask for melee."
+  },
+  {
+    "name": "Hallowed armor",
+    "origin": "Terraria",
+    "note": "Craft Hallowed Bars at a Hardmode anvil. Choose the Headgear for magic, Helmet for ranged, Mask for melee or Hood for summoning."
+  },
+  {
+    "name": "Turtle armor",
+    "origin": "Terraria",
+    "note": "Combine Chlorophyte Bars with Turtle Shells from Giant Tortoises at a Hardmode anvil to craft this defensive melee set."
+  },
+  {
+    "name": "Brimflame armor",
+    "origin": "Calamity",
+    "note": "Use Ashes of Calamity from the clone and Unholy Cores at a Hardmode anvil to craft this mage set."
+  },
+  {
+    "name": "Umbraphile armor",
+    "origin": "Calamity",
+    "note": "Craft the rogue set from Hallowed Bars and Solar Veils at a Hardmode anvil. Farm veils during a Solar Eclipse after the clone. All three mechanical bosses unlock the bars."
+  },
+  {
+    "name": "Reaver armor",
+    "origin": "Calamity",
+    "note": "Use Perennial Bars from the post-Plantera ore at a Hardmode anvil. Choose the Helm for defense, Visage for mobility or Headgear for exploration."
+  },
+  {
+    "name": "Shroomite armor",
+    "origin": "Terraria",
+    "note": "Buy the Autohammer from the Truffle after Plantera. Make Shroomite Bars from Chlorophyte Bars and Glowing Mushrooms. Choose a headpiece for arrows, bullets or rockets."
+  },
+  {
+    "name": "Spectre armor",
+    "origin": "Terraria",
+    "note": "Combine Chlorophyte Bars with Dungeon Ectoplasm to make Spectre Bars. At a Hardmode anvil, choose the Mask for extra magic attacks or the Hood for healing."
+  },
+  {
+    "name": "Spooky armor",
+    "origin": "Terraria",
+    "note": "Earn Spooky Wood from Splinterlings and Mourning Wood during a Pumpkin Moon, then craft this summoner set at a Work Bench."
+  },
+  {
+    "name": "Tiki armor",
+    "origin": "Terraria",
+    "note": "Recruit the Witch Doctor by defeating Queen Bee. After Plantera, buy the three summoner pieces from him."
+  },
+  {
+    "name": "Fathom Swarmer armor",
+    "origin": "Calamity",
+    "note": "Farm Depth Cells from Abyss enemies after defeating the duo. Combine them with Planty Mush and Sea Remains at a Hardmode anvil for this summoner set."
+  },
+  {
+    "name": "Beetle armor",
+    "origin": "Terraria",
+    "note": "Upgrade Turtle armor with Beetle Husks from Golem at a Hardmode anvil. Choose the Scale Mail for melee offense or Shell for defense."
+  },
+  {
+    "name": "Dark Artist armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs magic attacks with Flameburst sentries."
+  },
+  {
+    "name": "Hydrothermic armor",
+    "origin": "Calamity",
+    "note": "Use Scoria Bars from the Abyss at a Hardmode anvil. Golem’s Picksaw can mine the ore. Five class headpieces include the Hydrothermic Mask for magic."
+  },
+  {
+    "name": "Plague Reaper armor",
+    "origin": "Calamity",
+    "note": "Upgrade Necro armor with Nanites and Plague Cell Canisters at a Hardmode anvil. Plague enemies begin dropping canisters after Golem. Either Necro helmet works."
+  },
+  {
+    "name": "Red Riding armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs ranged attacks with Explosive Trap sentries."
+  },
+  {
+    "name": "Shinobi Infiltrator armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Lightning Aura sentries."
+  },
+  {
+    "name": "Valhalla Knight armor",
+    "origin": "Terraria",
+    "note": "Buy the set from the Tavernkeep with Old One’s Army Defender Medals once tier 3 unlocks. It pairs melee attacks with Ballista sentries."
+  },
+  {
+    "name": "Plaguebringer armor",
+    "origin": "Calamity",
+    "note": "Upgrade Bee armor at a Hardmode anvil using the Goliath’s Infected Armor Plating, Plague Cell Canisters, Alchemical Decanters and Flower Boots."
+  },
+  {
+    "name": "Astral armor",
+    "origin": "Calamity",
+    "note": "Use Astral Bars at the Ancient Manipulator. Defeating Astrum Deus unlocks the ore, and the Lunatic Cultist drops the station."
+  },
+  {
+    "name": "Lunic Corps armor",
+    "origin": "Calamity",
+    "note": "Craft the ranger set at the Lunatic Cultist’s Ancient Manipulator with Astral and Chlorophyte Bars, a Night Vision Helmet, Glass and a Rover Drive."
+  },
+  {
+    "name": "Empyrean armor",
+    "origin": "Calamity",
+    "note": "Combine Moon Lord’s Luminite Bars with Meld Blobs at an Ancient Manipulator to craft this rogue set."
+  },
+  {
+    "name": "Nebula armor",
+    "origin": "Terraria",
+    "note": "Craft this magic set with Luminite Bars from Moon Lord and Nebula Fragments from its Celestial Pillar at the Ancient Manipulator."
+  },
+  {
+    "name": "Solar Flare armor",
+    "origin": "Terraria",
+    "note": "Craft this melee set with Luminite Bars from Moon Lord and Solar Fragments from its Celestial Pillar at the Ancient Manipulator."
+  },
+  {
+    "name": "Stardust armor",
+    "origin": "Terraria",
+    "note": "Craft this summoner set with Luminite Bars from Moon Lord and Stardust Fragments from its Celestial Pillar at the Ancient Manipulator."
+  },
+  {
+    "name": "Vortex armor",
+    "origin": "Terraria",
+    "note": "Craft this ranged set with Luminite Bars from Moon Lord and Vortex Fragments from its Celestial Pillar at the Ancient Manipulator."
+  },
+  {
+    "name": "Tarragon armor",
+    "origin": "Calamity",
+    "note": "Craft at a Hardmode anvil with Providence’s Divine Geodes and post-Providence Uelibloom Bars. The five class headpieces include the Tarragon Mask for magic."
+  },
+  {
+    "name": "Prismatic armor",
+    "origin": "Calamity",
+    "note": "Craft the mage set at a Hardmode anvil with Armored Shells from Storm Weaver, Divine Geodes from Providence, Exodium Clusters and Nanites."
+  },
+  {
+    "name": "Bloodflare armor",
+    "origin": "Calamity",
+    "note": "Use Polterghast’s Ruinous Souls, post-Providence Bloodstone and Blood Orbs at a Hardmode anvil. Five variants include the Hydra Hood for magic."
+  },
+  {
+    "name": "Omega Blue armor",
+    "origin": "Calamity",
+    "note": "Collect Ruinous Souls from Polterghast and Reaper Teeth from Abyss sharks after the kill. Combine with Depth Cells at a Hardmode anvil."
+  },
+  {
+    "name": "Fearmonger armor",
+    "origin": "Calamity",
+    "note": "Upgrade Spooky armor at a Cosmic Anvil with Cosmilite Bars, Ascendant Spirit Essence and Souls of Fright."
+  },
+  {
+    "name": "God Slayer armor",
+    "origin": "Calamity",
+    "note": "Use Cosmilite Bars and Ascendant Spirit Essence at a Cosmic Anvil. The Horned Greathelm, Helmet and Mask support melee, ranged and rogue respectively."
+  },
+  {
+    "name": "Silva armor",
+    "origin": "Calamity",
+    "note": "Use Planty Mush, Effulgent Feathers and Ascendant Spirit Essence at a Cosmic Anvil. Choose the Masked Cap for magic or the Horned Hood for summon."
+  },
+  {
+    "name": "Auric Tesla armor",
+    "origin": "Calamity",
+    "note": "Upgrade Tarragon, Bloodflare and God Slayer or Silva pieces with Auric Bars at a Cosmic Anvil. The five headpieces include the Wire-Hemmed Visage for magic."
+  },
+  {
+    "name": "Gem Tech armor",
+    "origin": "Calamity",
+    "note": "Use Exo Prisms, the four Lunar Fragments, Meld Blobs and Cores of Calamity at Draedon’s Forge. The six gems support different weapon types."
+  },
+  {
+    "name": "Demonshade armor",
+    "origin": "Calamity",
+    "note": "Craft all three pieces at Draedon’s Forge with Shadowspec Bars made from Auric Bars, Exo Prisms and Ashes of Annihilation."
+  }
+]
