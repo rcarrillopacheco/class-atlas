@@ -29,11 +29,13 @@ On pushes to `main`, GitHub Actions builds and tests the app, then publishes the
 | data/recipes.json, data/materials.json | Generated weapon recipes, and the ingredients and stations they use |
 | data/recipe-overrides.json | Manual recipe and material fixes, kept across re-fetches |
 | data/weapon-stats.json, data/armor-stats.json, data/modifiers.json | Generated weapon stats, armor set effects, and weapon modifiers for the loadout tool |
-| data/stats-overrides.json | Manual weapon stat and armor effect fixes, kept across re-fetches |
-| assets/sprites/ | Original item images grouped by game; material icons live in assets/sprites/materials/ |
+| data/accessories.json | Generated combat accessories and their stat effects for the loadout tool |
+| data/stats-overrides.json | Manual weapon stat, armor effect, and accessory fixes, kept across re-fetches |
+| assets/sprites/ | Original item images grouped by game; material icons live in assets/sprites/materials/ and accessory icons in assets/sprites/accessories/ |
 | scripts/build.cjs | Catalog validation and offline packaging |
 | scripts/fetch-recipes.cjs | Refreshes the recipe data and material icons from the wikis |
 | scripts/fetch-stats.cjs, scripts/effects.cjs, scripts/wiki.cjs | Refreshes the loadout data from the wikis, turns bonus text into stat effects, and holds the shared wiki helpers |
+| scripts/fetch-accessories.cjs | Refreshes the accessory list and icons from the wikis |
 | tests/ | Regression checks |
 | dist/ | Generated app for local preview and offline use (ignored by Git) |
 
@@ -68,15 +70,20 @@ Run `node scripts/fetch-recipes.cjs` (or `npm run fetch-recipes`) to refresh the
 
 ## Loadout data
 
-The Loadout view combines one weapon with a modifier and an armor set, then shows the final damage, critical strike chance, use time, knockback, mana cost, velocity, and an estimate of damage per second. Its data lives in four files:
+The Loadout view combines one weapon with a modifier, an armor set, and accessories, then shows the final damage, critical strike chance, use time, knockback, mana cost, velocity, and an estimate of damage per second. Its data lives in five files:
 
 - `data/weapon-stats.json` maps each atlas weapon to its base `damage`, `useTime`, `knockback`, `crit`, `mana`, and `velocity`, its `damageType` (`melee`, `ranged`, `magic`, `summon`, or `rogue`), the `modifiers` set it can roll, and its `source`. A missing `crit` means the usual 4%.
 - `data/armor-stats.json` maps each shared armor entry to its `variants`, one per headpiece for multi-class sets. A variant has a `name`, its full-set `effects`, and `notes` for bonus lines that are not plain stat changes.
 - `data/modifiers.json` lists weapon modifiers with their multipliers (`damage`, `speed` as a use-time multiplier, `knockback`, `mana`, `velocity`, `size`, `stealth`) and flat `crit` bonus, plus the `sets` of modifier groups each weapon type can roll. Vanilla modifiers follow Terraria 1.4.4.9, where summon weapons roll magic modifiers. Rogue modifiers come from the Calamity wiki.
-- `data/stats-overrides.json` is applied on top at build time. Under `weapons`, map a weapon name to the fields to change. Under `armor`, map an armor name to a replacement `{"variants": [...]}`. Use `null` to leave an entry out. Put manual corrections here, because the fetch script regenerates the other three files.
+- `data/accessories.json` lists combat accessories. Each has a `name`, `origin`, `url`, `phase`, `wings` when it is a pair of wings, its `effects` and `notes`, the wiki it came from as `source`, and an icon in `assets/sprites/accessories/` as `sprite`.
+- `data/stats-overrides.json` is applied on top at build time. Under `weapons`, map a weapon name to the fields to change. Under `armor`, map an armor name to a replacement `{"variants": [...]}`. Under `accessories`, map an accessory name to the fields to change; a new name adds an accessory, which then needs every field. Use `null` to leave an entry out. Put manual corrections here, because the fetch scripts regenerate the other four files.
 
-Effects use flat keys so that accessories can add to the same totals later: `defense`, `damage.<class>` and `crit.<class>` (where `<class>` is `all`, `melee`, `ranged`, `magic`, `summon`, or `rogue`), `speed.all`, `speed.melee`, `speed.whip`, `manaMax`, `manaCost` (percent cheaper), `minions`, `sentries`, `stealth`, `ammoSave`, `velocity.all`, `velocity.rogue`, `whipRange`, `moveSpeed`, `lifeMax`, `lifeRegen` (HP per second), `damageReduction`, `armorPenetration`, and `aggro`. The build rejects any other key.
+Armor and accessory effects use the same flat keys, so their bonuses add up: `defense`, `damage.<class>` and `crit.<class>` (where `<class>` is `all`, `melee`, `ranged`, `magic`, `summon`, or `rogue`), `speed.all`, `speed.melee`, `speed.whip`, `manaMax`, `manaCost` (percent cheaper), `minions`, `sentries`, `stealth`, `ammoSave`, `velocity.all`, `velocity.rogue`, `whipRange`, `moveSpeed`, `lifeMax`, `lifeRegen` (HP per second), `damageReduction`, `armorPenetration`, and `aggro`. The build rejects any other key.
 
 Run `node scripts/fetch-stats.cjs` (or `npm run fetch-stats`) to refresh the data. Weapon stats come from the item infobox on the Calamity wiki, including for vanilla weapons Calamity changes, and otherwise from the Terraria wiki's item data. Each weapon's modifier set comes from the `{{modifier}}` note on its page, with a class default when there is none. Armor effects come from each set's "full set grants" summary, and robes and hats use their item tooltip. Vanilla data reflects Terraria 1.4.5, the version the Terraria wiki documents. The script restores the 1.4.4.9 mana cost of vanilla summon weapons from their version history, because 1.4.5 removed it. Vanilla armor pages redirect to the Terraria wiki, so Calamity's changes to vanilla armor are not captured. The script ends with a list of anything it could not read.
+
+Run `node scripts/fetch-accessories.cjs` (or `npm run fetch-accessories`) to refresh the accessories. The script lists accessories from the Terraria wiki's item data and the Calamity wiki's accessory categories, leaving out vanity items and Terraria 1.4.5 additions. Calamity accessories, and vanilla accessories with their own Calamity page, use that page's effect summary. Other vanilla accessories use their tooltip, or the bullet list at the top of their page when the tooltip has no numbers. An accessory is kept when it has a stat effect or a combat note, so wings, which list only flight stats, are left out. Its phase comes from the wiki's Hardmode and post-Moon Lord flags, or a rarity of 10 or more, so the stage filter uses the three phases rather than exact milestones. The Terraria wiki documents 1.4.5, so the script lists any 1.4.5 stat change in a kept vanilla accessory's history that has no override yet; `data/stats-overrides.json` restores the 1.4.4.9 numbers, with a `reason` for each. Icon downloads work like `fetch-recipes`, with `--refresh-icons` and `--skip-icons`.
+
+The Loadout view has five accessory slots by default, or six or seven for the Demon Heart, the Celestial Onion, and Master Mode. Each accessory can be equipped once, and only one pair of wings at a time. Every bonus is added to the total, even where the game does not stack an accessory with its own upgrade, and conditional effects, such as bonuses at night or below half health, stay in the notes.
 
 The app applies modifiers the way Terraria does: in single precision, rounding halves to even, and skipping any modifier that would change nothing, such as a knockback modifier on a weapon without knockback. The estimate assumes one hit per use against an enemy with no defense. It leaves out ammo damage and stealth strikes, and it is not shown for minions and sentries.

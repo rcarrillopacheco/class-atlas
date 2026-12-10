@@ -1,5 +1,5 @@
 (() => {
-  const { phases, classes, crafting = { recipes: {}, materials: {} }, loadout = { weapons: {}, armor: {}, modifiers: [], sets: {} } } =
+  const { phases, classes, crafting = { recipes: {}, materials: {} }, loadout = { weapons: {}, armor: {}, modifiers: [], sets: {}, accessories: [] } } =
     JSON.parse(document.querySelector('#catalog').textContent);
   const typeFilter=document.querySelector('#category');
   const classFilter=document.querySelector('#player-class');
@@ -521,6 +521,8 @@
     document.querySelector('#loadout-summary').textContent = weapons.length + ' weapons and ' + armor.length + ' armor choices';
     fillModifiers();
     fillHeads(keepHead && loadoutArmor.value === previousArmor);
+    equipped = equipped.map(name => name && phaseAllowed(accessoryByName.get(name)) ? name : '');
+    renderSlots();
     renderLoadout();
   }
   function fillModifiers() {
@@ -532,13 +534,18 @@
     loadoutModifier.value = options.find(modifier => modifier.name === previous)?.id || '';
     loadoutModifier.disabled = !options.length;
   }
+  // Effects that belong to one damage class without naming it, such as mana for magic.
+  const classExtras = { magic: ['manaMax', 'manaCost'], summon: ['minions', 'sentries', 'speed.whip', 'whipRange'], ranged: ['ammoSave'],
+    rogue: ['stealth', 'velocity.rogue'], melee: ['speed.melee'] };
+  const loadoutType = () => {
+    const weapon = loadoutWeaponItem();
+    return weapon ? loadout.weapons[weapon.name].damageType : classDamage[loadoutClass.value];
+  };
   // Multi-class sets open on the headpiece that suits the weapon's damage class.
   function suitedVariant(variants) {
-    const weapon = loadoutWeaponItem();
-    const type = weapon ? loadout.weapons[weapon.name].damageType : classDamage[loadoutClass.value];
-    const extras = { magic: ['manaMax', 'manaCost'], summon: ['minions', 'sentries', 'speed.whip', 'whipRange'], ranged: ['ammoSave'], rogue: ['stealth', 'velocity.rogue'], melee: ['speed.melee'] };
+    const type = loadoutType();
     const score = variant => Object.entries(variant.effects).filter(([, value]) => value > 0)
-      .reduce((sum, [key]) => sum + (key.endsWith('.' + type) ? 3 : 0) + (extras[type].includes(key) ? 1 : 0), 0);
+      .reduce((sum, [key]) => sum + (key.endsWith('.' + type) ? 3 : 0) + (classExtras[type].includes(key) ? 1 : 0), 0);
     return variants.reduce((best, variant, i) => score(variant) > score(variants[best]) ? i : best, 0);
   }
   function fillHeads(keep) {
@@ -553,6 +560,73 @@
     return entry ? { name: loadoutArmor.value, entry, variant: entry.variants[Number(loadoutHead.value) || 0] } : null;
   }
 
+  // Accessories use the same effect keys as armor, so their bonuses add to the same totals. Each one can be
+  // equipped once, and only one pair of wings at a time, as in the game.
+  const accessoryByName = new Map(loadout.accessories.map(item => [item.name, item]));
+  const slotCount = document.querySelector('#accessory-slots'), relevantOnly = document.querySelector('#accessory-relevant');
+  const slotList = document.querySelector('#accessory-list');
+  let equipped = [];
+  const phaseNames = Object.keys(phases);
+  // Accessories have a game phase rather than a milestone, so a milestone allows its whole phase.
+  function phaseAllowed(item) {
+    if (!item) return false;
+    const phase = phaseNames.find(name => phases[name].includes(loadoutStage.value));
+    return !phase || phaseNames.indexOf(item.phase) <= phaseNames.indexOf(phase);
+  }
+  const classWords = { melee: /\bmelee\b/i, ranged: /\branged\b|\barrows?\b|\bbullets?\b|\bammo/i, magic: /\bmagic\b|\bmana\b/i,
+    summon: /summon|minion|sentr|\bwhips?\b/i, rogue: /\brogue\b|stealth/i };
+  // An accessory suits the weapon when it changes the weapon's numbers or concerns its damage class.
+  function suitsWeapon(item, probe, type) {
+    const keys = Object.keys(item.effects);
+    return keys.some(key => (probe && affectsWeapon(key, probe)) || key.endsWith('.' + type) || classExtras[type].includes(key)) ||
+      item.notes.some(note => classWords[type].test(note));
+  }
+  function accessorySummary(item) {
+    const keys = Object.keys(item.effects).sort((a, b) => effectRank(a) - effectRank(b));
+    if (!keys.length) return item.notes[0] || '';
+    const parts = keys.slice(0, 3).map(key => effectValue(key, item.effects[key]) + ' ' + effectLabel(key).toLowerCase());
+    return parts.join(', ') + (keys.length > 3 ? ', and more' : '');
+  }
+  function renderSlots(focus = -1) {
+    const count = Number(slotCount.value) || 5;
+    equipped = Array.from({ length: count }, (_, i) => equipped[i] || '');
+    const weapon = loadoutWeaponItem(), type = loadoutType();
+    const probe = weapon ? finalStats(weapon, null, {}) : null;
+    slotList.replaceChildren();
+    const selects = equipped.map((name, i) => {
+      const chosen = accessoryByName.get(name);
+      const wingsElsewhere = equipped.some((other, j) => j !== i && accessoryByName.get(other)?.wings);
+      const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && !equipped.includes(item.name) &&
+        !(item.wings && wingsElsewhere) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
+      const select = element('select');
+      select.id = 'accessory-slot-' + (i + 1);
+      select.replaceChildren(new Option('Empty', ''));
+      for (const phase of phaseNames) {
+        const rows = options.filter(item => item.phase === phase);
+        if (!rows.length) continue;
+        const group = document.createElement('optgroup');
+        group.label = phase;
+        for (const item of rows) group.append(new Option(item.name, item.name));
+        select.append(group);
+      }
+      select.value = name;
+      select.addEventListener('change', () => { equipped[i] = select.value; renderSlots(i); renderLoadout(); });
+      const label = element('label', null, 'Slot ' + (i + 1));
+      label.htmlFor = select.id;
+      const control = element('div', 'control select');
+      control.append(select);
+      const body = element('div', 'slot-body');
+      body.append(label, control);
+      if (chosen) body.append(element('p', 'slot-effects', accessorySummary(chosen)));
+      const slot = element('div', 'slot' + (chosen ? ' filled' : ''));
+      slot.dataset.slot = String(i + 1);
+      slot.append(chosen ? icon({ label: chosen.name, sprite: chosen.sprite }, 'tile') : element('span', 'tile empty-slot'), body);
+      slotList.append(slot);
+      return select;
+    });
+    if (focus >= 0) selects[focus].focus();
+  }
+
   function statBox(label, value, detail) {
     const box = element('div', 'stat');
     const dd = element('dd');
@@ -563,12 +637,12 @@
   }
   function renderLoadout() {
     const weapon = loadoutWeaponItem(), armor = currentArmor();
-    // Accessories will add their effects to this list.
-    const effects = totals(armor ? [armor.variant.effects] : []);
+    const accessories = equipped.map(name => accessoryByName.get(name)).filter(Boolean);
+    const effects = totals([...(armor ? [armor.variant.effects] : []), ...accessories.map(item => item.effects)]);
     const modifier = modifierById.get(loadoutModifier.value);
     const result = weapon ? finalStats(weapon, modifier, effects) : null;
     renderResult(weapon, modifier, result);
-    renderBonuses(armor, effects, result);
+    renderBonuses(armor, accessories, effects, result);
     renderCompare(weapon, modifier, effects);
   }
   function renderResult(weapon, modifier, result) {
@@ -608,7 +682,7 @@
     }
     if (result.canCrit && result.crit !== result.baseCrit) {
       step('Critical chance: ' + result.baseCrit + '% base' + (modifier?.crit ? ' ' + signed(modifier.crit, '%') + ' ' + modifier.name : '') +
-        (result.critBonus ? ' ' + signed(result.critBonus, '%') + ' armor' : '') + ' = ' + round(result.crit) + '%');
+        (result.critBonus ? ' ' + signed(result.critBonus, '%') + ' equipment' : '') + ' = ' + round(result.crit) + '%');
     }
     if (modifier?.speed || result.speedBonus) {
       step('Use time: ' + stats.useTime + (modifier?.speed ? ' × ' + modifier.speed + ' (' + modifier.name + ') = ' + result.itemUseTime : '') +
@@ -625,32 +699,38 @@
     if (steps.children.length) loadoutResult.append(steps);
     loadoutResult.append(source);
   }
-  function renderBonuses(armor, effects, result) {
-    loadoutBonuses.replaceChildren(element('h3', null, 'Armor bonuses'));
-    if (!armor) loadoutBonuses.append(element('p', 'loadout-empty', 'No armor selected. Choose a set to add its full-set bonuses.'));
-    else {
-      loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? ' · with ' + armor.variant.name : '')));
-      const keys = Object.keys(effects).filter(key => effects[key]).sort((a, b) => effectRank(a) - effectRank(b));
-      if (keys.length) {
-        const ul = element('ul', 'effects');
-        for (const key of keys) {
-          const li = element('li', result && affectsWeapon(key, result) ? 'applies' : null);
-          li.dataset.effect = key;
-          li.append(element('span', null, effectLabel(key)), element('strong', null, effectValue(key, effects[key])));
-          ul.append(li);
-        }
-        loadoutBonuses.append(ul);
-        if (result && keys.some(key => affectsWeapon(key, result))) loadoutBonuses.append(element('p', 'effects-key', 'Highlighted bonuses change this weapon’s stats.'));
-      }
-      if (armor.variant.notes.length) {
-        loadoutBonuses.append(element('h4', null, 'Other effects'));
-        const notes = element('ul', 'armor-notes');
-        for (const note of armor.variant.notes) notes.append(element('li', null, note));
-        loadoutBonuses.append(notes);
-      }
-      loadoutBonuses.append(element('p', 'recipe-source', 'Set bonuses from ' + (sourceLabels[armor.entry.source] || 'the wikis') + '.'));
+  function renderBonuses(armor, accessories, effects, result) {
+    loadoutBonuses.replaceChildren(element('h3', null, 'Equipment bonuses'));
+    const sources = [...(armor ? [{ name: armor.name, effects: armor.variant.effects, notes: armor.variant.notes, source: armor.entry.source }] : []),
+      ...accessories.map(item => ({ name: item.name, effects: item.effects, notes: item.notes, source: item.source }))];
+    if (!sources.length) {
+      loadoutBonuses.append(element('p', 'loadout-empty', 'No armor or accessories selected. Choose them above to add their bonuses.'));
+      return;
     }
-    loadoutBonuses.append(element('p', 'loadout-later', 'Accessories are not included yet.'));
+    if (armor) loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? ' · with ' + armor.variant.name : '')));
+    if (accessories.length) loadoutBonuses.append(element('p', 'loadout-accessory-names', accessories.map(item => item.name).join(' · ')));
+    const keys = Object.keys(effects).filter(key => effects[key]).sort((a, b) => effectRank(a) - effectRank(b));
+    if (keys.length) {
+      const ul = element('ul', 'effects');
+      for (const key of keys) {
+        const li = element('li', result && affectsWeapon(key, result) ? 'applies' : null);
+        li.dataset.effect = key;
+        // Hovering a total shows where it comes from.
+        li.title = sources.filter(source => source.effects[key]).map(source => source.name + ' ' + effectValue(key, source.effects[key])).join(', ');
+        li.append(element('span', null, effectLabel(key)), element('strong', null, effectValue(key, effects[key])));
+        ul.append(li);
+      }
+      loadoutBonuses.append(ul);
+      if (result && keys.some(key => affectsWeapon(key, result))) loadoutBonuses.append(element('p', 'effects-key', 'Highlighted bonuses change this weapon’s stats.'));
+    }
+    for (const source of sources.filter(entry => entry.notes.length)) {
+      loadoutBonuses.append(element('h4', null, source === sources[0] && armor ? 'Other ' + armor.name + ' effects' : source.name));
+      const notes = element('ul', 'armor-notes');
+      for (const note of source.notes) notes.append(element('li', null, note));
+      loadoutBonuses.append(notes);
+    }
+    const hosts = [...new Set(sources.map(source => sourceLabels[source.source] || 'the wikis'))];
+    loadoutBonuses.append(element('p', 'recipe-source', 'Bonuses from ' + hosts.join(' and ') + '.'));
   }
   function renderCompare(weapon, current, effects) {
     loadoutCompare.replaceChildren();
@@ -665,7 +745,7 @@
     const score = row => perSecond ? row.result.estimate : row.result.damage;
     const baseline = score(rows[0]);
     rows.sort((a, b) => score(b) - score(a) || (a.modifier?.name || '').localeCompare(b.modifier?.name || '', 'en'));
-    compareNote.textContent = options.length + ' modifiers this weapon can roll, with the armor above, sorted by ' +
+    compareNote.textContent = options.length + ' modifiers this weapon can roll, with the equipment above, sorted by ' +
       (perSecond ? 'estimated damage per second.' : 'damage.') + ' Select one to equip it.';
     const canCrit = rows[0].result.canCrit, mana = rows[0].result.mana !== null;
     const otherFields = ['velocity', 'size', 'stealth'], other = options.some(modifier => modifierSummary(modifier, otherFields));
@@ -713,10 +793,12 @@
   craftingStage.addEventListener('change', renderCrafting);
   loadoutClass.addEventListener('change', () => fillLoadout(false));
   loadoutStage.addEventListener('change', () => fillLoadout());
-  loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderLoadout(); });
+  loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderSlots(); renderLoadout(); });
   loadoutModifier.addEventListener('change', renderLoadout);
   loadoutArmor.addEventListener('change', () => { fillHeads(false); renderLoadout(); });
   loadoutHead.addEventListener('change', renderLoadout);
+  slotCount.addEventListener('change', () => { renderSlots(); renderLoadout(); });
+  relevantOnly.addEventListener('change', () => renderSlots());
   const guide=document.querySelector('#guide');
   document.querySelector('#notes').addEventListener('click',()=>guide.showModal());
   guide.querySelector('.close').addEventListener('click',()=>guide.close());

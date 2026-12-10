@@ -9,8 +9,8 @@
 // which the build applies on top, so they survive a re-fetch.
 const fs = require('node:fs');
 const path = require('node:path');
-const { WIKIS, api, chunks, pageFromUrl, cargoString, wikitexts, expandSnippets, templateParams, plainText, firstNumber } = require('./wiki.cjs');
-const { parseLine } = require('./effects.cjs');
+const { WIKIS, api, chunks, pageFromUrl, cargoString, wikitexts, templateParams, plainText, firstNumber } = require('./wiki.cjs');
+const { setBonusTabs, expandNumbers, variant } = require('./effects.cjs');
 
 const root = path.resolve(__dirname, '..');
 const readJson = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -133,43 +133,6 @@ async function fetchWeapons() {
   }
   console.log('Restored the Terraria 1.4.4 mana cost for ' + restoredMana + ' summon weapons.');
   return out;
-}
-
-// Armor pages list what the full set grants, with one tab per headpiece where there are several.
-// Returns [{ name, lines }] with the bullet lines still in wikitext.
-function setBonusTabs(text) {
-  const start = text.search(/full set grants|grants the following effects while equipped/i);
-  if (start < 0) return null;
-  let rest = text.slice(start);
-  rest = rest.slice(rest.indexOf('\n') + 1);
-  const stop = rest.search(/^==|^\{\{\s*(?:item infobox|infobox wrapper)/m);
-  const block = stop >= 0 ? rest.slice(0, stop) : rest;
-  const bullets = part => part.split('\n').filter(line => /^\*(?!\*)/.test(line)).map(line => line.replace(/^\*\s*/, '').trim()).filter(Boolean);
-  const tabber = /<tabber>([\s\S]*?)<\/tabber>/i.exec(block);
-  const shared = bullets(tabber ? block.slice(0, tabber.index) + block.slice(tabber.index + tabber[0].length) : block);
-  if (!tabber) return [{ name: '', lines: shared }];
-  return tabber[1].split(/\|-\|/).map(tab => tab.trim()).filter(tab => tab.includes('=')).map(tab => {
-    const equals = tab.indexOf('=');
-    return { name: plainText(tab.slice(0, equals)).replace(/^with\s+/i, ''), lines: [...bullets(tab.slice(equals + 1)), ...shared] };
-  });
-}
-// Templates that stand in for a number, such as a set's total defense or a life regen amount.
-const NUMBER_TEMPLATE = /\{\{\s*(?:getsetinfo|equipinfo|iteminfo|life ?regen)\s*\|/i;
-async function expandNumbers(host, tabs) {
-  const lines = [...new Set(tabs.flatMap(tab => tab.lines).filter(line => NUMBER_TEMPLATE.test(line)))];
-  if (!lines.length) return;
-  const expanded = new Map((await expandSnippets(host, lines)).map((text, i) => [lines[i], text]));
-  for (const tab of tabs) tab.lines = tab.lines.map(line => expanded.get(line) ?? line);
-}
-function variant(name, lines, defense = null) {
-  const effects = {}, notes = [];
-  if (defense) effects.defense = defense;
-  for (const line of lines) {
-    const parsed = parseLine(line);
-    if (!parsed) { if (!/^'.*'$/.test(line)) notes.push(line); continue; }
-    for (const [key, value] of parsed) effects[key] = Math.round(((effects[key] || 0) + value) * 100) / 100;
-  }
-  return compact({ name, effects, notes: notes.length ? notes : null });
 }
 
 async function fetchArmor() {

@@ -165,7 +165,28 @@ function loadLoadout() {
     assert(entry.variants.length === 1 || entry.variants.every(variant => variant.name), id + ' need a name for each headpiece');
     armorStats[item.name] = { source: entry.source, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) => ({ name, effects, notes })) };
   }
-  return { weapons: weaponStats, armor: armorStats, modifiers, sets };
+  // Accessories: data/accessories.json from scripts/fetch-accessories.cjs. An override replaces the named
+  // fields, or adds a whole accessory when the fetch does not list it.
+  const accessories = new Map((optional('data/accessories.json', {}).accessories || []).map(item => [item.name, item]));
+  for (const [name, fix] of Object.entries(overrides.accessories || {})) {
+    if (fix === null) accessories.delete(name);
+    else accessories.set(name, { ...accessories.get(name), ...fix, name, corrected: true });
+  }
+  const phaseNames = Object.keys(phases);
+  const accessoryList = [...accessories.values()].map(item => {
+    const id = 'Accessory ' + item.name;
+    assert(origins.includes(item.origin), id + ' needs an origin');
+    assert(phaseNames.includes(item.phase), id + ' needs a phase from phases.json');
+    assert(/^https:\/\//.test(item.url || ''), id + ' needs an https wiki link');
+    assert(item.effects && typeof item.effects === 'object', id + ' needs effects');
+    for (const [key, value] of Object.entries(item.effects)) assert(EFFECT_KEY.test(key) && Number.isFinite(value), id + ' has an unknown effect ' + key);
+    assert(!item.notes || (Array.isArray(item.notes) && item.notes.every(note => typeof note === 'string')), id + ' needs text notes');
+    const out = { name: item.name, origin: item.origin, url: item.url, sprite: inlineSprite(item.sprite || '', id), phase: item.phase, effects: item.effects,
+      notes: item.notes || [], source: item.corrected ? 'override' : item.source };
+    if (item.wings) out.wings = true;
+    return out;
+  }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));
+  return { weapons: weaponStats, armor: armorStats, modifiers, sets, accessories: accessoryList };
 }
 const loadout = loadLoadout();
 const catalog = { phases, classes, crafting, loadout };
@@ -191,4 +212,4 @@ const iconCount = Object.values(crafting.materials).filter(entry => entry.sprite
 console.log('Embedded ' + recipeCount + ' recipes for ' + Object.keys(crafting.recipes).length + ' weapons, using ' +
   Object.keys(crafting.materials).length + ' materials and stations (' + iconCount + ' with icons).');
 console.log('Embedded loadout stats for ' + Object.keys(loadout.weapons).length + ' weapons, ' + Object.keys(loadout.armor).length +
-  ' armor entries and ' + loadout.modifiers.length + ' modifiers.');
+  ' armor entries, ' + loadout.modifiers.length + ' modifiers and ' + loadout.accessories.length + ' accessories.');

@@ -17,6 +17,7 @@ const nodes=new Map();
 const document={createElement:t=>new Element(t),querySelector(id){if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id)}};
 const get=id=>document.querySelector('#'+id);
 get('catalog').textContent=encoded;get('category').value='Combined';get('player-class').value='mage';
+get('accessory-slots').value='5';get('accessory-relevant').checked=true;
 // A browser-saved copy can already contain the dynamically generated options.
 get('phase').append(...['',...Object.keys(phases)].map(value=>({value})));
 vm.runInNewContext(html.split('<script>').at(-1).split('</script>')[0],{document,Option:class{constructor(label,value){this.text=label;this.value=value}}});
@@ -294,6 +295,67 @@ assert(options('loadout-modifier').some(o=>o.value==='81'),'Whips can be Legenda
 select('loadout-class','rogue');
 select('loadout-weapon','Wulfrum Knife');
 assert(options('loadout-modifier').slice(1).every(o=>o.value.startsWith('rogue-')));
+// Accessories: bundled data, slot rules, and their bonuses in the totals.
+const {accessories}=loadout;
+assert(accessories.length>100,'Expected the combat accessory list');
+assert.equal(new Set(accessories.map(item=>item.name)).size,accessories.length);
+assert(accessories.every(item=>item.sprite.startsWith('data:image/')&&Object.keys(phases).includes(item.phase)&&/^https:\/\//.test(item.url)));
+const accessory=name=>accessories.find(item=>item.name===name);
+assert.deepEqual(accessory('Warrior Emblem').effects,{'damage.melee':15});
+assert.deepEqual(accessory('Destroyer Emblem').effects,{'damage.all':10,'crit.all':8});
+assert.equal(accessory('Mechanical Glove').effects['speed.melee'],12,'"12% increased melee damage and speed" covers both');
+assert.deepEqual(accessory('Magic Quiver').effects,{ammoSave:20});
+assert(accessory('Magic Quiver').notes.some(note=>/arrow damage by 10%/.test(note)),'Bonuses the tool cannot add up stay as text');
+assert(!Object.keys(accessory('Sun Stone').effects).length&&accessory('Sun Stone').notes.length,'Daytime-only bonuses are kept as text');
+assert.equal(accessory('Band of Starpower').effects.manaMax,20,'Terraria 1.4.4.9 numbers, as Calamity uses');
+assert.equal(accessory('Band of Starpower').source,'override');
+assert(!accessory('Catalyst Band'),'Terraria 1.4.5 accessories are left out');
+const slots=()=>walk(get('accessory-list')).filter(node=>node.tag==='select');
+const slotOptions=node=>node.children.flatMap(child=>child.tag==='optgroup'?child.children:[child]).map(option=>option.value);
+const equip=(index,name)=>{const node=slots()[index];node.value=name;node.dispatchEvent(new Event('change'))};
+const totalRow=key=>walk(get('loadout-bonuses')).find(node=>node.tag==='li'&&node.dataset.effect===key);
+select('loadout-class','melee');select('loadout-stage','');select('loadout-weapon',"Night's Edge");select('loadout-modifier','');select('loadout-armor','');
+assert.equal(slots().length,5);
+const edge=loadout.weapons["Night's Edge"];
+assert.equal(stat('Damage'),String(edge.damage));
+equip(0,'Warrior Emblem');
+assert.equal(stat('Damage'),String(Math.floor(edge.damage*1.15+1e-6)));
+assert(!slotOptions(slots()[1]).includes('Warrior Emblem'),'An equipped accessory is not offered again');
+equip(1,'Destroyer Emblem');
+assert.equal(stat('Damage'),String(Math.floor(edge.damage*1.25+1e-6)),'Damage bonuses from accessories add together');
+assert.equal(stat('Critical chance'),(edge.crit??4)+8+'%');
+assert.equal(totalRow('damage.melee').className,'applies');
+assert.match(totalRow('crit.all').title,/Destroyer Emblem \+8%/);
+assert.deepEqual(walk(get('accessory-list')).filter(node=>node.className==='slot filled').map(node=>node.dataset.slot),['1','2']);
+// The class filter hides other classes' accessories unless it is turned off.
+const relevant=get('accessory-relevant');
+select('loadout-class','mage');
+assert.deepEqual(slots().slice(0,2).map(node=>node.value),['Warrior Emblem','Destroyer Emblem'],'Equipped accessories stay across classes');
+assert(slotOptions(slots()[2]).includes('Sorcerer Emblem')&&!slotOptions(slots()[2]).includes('Ranger Emblem'));
+relevant.checked=false;relevant.dispatchEvent(new Event('change'));
+assert(slotOptions(slots()[2]).includes('Ranger Emblem'));
+// Wings: one pair at a time.
+const wings=accessories.filter(item=>item.wings);
+if(wings.length>1){
+ equip(2,wings[0].name);
+ assert(!slotOptions(slots()[3]).some(name=>accessory(name)?.wings),'Only one pair of wings');
+ equip(2,'');
+}
+relevant.checked=true;relevant.dispatchEvent(new Event('change'));
+// A Pre-Hardmode milestone removes Hardmode accessories and offers Pre-Hardmode ones only.
+select('loadout-stage','Skeletron');
+assert(slots().every(node=>node.value===''),'Hardmode emblems are unequipped before Hardmode');
+assert(slots().every(node=>slotOptions(node).slice(1).every(name=>accessory(name).phase==='Pre-Hardmode')));
+select('loadout-stage','');
+// More slots, then fewer: accessories in removed slots come off.
+select('accessory-slots','7');assert.equal(slots().length,7);
+equip(6,'Sorcerer Emblem');
+assert(totalRow('damage.magic'));
+select('accessory-slots','5');assert.equal(slots().length,5);
+assert(!totalRow('damage.magic'),'The seventh slot is gone with its emblem');
+assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').length);
+console.log('Accessory checks passed.',{accessories:accessories.length,withStats:accessories.filter(item=>Object.keys(item.effects).length).length,wings:wings.length});
+
 // Every weapon in every class renders without missing numbers.
 let rendered=0;
 for(const playerClass of Object.keys(classes)){

@@ -12,7 +12,7 @@ From the repository root, use Node.js 20 or newer and run `npm test`. This build
 4. Every weapon and armor entry needs loadout stats, or the build stops. Run `npm run fetch-stats` and review the changes to the generated stat files, or add the entry to `data/stats-overrides.json`.
 5. For a new class, follow the existing ranged catalog through `scripts/build.cjs`, the selector in `src/index.html`, the filters and labels in `src/app.js`, and the checks in `tests/equipment.test.cjs`. See the [README](README.md) for weapon kinds, recipe formats, and loadout data.
 
-For a manual recipe or material fix, use `data/recipe-overrides.json` so the change survives the next wiki refresh. For a weapon stat or armor effect fix, use `data/stats-overrides.json`.
+For a manual recipe or material fix, use `data/recipe-overrides.json` so the change survives the next wiki refresh. For a weapon stat, armor effect, or accessory fix, use `data/stats-overrides.json`.
 
 ## Submit a change
 
