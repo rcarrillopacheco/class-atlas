@@ -99,9 +99,17 @@ function createStatCalculator(loadout) {
       // The held projectile reads the prefixed item time directly for its own cooldown.
       usesPerSecond = 60 / (itemUseTime + stats.holdoutCooldownExtraFrames);
     }
-    const estimate = selfAttacking.has(weapon.kind) || usesPerSecond === null ? null : damage * (1 + Math.min(crit || 0, 100) / 100) * usesPerSecond;
+    // Reviewed weapons list what each use releases. Every projectile is assumed to hit, at its share of the
+    // shown damage, up to the hits per second one target can take. Other weapons count one hit per use.
+    const shots = stats.projectiles || [{ count: 1 }];
+    const hitsPerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1), 0);
+    const damagePerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1) * (shot.damage ?? 1), 0);
+    const hitsPerSecond = usesPerSecond === null ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
+    const estimate = selfAttacking.has(weapon.kind) || hitsPerSecond === null ? null :
+      damage * (damagePerUse / hitsPerUse) * (1 + Math.min(crit || 0, 100) / 100) * hitsPerSecond;
     return { stats, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
-      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, estimate };
+      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
+      limited: hitsPerSecond !== null && hitsPerSecond < usesPerSecond * hitsPerUse, estimate };
   }
 
   return { modifiersFor, totals, finalStats };

@@ -298,6 +298,33 @@ for (const [name, frames, rate] of [['Animosity',31,'1.46'], ["Havoc's Breath",5
  assert.equal(stat('Use time'), frames + ' frames');
  assert(walk(get('loadout-result')).some(node => node.textContent === rate + ' uses per second'), 'Sustained rate for ' + name);
 }
+// Projectiles per use: extra shots raise the estimate, partial shots count by how often they fire, and a shared hit cooldown caps it.
+const estimateBox=()=>find(get('loadout-result'),node=>node.className==='estimate')[0];
+const estimateLines=()=>walk(estimateBox()).filter(node=>node.tag==='p').map(node=>node.textContent);
+const reviewLine=()=>walk(get('loadout-result')).find(node=>node.className==='recipe-source');
+const expected=hitsPerUse=>Math.round(Number(stat('Damage'))*(1+parseFloat(stat('Critical chance'))/100)*60/parseInt(stat('Use time'))*hitsPerUse);
+const hitRate=hitsPerUse=>String(Math.round(60/parseInt(stat('Use time'))*hitsPerUse*100)/100);
+select('loadout-modifier','');
+select('loadout-weapon','Tactical Shotgun');
+assert.equal(estimateBox().children[1].textContent,String(expected(6)));
+assert(estimateLines().includes('Each use fires 6 bullets ('+hitRate(6)+' hits per second).'),estimateLines().join(' | '));
+assert(reviewLine().children.some(child=>typeof child==='string'&&child.includes('projectiles per use checked')));
+select('loadout-weapon','Chlorophyte Shotbow');
+assert.equal(estimateBox().children[1].textContent,String(expected(7/3)));
+assert(estimateLines().includes('Each use fires 2 arrows and a third arrow one time in three, at random ('+hitRate(7/3)+' hits per second).'));
+select('loadout-weapon','Eternal Blizzard');
+// One arrow at full damage plus an icicle arrow at 70%.
+assert.equal(estimateBox().children[1].textContent,String(expected(1.7)));
+assert(estimateLines().some(line=>line.startsWith('Not counted: after its first hit, the icicle arrow')));
+select('loadout-weapon',"Havoc's Breath");
+// 7.64 uses per second x 4 flames is about 30 hits, but the flames share a 5-frame cooldown on each enemy: 60 / 5 = 12 hits per second.
+const capped=Math.round(Number(stat('Damage'))*(1+parseFloat(stat('Critical chance'))/100)*12);
+assert.equal(estimateBox().children[1].textContent,String(capped));
+assert(estimateLines().includes('Each use fires 4 flames (12 hits per second).'));
+assert(estimateLines().includes('One enemy can take at most 12 hits per second from it, so the estimate stops there.'));
+select('loadout-weapon','Minishark');
+assert(estimateLines().some(line=>line.endsWith('Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.')));
+assert(!estimateLines().some(line=>line.startsWith('Each use fires')));
 for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
  select('loadout-weapon',name);
  assert(walk(get('loadout-result')).some(node=>node.textContent===loadout.weapons[name].channelTiming));

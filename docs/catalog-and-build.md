@@ -23,7 +23,7 @@ The loaders supply the `classes`, `crafting`, and `loadout` fields of the embedd
 
 ## Example — a reviewed weapon
 
-Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) pin five numeric fields. The Calamity item definition supplies damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The override’s `note` explains the extra icicle arrow and its damage multiplier. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.
+Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) pin five numeric fields and its projectiles. The Calamity item definition supplies damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The `projectiles` list gives each volley's selected arrow and an icicle arrow at 70% damage, so the estimate counts 1.7 hits' worth of damage per volley. The icicle arrow's bounce and Frostbite are left to `extraDamage`, because how often they land depends on the fight. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.
 
 ## Example — a weapon used by two classes
 

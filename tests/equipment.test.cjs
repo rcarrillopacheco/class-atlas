@@ -21,6 +21,37 @@ select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get(
 assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
 
+// Milestone range: From alone shows its own milestone; a later To adds every milestone in between.
+select('phase','');select('source','');select('query','','input');chooseEquipment('Combined');
+const stageOrder=Object.values(phases).flat(),mage=[...weapons,...armor];
+const between=(first,last)=>stageOrder.slice(first?stageOrder.indexOf(first):0,(last?stageOrder.indexOf(last):stageOrder.length-1)+1);
+const shown=stages=>mage.filter(i=>stages.includes(i.stage)).map(i=>i.name).sort();
+select('stage','Skeletron');
+assert.equal(get('stage-to').value,'Skeletron','To follows From until it is moved');
+assert.deepEqual(names().sort(),shown(['Skeletron']));
+assert.equal(get('heading').textContent,'Newly obtainable');
+select('stage-to','Plantera');
+assert.deepEqual(names().sort(),shown(between('Skeletron','Plantera')));
+assert.equal(get('heading').textContent,'Newly obtainable from Skeletron to Plantera');
+assert(get('list').children.every(group=>group.tag==='details'),'A range keeps one foldable group per milestone');
+select('stage','Wall of Flesh');assert.equal(get('stage-to').value,'Plantera','A chosen To stays when From moves within it');
+select('stage-to','Queen Bee');assert.equal(get('stage').value,'Queen Bee','A To before From moves From back');
+// The last boss sets the mechanical boss order: the default order, then all three defeated.
+select('stage','Wall of Flesh');select('stage-to','The Destroyer');
+assert.equal(get('order-field').hidden,false);assert.equal(get('mech-order').value,'Second mechanical boss');
+assert.deepEqual(names().sort(),shown([...between('Wall of Flesh','The Destroyer'),'Second mechanical boss']));
+select('mech-order','All three mechanical bosses');
+assert.deepEqual(names().sort(),shown([...between('Wall of Flesh','The Destroyer'),'Second mechanical boss','Skeletron Prime','All three mechanical bosses']));
+// Either end can stay open.
+select('stage','Moon Lord');select('stage-to','');
+assert.deepEqual(names().sort(),shown(between('Moon Lord','')));
+select('stage','');assert.equal(get('stage-to').value,'');assert.equal(names().length,mage.length);
+select('stage-to','Eye of Cthulhu');
+assert.deepEqual(names().sort(),shown(between('','Eye of Cthulhu')));
+assert.equal(get('heading').textContent,'Newly obtainable up to Eye of Cthulhu');
+select('stage-to','');assert.equal(names().length,mage.length);
+console.log('Milestone range checks passed.');
+
 select('phase','');select('query','','input');select('source','');
 assert.deepEqual(get('player-class').children.map(option=>option.value),Object.keys(registry));
 for(const [playerClass,definition] of Object.entries(registry)){

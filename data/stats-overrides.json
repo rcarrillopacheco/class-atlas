@@ -11,42 +11,95 @@
       "useTime": 18,
       "crit": 4,
       "velocity": 11,
-      "note": "Each volley fires the selected arrow plus an icicle arrow at 70% of the shot's damage."
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "the selected arrow"
+        },
+        {
+          "count": 1,
+          "damage": 0.7,
+          "label": "an icicle arrow at 70% damage"
+        }
+      ],
+      "extraDamage": "after its first hit, the icicle arrow bounces up and falls back onto an enemy for 75% damage, and it inflicts Frostbite."
     },
     "Cobalt Repeater": {
       "damage": 35,
       "knockback": 1.5,
-      "useTime": 17
+      "useTime": 17,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Palladium Repeater": {
       "damage": 48,
       "knockback": 1.75,
-      "useTime": 22
+      "useTime": 22,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Mythril Repeater": {
       "damage": 39,
       "knockback": 2,
-      "useTime": 16
+      "useTime": 16,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Orichalcum Repeater": {
       "damage": 50,
       "knockback": 2,
-      "useTime": 19
+      "useTime": 19,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Adamantite Repeater": {
       "damage": 42,
       "knockback": 2.5,
-      "useTime": 14
+      "useTime": 14,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Titanium Repeater": {
       "damage": 52,
       "knockback": 2.5,
-      "useTime": 17
+      "useTime": 17,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Hallowed Repeater": {
       "damage": 50,
       "knockback": 2.5,
-      "useTime": 12
+      "useTime": 12,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Coin Gun": {
       "damage": 0,
@@ -55,14 +108,30 @@
     "Chlorophyte Shotbow": {
       "damage": 34,
       "knockback": 2.75,
-      "useTime": 19
+      "useTime": 19,
+      "projectiles": [
+        {
+          "count": 2,
+          "label": "2 arrows"
+        },
+        {
+          "count": 1,
+          "every": 3,
+          "label": "a third arrow one time in three, at random"
+        }
+      ]
     },
     "Animosity": {
       "damage": 39,
       "knockback": 2,
       "useTime": 31,
       "reuseDelay": 10,
-      "note": "Primary fire releases six bullets per volley."
+      "projectiles": [
+        {
+          "count": 6,
+          "label": "6 bullets"
+        }
+      ]
     },
     "Havoc's Breath": {
       "damage": 62,
@@ -71,91 +140,172 @@
       "useAnimation": 35,
       "useLimitPerAnimation": 7,
       "reuseDelay": 20,
-      "note": "Each firing pulse releases four flames."
+      "projectiles": [
+        {
+          "count": 4,
+          "label": "4 flames"
+        }
+      ],
+      "hitLimit": 12,
+      "extraDamage": "the flames inflict Brimstone Flames.",
+      "note": "The flames share one 5-frame hit cooldown on each enemy."
     },
     "Stake Launcher": {
       "damage": 75,
       "knockback": 6.5,
       "useTime": 12,
       "crit": 14,
-      "velocity": 9
+      "velocity": 9,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 stake"
+        }
+      ]
     },
     "Venus Magnum": {
       "damage": 50,
       "knockback": 5.5,
       "useTime": 9,
       "crit": 4,
-      "velocity": 13.5
+      "velocity": 13.5,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bullet"
+        }
+      ]
     },
     "Tactical Shotgun": {
       "damage": 34,
       "knockback": 7,
       "useTime": 34,
       "crit": 4,
-      "velocity": 6
+      "velocity": 6,
+      "projectiles": [
+        {
+          "count": 6,
+          "label": "6 bullets"
+        }
+      ]
     },
     "Sniper Rifle": {
       "damage": 185,
       "knockback": 8,
       "useTime": 36,
       "crit": 29,
-      "velocity": 16
+      "velocity": 16,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bullet"
+        }
+      ]
     },
     "Candy Corn Rifle": {
       "damage": 80,
       "knockback": 2,
       "useTime": 9,
       "crit": 10,
-      "velocity": 10
+      "velocity": 10,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 candy corn"
+        }
+      ]
     },
     "Chain Gun": {
       "damage": 35,
       "knockback": 1.75,
       "useTime": 4,
       "crit": 4,
-      "velocity": 14
+      "velocity": 14,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bullet"
+        }
+      ]
     },
     "Grenade Launcher": {
       "damage": 105,
       "knockback": 4,
       "useTime": 20,
       "crit": 4,
-      "velocity": 10
+      "velocity": 10,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 grenade"
+        }
+      ]
     },
     "Proximity Mine Launcher": {
       "damage": 80,
       "knockback": 4,
       "useTime": 50,
       "crit": 4,
-      "velocity": 12
+      "velocity": 12,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 mine"
+        }
+      ],
+      "note": "Mines stay where they land until an enemy comes near. Up to 20 can be out at once."
     },
     "Rocket Launcher": {
       "damage": 60,
       "knockback": 4,
       "useTime": 30,
       "crit": 4,
-      "velocity": 9
+      "velocity": 9,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 rocket"
+        }
+      ]
     },
     "Snowman Cannon": {
       "damage": 67,
       "knockback": 4,
       "useTime": 15,
       "crit": 4,
-      "velocity": 15
+      "velocity": 15,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 rocket"
+        }
+      ]
     },
     "Jack O' Lantern Launcher": {
       "damage": 65,
       "knockback": 5,
       "useTime": 25,
       "crit": 10,
-      "velocity": 7
+      "velocity": 7,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 jack 'o lantern"
+        }
+      ]
     },
     "Nail Gun": {
       "damage": 77,
       "knockback": 0,
       "useTime": 15,
       "crit": 4,
-      "velocity": 10
+      "velocity": 10,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 nail"
+        }
+      ]
     },
     "Piranha Gun": {
       "damage": 38,
@@ -163,7 +313,13 @@
       "useTime": 30,
       "crit": 4,
       "velocity": 14,
-      "channelTiming": "Hold to keep the piranhas attacking. Hit rate depends on when they reach and latch onto a target."
+      "channelTiming": "Hold to keep the piranhas attacking. Hit rate depends on when they reach and latch onto a target.",
+      "projectiles": [
+        {
+          "count": 3,
+          "label": "3 piranhas"
+        }
+      ]
     },
     "Elf Melter": {
       "damage": 53,
@@ -171,7 +327,13 @@
       "useTime": 6,
       "crit": 4,
       "velocity": 13.5,
-      "useAnimation": 30
+      "useAnimation": 30,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flame"
+        }
+      ]
     },
     "Arc Nova Diffuser": {
       "damage": 125,
@@ -186,14 +348,31 @@
       "knockback": 2.5,
       "useTime": 13,
       "crit": 4,
-      "velocity": 13
+      "velocity": 13,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bullet"
+        }
+      ]
     },
     "Bladedge Railbow": {
       "damage": 30,
       "knockback": 3.5,
       "useTime": 28,
       "crit": 4,
-      "velocity": 14
+      "velocity": 14,
+      "projectiles": [
+        {
+          "count": 4,
+          "label": "4 arrows"
+        },
+        {
+          "count": 2,
+          "damage": 0.7,
+          "label": "2 leaves at 70% damage"
+        }
+      ]
     },
     "Blossom Flux": {
       "damage": 18,
@@ -202,14 +381,27 @@
       "crit": 4,
       "velocity": 10,
       "useAnimation": 15,
-      "useLimitPerAnimation": 5
+      "useLimitPerAnimation": 5,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 leaf arrow"
+        }
+      ]
     },
     "Hydra": {
       "damage": 44,
       "knockback": 10,
       "useTime": 66,
       "crit": 4,
-      "velocity": 10
+      "velocity": 10,
+      "projectiles": [
+        {
+          "count": 3,
+          "label": "3 bullets"
+        }
+      ],
+      "extraDamage": "holding it grows a head every 3 seconds, up to three, and each head fires 2 more bullets with every shot. The bullets inflict Venom."
     },
     "Marksman Bow": {
       "damage": 39,
@@ -219,28 +411,55 @@
       "velocity": 10,
       "useAnimation": 15,
       "useLimitPerAnimation": 3,
-      "reuseDelay": 10
+      "reuseDelay": 10,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ]
     },
     "Sandblaster": {
       "damage": 70,
       "knockback": 5,
       "useTime": 18,
       "crit": 4,
-      "velocity": 12
+      "velocity": 12,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bullet"
+        }
+      ],
+      "extraDamage": "each bullet bursts where it lands, which can hit the target a second time."
     },
     "The Ballista": {
       "damage": 88,
       "knockback": 8,
       "useTime": 28,
       "crit": 4,
-      "velocity": 20
+      "velocity": 20,
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 arrow"
+        }
+      ],
+      "extraDamage": "wooden arrows become great arrows that pierce a second enemy and burst into 2 shards at a quarter of their damage on each hit."
     },
     "Vernal Bolter": {
       "damage": 35,
       "knockback": 2.75,
       "useTime": 20,
       "crit": 4,
-      "velocity": 10
+      "velocity": 10,
+      "projectiles": [
+        {
+          "count": 3,
+          "label": "3 arrows"
+        }
+      ],
+      "note": "Wooden arrows become Vernal Bolts with 20% more damage and knockback."
     },
     "Wildfire Bloom": {
       "damage": 62,
@@ -249,7 +468,18 @@
       "crit": 4,
       "velocity": 10,
       "holdoutCooldownExtraFrames": 1,
-      "note": "The first flame fires after a 60-frame warmup. The rate shown is for continuous fire after warmup."
+      "note": "The first flame fires after a 60-frame warmup. The rate shown is for continuous fire after warmup.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 fire blast"
+        },
+        {
+          "count": 2,
+          "every": 4,
+          "label": "2 flares every fourth shot"
+        }
+      ]
     }
   },
   "armor": {},
@@ -625,6 +855,183 @@
         "crit",
         "velocity",
         "holdoutCooldownExtraFrames"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/WildfireBloom.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/WildfireBloomHoldout.cs"
+      ]
+    },
+    {
+      "items": [
+        "Cobalt Repeater",
+        "Palladium Repeater",
+        "Mythril Repeater",
+        "Orichalcum Repeater",
+        "Adamantite Repeater",
+        "Titanium Repeater",
+        "Hallowed Repeater",
+        "Chlorophyte Shotbow",
+        "Stake Launcher",
+        "Venus Magnum",
+        "Tactical Shotgun",
+        "Sniper Rifle",
+        "Candy Corn Rifle",
+        "Chain Gun",
+        "Grenade Launcher",
+        "Proximity Mine Launcher",
+        "Rocket Launcher",
+        "Snowman Cannon",
+        "Jack O' Lantern Launcher",
+        "Nail Gun",
+        "Piranha Gun",
+        "Elf Melter"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Player.cs",
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Projectile.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/CalamityGlobalItem.cs"
+      ]
+    },
+    {
+      "items": [
+        "Eternal Blizzard"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/EternalBlizzard.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/IcicleArrowProj.cs"
+      ]
+    },
+    {
+      "items": [
+        "Animosity"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Animosity.cs"
+      ]
+    },
+    {
+      "items": [
+        "Havoc's Breath"
+      ],
+      "fields": [
+        "projectiles",
+        "hitLimit"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/HavocsBreath.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/BrimstoneFireFriendly.cs",
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Projectile.cs"
+      ]
+    },
+    {
+      "items": [
+        "Arietes 41"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Arietes41.cs"
+      ]
+    },
+    {
+      "items": [
+        "Bladedge Railbow"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/BladedgeRailbow.cs",
+        "https://github.com/NT2DEV/terraria-1449-source-code/blob/c7ac275258fcb4bc9a8b7c99fb87036f2e92c3f8/Terraria/Projectile.cs"
+      ]
+    },
+    {
+      "items": [
+        "Blossom Flux"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/BlossomFlux.cs"
+      ]
+    },
+    {
+      "items": [
+        "Hydra"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Hydra.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/HydraHead.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/HydrasBlood.cs"
+      ]
+    },
+    {
+      "items": [
+        "Marksman Bow"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/MarksmanBow.cs"
+      ]
+    },
+    {
+      "items": [
+        "Sandblaster"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/Sandblaster.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/SandblasterBullet.cs"
+      ]
+    },
+    {
+      "items": [
+        "The Ballista"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/TheBallista.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Projectiles/Ranged/BallistaGreatArrow.cs"
+      ]
+    },
+    {
+      "items": [
+        "Vernal Bolter"
+      ],
+      "fields": [
+        "projectiles"
+      ],
+      "sources": [
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/VernalBolter.cs",
+        "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Utilities/ItemUtils.cs"
+      ]
+    },
+    {
+      "items": [
+        "Wildfire Bloom"
+      ],
+      "fields": [
+        "projectiles"
       ],
       "sources": [
         "https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Weapons/Ranged/WildfireBloom.cs",

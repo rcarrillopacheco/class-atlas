@@ -6,7 +6,7 @@ Each feature folder has a `view.html` template, a `styles.css` stylesheet, and a
 
 | Feature | Responsibilities |
 | --- | --- |
-| [Equipment](../src/equipment/) | Class and milestone filters, search, sorting, grouping, and equipment rows. |
+| [Equipment](../src/equipment/) | Class filters, the From and To milestone range, search, sorting, grouping, and equipment rows. |
 | [Crafting](../src/crafting/) | Recipe dropdowns, material and station lookups, and links back to the weapons that use them. Equipment uses the same dropdown renderer. |
 | [Loadout](../src/loadout/) | Equipped items, accessory slots, and modifier selection. Change calculations in [stats.js](../src/loadout/stats.js) and result cards or comparison tables in [results.js](../src/loadout/results.js). |
 

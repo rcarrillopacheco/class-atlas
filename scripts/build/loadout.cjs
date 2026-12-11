@@ -44,6 +44,19 @@ function loadLoadout(phases, classes) {
       assert(!stats.channelTiming && Number.isInteger(stats.holdoutCooldownExtraFrames) && stats.holdoutCooldownExtraFrames >= 0,
         id + ' need a nonnegative holdout cooldown with a fixed firing interval');
     }
+    // What one use releases, for the damage-per-second estimate: each entry is a projectile count, an optional
+    // share of the shown damage, how often it comes (once every N uses), and the phrase the page shows.
+    if (stats.projectiles !== undefined) {
+      assert(Array.isArray(stats.projectiles) && stats.projectiles.length, id + ' need a list of projectiles per use');
+      for (const shot of stats.projectiles) {
+        assert(Number.isInteger(shot.count) && shot.count > 0, id + ' need a whole projectile count');
+        assert(shot.damage === undefined || (Number.isFinite(shot.damage) && shot.damage > 0), id + ' need a positive damage share');
+        assert(shot.every === undefined || (Number.isInteger(shot.every) && shot.every > 1), id + ' need a whole number of uses per extra shot');
+        assert(typeof shot.label === 'string' && shot.label.trim(), id + ' need a label for each projectile');
+      }
+    }
+    assert(stats.hitLimit === undefined || (Number.isFinite(stats.hitLimit) && stats.hitLimit > 0), id + ' need a positive hit limit');
+    assert(stats.extraDamage === undefined || (typeof stats.extraDamage === 'string' && stats.extraDamage.trim()), id + ' need text for damage left out');
     assert(damageTypes.has(stats.damageType), id + ' need a damage class');
     assert(Object.hasOwn(sets, stats.modifiers), id + ' name an unknown modifier set');
     for (const field of ['knockback', 'crit', 'mana', 'velocity']) {
@@ -51,13 +64,19 @@ function loadLoadout(phases, classes) {
     }
     weaponStats[name] = stats;
   }
+  // A weapon can be reviewed more than once, for example its stats and later its projectiles.
+  const pinned = (name, field) => field === 'projectiles' ? Array.isArray(overrides.weapons[name]?.projectiles) : Number.isFinite(overrides.weapons[name]?.[field]);
   for (const review of overrides.weaponReviews || []) {
     assert(review.sources.length && review.sources.every(url => /^https:\/\//.test(url)), 'Weapon reviews need source links');
     for (const name of review.items) {
-      assert(weaponStats[name] && review.fields.every(field => Number.isFinite(overrides.weapons[name]?.[field])),
-        'Pin every reviewed value for ' + name + ' in the weapon overrides');
-      weaponStats[name].reviewSources = review.sources;
+      assert(weaponStats[name] && review.fields.every(field => pinned(name, field)), 'Pin every reviewed value for ' + name + ' in the weapon overrides');
+      const stats = weaponStats[name];
+      stats.reviewSources = [...new Set([...(stats.reviewSources || []), ...review.sources])];
+      stats.reviewedFields = [...new Set([...(stats.reviewedFields || []), ...review.fields])];
     }
+  }
+  for (const [name, stats] of Object.entries(weaponStats)) {
+    assert(!stats.projectiles || stats.reviewedFields?.includes('projectiles'), 'Weapon stats for ' + name + ' need a review for their projectiles');
   }
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};
