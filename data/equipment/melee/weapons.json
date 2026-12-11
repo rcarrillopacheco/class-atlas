@@ -5,6 +5,7 @@
   },
   "entries": [
     {
+      "gameId": "CopperShortsword",
       "name": "Copper Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -14,6 +15,7 @@
       "sprite": "assets/sprites/melee/copper-shortsword.webp"
     },
     {
+      "gameId": "TinShortsword",
       "name": "Tin Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -23,6 +25,7 @@
       "sprite": "assets/sprites/melee/tin-shortsword.webp"
     },
     {
+      "gameId": "IronShortsword",
       "name": "Iron Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -32,6 +35,7 @@
       "sprite": "assets/sprites/melee/iron-shortsword.webp"
     },
     {
+      "gameId": "LeadShortsword",
       "name": "Lead Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -41,6 +45,7 @@
       "sprite": "assets/sprites/melee/lead-shortsword.webp"
     },
     {
+      "gameId": "SilverShortsword",
       "name": "Silver Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -50,6 +55,7 @@
       "sprite": "assets/sprites/melee/silver-shortsword.webp"
     },
     {
+      "gameId": "TungstenShortsword",
       "name": "Tungsten Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -59,6 +65,7 @@
       "sprite": "assets/sprites/melee/tungsten-shortsword.webp"
     },
     {
+      "gameId": "GoldShortsword",
       "name": "Gold Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -68,6 +75,7 @@
       "sprite": "assets/sprites/melee/gold-shortsword.webp"
     },
     {
+      "gameId": "Ruler",
       "name": "Ruler",
       "origin": "Terraria",
       "kind": "Sword",
@@ -77,6 +85,7 @@
       "sprite": "assets/sprites/melee/ruler.webp"
     },
     {
+      "gameId": "PlatinumShortsword",
       "name": "Platinum Shortsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -86,6 +95,7 @@
       "sprite": "assets/sprites/melee/platinum-shortsword.webp"
     },
     {
+      "gameId": "Gladius",
       "name": "Gladius",
       "origin": "Terraria",
       "kind": "Sword",
@@ -95,6 +105,7 @@
       "sprite": "assets/sprites/melee/gladius.webp"
     },
     {
+      "gameId": "WoodenSword",
       "name": "Wooden Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -104,6 +115,7 @@
       "sprite": "assets/sprites/melee/wooden-sword.webp"
     },
     {
+      "gameId": "RichMahoganySword",
       "name": "Rich Mahogany Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -113,6 +125,7 @@
       "sprite": "assets/sprites/melee/rich-mahogany-sword.webp"
     },
     {
+      "gameId": "BorealWoodSword",
       "name": "Boreal Wood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -122,6 +135,7 @@
       "sprite": "assets/sprites/melee/boreal-wood-sword.webp"
     },
     {
+      "gameId": "PalmWoodSword",
       "name": "Palm Wood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -131,6 +145,7 @@
       "sprite": "assets/sprites/melee/palm-wood-sword.webp"
     },
     {
+      "gameId": "CactusSword",
       "name": "Cactus Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -140,6 +155,7 @@
       "sprite": "assets/sprites/melee/cactus-sword.webp"
     },
     {
+      "gameId": "CopperBroadsword",
       "name": "Copper Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -149,6 +165,7 @@
       "sprite": "assets/sprites/melee/copper-broadsword.webp"
     },
     {
+      "gameId": "TinBroadsword",
       "name": "Tin Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -158,6 +175,7 @@
       "sprite": "assets/sprites/melee/tin-broadsword.webp"
     },
     {
+      "gameId": "BreathingReed",
       "name": "Breathing Reed",
       "origin": "Terraria",
       "kind": "Sword",
@@ -167,6 +185,7 @@
       "sprite": "assets/sprites/melee/breathing-reed.webp"
     },
     {
+      "gameId": "EbonwoodSword",
       "name": "Ebonwood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -176,6 +195,7 @@
       "sprite": "assets/sprites/melee/ebonwood-sword.webp"
     },
     {
+      "gameId": "ShadewoodSword",
       "name": "Shadewood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -185,6 +205,7 @@
       "sprite": "assets/sprites/melee/shadewood-sword.webp"
     },
     {
+      "gameId": "IronBroadsword",
       "name": "Iron Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -194,6 +215,7 @@
       "sprite": "assets/sprites/melee/iron-broadsword.webp"
     },
     {
+      "gameId": "LeadBroadsword",
       "name": "Lead Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -203,6 +225,7 @@
       "sprite": "assets/sprites/melee/lead-broadsword.webp"
     },
     {
+      "gameId": "SilverBroadsword",
       "name": "Silver Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -212,6 +235,7 @@
       "sprite": "assets/sprites/melee/silver-broadsword.webp"
     },
     {
+      "gameId": "TungstenBroadsword",
       "name": "Tungsten Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -221,6 +245,7 @@
       "sprite": "assets/sprites/melee/tungsten-broadsword.webp"
     },
     {
+      "gameId": "ZombieArm",
       "name": "Zombie Arm",
       "origin": "Terraria",
       "kind": "Sword",
@@ -230,6 +255,7 @@
       "sprite": "assets/sprites/melee/zombie-arm.webp"
     },
     {
+      "gameId": "BladedGlove",
       "name": "Bladed Glove",
       "origin": "Terraria",
       "kind": "Sword",
@@ -239,6 +265,7 @@
       "sprite": "assets/sprites/melee/bladed-glove.webp"
     },
     {
+      "gameId": "AshWoodSword",
       "name": "Ash Wood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -248,6 +275,7 @@
       "sprite": "assets/sprites/melee/ash-wood-sword.webp"
     },
     {
+      "gameId": "GoldBroadsword",
       "name": "Gold Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -257,6 +285,7 @@
       "sprite": "assets/sprites/melee/gold-broadsword.webp"
     },
     {
+      "gameId": "AntlionClaw",
       "name": "Mandible Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -266,6 +295,7 @@
       "sprite": "assets/sprites/melee/mandible-blade.webp"
     },
     {
+      "gameId": "StylistKilLaKillScissorsIWish",
       "name": "Stylish Scissors",
       "origin": "Terraria",
       "kind": "Sword",
@@ -275,6 +305,7 @@
       "sprite": "assets/sprites/melee/stylish-scissors.webp"
     },
     {
+      "gameId": "PlatinumBroadsword",
       "name": "Platinum Broadsword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -284,6 +315,7 @@
       "sprite": "assets/sprites/melee/platinum-broadsword.webp"
     },
     {
+      "gameId": "Flymeal",
       "name": "Flymeal",
       "origin": "Terraria",
       "kind": "Sword",
@@ -293,6 +325,7 @@
       "sprite": "assets/sprites/melee/flymeal.webp"
     },
     {
+      "gameId": "BoneSword",
       "name": "Bone Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -302,6 +335,7 @@
       "sprite": "assets/sprites/melee/bone-sword.webp"
     },
     {
+      "gameId": "Katana",
       "name": "Katana",
       "origin": "Terraria",
       "kind": "Sword",
@@ -311,6 +345,7 @@
       "sprite": "assets/sprites/melee/katana.webp"
     },
     {
+      "gameId": "CandyCaneSword",
       "name": "Candy Cane Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -320,6 +355,7 @@
       "sprite": "assets/sprites/melee/candy-cane-sword.webp"
     },
     {
+      "gameId": "IceBlade",
       "name": "Ice Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -329,6 +365,7 @@
       "sprite": "assets/sprites/melee/ice-blade.webp"
     },
     {
+      "gameId": "BatBat",
       "name": "Bat Bat",
       "origin": "Terraria",
       "kind": "Sword",
@@ -338,6 +375,7 @@
       "sprite": "assets/sprites/melee/bat-bat.webp"
     },
     {
+      "gameId": "LightsBane",
       "name": "Light's Bane",
       "origin": "Terraria",
       "kind": "Sword",
@@ -347,6 +385,7 @@
       "sprite": "assets/sprites/melee/lights-bane.webp"
     },
     {
+      "gameId": "TentacleSpike",
       "name": "Tentacle Spike",
       "origin": "Terraria",
       "kind": "Sword",
@@ -356,6 +395,7 @@
       "sprite": "assets/sprites/melee/tentacle-spike.webp"
     },
     {
+      "gameId": "DyeTradersScimitar",
       "name": "Exotic Scimitar",
       "origin": "Terraria",
       "kind": "Sword",
@@ -365,6 +405,7 @@
       "sprite": "assets/sprites/melee/exotic-scimitar.webp"
     },
     {
+      "gameId": "BloodButcherer",
       "name": "Blood Butcherer",
       "origin": "Terraria",
       "kind": "Sword",
@@ -374,6 +415,7 @@
       "sprite": "assets/sprites/melee/blood-butcherer.webp"
     },
     {
+      "gameId": "Starfury",
       "name": "Starfury",
       "origin": "Terraria",
       "kind": "Sword",
@@ -383,6 +425,7 @@
       "sprite": "assets/sprites/melee/starfury.webp"
     },
     {
+      "gameId": "EnchantedSword",
       "name": "Enchanted Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -392,6 +435,7 @@
       "sprite": "assets/sprites/melee/enchanted-sword.webp"
     },
     {
+      "gameId": "PurpleClubberfish",
       "name": "Purple Clubberfish",
       "origin": "Terraria",
       "kind": "Sword",
@@ -401,6 +445,7 @@
       "sprite": "assets/sprites/melee/purple-clubberfish.webp"
     },
     {
+      "gameId": "FalconBlade",
       "name": "Falcon Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -410,6 +455,7 @@
       "sprite": "assets/sprites/melee/falcon-blade.webp"
     },
     {
+      "gameId": "BladeofGrass",
       "name": "Blade of Grass",
       "origin": "Terraria",
       "kind": "Sword",
@@ -419,6 +465,7 @@
       "sprite": "assets/sprites/melee/blade-of-grass.webp"
     },
     {
+      "gameId": "FieryGreatsword",
       "name": "Volcano",
       "origin": "Terraria",
       "kind": "Sword",
@@ -428,6 +475,7 @@
       "sprite": "assets/sprites/melee/volcano.webp"
     },
     {
+      "gameId": "BeeKeeper",
       "name": "Bee Keeper",
       "origin": "Terraria",
       "kind": "Sword",
@@ -437,6 +485,7 @@
       "sprite": "assets/sprites/melee/bee-keeper.webp"
     },
     {
+      "gameId": "Muramasa",
       "name": "Muramasa",
       "origin": "Terraria",
       "kind": "Sword",
@@ -446,6 +495,7 @@
       "sprite": "assets/sprites/melee/muramasa.webp"
     },
     {
+      "gameId": "NightsEdge",
       "name": "Night's Edge",
       "origin": "Terraria",
       "kind": "Sword",
@@ -455,6 +505,7 @@
       "sprite": "assets/sprites/melee/nights-edge.webp"
     },
     {
+      "gameId": "WoodYoyo",
       "name": "Wooden Yoyo",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -464,6 +515,7 @@
       "sprite": "assets/sprites/melee/wooden-yoyo.webp"
     },
     {
+      "gameId": "Rally",
       "name": "Rally",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -473,6 +525,7 @@
       "sprite": "assets/sprites/melee/rally.webp"
     },
     {
+      "gameId": "CorruptYoyo",
       "name": "Malaise",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -482,6 +535,7 @@
       "sprite": "assets/sprites/melee/malaise.webp"
     },
     {
+      "gameId": "CrimsonYoyo",
       "name": "Artery",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -491,6 +545,7 @@
       "sprite": "assets/sprites/melee/artery.webp"
     },
     {
+      "gameId": "JungleYoyo",
       "name": "Amazon",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -500,6 +555,7 @@
       "sprite": "assets/sprites/melee/amazon.webp"
     },
     {
+      "gameId": "Code1",
       "name": "Code 1",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -509,6 +565,7 @@
       "sprite": "assets/sprites/melee/code-1.webp"
     },
     {
+      "gameId": "HiveFive",
       "name": "Hive-Five",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -518,6 +575,7 @@
       "sprite": "assets/sprites/melee/hive-five.webp"
     },
     {
+      "gameId": "Valor",
       "name": "Valor",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -527,6 +585,7 @@
       "sprite": "assets/sprites/melee/valor.webp"
     },
     {
+      "gameId": "Cascade",
       "name": "Cascade",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -536,6 +595,7 @@
       "sprite": "assets/sprites/melee/cascade.webp"
     },
     {
+      "gameId": "Spear",
       "name": "Spear",
       "origin": "Terraria",
       "kind": "Spear",
@@ -545,6 +605,7 @@
       "sprite": "assets/sprites/melee/spear.webp"
     },
     {
+      "gameId": "ThunderSpear",
       "name": "Storm Spear",
       "origin": "Terraria",
       "kind": "Spear",
@@ -554,6 +615,7 @@
       "sprite": "assets/sprites/melee/storm-spear.webp"
     },
     {
+      "gameId": "Trident",
       "name": "Trident",
       "origin": "Terraria",
       "kind": "Spear",
@@ -563,6 +625,7 @@
       "sprite": "assets/sprites/melee/trident.webp"
     },
     {
+      "gameId": "TheRottedFork",
       "name": "The Rotted Fork",
       "origin": "Terraria",
       "kind": "Spear",
@@ -572,6 +635,7 @@
       "sprite": "assets/sprites/melee/the-rotted-fork.webp"
     },
     {
+      "gameId": "Swordfish",
       "name": "Swordfish",
       "origin": "Terraria",
       "kind": "Spear",
@@ -581,6 +645,7 @@
       "sprite": "assets/sprites/melee/swordfish.webp"
     },
     {
+      "gameId": "DarkLance",
       "name": "Dark Lance",
       "origin": "Terraria",
       "kind": "Spear",
@@ -590,6 +655,7 @@
       "sprite": "assets/sprites/melee/dark-lance.webp"
     },
     {
+      "gameId": "WoodenBoomerang",
       "name": "Wooden Boomerang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -599,6 +665,7 @@
       "sprite": "assets/sprites/melee/wooden-boomerang.webp"
     },
     {
+      "gameId": "EnchantedBoomerang",
       "name": "Enchanted Boomerang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -608,6 +675,7 @@
       "sprite": "assets/sprites/melee/enchanted-boomerang.webp"
     },
     {
+      "gameId": "Shroomerang",
       "name": "Shroomerang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -617,6 +685,7 @@
       "sprite": "assets/sprites/melee/shroomerang.webp"
     },
     {
+      "gameId": "FruitcakeChakram",
       "name": "Fruitcake Chakram",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -626,6 +695,7 @@
       "sprite": "assets/sprites/melee/fruitcake-chakram.webp"
     },
     {
+      "gameId": "BloodyMachete",
       "name": "Bloody Machete",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -635,6 +705,7 @@
       "sprite": "assets/sprites/melee/bloody-machete.webp"
     },
     {
+      "gameId": "IceBoomerang",
       "name": "Ice Boomerang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -644,6 +715,7 @@
       "sprite": "assets/sprites/melee/ice-boomerang.webp"
     },
     {
+      "gameId": "Trimarang",
       "name": "Trimarang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -653,6 +725,7 @@
       "sprite": "assets/sprites/melee/trimarang.webp"
     },
     {
+      "gameId": "ThornChakram",
       "name": "Thorn Chakram",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -662,6 +735,7 @@
       "sprite": "assets/sprites/melee/thorn-chakram.webp"
     },
     {
+      "gameId": "Flamarang",
       "name": "Flamarang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -671,6 +745,7 @@
       "sprite": "assets/sprites/melee/flamarang.webp"
     },
     {
+      "gameId": "CombatWrench",
       "name": "Combat Wrench",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -680,6 +755,7 @@
       "sprite": "assets/sprites/melee/combat-wrench.webp"
     },
     {
+      "gameId": "ChainKnife",
       "name": "Chain Knife",
       "origin": "Terraria",
       "kind": "Flail",
@@ -689,6 +765,7 @@
       "sprite": "assets/sprites/melee/chain-knife.webp"
     },
     {
+      "gameId": "Mace",
       "name": "Mace",
       "origin": "Terraria",
       "kind": "Flail",
@@ -698,6 +775,7 @@
       "sprite": "assets/sprites/melee/mace.webp"
     },
     {
+      "gameId": "FlamingMace",
       "name": "Flaming Mace",
       "origin": "Terraria",
       "kind": "Flail",
@@ -707,6 +785,7 @@
       "sprite": "assets/sprites/melee/flaming-mace.webp"
     },
     {
+      "gameId": "BallOHurt",
       "name": "Ball O' Hurt",
       "origin": "Terraria",
       "kind": "Flail",
@@ -716,6 +795,7 @@
       "sprite": "assets/sprites/melee/ball-o-hurt.webp"
     },
     {
+      "gameId": "TheMeatball",
       "name": "The Meatball",
       "origin": "Terraria",
       "kind": "Flail",
@@ -725,6 +805,7 @@
       "sprite": "assets/sprites/melee/the-meatball.webp"
     },
     {
+      "gameId": "BlueMoon",
       "name": "Blue Moon",
       "origin": "Terraria",
       "kind": "Flail",
@@ -734,6 +815,7 @@
       "sprite": "assets/sprites/melee/blue-moon.webp"
     },
     {
+      "gameId": "Sunfury",
       "name": "Sunfury",
       "origin": "Terraria",
       "kind": "Flail",
@@ -743,6 +825,7 @@
       "sprite": "assets/sprites/melee/sunfury.webp"
     },
     {
+      "gameId": "Umbrella",
       "name": "Umbrella",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -752,6 +835,7 @@
       "sprite": "assets/sprites/melee/umbrella.webp"
     },
     {
+      "gameId": "Terragrim",
       "name": "Terragrim",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -761,6 +845,7 @@
       "sprite": "assets/sprites/melee/terragrim.webp"
     },
     {
+      "gameId": "TragicUmbrella",
       "name": "Tragic Umbrella",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -770,6 +855,7 @@
       "sprite": "assets/sprites/melee/tragic-umbrella.webp"
     },
     {
+      "gameId": "ChlorophyteSaber",
       "name": "Chlorophyte Saber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -779,6 +865,7 @@
       "sprite": "assets/sprites/melee/chlorophyte-saber.webp"
     },
     {
+      "gameId": "PiercingStarlight",
       "name": "Starlight",
       "origin": "Terraria",
       "kind": "Sword",
@@ -788,6 +875,7 @@
       "sprite": "assets/sprites/melee/starlight.webp"
     },
     {
+      "gameId": "PearlwoodSword",
       "name": "Pearlwood Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -797,6 +885,7 @@
       "sprite": "assets/sprites/melee/pearlwood-sword.webp"
     },
     {
+      "gameId": "TaxCollectorsStickOfDoom",
       "name": "Classy Cane",
       "origin": "Terraria",
       "kind": "Sword",
@@ -806,6 +895,7 @@
       "sprite": "assets/sprites/melee/classy-cane.png"
     },
     {
+      "gameId": "SlapHand",
       "name": "Slap Hand",
       "origin": "Terraria",
       "kind": "Sword",
@@ -815,6 +905,7 @@
       "sprite": "assets/sprites/melee/slap-hand.webp"
     },
     {
+      "gameId": "CobaltSword",
       "name": "Cobalt Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -824,6 +915,7 @@
       "sprite": "assets/sprites/melee/cobalt-sword.webp"
     },
     {
+      "gameId": "IceSickle",
       "name": "Ice Sickle",
       "origin": "Terraria",
       "kind": "Sword",
@@ -833,6 +925,7 @@
       "sprite": "assets/sprites/melee/ice-sickle.webp"
     },
     {
+      "gameId": "BreakerBlade",
       "name": "Breaker Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -842,6 +935,7 @@
       "sprite": "assets/sprites/melee/breaker-blade.webp"
     },
     {
+      "gameId": "PalladiumSword",
       "name": "Palladium Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -851,6 +945,7 @@
       "sprite": "assets/sprites/melee/palladium-sword.webp"
     },
     {
+      "gameId": "MythrilSword",
       "name": "Mythril Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -860,6 +955,7 @@
       "sprite": "assets/sprites/melee/mythril-sword.webp"
     },
     {
+      "gameId": "HamBat",
       "name": "Ham Bat",
       "origin": "Terraria",
       "kind": "Sword",
@@ -869,6 +965,7 @@
       "sprite": "assets/sprites/melee/ham-bat.webp"
     },
     {
+      "gameId": "Frostbrand",
       "name": "Frostbrand",
       "origin": "Terraria",
       "kind": "Sword",
@@ -878,6 +975,7 @@
       "sprite": "assets/sprites/melee/frostbrand.webp"
     },
     {
+      "gameId": "Cutlass",
       "name": "Cutlass",
       "origin": "Terraria",
       "kind": "Sword",
@@ -887,6 +985,7 @@
       "sprite": "assets/sprites/melee/cutlass.webp"
     },
     {
+      "gameId": "OrichalcumSword",
       "name": "Orichalcum Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -896,6 +995,7 @@
       "sprite": "assets/sprites/melee/orichalcum-sword.webp"
     },
     {
+      "gameId": "BeamSword",
       "name": "Beam Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -905,6 +1005,7 @@
       "sprite": "assets/sprites/melee/beam-sword.webp"
     },
     {
+      "gameId": "Bladetongue",
       "name": "Bladetongue",
       "origin": "Terraria",
       "kind": "Sword",
@@ -914,6 +1015,7 @@
       "sprite": "assets/sprites/melee/bladetongue.webp"
     },
     {
+      "gameId": "AdamantiteSword",
       "name": "Adamantite Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -923,6 +1025,7 @@
       "sprite": "assets/sprites/melee/adamantite-sword.webp"
     },
     {
+      "gameId": "TitaniumSword",
       "name": "Titanium Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -932,6 +1035,7 @@
       "sprite": "assets/sprites/melee/titanium-sword.webp"
     },
     {
+      "gameId": "FetidBaghnakhs",
       "name": "Fetid Baghnakhs",
       "origin": "Terraria",
       "kind": "Sword",
@@ -941,6 +1045,7 @@
       "sprite": "assets/sprites/melee/fetid-baghnakhs.webp"
     },
     {
+      "gameId": "Excalibur",
       "name": "Excalibur",
       "origin": "Terraria",
       "kind": "Sword",
@@ -950,6 +1055,7 @@
       "sprite": "assets/sprites/melee/excalibur.webp"
     },
     {
+      "gameId": "DD2SquireDemonSword",
       "name": "Brand of the Inferno",
       "origin": "Terraria",
       "kind": "Sword",
@@ -959,6 +1065,7 @@
       "sprite": "assets/sprites/melee/brand-of-the-inferno.webp"
     },
     {
+      "gameId": "WaffleIron",
       "name": "Waffle's Iron",
       "origin": "Terraria",
       "kind": "Sword",
@@ -968,6 +1075,7 @@
       "sprite": "assets/sprites/melee/waffles-iron.webp"
     },
     {
+      "gameId": "ChlorophyteClaymore",
       "name": "Chlorophyte Claymore",
       "origin": "Terraria",
       "kind": "Sword",
@@ -977,6 +1085,7 @@
       "sprite": "assets/sprites/melee/chlorophyte-claymore.webp"
     },
     {
+      "gameId": "TrueExcalibur",
       "name": "True Excalibur",
       "origin": "Terraria",
       "kind": "Sword",
@@ -986,6 +1095,7 @@
       "sprite": "assets/sprites/melee/true-excalibur.webp"
     },
     {
+      "gameId": "TrueNightsEdge",
       "name": "True Night's Edge",
       "origin": "Terraria",
       "kind": "Sword",
@@ -995,6 +1105,7 @@
       "sprite": "assets/sprites/melee/true-nights-edge.webp"
     },
     {
+      "gameId": "DeathSickle",
       "name": "Death Sickle",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1004,6 +1115,7 @@
       "sprite": "assets/sprites/melee/death-sickle.webp"
     },
     {
+      "gameId": "Seedler",
       "name": "Seedler",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1013,6 +1125,7 @@
       "sprite": "assets/sprites/melee/seedler.webp"
     },
     {
+      "gameId": "TheHorsemansBlade",
       "name": "The Horseman's Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1022,6 +1135,7 @@
       "sprite": "assets/sprites/melee/the-horsemans-blade.webp"
     },
     {
+      "gameId": "Keybrand",
       "name": "Keybrand",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1031,6 +1145,7 @@
       "sprite": "assets/sprites/melee/keybrand.webp"
     },
     {
+      "gameId": "PsychoKnife",
       "name": "Psycho Knife",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1040,6 +1155,7 @@
       "sprite": "assets/sprites/melee/psycho-knife.webp"
     },
     {
+      "gameId": "ChristmasTreeSword",
       "name": "Christmas Tree Sword",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1049,6 +1165,7 @@
       "sprite": "assets/sprites/melee/christmas-tree-sword.webp"
     },
     {
+      "gameId": "PaladinsHammer",
       "name": "Paladin's Hammer",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1058,6 +1175,7 @@
       "sprite": "assets/sprites/melee/paladins-hammer.webp"
     },
     {
+      "gameId": "TerraBlade",
       "name": "Terra Blade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1067,6 +1185,7 @@
       "sprite": "assets/sprites/melee/terra-blade.webp"
     },
     {
+      "gameId": "InfluxWaver",
       "name": "Influx Waver",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1076,6 +1195,7 @@
       "sprite": "assets/sprites/melee/influx-waver.webp"
     },
     {
+      "gameId": "DD2SquireBetsySword",
       "name": "Flying Dragon",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1085,6 +1205,7 @@
       "sprite": "assets/sprites/melee/flying-dragon.webp"
     },
     {
+      "gameId": "StarWrath",
       "name": "Star Wrath",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1094,6 +1215,7 @@
       "sprite": "assets/sprites/melee/star-wrath.webp"
     },
     {
+      "gameId": "Meowmere",
       "name": "Meowmere",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1103,6 +1225,7 @@
       "sprite": "assets/sprites/melee/meowmere.webp"
     },
     {
+      "gameId": "FormatC",
       "name": "Format:C",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1112,6 +1235,7 @@
       "sprite": "assets/sprites/melee/format-c.webp"
     },
     {
+      "gameId": "Gradient",
       "name": "Gradient",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1121,6 +1245,7 @@
       "sprite": "assets/sprites/melee/gradient.webp"
     },
     {
+      "gameId": "Chik",
       "name": "Chik",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1130,6 +1255,7 @@
       "sprite": "assets/sprites/melee/chik.webp"
     },
     {
+      "gameId": "HelFire",
       "name": "Hel-Fire",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1139,6 +1265,7 @@
       "sprite": "assets/sprites/melee/hel-fire.webp"
     },
     {
+      "gameId": "Amarok",
       "name": "Amarok",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1148,6 +1275,7 @@
       "sprite": "assets/sprites/melee/amarok.webp"
     },
     {
+      "gameId": "Code2",
       "name": "Code 2",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1157,6 +1285,7 @@
       "sprite": "assets/sprites/melee/code-2.webp"
     },
     {
+      "gameId": "Yelets",
       "name": "Yelets",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1166,6 +1295,7 @@
       "sprite": "assets/sprites/melee/yelets.webp"
     },
     {
+      "gameId": "RedsYoyo",
       "name": "Red's Throw",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1175,6 +1305,7 @@
       "sprite": "assets/sprites/melee/reds-throw.webp"
     },
     {
+      "gameId": "ValkyrieYoyo",
       "name": "Valkyrie Yoyo",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1184,6 +1315,7 @@
       "sprite": "assets/sprites/melee/valkyrie-yoyo.webp"
     },
     {
+      "gameId": "Kraken",
       "name": "Kraken",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1193,6 +1325,7 @@
       "sprite": "assets/sprites/melee/kraken.webp"
     },
     {
+      "gameId": "TheEyeOfCthulhu",
       "name": "The Eye of Cthulhu",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1202,6 +1335,7 @@
       "sprite": "assets/sprites/melee/the-eye-of-cthulhu.webp"
     },
     {
+      "gameId": "Terrarian",
       "name": "Terrarian",
       "origin": "Terraria",
       "kind": "Yoyo",
@@ -1211,6 +1345,7 @@
       "sprite": "assets/sprites/melee/terrarian.webp"
     },
     {
+      "gameId": "CobaltNaginata",
       "name": "Cobalt Naginata",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1220,6 +1355,7 @@
       "sprite": "assets/sprites/melee/cobalt-naginata.webp"
     },
     {
+      "gameId": "PalladiumPike",
       "name": "Palladium Pike",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1229,6 +1365,7 @@
       "sprite": "assets/sprites/melee/palladium-pike.webp"
     },
     {
+      "gameId": "MythrilHalberd",
       "name": "Mythril Halberd",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1238,6 +1375,7 @@
       "sprite": "assets/sprites/melee/mythril-halberd.webp"
     },
     {
+      "gameId": "OrichalcumHalberd",
       "name": "Orichalcum Halberd",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1247,6 +1385,7 @@
       "sprite": "assets/sprites/melee/orichalcum-halberd.webp"
     },
     {
+      "gameId": "AdamantiteGlaive",
       "name": "Adamantite Glaive",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1256,6 +1395,7 @@
       "sprite": "assets/sprites/melee/adamantite-glaive.webp"
     },
     {
+      "gameId": "TitaniumTrident",
       "name": "Titanium Trident",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1265,6 +1405,7 @@
       "sprite": "assets/sprites/melee/titanium-trident.webp"
     },
     {
+      "gameId": "ObsidianSwordfish",
       "name": "Obsidian Swordfish",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1274,6 +1415,7 @@
       "sprite": "assets/sprites/melee/obsidian-swordfish.webp"
     },
     {
+      "gameId": "Gungnir",
       "name": "Gungnir",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1283,6 +1425,7 @@
       "sprite": "assets/sprites/melee/gungnir.webp"
     },
     {
+      "gameId": "MushroomSpear",
       "name": "Mushroom Spear",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1292,6 +1435,7 @@
       "sprite": "assets/sprites/melee/mushroom-spear.webp"
     },
     {
+      "gameId": "MonkStaffT2",
       "name": "Ghastly Glaive",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1301,6 +1445,7 @@
       "sprite": "assets/sprites/melee/ghastly-glaive.webp"
     },
     {
+      "gameId": "ChlorophytePartisan",
       "name": "Chlorophyte Partisan",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1310,6 +1455,7 @@
       "sprite": "assets/sprites/melee/chlorophyte-partisan.webp"
     },
     {
+      "gameId": "NorthPole",
       "name": "North Pole",
       "origin": "Terraria",
       "kind": "Spear",
@@ -1319,6 +1465,7 @@
       "sprite": "assets/sprites/melee/north-pole.webp"
     },
     {
+      "gameId": "Bananarang",
       "name": "Bananarang",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -1328,6 +1475,7 @@
       "sprite": "assets/sprites/melee/bananarang.webp"
     },
     {
+      "gameId": "BouncingShield",
       "name": "Sergeant United Shield",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -1337,6 +1485,7 @@
       "sprite": "assets/sprites/melee/sergeant-united-shield.webp"
     },
     {
+      "gameId": "LightDisc",
       "name": "Light Disc",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -1346,6 +1495,7 @@
       "sprite": "assets/sprites/melee/light-disc.webp"
     },
     {
+      "gameId": "PossessedHatchet",
       "name": "Possessed Hatchet",
       "origin": "Terraria",
       "kind": "Boomerang",
@@ -1355,6 +1505,7 @@
       "sprite": "assets/sprites/melee/possessed-hatchet.webp"
     },
     {
+      "gameId": "ChainGuillotines",
       "name": "Chain Guillotines",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1364,6 +1515,7 @@
       "sprite": "assets/sprites/melee/chain-guillotines.webp"
     },
     {
+      "gameId": "DaoofPow",
       "name": "Dao of Pow",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1373,6 +1525,7 @@
       "sprite": "assets/sprites/melee/dao-of-pow.webp"
     },
     {
+      "gameId": "Anchor",
       "name": "Anchor",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1382,6 +1535,7 @@
       "sprite": "assets/sprites/melee/anchor.webp"
     },
     {
+      "gameId": "KOCannon",
       "name": "KO Cannon",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1391,6 +1545,7 @@
       "sprite": "assets/sprites/melee/ko-cannon.webp"
     },
     {
+      "gameId": "DripplerFlail",
       "name": "Drippler Crippler",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1400,6 +1555,7 @@
       "sprite": "assets/sprites/melee/drippler-crippler.webp"
     },
     {
+      "gameId": "FlowerPow",
       "name": "Flower Pow",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1409,6 +1565,7 @@
       "sprite": "assets/sprites/melee/flower-pow.webp"
     },
     {
+      "gameId": "GolemFist",
       "name": "Golem Fist",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1418,6 +1575,7 @@
       "sprite": "assets/sprites/melee/golem-fist.webp"
     },
     {
+      "gameId": "Flairon",
       "name": "Flairon",
       "origin": "Terraria",
       "kind": "Flail",
@@ -1427,6 +1585,7 @@
       "sprite": "assets/sprites/melee/flairon.webp"
     },
     {
+      "gameId": "FlyingKnife",
       "name": "Flying Knife",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1436,6 +1595,7 @@
       "sprite": "assets/sprites/melee/flying-knife.webp"
     },
     {
+      "gameId": "ShadowFlameKnife",
       "name": "Shadowflame Knife",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1445,6 +1605,7 @@
       "sprite": "assets/sprites/melee/shadowflame-knife.webp"
     },
     {
+      "gameId": "JoustingLance",
       "name": "Jousting Lance",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1454,6 +1615,7 @@
       "sprite": "assets/sprites/melee/jousting-lance.webp"
     },
     {
+      "gameId": "Arkhalis",
       "name": "Arkhalis",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1463,6 +1625,7 @@
       "sprite": "assets/sprites/melee/arkhalis.webp"
     },
     {
+      "gameId": "HallowJoustingLance",
       "name": "Hallowed Jousting Lance",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1472,6 +1635,7 @@
       "sprite": "assets/sprites/melee/hallowed-jousting-lance.webp"
     },
     {
+      "gameId": "MonkStaffT1",
       "name": "Sleepy Octopod",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1481,6 +1645,7 @@
       "sprite": "assets/sprites/melee/sleepy-octopod.webp"
     },
     {
+      "gameId": "ScourgeoftheCorruptor",
       "name": "Scourge of the Corruptor",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1490,6 +1655,7 @@
       "sprite": "assets/sprites/melee/scourge-of-the-corruptor.webp"
     },
     {
+      "gameId": "VampireKnives",
       "name": "Vampire Knives",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1499,6 +1665,7 @@
       "sprite": "assets/sprites/melee/vampire-knives.webp"
     },
     {
+      "gameId": "ShadowJoustingLance",
       "name": "Shadow Jousting Lance",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1508,6 +1675,7 @@
       "sprite": "assets/sprites/melee/shadow-jousting-lance.webp"
     },
     {
+      "gameId": "MonkStaffT3",
       "name": "Sky Dragon's Fury",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1517,6 +1685,7 @@
       "sprite": "assets/sprites/melee/sky-dragons-fury.webp"
     },
     {
+      "gameId": "SolarEruption",
       "name": "Solar Eruption",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1526,6 +1695,7 @@
       "sprite": "assets/sprites/melee/solar-eruption.webp"
     },
     {
+      "gameId": "DayBreak",
       "name": "Daybreak",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1535,6 +1705,7 @@
       "sprite": "assets/sprites/melee/daybreak.webp"
     },
     {
+      "gameId": "Zenith",
       "name": "Zenith",
       "origin": "Terraria",
       "kind": "Other Melee",
@@ -1544,6 +1715,7 @@
       "sprite": "assets/sprites/melee/zenith.webp"
     },
     {
+      "gameId": "BluePhaseblade",
       "name": "Blue Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1553,6 +1725,7 @@
       "sprite": "assets/sprites/melee/blue-phaseblade.webp"
     },
     {
+      "gameId": "GreenPhaseblade",
       "name": "Green Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1562,6 +1735,7 @@
       "sprite": "assets/sprites/melee/green-phaseblade.webp"
     },
     {
+      "gameId": "OrangePhaseblade",
       "name": "Orange Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1571,6 +1745,7 @@
       "sprite": "assets/sprites/melee/orange-phaseblade.webp"
     },
     {
+      "gameId": "PurplePhaseblade",
       "name": "Purple Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1580,6 +1755,7 @@
       "sprite": "assets/sprites/melee/purple-phaseblade.webp"
     },
     {
+      "gameId": "RedPhaseblade",
       "name": "Red Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1589,6 +1765,7 @@
       "sprite": "assets/sprites/melee/red-phaseblade.webp"
     },
     {
+      "gameId": "WhitePhaseblade",
       "name": "White Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1598,6 +1775,7 @@
       "sprite": "assets/sprites/melee/white-phaseblade.webp"
     },
     {
+      "gameId": "YellowPhaseblade",
       "name": "Yellow Phaseblade",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1607,6 +1785,7 @@
       "sprite": "assets/sprites/melee/yellow-phaseblade.webp"
     },
     {
+      "gameId": "BluePhasesaber",
       "name": "Blue Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1616,6 +1795,7 @@
       "sprite": "assets/sprites/melee/blue-phasesaber.webp"
     },
     {
+      "gameId": "GreenPhasesaber",
       "name": "Green Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1625,6 +1805,7 @@
       "sprite": "assets/sprites/melee/green-phasesaber.webp"
     },
     {
+      "gameId": "OrangePhasesaber",
       "name": "Orange Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1634,6 +1815,7 @@
       "sprite": "assets/sprites/melee/orange-phasesaber.webp"
     },
     {
+      "gameId": "PurplePhasesaber",
       "name": "Purple Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1643,6 +1825,7 @@
       "sprite": "assets/sprites/melee/purple-phasesaber.webp"
     },
     {
+      "gameId": "RedPhasesaber",
       "name": "Red Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1652,6 +1835,7 @@
       "sprite": "assets/sprites/melee/red-phasesaber.webp"
     },
     {
+      "gameId": "WhitePhasesaber",
       "name": "White Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1661,6 +1845,7 @@
       "sprite": "assets/sprites/melee/white-phasesaber.webp"
     },
     {
+      "gameId": "YellowPhasesaber",
       "name": "Yellow Phasesaber",
       "origin": "Terraria",
       "kind": "Sword",
@@ -1670,6 +1855,7 @@
       "sprite": "assets/sprites/melee/yellow-phasesaber.webp"
     },
     {
+      "gameId": "CalamityMod/AbsoluteZero",
       "name": "Absolute Zero",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1679,6 +1865,7 @@
       "sprite": "assets/sprites/melee/absolute-zero.webp"
     },
     {
+      "gameId": "CalamityMod/AbyssBlade",
       "name": "Abyss Blade",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -1688,6 +1875,7 @@
       "sprite": "assets/sprites/melee/abyss-blade.webp"
     },
     {
+      "gameId": "CalamityMod/AcidwoodSword",
       "name": "Acidwood Sword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1697,6 +1885,7 @@
       "sprite": "assets/sprites/melee/acidwood-sword.webp"
     },
     {
+      "gameId": "CalamityMod/AegisBlade",
       "name": "Aegis Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1706,6 +1895,7 @@
       "sprite": "assets/sprites/melee/aegis-blade.webp"
     },
     {
+      "gameId": "CalamityMod/AirSpinner",
       "name": "Air Spinner",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -1715,6 +1905,7 @@
       "sprite": "assets/sprites/melee/air-spinner.webp"
     },
     {
+      "gameId": "CalamityMod/AmidiasTrident",
       "name": "Amidias' Trident",
       "origin": "Calamity",
       "kind": "Spear",
@@ -1724,6 +1915,7 @@
       "sprite": "assets/sprites/melee/amidias-trident.webp"
     },
     {
+      "gameId": "CalamityMod/AnarchyBlade",
       "name": "Anarchy Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1733,6 +1925,7 @@
       "sprite": "assets/sprites/melee/anarchy-blade.webp"
     },
     {
+      "gameId": "CalamityMod/Aorta",
       "name": "Aorta",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -1742,6 +1935,7 @@
       "sprite": "assets/sprites/melee/aorta.webp"
     },
     {
+      "gameId": "CalamityMod/TrueArkoftheAncients",
       "name": "Ark of the Ancients",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -1751,6 +1945,7 @@
       "sprite": "assets/sprites/melee/ark-of-the-ancients.webp"
     },
     {
+      "gameId": "CalamityMod/ArkoftheCosmos",
       "name": "Ark of the Cosmos",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -1760,6 +1955,7 @@
       "sprite": "assets/sprites/melee/ark-of-the-cosmos.webp"
     },
     {
+      "gameId": "CalamityMod/ArkoftheElements",
       "name": "Ark of the Elements",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -1769,6 +1965,7 @@
       "sprite": "assets/sprites/melee/ark-of-the-elements.webp"
     },
     {
+      "gameId": "CalamityMod/AstralPike",
       "name": "Astral Pike",
       "origin": "Calamity",
       "kind": "Spear",
@@ -1778,6 +1975,7 @@
       "sprite": "assets/sprites/melee/astral-pike.webp"
     },
     {
+      "gameId": "CalamityMod/AstralScythe",
       "name": "Astral Scythe",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1787,6 +1985,7 @@
       "sprite": "assets/sprites/melee/astral-scythe.webp"
     },
     {
+      "gameId": "CalamityMod/Ataraxia",
       "name": "Ataraxia",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1796,6 +1995,7 @@
       "sprite": "assets/sprites/melee/ataraxia.webp"
     },
     {
+      "gameId": "CalamityMod/Avalanche",
       "name": "Avalanche",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1805,6 +2005,7 @@
       "sprite": "assets/sprites/melee/avalanche.webp"
     },
     {
+      "gameId": "CalamityMod/AxeofPurity",
       "name": "Axe of Purity",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1814,6 +2015,7 @@
       "sprite": "assets/sprites/melee/axe-of-purity.webp"
     },
     {
+      "gameId": "CalamityMod/BalefulHarvester",
       "name": "Baleful Harvester",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1823,6 +2025,7 @@
       "sprite": "assets/sprites/melee/baleful-harvester.webp"
     },
     {
+      "gameId": "CalamityMod/BallOFugu",
       "name": "Ball O' Fugu",
       "origin": "Calamity",
       "kind": "Flail",
@@ -1832,6 +2035,7 @@
       "sprite": "assets/sprites/melee/ball-o-fugu.webp"
     },
     {
+      "gameId": "CalamityMod/BansheeHook",
       "name": "Banshee Hook",
       "origin": "Calamity",
       "kind": "Spear",
@@ -1841,6 +2045,7 @@
       "sprite": "assets/sprites/melee/banshee-hook.webp"
     },
     {
+      "gameId": "CalamityMod/Basher",
       "name": "Basher",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1850,6 +2055,7 @@
       "sprite": "assets/sprites/melee/basher.webp"
     },
     {
+      "gameId": "CalamityMod/TrueBiomeBlade",
       "name": "Biome Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1859,6 +2065,7 @@
       "sprite": "assets/sprites/melee/biome-blade.webp"
     },
     {
+      "gameId": "CalamityMod/BladecrestOathsword",
       "name": "Bladecrest Oathsword",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -1868,6 +2075,7 @@
       "sprite": "assets/sprites/melee/bladecrest-oathsword.webp"
     },
     {
+      "gameId": "CalamityMod/BlightedCleaver",
       "name": "Blighted Cleaver",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1877,6 +2085,7 @@
       "sprite": "assets/sprites/melee/blighted-cleaver.webp"
     },
     {
+      "gameId": "CalamityMod/Bonebreaker",
       "name": "Bonebreaker",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -1886,6 +2095,7 @@
       "sprite": "assets/sprites/melee/bonebreaker.webp"
     },
     {
+      "gameId": "CalamityMod/BotanicPiercer",
       "name": "Botanic Piercer",
       "origin": "Calamity",
       "kind": "Spear",
@@ -1895,6 +2105,7 @@
       "sprite": "assets/sprites/melee/botanic-piercer.webp"
     },
     {
+      "gameId": "CalamityMod/Brimlance",
       "name": "Brimlance",
       "origin": "Calamity",
       "kind": "Spear",
@@ -1904,6 +2115,7 @@
       "sprite": "assets/sprites/melee/brimlance.webp"
     },
     {
+      "gameId": "CalamityMod/Brimlash",
       "name": "Brimlash",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1913,6 +2125,7 @@
       "sprite": "assets/sprites/melee/brimlash.webp"
     },
     {
+      "gameId": "CalamityMod/BrimstoneSword",
       "name": "Brimstone Sword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1922,6 +2135,7 @@
       "sprite": "assets/sprites/melee/brimstone-sword.webp"
     },
     {
+      "gameId": "CalamityMod/BrinyBaron",
       "name": "Briny Baron",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1931,6 +2145,7 @@
       "sprite": "assets/sprites/melee/briny-baron.webp"
     },
     {
+      "gameId": "CalamityMod/BrokenBiomeBlade",
       "name": "Broken Biome Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1940,6 +2155,7 @@
       "sprite": "assets/sprites/melee/broken-biome-blade.webp"
     },
     {
+      "gameId": "CalamityMod/BurningRevelation",
       "name": "Burning Revelation",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -1949,6 +2165,7 @@
       "sprite": "assets/sprites/melee/burning-revelation.webp"
     },
     {
+      "gameId": "CalamityMod/BurntSienna",
       "name": "Burnt Sienna",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1958,6 +2175,7 @@
       "sprite": "assets/sprites/melee/burnt-sienna.webp"
     },
     {
+      "gameId": "CalamityMod/Carnage",
       "name": "Carnage",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1967,6 +2185,7 @@
       "sprite": "assets/sprites/melee/carnage.webp"
     },
     {
+      "gameId": "CalamityMod/TrueCausticEdge",
       "name": "Caustic Edge",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1976,6 +2195,7 @@
       "sprite": "assets/sprites/melee/caustic-edge.webp"
     },
     {
+      "gameId": "CalamityMod/CelestialClaymore",
       "name": "Celestial Claymore",
       "origin": "Calamity",
       "kind": "Sword",
@@ -1985,6 +2205,7 @@
       "sprite": "assets/sprites/melee/celestial-claymore.webp"
     },
     {
+      "gameId": "CalamityMod/ClamCrusher",
       "name": "Clam Crusher",
       "origin": "Calamity",
       "kind": "Flail",
@@ -1994,6 +2215,7 @@
       "sprite": "assets/sprites/melee/clam-crusher.webp"
     },
     {
+      "gameId": "CalamityMod/CometQuasher",
       "name": "Comet Quasher",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2003,6 +2225,7 @@
       "sprite": "assets/sprites/melee/comet-quasher.webp"
     },
     {
+      "gameId": "CalamityMod/CosmicDischarge",
       "name": "Cosmic Discharge",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2012,6 +2235,7 @@
       "sprite": "assets/sprites/melee/cosmic-discharge.webp"
     },
     {
+      "gameId": "CalamityMod/CosmicShiv",
       "name": "Cosmic Shiv",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2021,6 +2245,7 @@
       "sprite": "assets/sprites/melee/cosmic-shiv.webp"
     },
     {
+      "gameId": "CalamityMod/CrescentMoon",
       "name": "Crescent Moon",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2030,6 +2255,7 @@
       "sprite": "assets/sprites/melee/crescent-moon.webp"
     },
     {
+      "gameId": "CalamityMod/DarklightGreatsword",
       "name": "Darklight Greatsword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2039,6 +2265,7 @@
       "sprite": "assets/sprites/melee/darklight-greatsword.webp"
     },
     {
+      "gameId": "CalamityMod/DeathsAscension",
       "name": "Death's Ascension",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2048,6 +2275,7 @@
       "sprite": "assets/sprites/melee/deaths-ascension.webp"
     },
     {
+      "gameId": "CalamityMod/DefiledGreatsword",
       "name": "Defiled Greatsword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2057,6 +2285,7 @@
       "sprite": "assets/sprites/melee/defiled-greatsword.webp"
     },
     {
+      "gameId": "CalamityMod/DepthCrusher",
       "name": "Depth Crusher",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2066,6 +2295,7 @@
       "sprite": "assets/sprites/melee/depth-crusher.webp"
     },
     {
+      "gameId": "CalamityMod/DevilsDevastation",
       "name": "Devil's Devastation",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2075,6 +2305,7 @@
       "sprite": "assets/sprites/melee/devils-devastation.webp"
     },
     {
+      "gameId": "CalamityMod/DevilsSunrise",
       "name": "Devil's Sunrise",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2084,6 +2315,7 @@
       "sprite": "assets/sprites/melee/devils-sunrise.webp"
     },
     {
+      "gameId": "CalamityMod/DraconicDestruction",
       "name": "Draconic Destruction",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2093,6 +2325,7 @@
       "sprite": "assets/sprites/melee/draconic-destruction.webp"
     },
     {
+      "gameId": "CalamityMod/DragonPow",
       "name": "Dragon Pow",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2102,6 +2335,7 @@
       "sprite": "assets/sprites/melee/dragon-pow.webp"
     },
     {
+      "gameId": "CalamityMod/DragonRage",
       "name": "Dragon Rage",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2111,6 +2345,7 @@
       "sprite": "assets/sprites/melee/dragon-rage.webp"
     },
     {
+      "gameId": "CalamityMod/DriftwoodSword",
       "name": "Driftwood Sword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2120,6 +2355,7 @@
       "sprite": "assets/sprites/melee/driftwood-sword.webp"
     },
     {
+      "gameId": "CalamityMod/Earth",
       "name": "Earth",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2129,6 +2365,7 @@
       "sprite": "assets/sprites/melee/earth.webp"
     },
     {
+      "gameId": "CalamityMod/EarthenPike",
       "name": "Earthen Pike",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2138,6 +2375,7 @@
       "sprite": "assets/sprites/melee/earthen-pike.webp"
     },
     {
+      "gameId": "CalamityMod/EmpyreanKnives",
       "name": "Empyrean Knives",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2147,6 +2385,7 @@
       "sprite": "assets/sprites/melee/empyrean-knives.webp"
     },
     {
+      "gameId": "CalamityMod/EntropicClaymore",
       "name": "Entropic Claymore",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2156,6 +2395,7 @@
       "sprite": "assets/sprites/melee/entropic-claymore.webp"
     },
     {
+      "gameId": "CalamityMod/EssenceFlayer",
       "name": "Essence Flayer",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2165,6 +2405,7 @@
       "sprite": "assets/sprites/melee/essence-flayer.webp"
     },
     {
+      "gameId": "CalamityMod/ExaltedOathblade",
       "name": "Exalted Oathblade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2174,6 +2415,7 @@
       "sprite": "assets/sprites/melee/exalted-oathblade.webp"
     },
     {
+      "gameId": "CalamityMod/Exoblade",
       "name": "Exoblade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2183,6 +2425,7 @@
       "sprite": "assets/sprites/melee/exoblade.webp"
     },
     {
+      "gameId": "CalamityMod/FallenPaladinsHammer",
       "name": "Fallen Paladin's Hammer",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2192,6 +2435,7 @@
       "sprite": "assets/sprites/melee/fallen-paladins-hammer.webp"
     },
     {
+      "gameId": "CalamityMod/FaultLine",
       "name": "Fault Line",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2201,6 +2445,7 @@
       "sprite": "assets/sprites/melee/fault-line.webp"
     },
     {
+      "gameId": "CalamityMod/FellerofEvergreens",
       "name": "Feller of Evergreens",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2210,6 +2455,7 @@
       "sprite": "assets/sprites/melee/feller-of-evergreens.webp"
     },
     {
+      "gameId": "CalamityMod/FeralthornClaymore",
       "name": "Feralthorn Claymore",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2219,6 +2465,7 @@
       "sprite": "assets/sprites/melee/feralthorn-claymore.webp"
     },
     {
+      "gameId": "CalamityMod/FlarefrostBlade",
       "name": "Flarefrost Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2228,6 +2475,7 @@
       "sprite": "assets/sprites/melee/flarefrost-blade.webp"
     },
     {
+      "gameId": "CalamityMod/Floodtide",
       "name": "Floodtide",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2237,6 +2485,7 @@
       "sprite": "assets/sprites/melee/floodtide.webp"
     },
     {
+      "gameId": "CalamityMod/ForbiddenOathblade",
       "name": "Forbidden Oathblade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2246,6 +2495,7 @@
       "sprite": "assets/sprites/melee/forbidden-oathblade.webp"
     },
     {
+      "gameId": "CalamityMod/ForsakenSaber",
       "name": "Forsaken Saber",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2255,6 +2505,7 @@
       "sprite": "assets/sprites/melee/forsaken-saber.webp"
     },
     {
+      "gameId": "CalamityMod/FracturedArk",
       "name": "Fractured Ark",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2264,6 +2515,7 @@
       "sprite": "assets/sprites/melee/fractured-ark.webp"
     },
     {
+      "gameId": "CalamityMod/GaelsGreatsword",
       "name": "Gael's Greatsword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2273,6 +2525,7 @@
       "sprite": "assets/sprites/melee/gaels-greatsword.webp"
     },
     {
+      "gameId": "CalamityMod/GalactusBlade",
       "name": "Galactus Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2282,6 +2535,7 @@
       "sprite": "assets/sprites/melee/galactus-blade.webp"
     },
     {
+      "gameId": "CalamityMod/FourSeasonsGalaxia",
       "name": "Galaxia",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2291,6 +2545,7 @@
       "sprite": "assets/sprites/melee/galaxia.gif"
     },
     {
+      "gameId": "CalamityMod/GalaxySmasher",
       "name": "Galaxy Smasher",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2300,6 +2555,7 @@
       "sprite": "assets/sprites/melee/galaxy-smasher.webp"
     },
     {
+      "gameId": "CalamityMod/GalileoGladius",
       "name": "Galileo Gladius",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2309,6 +2565,7 @@
       "sprite": "assets/sprites/melee/galileo-gladius.webp"
     },
     {
+      "gameId": "CalamityMod/GalvanizingGlaive",
       "name": "Galvanizing Glaive",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2318,6 +2575,7 @@
       "sprite": "assets/sprites/melee/galvanizing-glaive.webp"
     },
     {
+      "gameId": "CalamityMod/GeliticBlade",
       "name": "Gelitic Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2327,6 +2585,7 @@
       "sprite": "assets/sprites/melee/gelitic-blade.webp"
     },
     {
+      "gameId": "CalamityMod/GildedProboscis",
       "name": "Gilded Proboscis",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2336,6 +2595,7 @@
       "sprite": "assets/sprites/melee/gilded-proboscis.webp"
     },
     {
+      "gameId": "CalamityMod/GoldplumeSpear",
       "name": "Goldplume Spear",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2345,6 +2605,7 @@
       "sprite": "assets/sprites/melee/goldplume-spear.webp"
     },
     {
+      "gameId": "CalamityMod/GrandDad",
       "name": "Grand Dad",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2354,6 +2615,7 @@
       "sprite": "assets/sprites/melee/grand-dad.webp"
     },
     {
+      "gameId": "CalamityMod/GrandGuardian",
       "name": "Grand Guardian",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2363,6 +2625,7 @@
       "sprite": "assets/sprites/melee/grand-guardian.webp"
     },
     {
+      "gameId": "CalamityMod/Grax",
       "name": "Grax",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2372,6 +2635,7 @@
       "sprite": "assets/sprites/melee/grax.webp"
     },
     {
+      "gameId": "CalamityMod/GreatswordofJudgement",
       "name": "Greatsword of Judgement",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2381,6 +2645,7 @@
       "sprite": "assets/sprites/melee/greatsword-of-judgement.webp"
     },
     {
+      "gameId": "CalamityMod/Greentide",
       "name": "Greentide",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2390,6 +2655,7 @@
       "sprite": "assets/sprites/melee/greentide.webp"
     },
     {
+      "gameId": "CalamityMod/HellfireFlamberge",
       "name": "Hellfire Flamberge",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2399,6 +2665,7 @@
       "sprite": "assets/sprites/melee/hellfire-flamberge.webp"
     },
     {
+      "gameId": "CalamityMod/HellionFlowerSpear",
       "name": "Hellion Flower Spear",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2408,6 +2675,7 @@
       "sprite": "assets/sprites/melee/hellion-flower-spear.webp"
     },
     {
+      "gameId": "CalamityMod/Hellkite",
       "name": "Hellkite",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2417,6 +2685,7 @@
       "sprite": "assets/sprites/melee/hellkite.webp"
     },
     {
+      "gameId": "CalamityMod/HolyCollider",
       "name": "Holy Collider",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2426,6 +2695,7 @@
       "sprite": "assets/sprites/melee/holy-collider.webp"
     },
     {
+      "gameId": "CalamityMod/IllustriousKnives",
       "name": "Illustrious Knives",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2435,6 +2705,7 @@
       "sprite": "assets/sprites/melee/illustrious-knives.webp"
     },
     {
+      "gameId": "CalamityMod/InfernaCutter",
       "name": "Inferna Cutter",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2444,6 +2715,7 @@
       "sprite": "assets/sprites/melee/inferna-cutter.webp"
     },
     {
+      "gameId": "CalamityMod/InsidiousImpaler",
       "name": "Insidious Impaler",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2453,6 +2725,7 @@
       "sprite": "assets/sprites/melee/insidious-impaler.webp"
     },
     {
+      "gameId": "CalamityMod/Lacerator",
       "name": "Lacerator",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2462,6 +2735,7 @@
       "sprite": "assets/sprites/melee/lacerator.webp"
     },
     {
+      "gameId": "CalamityMod/LifehuntScythe",
       "name": "Lifehunt Scythe",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2471,6 +2745,7 @@
       "sprite": "assets/sprites/melee/lifehunt-scythe.webp"
     },
     {
+      "gameId": "CalamityMod/Lightspeed",
       "name": "Lightspeed",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2480,6 +2755,7 @@
       "sprite": "assets/sprites/melee/lightspeed.webp"
     },
     {
+      "gameId": "CalamityMod/LionHeart",
       "name": "Lion Heart",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2489,6 +2765,7 @@
       "sprite": "assets/sprites/melee/lion-heart.webp"
     },
     {
+      "gameId": "CalamityMod/Lucrecia",
       "name": "Lucrecia",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2498,6 +2775,7 @@
       "sprite": "assets/sprites/melee/lucrecia.webp"
     },
     {
+      "gameId": "CalamityMod/MajesticGuard",
       "name": "Majestic Guard",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2507,6 +2785,7 @@
       "sprite": "assets/sprites/melee/majestic-guard.webp"
     },
     {
+      "gameId": "CalamityMod/MantisClaws",
       "name": "Mantis Claws",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2516,6 +2795,7 @@
       "sprite": "assets/sprites/melee/mantis-claws.webp"
     },
     {
+      "gameId": "CalamityMod/MawOfInfinity",
       "name": "Maw of Infinity",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2525,6 +2805,7 @@
       "sprite": "assets/sprites/melee/maw-of-infinity.webp"
     },
     {
+      "gameId": "CalamityMod/MirrorBlade",
       "name": "Mirror Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2534,6 +2815,7 @@
       "sprite": "assets/sprites/melee/mirror-blade.gif"
     },
     {
+      "gameId": "CalamityMod/MonolithSword",
       "name": "Monolith Sword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2543,6 +2825,7 @@
       "sprite": "assets/sprites/melee/monolith-sword.webp"
     },
     {
+      "gameId": "CalamityMod/MonstrousKnives",
       "name": "Monstrous Knives",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2552,6 +2835,7 @@
       "sprite": "assets/sprites/melee/monstrous-knives.webp"
     },
     {
+      "gameId": "CalamityMod/Mourningstar",
       "name": "Mourningstar",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2561,6 +2845,7 @@
       "sprite": "assets/sprites/melee/mourningstar.webp"
     },
     {
+      "gameId": "CalamityMod/Murasama",
       "name": "Murasama",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2570,6 +2855,7 @@
       "sprite": "assets/sprites/melee/murasama.webp"
     },
     {
+      "gameId": "CalamityMod/MycelialClaws",
       "name": "Mycelial Claws",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2579,6 +2865,7 @@
       "sprite": "assets/sprites/melee/mycelial-claws.webp"
     },
     {
+      "gameId": "CalamityMod/Nadir",
       "name": "Nadir",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2588,6 +2875,7 @@
       "sprite": "assets/sprites/melee/nadir.webp"
     },
     {
+      "gameId": "CalamityMod/Nebulash",
       "name": "Nebulash",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2597,6 +2885,7 @@
       "sprite": "assets/sprites/melee/nebulash.webp"
     },
     {
+      "gameId": "CalamityMod/NeptunesBounty",
       "name": "Neptune's Bounty",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2606,6 +2895,7 @@
       "sprite": "assets/sprites/melee/neptunes-bounty.webp"
     },
     {
+      "gameId": "CalamityMod/Oblivion",
       "name": "Oblivion",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2615,6 +2905,7 @@
       "sprite": "assets/sprites/melee/oblivion.webp"
     },
     {
+      "gameId": "CalamityMod/OldLordClaymore",
       "name": "Old Lord Claymore",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2624,6 +2915,7 @@
       "sprite": "assets/sprites/melee/old-lord-claymore.webp"
     },
     {
+      "gameId": "CalamityMod/Omniblade",
       "name": "Omniblade",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2633,6 +2925,7 @@
       "sprite": "assets/sprites/melee/omniblade.webp"
     },
     {
+      "gameId": "CalamityMod/Orderbringer",
       "name": "Orderbringer",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2642,6 +2935,7 @@
       "sprite": "assets/sprites/melee/orderbringer.webp"
     },
     {
+      "gameId": "CalamityMod/Ozzathoth",
       "name": "Ozzathoth",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2651,6 +2945,7 @@
       "sprite": "assets/sprites/melee/ozzathoth.webp"
     },
     {
+      "gameId": "CalamityMod/Auger",
       "name": "P-GSS: Auger",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2660,6 +2955,7 @@
       "sprite": "assets/sprites/melee/p-gss-auger.webp"
     },
     {
+      "gameId": "CalamityMod/Pandemic",
       "name": "Pandemic",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2669,6 +2965,7 @@
       "sprite": "assets/sprites/melee/pandemic.webp"
     },
     {
+      "gameId": "CalamityMod/PerfectDark",
       "name": "Perfect Dark",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2678,6 +2975,7 @@
       "sprite": "assets/sprites/melee/perfect-dark.webp"
     },
     {
+      "gameId": "CalamityMod/Phaseslayer",
       "name": "Phaseslayer",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2687,6 +2985,7 @@
       "sprite": "assets/sprites/melee/phaseslayer.webp"
     },
     {
+      "gameId": "CalamityMod/PhosphorescentGauntlet",
       "name": "Phosphorescent Gauntlet",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2696,6 +2995,7 @@
       "sprite": "assets/sprites/melee/phosphorescent-gauntlet.webp"
     },
     {
+      "gameId": "CalamityMod/PhotonRipper",
       "name": "Photon Ripper",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2705,6 +3005,7 @@
       "sprite": "assets/sprites/melee/photon-ripper.webp"
     },
     {
+      "gameId": "CalamityMod/PrismaticBreaker",
       "name": "Prismatic Breaker",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2714,6 +3015,7 @@
       "sprite": "assets/sprites/melee/prismatic-breaker.webp"
     },
     {
+      "gameId": "CalamityMod/PulseDragon",
       "name": "Pulse Dragon",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2723,6 +3025,7 @@
       "sprite": "assets/sprites/melee/pulse-dragon.webp"
     },
     {
+      "gameId": "CalamityMod/Pwnagehammer",
       "name": "Pwnagehammer",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2732,6 +3035,7 @@
       "sprite": "assets/sprites/melee/pwnagehammer.webp"
     },
     {
+      "gameId": "CalamityMod/Quagmire",
       "name": "Quagmire",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2741,6 +3045,7 @@
       "sprite": "assets/sprites/melee/quagmire.webp"
     },
     {
+      "gameId": "CalamityMod/RedSun",
       "name": "Red Sun",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2750,6 +3055,7 @@
       "sprite": "assets/sprites/melee/red-sun.webp"
     },
     {
+      "gameId": "CalamityMod/RemsRevenge",
       "name": "Rem's Revenge",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2759,6 +3065,7 @@
       "sprite": "assets/sprites/melee/rems-revenge.webp"
     },
     {
+      "gameId": "CalamityMod/Respiteblock",
       "name": "Respiteblock",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2768,6 +3075,7 @@
       "sprite": "assets/sprites/melee/respiteblock.webp"
     },
     {
+      "gameId": "CalamityMod/Riptide",
       "name": "Riptide",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2777,6 +3085,7 @@
       "sprite": "assets/sprites/melee/riptide.webp"
     },
     {
+      "gameId": "CalamityMod/Roxcalibur",
       "name": "Roxcalibur",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2786,6 +3095,7 @@
       "sprite": "assets/sprites/melee/roxcalibur.webp"
     },
     {
+      "gameId": "CalamityMod/SaharaSlicers",
       "name": "Sahara Slicers",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2795,6 +3105,7 @@
       "sprite": "assets/sprites/melee/sahara-slicers.webp"
     },
     {
+      "gameId": "CalamityMod/SausageMaker",
       "name": "Sausage Maker",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2804,6 +3115,7 @@
       "sprite": "assets/sprites/melee/sausage-maker.webp"
     },
     {
+      "gameId": "CalamityMod/ScourgeoftheCosmos",
       "name": "Scourge of the Cosmos",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2813,6 +3125,7 @@
       "sprite": "assets/sprites/melee/scourge-of-the-cosmos.webp"
     },
     {
+      "gameId": "CalamityMod/SeashineSword",
       "name": "Seashine Sword",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2822,6 +3135,7 @@
       "sprite": "assets/sprites/melee/seashine-sword.webp"
     },
     {
+      "gameId": "CalamityMod/SeekingScorcher",
       "name": "Seeking Scorcher",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2831,6 +3145,7 @@
       "sprite": "assets/sprites/melee/seeking-scorcher.webp"
     },
     {
+      "gameId": "CalamityMod/Shimmerspark",
       "name": "Shimmerspark",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2840,6 +3155,7 @@
       "sprite": "assets/sprites/melee/shimmerspark.webp"
     },
     {
+      "gameId": "CalamityMod/SkytideDragoon",
       "name": "Skytide Dragoon",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2849,6 +3165,7 @@
       "sprite": "assets/sprites/melee/skytide-dragoon.webp"
     },
     {
+      "gameId": "CalamityMod/SmokingComet",
       "name": "Smoking Comet",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2858,6 +3175,7 @@
       "sprite": "assets/sprites/melee/smoking-comet.webp"
     },
     {
+      "gameId": "CalamityMod/SolsticeClaymore",
       "name": "Solstice Claymore",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2867,6 +3185,7 @@
       "sprite": "assets/sprites/melee/solstice-claymore.webp"
     },
     {
+      "gameId": "CalamityMod/SoulHarvester",
       "name": "Soul Harvester",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2876,6 +3195,7 @@
       "sprite": "assets/sprites/melee/soul-harvester.webp"
     },
     {
+      "gameId": "CalamityMod/SpineOfThanatos",
       "name": "Spine of Thanatos",
       "origin": "Calamity",
       "kind": "Flail",
@@ -2885,6 +3205,7 @@
       "sprite": "assets/sprites/melee/spine-of-thanatos.webp"
     },
     {
+      "gameId": "CalamityMod/StarnightLance",
       "name": "Starnight Lance",
       "origin": "Calamity",
       "kind": "Spear",
@@ -2894,6 +3215,7 @@
       "sprite": "assets/sprites/melee/starnight-lance.webp"
     },
     {
+      "gameId": "CalamityMod/StellarContempt",
       "name": "Stellar Contempt",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -2903,6 +3225,7 @@
       "sprite": "assets/sprites/melee/stellar-contempt.webp"
     },
     {
+      "gameId": "CalamityMod/StellarStriker",
       "name": "Stellar Striker",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2912,6 +3235,7 @@
       "sprite": "assets/sprites/melee/stellar-striker.webp"
     },
     {
+      "gameId": "CalamityMod/StormRuler",
       "name": "Storm Ruler",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2921,6 +3245,7 @@
       "sprite": "assets/sprites/melee/storm-ruler.webp"
     },
     {
+      "gameId": "CalamityMod/StormSaber",
       "name": "Storm Saber",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2930,6 +3255,7 @@
       "sprite": "assets/sprites/melee/storm-saber.webp"
     },
     {
+      "gameId": "CalamityMod/StreamGouge",
       "name": "Stream Gouge",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2939,6 +3265,7 @@
       "sprite": "assets/sprites/melee/stream-gouge.webp"
     },
     {
+      "gameId": "CalamityMod/StygianShield",
       "name": "Stygian Shield",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -2948,6 +3275,7 @@
       "sprite": "assets/sprites/melee/stygian-shield.webp"
     },
     {
+      "gameId": "CalamityMod/SubmarineShocker",
       "name": "Submarine Shocker",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2957,6 +3285,7 @@
       "sprite": "assets/sprites/melee/submarine-shocker.webp"
     },
     {
+      "gameId": "CalamityMod/SulphurousGrabber",
       "name": "Sulphurous Grabber",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -2966,6 +3295,7 @@
       "sprite": "assets/sprites/melee/sulphurous-grabber.webp"
     },
     {
+      "gameId": "CalamityMod/Swordsplosion",
       "name": "Swordsplosion",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2975,6 +3305,7 @@
       "sprite": "assets/sprites/melee/swordsplosion.webp"
     },
     {
+      "gameId": "CalamityMod/TaintedBlade",
       "name": "Tainted Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2984,6 +3315,7 @@
       "sprite": "assets/sprites/melee/tainted-blade.webp"
     },
     {
+      "gameId": "CalamityMod/TeardropCleaver",
       "name": "Teardrop Cleaver",
       "origin": "Calamity",
       "kind": "Sword",
@@ -2993,6 +3325,7 @@
       "sprite": "assets/sprites/melee/teardrop-cleaver.webp"
     },
     {
+      "gameId": "CalamityMod/TenebreusTides",
       "name": "Tenebreus Tides",
       "origin": "Calamity",
       "kind": "Spear",
@@ -3002,6 +3335,7 @@
       "sprite": "assets/sprites/melee/tenebreus-tides.webp"
     },
     {
+      "gameId": "CalamityMod/Terratomere",
       "name": "Terratomere",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3011,6 +3345,7 @@
       "sprite": "assets/sprites/melee/terratomere.webp"
     },
     {
+      "gameId": "CalamityMod/TerrorBlade",
       "name": "Terror Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3020,6 +3355,7 @@
       "sprite": "assets/sprites/melee/terror-blade.webp"
     },
     {
+      "gameId": "CalamityMod/TheBurningSky",
       "name": "The Burning Sky",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -3029,6 +3365,7 @@
       "sprite": "assets/sprites/melee/the-burning-sky.webp"
     },
     {
+      "gameId": "CalamityMod/TheDarkMaster",
       "name": "The Dark Master",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3038,6 +3375,7 @@
       "sprite": "assets/sprites/melee/the-dark-master.webp"
     },
     {
+      "gameId": "CalamityMod/TheGodsGambit",
       "name": "The God's Gambit",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -3047,6 +3385,7 @@
       "sprite": "assets/sprites/melee/the-gods-gambit.webp"
     },
     {
+      "gameId": "CalamityMod/TheLastMourning",
       "name": "The Last Mourning",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3056,6 +3395,7 @@
       "sprite": "assets/sprites/melee/the-last-mourning.webp"
     },
     {
+      "gameId": "CalamityMod/TheMicrowave",
       "name": "The Microwave",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -3065,6 +3405,7 @@
       "sprite": "assets/sprites/melee/the-microwave.webp"
     },
     {
+      "gameId": "CalamityMod/TheMutilator",
       "name": "The Mutilator",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3074,6 +3415,7 @@
       "sprite": "assets/sprites/melee/the-mutilator.webp"
     },
     {
+      "gameId": "CalamityMod/TheObliterator",
       "name": "The Obliterator",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -3083,6 +3425,7 @@
       "sprite": "assets/sprites/melee/the-obliterator.webp"
     },
     {
+      "gameId": "CalamityMod/TheOracle",
       "name": "The Oracle",
       "origin": "Calamity",
       "kind": "Yoyo",
@@ -3092,6 +3435,7 @@
       "sprite": "assets/sprites/melee/the-oracle.webp"
     },
     {
+      "gameId": "CalamityMod/TitanArm",
       "name": "Titan Arm",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3101,6 +3445,7 @@
       "sprite": "assets/sprites/melee/titan-arm.webp"
     },
     {
+      "gameId": "CalamityMod/TriactisTruePaladinianMageHammerofMight",
       "name": "Triactis' True Paladinian Mage-Hammer of Might",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -3110,6 +3455,7 @@
       "sprite": "assets/sprites/melee/triactis-true-paladinian-mage-hammer-of-might.webp"
     },
     {
+      "gameId": "CalamityMod/OmegaBiomeBlade",
       "name": "True Biome Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3119,6 +3465,7 @@
       "sprite": "assets/sprites/melee/true-biome-blade.webp"
     },
     {
+      "gameId": "CalamityMod/Tumbleweed",
       "name": "Tumbleweed",
       "origin": "Calamity",
       "kind": "Flail",
@@ -3128,6 +3475,7 @@
       "sprite": "assets/sprites/melee/tumbleweed.webp"
     },
     {
+      "gameId": "CalamityMod/TyphonsGreed",
       "name": "Typhon's Greed",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -3137,6 +3485,7 @@
       "sprite": "assets/sprites/melee/typhons-greed.webp"
     },
     {
+      "gameId": "CalamityMod/UltimusCleaver",
       "name": "Ultimus Cleaver",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3146,6 +3495,7 @@
       "sprite": "assets/sprites/melee/ultimus-cleaver.webp"
     },
     {
+      "gameId": "CalamityMod/UrchinMace",
       "name": "Urchin Mace",
       "origin": "Calamity",
       "kind": "Flail",
@@ -3155,6 +3505,7 @@
       "sprite": "assets/sprites/melee/urchin-mace.webp"
     },
     {
+      "gameId": "CalamityMod/VanishingPoint",
       "name": "Vanishing Point",
       "origin": "Calamity",
       "kind": "Spear",
@@ -3164,6 +3515,7 @@
       "sprite": "assets/sprites/melee/vanishing-point.webp"
     },
     {
+      "gameId": "CalamityMod/VeinBurster",
       "name": "Vein Burster",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3173,6 +3525,7 @@
       "sprite": "assets/sprites/melee/vein-burster.webp"
     },
     {
+      "gameId": "CalamityMod/Violence",
       "name": "Violence",
       "origin": "Calamity",
       "kind": "Thrown",
@@ -3182,6 +3535,7 @@
       "sprite": "assets/sprites/melee/violence.webp"
     },
     {
+      "gameId": "CalamityMod/Virulence",
       "name": "Virulence",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3191,6 +3545,7 @@
       "sprite": "assets/sprites/melee/virulence.webp"
     },
     {
+      "gameId": "CalamityMod/VoidEdge",
       "name": "Void Edge",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3200,6 +3555,7 @@
       "sprite": "assets/sprites/melee/void-edge.webp"
     },
     {
+      "gameId": "CalamityMod/VulcaniteLance",
       "name": "Vulcanite Lance",
       "origin": "Calamity",
       "kind": "Spear",
@@ -3209,6 +3565,7 @@
       "sprite": "assets/sprites/melee/vulcanite-lance.webp"
     },
     {
+      "gameId": "CalamityMod/WindBlade",
       "name": "Wind Blade",
       "origin": "Calamity",
       "kind": "Sword",
@@ -3218,6 +3575,7 @@
       "sprite": "assets/sprites/melee/wind-blade.webp"
     },
     {
+      "gameId": "CalamityMod/WulfrumScrewdriver",
       "name": "Wulfrum Screwdriver",
       "origin": "Calamity",
       "kind": "Other Melee",
@@ -3227,6 +3585,7 @@
       "sprite": "assets/sprites/melee/wulfrum-screwdriver.webp"
     },
     {
+      "gameId": "CalamityMod/YateveoBloom",
       "name": "Yateveo Bloom",
       "origin": "Calamity",
       "kind": "Spear",
@@ -3236,6 +3595,7 @@
       "sprite": "assets/sprites/melee/yateveo-bloom.webp"
     },
     {
+      "gameId": "CalamityMod/YinYo",
       "name": "Yin-Yo",
       "origin": "Calamity",
       "kind": "Yoyo",

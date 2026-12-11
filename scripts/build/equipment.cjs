@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const { damageTypes, origins, readEquipment, readSharedArmor } = require('../catalog.cjs');
 const { inlineSprite } = require('./sprites.cjs');
 
+const { items: gameItems, origin } = require('./game-items.cjs');
+
 function prepareItems(items, stages) {
   const names = new Set();
   for (const item of items) {
@@ -32,6 +34,14 @@ function loadEquipment(phases, registry) {
   const stages = Object.values(phases).flat();
   assert.equal(new Set(stages).size, stages.length, 'Milestone names must be unique');
   const armor = prepareItems(readSharedArmor(), stages);
+  for (const set of armor) {
+    assert(Array.isArray(set.gameIds) && set.gameIds.length && new Set(set.gameIds).size === set.gameIds.length, 'Invalid armor piece list for ' + set.name);
+    for (const id of set.gameIds) {
+      assert(gameItems.get(id)?.armorSlot && origin(id) === set.origin, 'Invalid armor piece for ' + set.name + ': ' + id);
+    }
+  }
+  const weaponNames = new Map();
+  const weaponIds = new Map();
   const shared = new Map(armor.map(item => [item.origin + '/' + item.name, item]));
   const classes = {};
   for (const [id, definition] of Object.entries(registry)) {
@@ -45,6 +55,12 @@ function loadEquipment(phases, registry) {
     const weapons = prepareItems(readEquipment(id, 'weapons'), stages);
     const hasKinds = Object.keys(definition.kinds).length > 0;
     for (const item of weapons) {
+      const { name, gameId } = item;
+      assert(gameItems.has(gameId) && origin(gameId) === item.origin, 'Invalid game ID for ' + name + ': ' + gameId);
+      assert(!weaponIds.has(name) || weaponIds.get(name) === gameId, 'Conflicting IDs for ' + name);
+      assert(!weaponNames.has(gameId) || weaponNames.get(gameId) === name, 'Conflicting catalog names for ' + gameId);
+      weaponIds.set(name, gameId);
+      weaponNames.set(gameId, name);
       assert(item.note, 'Missing acquisition note for ' + item.name);
       assert(!hasKinds || Object.hasOwn(definition.kinds, item.kind), 'Unknown ' + id + ' weapon kind for ' + item.name);
     }

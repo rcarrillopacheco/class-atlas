@@ -10,7 +10,7 @@ for(const [playerClass,data] of Object.entries(classes)) for(const item of data.
  if(!atlas.has(item.name)) atlas.set(item.name,[]);
  atlas.get(item.name).push({item,playerClass});
 }
-const namesIn=recipe=>[...recipe.stations,...recipe.ingredients.flatMap(entry=>entry.any||[entry.name])];
+const namesIn=recipe=>[...recipe.stations,...Object.values(recipe.locations),...recipe.ingredients.flatMap(entry=>entry.any||[entry.name])];
 assert(Object.keys(recipes).length>0,'Expected embedded recipes');
 for(const [result,list] of Object.entries(recipes)){
  assert(atlas.has(result),result+' has a recipe but is not an atlas weapon');
@@ -28,6 +28,11 @@ assert(!melee.weapons.some(item=>['Flint','Slime Spear','True Copper Shortsword'
 assert(recipes['Orange Phasesaber'][0].ingredients.some(ingredient=>ingredient.name==='Orange Phaseblade'));
 assert(!recipes['Format:C']);
 assert(!recipes['Ice Boomerang']);
+assert.deepEqual([...recipes['Mirror of Kalandra'][0].conditions], ['Near shimmer']);
+assert(recipes['Mirror of Kalandra'].every(recipe => !recipe.stations.includes('Shimmer')));
+assert(recipes['P-LSR: Aerial Tracker'][0].conditions.some(text => text.includes('Sunken Sea')));
+assert(materials['Any Wood'].members.includes('Driftwood'));
+assert(recipes['Terragrim'].some(recipe => recipe.stations.includes('Shimmer')));
 assert(melee.weapons.filter(item=>/^(Craft with|Combine .* by hand|Transmute )/.test(item.note)).every(item=>recipes[item.name]?.length));
 select('player-class','melee');chooseEquipment('Sword');select('source','Terraria');select('stage','Pre-boss');
 assert(names().includes('Copper Shortsword')&&!names().includes('Zenith')&&!names().includes('Acidwood Sword'));
@@ -61,7 +66,7 @@ function expectedUses(name,playerClass='',stage=''){
  return Object.entries(recipes).filter(([result,list])=>{
   const owners=atlas.get(result);
   return owners.some(owner=>(!playerClass||owner.playerClass===playerClass)&&(!stage||reached.has(owner.item.stage)))&&
-   list.some(recipe=>recipe.stations.includes(name)||recipe.ingredients.some(entry=>(entry.any||[entry.name]).some(n=>n===name||(materials[n]?.members||[]).includes(name))));
+   list.some(recipe=>recipe.stations.includes(name)||Object.values(recipe.locations).includes(name)||recipe.ingredients.some(entry=>(entry.any||[entry.name]).some(n=>n===name||(materials[n]?.members||[]).includes(name))));
  }).map(([result])=>result).sort();
 }
 const shownUses=()=>find(get('uses'),node=>node.className==='use').map(node=>node.dataset.result).sort();

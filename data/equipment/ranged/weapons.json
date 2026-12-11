@@ -5,6 +5,7 @@
   },
   "entries": [
     {
+      "gameId": "WoodenBow",
       "name": "Wooden Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -14,6 +15,7 @@
       "sprite": "assets/sprites/ranged/wooden-bow.png"
     },
     {
+      "gameId": "BorealWoodBow",
       "name": "Boreal Wood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -23,6 +25,7 @@
       "sprite": "assets/sprites/ranged/boreal-wood-bow.png"
     },
     {
+      "gameId": "PalmWoodBow",
       "name": "Palm Wood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -32,6 +35,7 @@
       "sprite": "assets/sprites/ranged/palm-wood-bow.png"
     },
     {
+      "gameId": "RichMahoganyBow",
       "name": "Rich Mahogany Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -41,6 +45,7 @@
       "sprite": "assets/sprites/ranged/rich-mahogany-bow.png"
     },
     {
+      "gameId": "CopperBow",
       "name": "Copper Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -50,6 +55,7 @@
       "sprite": "assets/sprites/ranged/copper-bow.png"
     },
     {
+      "gameId": "TinBow",
       "name": "Tin Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -59,6 +65,7 @@
       "sprite": "assets/sprites/ranged/tin-bow.png"
     },
     {
+      "gameId": "EbonwoodBow",
       "name": "Ebonwood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -68,6 +75,7 @@
       "sprite": "assets/sprites/ranged/ebonwood-bow.png"
     },
     {
+      "gameId": "ShadewoodBow",
       "name": "Shadewood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -77,6 +85,7 @@
       "sprite": "assets/sprites/ranged/shadewood-bow.png"
     },
     {
+      "gameId": "IronBow",
       "name": "Iron Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -86,6 +95,7 @@
       "sprite": "assets/sprites/ranged/iron-bow.png"
     },
     {
+      "gameId": "LeadBow",
       "name": "Lead Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -95,6 +105,7 @@
       "sprite": "assets/sprites/ranged/lead-bow.png"
     },
     {
+      "gameId": "SilverBow",
       "name": "Silver Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -104,6 +115,7 @@
       "sprite": "assets/sprites/ranged/silver-bow.png"
     },
     {
+      "gameId": "TungstenBow",
       "name": "Tungsten Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -113,6 +125,7 @@
       "sprite": "assets/sprites/ranged/tungsten-bow.png"
     },
     {
+      "gameId": "AshWoodBow",
       "name": "Ash Wood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -122,6 +135,7 @@
       "sprite": "assets/sprites/ranged/ash-wood-bow.png"
     },
     {
+      "gameId": "GoldBow",
       "name": "Gold Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -131,6 +145,7 @@
       "sprite": "assets/sprites/ranged/gold-bow.png"
     },
     {
+      "gameId": "PlatinumBow",
       "name": "Platinum Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -140,6 +155,7 @@
       "sprite": "assets/sprites/ranged/platinum-bow.png"
     },
     {
+      "gameId": "DemonBow",
       "name": "Demon Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -149,6 +165,7 @@
       "sprite": "assets/sprites/ranged/demon-bow.png"
     },
     {
+      "gameId": "TendonBow",
       "name": "Tendon Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -158,6 +175,7 @@
       "sprite": "assets/sprites/ranged/tendon-bow.png"
     },
     {
+      "gameId": "BloodRainBow",
       "name": "Blood Rain Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -167,6 +185,7 @@
       "sprite": "assets/sprites/ranged/blood-rain-bow.png"
     },
     {
+      "gameId": "MoltenFury",
       "name": "Molten Fury",
       "origin": "Terraria",
       "kind": "Bow",
@@ -176,6 +195,7 @@
       "sprite": "assets/sprites/ranged/molten-fury.png"
     },
     {
+      "gameId": "BeesKnees",
       "name": "The Bee's Knees",
       "origin": "Terraria",
       "kind": "Bow",
@@ -185,6 +205,7 @@
       "sprite": "assets/sprites/ranged/the-bee-s-knees.png"
     },
     {
+      "gameId": "HellwingBow",
       "name": "Hellwing Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -194,6 +215,7 @@
       "sprite": "assets/sprites/ranged/hellwing-bow.png"
     },
     {
+      "gameId": "Minishark",
       "name": "Minishark",
       "origin": "Terraria",
       "kind": "Gun",
@@ -203,6 +225,7 @@
       "sprite": "assets/sprites/ranged/minishark.png"
     },
     {
+      "gameId": "FlintlockPistol",
       "name": "Flintlock Pistol",
       "origin": "Terraria",
       "kind": "Gun",
@@ -212,6 +235,7 @@
       "sprite": "assets/sprites/ranged/flintlock-pistol.png"
     },
     {
+      "gameId": "Boomstick",
       "name": "Boomstick",
       "origin": "Terraria",
       "kind": "Gun",
@@ -221,6 +245,7 @@
       "sprite": "assets/sprites/ranged/boomstick.png"
     },
     {
+      "gameId": "Revolver",
       "name": "Revolver",
       "origin": "Terraria",
       "kind": "Gun",
@@ -230,6 +255,7 @@
       "sprite": "assets/sprites/ranged/revolver.png"
     },
     {
+      "gameId": "RedRyder",
       "name": "Red Ryder",
       "origin": "Terraria",
       "kind": "Gun",
@@ -239,6 +265,7 @@
       "sprite": "assets/sprites/ranged/red-ryder.png"
     },
     {
+      "gameId": "Musket",
       "name": "Musket",
       "origin": "Terraria",
       "kind": "Gun",
@@ -248,6 +275,7 @@
       "sprite": "assets/sprites/ranged/musket.png"
     },
     {
+      "gameId": "TheUndertaker",
       "name": "The Undertaker",
       "origin": "Terraria",
       "kind": "Gun",
@@ -257,6 +285,7 @@
       "sprite": "assets/sprites/ranged/the-undertaker.png"
     },
     {
+      "gameId": "QuadBarrelShotgun",
       "name": "Quad-Barrel Shotgun",
       "origin": "Terraria",
       "kind": "Gun",
@@ -266,6 +295,7 @@
       "sprite": "assets/sprites/ranged/quad-barrel-shotgun.png"
     },
     {
+      "gameId": "Handgun",
       "name": "Handgun",
       "origin": "Terraria",
       "kind": "Gun",
@@ -275,6 +305,7 @@
       "sprite": "assets/sprites/ranged/handgun.png"
     },
     {
+      "gameId": "PewMaticHorn",
       "name": "Pew-matic Horn",
       "origin": "Terraria",
       "kind": "Gun",
@@ -284,6 +315,7 @@
       "sprite": "assets/sprites/ranged/pew-matic-horn.png"
     },
     {
+      "gameId": "PhoenixBlaster",
       "name": "Phoenix Blaster",
       "origin": "Terraria",
       "kind": "Gun",
@@ -293,6 +325,7 @@
       "sprite": "assets/sprites/ranged/phoenix-blaster.png"
     },
     {
+      "gameId": "Blowpipe",
       "name": "Blowpipe",
       "origin": "Terraria",
       "kind": "Other",
@@ -302,6 +335,7 @@
       "sprite": "assets/sprites/ranged/blowpipe.png"
     },
     {
+      "gameId": "SnowballCannon",
       "name": "Snowball Cannon",
       "origin": "Terraria",
       "kind": "Other",
@@ -311,6 +345,7 @@
       "sprite": "assets/sprites/ranged/snowball-cannon.png"
     },
     {
+      "gameId": "Sandgun",
       "name": "Sandgun",
       "origin": "Terraria",
       "kind": "Other",
@@ -320,6 +355,7 @@
       "sprite": "assets/sprites/ranged/sandgun.png"
     },
     {
+      "gameId": "Blowgun",
       "name": "Blowgun",
       "origin": "Terraria",
       "kind": "Other",
@@ -329,6 +365,7 @@
       "sprite": "assets/sprites/ranged/blowgun.png"
     },
     {
+      "gameId": "PainterPaintballGun",
       "name": "Paintball Gun",
       "origin": "Terraria",
       "kind": "Other",
@@ -338,6 +375,7 @@
       "sprite": "assets/sprites/ranged/paintball-gun.png"
     },
     {
+      "gameId": "Harpoon",
       "name": "Harpoon",
       "origin": "Terraria",
       "kind": "Other",
@@ -347,6 +385,7 @@
       "sprite": "assets/sprites/ranged/harpoon.png"
     },
     {
+      "gameId": "AleThrowingGlove",
       "name": "Ale Tosser",
       "origin": "Terraria",
       "kind": "Other",
@@ -356,6 +395,7 @@
       "sprite": "assets/sprites/ranged/ale-tosser.png"
     },
     {
+      "gameId": "StarCannon",
       "name": "Star Cannon",
       "origin": "Terraria",
       "kind": "Other",
@@ -365,6 +405,7 @@
       "sprite": "assets/sprites/ranged/star-cannon.png"
     },
     {
+      "gameId": "PearlwoodBow",
       "name": "Pearlwood Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -374,6 +415,7 @@
       "sprite": "assets/sprites/ranged/pearlwood-bow.png"
     },
     {
+      "gameId": "DaedalusStormbow",
       "name": "Daedalus Stormbow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -383,6 +425,7 @@
       "sprite": "assets/sprites/ranged/daedalus-stormbow.png"
     },
     {
+      "gameId": "IceBow",
       "name": "Ice Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -392,6 +435,7 @@
       "sprite": "assets/sprites/ranged/ice-bow.png"
     },
     {
+      "gameId": "ShadowFlameBow",
       "name": "Shadowflame Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -401,6 +445,7 @@
       "sprite": "assets/sprites/ranged/shadowflame-bow.png"
     },
     {
+      "gameId": "Marrow",
       "name": "Marrow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -410,6 +455,7 @@
       "sprite": "assets/sprites/ranged/marrow.png"
     },
     {
+      "gameId": "PulseBow",
       "name": "Pulse Bow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -419,6 +465,7 @@
       "sprite": "assets/sprites/ranged/pulse-bow.png"
     },
     {
+      "gameId": "DD2PhoenixBow",
       "name": "Phantom Phoenix",
       "origin": "Terraria",
       "kind": "Bow",
@@ -428,6 +475,7 @@
       "sprite": "assets/sprites/ranged/phantom-phoenix.png"
     },
     {
+      "gameId": "Tsunami",
       "name": "Tsunami",
       "origin": "Terraria",
       "kind": "Bow",
@@ -437,6 +485,7 @@
       "sprite": "assets/sprites/ranged/tsunami.png"
     },
     {
+      "gameId": "DD2BetsyBow",
       "name": "Aerial Bane",
       "origin": "Terraria",
       "kind": "Bow",
@@ -446,6 +495,7 @@
       "sprite": "assets/sprites/ranged/aerial-bane.png"
     },
     {
+      "gameId": "FairyQueenRangedItem",
       "name": "Eventide",
       "origin": "Terraria",
       "kind": "Bow",
@@ -455,6 +505,7 @@
       "sprite": "assets/sprites/ranged/eventide.png"
     },
     {
+      "gameId": "Phantasm",
       "name": "Phantasm",
       "origin": "Terraria",
       "kind": "Bow",
@@ -464,6 +515,7 @@
       "sprite": "assets/sprites/ranged/phantasm.png"
     },
     {
+      "gameId": "CobaltRepeater",
       "name": "Cobalt Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -473,6 +525,7 @@
       "sprite": "assets/sprites/ranged/cobalt-repeater.png"
     },
     {
+      "gameId": "PalladiumRepeater",
       "name": "Palladium Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -482,6 +535,7 @@
       "sprite": "assets/sprites/ranged/palladium-repeater.png"
     },
     {
+      "gameId": "MythrilRepeater",
       "name": "Mythril Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -491,6 +545,7 @@
       "sprite": "assets/sprites/ranged/mythril-repeater.png"
     },
     {
+      "gameId": "OrichalcumRepeater",
       "name": "Orichalcum Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -500,6 +555,7 @@
       "sprite": "assets/sprites/ranged/orichalcum-repeater.png"
     },
     {
+      "gameId": "AdamantiteRepeater",
       "name": "Adamantite Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -509,6 +565,7 @@
       "sprite": "assets/sprites/ranged/adamantite-repeater.png"
     },
     {
+      "gameId": "TitaniumRepeater",
       "name": "Titanium Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -518,6 +575,7 @@
       "sprite": "assets/sprites/ranged/titanium-repeater.png"
     },
     {
+      "gameId": "HallowedRepeater",
       "name": "Hallowed Repeater",
       "origin": "Terraria",
       "kind": "Bow",
@@ -527,6 +585,7 @@
       "sprite": "assets/sprites/ranged/hallowed-repeater.png"
     },
     {
+      "gameId": "ChlorophyteShotbow",
       "name": "Chlorophyte Shotbow",
       "origin": "Terraria",
       "kind": "Bow",
@@ -536,6 +595,7 @@
       "sprite": "assets/sprites/ranged/chlorophyte-shotbow.png"
     },
     {
+      "gameId": "StakeLauncher",
       "name": "Stake Launcher",
       "origin": "Terraria",
       "kind": "Other",
@@ -545,6 +605,7 @@
       "sprite": "assets/sprites/ranged/stake-launcher.png"
     },
     {
+      "gameId": "ClockworkAssaultRifle",
       "name": "Clockwork Assault Rifle",
       "origin": "Terraria",
       "kind": "Gun",
@@ -554,6 +615,7 @@
       "sprite": "assets/sprites/ranged/clockwork-assault-rifle.png"
     },
     {
+      "gameId": "Gatligator",
       "name": "Gatligator",
       "origin": "Terraria",
       "kind": "Gun",
@@ -563,6 +625,7 @@
       "sprite": "assets/sprites/ranged/gatligator.png"
     },
     {
+      "gameId": "Shotgun",
       "name": "Shotgun",
       "origin": "Terraria",
       "kind": "Gun",
@@ -572,6 +635,7 @@
       "sprite": "assets/sprites/ranged/shotgun.png"
     },
     {
+      "gameId": "OnyxBlaster",
       "name": "Onyx Blaster",
       "origin": "Terraria",
       "kind": "Gun",
@@ -581,6 +645,7 @@
       "sprite": "assets/sprites/ranged/onyx-blaster.png"
     },
     {
+      "gameId": "Uzi",
       "name": "Uzi",
       "origin": "Terraria",
       "kind": "Gun",
@@ -590,6 +655,7 @@
       "sprite": "assets/sprites/ranged/uzi.png"
     },
     {
+      "gameId": "Megashark",
       "name": "Megashark",
       "origin": "Terraria",
       "kind": "Gun",
@@ -599,6 +665,7 @@
       "sprite": "assets/sprites/ranged/megashark.png"
     },
     {
+      "gameId": "VenusMagnum",
       "name": "Venus Magnum",
       "origin": "Terraria",
       "kind": "Gun",
@@ -608,6 +675,7 @@
       "sprite": "assets/sprites/ranged/venus-magnum.png"
     },
     {
+      "gameId": "TacticalShotgun",
       "name": "Tactical Shotgun",
       "origin": "Terraria",
       "kind": "Gun",
@@ -617,6 +685,7 @@
       "sprite": "assets/sprites/ranged/tactical-shotgun.png"
     },
     {
+      "gameId": "SniperRifle",
       "name": "Sniper Rifle",
       "origin": "Terraria",
       "kind": "Gun",
@@ -626,6 +695,7 @@
       "sprite": "assets/sprites/ranged/sniper-rifle.png"
     },
     {
+      "gameId": "CandyCornRifle",
       "name": "Candy Corn Rifle",
       "origin": "Terraria",
       "kind": "Gun",
@@ -635,6 +705,7 @@
       "sprite": "assets/sprites/ranged/candy-corn-rifle.png"
     },
     {
+      "gameId": "ChainGun",
       "name": "Chain Gun",
       "origin": "Terraria",
       "kind": "Gun",
@@ -644,6 +715,7 @@
       "sprite": "assets/sprites/ranged/chain-gun.png"
     },
     {
+      "gameId": "Xenopopper",
       "name": "Xenopopper",
       "origin": "Terraria",
       "kind": "Gun",
@@ -653,6 +725,7 @@
       "sprite": "assets/sprites/ranged/xenopopper.png"
     },
     {
+      "gameId": "VortexBeater",
       "name": "Vortex Beater",
       "origin": "Terraria",
       "kind": "Gun",
@@ -662,6 +735,7 @@
       "sprite": "assets/sprites/ranged/vortex-beater.png"
     },
     {
+      "gameId": "SDMG",
       "name": "S.D.M.G.",
       "origin": "Terraria",
       "kind": "Gun",
@@ -671,6 +745,7 @@
       "sprite": "assets/sprites/ranged/s-d-m-g.png"
     },
     {
+      "gameId": "GrenadeLauncher",
       "name": "Grenade Launcher",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -680,6 +755,7 @@
       "sprite": "assets/sprites/ranged/grenade-launcher.png"
     },
     {
+      "gameId": "ProximityMineLauncher",
       "name": "Proximity Mine Launcher",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -689,6 +765,7 @@
       "sprite": "assets/sprites/ranged/proximity-mine-launcher.png"
     },
     {
+      "gameId": "RocketLauncher",
       "name": "Rocket Launcher",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -698,6 +775,7 @@
       "sprite": "assets/sprites/ranged/rocket-launcher.png"
     },
     {
+      "gameId": "FireworksLauncher",
       "name": "Celebration",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -707,6 +785,7 @@
       "sprite": "assets/sprites/ranged/celebration.png"
     },
     {
+      "gameId": "SnowmanCannon",
       "name": "Snowman Cannon",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -716,6 +795,7 @@
       "sprite": "assets/sprites/ranged/snowman-cannon.png"
     },
     {
+      "gameId": "ElectrosphereLauncher",
       "name": "Electrosphere Launcher",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -725,6 +805,7 @@
       "sprite": "assets/sprites/ranged/electrosphere-launcher.png"
     },
     {
+      "gameId": "Celeb2",
       "name": "Celebration Mk2",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -734,6 +815,7 @@
       "sprite": "assets/sprites/ranged/celebration-mk2.png"
     },
     {
+      "gameId": "JackOLanternLauncher",
       "name": "Jack O' Lantern Launcher",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -743,6 +825,7 @@
       "sprite": "assets/sprites/ranged/jack-o-lantern-launcher.png"
     },
     {
+      "gameId": "Stynger",
       "name": "Stynger",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -752,6 +835,7 @@
       "sprite": "assets/sprites/ranged/stynger.png"
     },
     {
+      "gameId": "NailGun",
       "name": "Nail Gun",
       "origin": "Terraria",
       "kind": "Launcher",
@@ -761,6 +845,7 @@
       "sprite": "assets/sprites/ranged/nail-gun.png"
     },
     {
+      "gameId": "Toxikarp",
       "name": "Toxikarp",
       "origin": "Terraria",
       "kind": "Other",
@@ -770,6 +855,7 @@
       "sprite": "assets/sprites/ranged/toxikarp.png"
     },
     {
+      "gameId": "DartRifle",
       "name": "Dart Rifle",
       "origin": "Terraria",
       "kind": "Other",
@@ -779,6 +865,7 @@
       "sprite": "assets/sprites/ranged/dart-rifle.png"
     },
     {
+      "gameId": "DartPistol",
       "name": "Dart Pistol",
       "origin": "Terraria",
       "kind": "Other",
@@ -788,6 +875,7 @@
       "sprite": "assets/sprites/ranged/dart-pistol.png"
     },
     {
+      "gameId": "CoinGun",
       "name": "Coin Gun",
       "origin": "Terraria",
       "kind": "Other",
@@ -797,6 +885,7 @@
       "sprite": "assets/sprites/ranged/coin-gun.png"
     },
     {
+      "gameId": "SuperStarCannon",
       "name": "Super Star Shooter",
       "origin": "Terraria",
       "kind": "Other",
@@ -806,6 +895,7 @@
       "sprite": "assets/sprites/ranged/super-star-shooter.png"
     },
     {
+      "gameId": "Flamethrower",
       "name": "Flamethrower",
       "origin": "Terraria",
       "kind": "Flamethrower",
@@ -815,6 +905,7 @@
       "sprite": "assets/sprites/ranged/flamethrower.png"
     },
     {
+      "gameId": "PiranhaGun",
       "name": "Piranha Gun",
       "origin": "Terraria",
       "kind": "Other",
@@ -824,6 +915,7 @@
       "sprite": "assets/sprites/ranged/piranha-gun.png"
     },
     {
+      "gameId": "ElfMelter",
       "name": "Elf Melter",
       "origin": "Terraria",
       "kind": "Flamethrower",
@@ -833,6 +925,7 @@
       "sprite": "assets/sprites/ranged/elf-melter.png"
     },
     {
+      "gameId": "CalamityMod/PulseRifle",
       "name": "A-PLS: Pulse Rifle",
       "origin": "Calamity",
       "kind": "Other",
@@ -842,6 +935,7 @@
       "sprite": "assets/sprites/ranged/a-pls-pulse-rifle.png"
     },
     {
+      "gameId": "CalamityMod/AcesHigh",
       "name": "Ace's High",
       "origin": "Calamity",
       "kind": "Gun",
@@ -851,6 +945,7 @@
       "sprite": "assets/sprites/ranged/ace-s-high.png"
     },
     {
+      "gameId": "CalamityMod/AcidwoodBow",
       "name": "Acidwood Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -860,6 +955,7 @@
       "sprite": "assets/sprites/ranged/acidwood-bow.png"
     },
     {
+      "gameId": "CalamityMod/AdamantiteParticleAccelerator",
       "name": "Adamantite Particle Accelerator",
       "origin": "Calamity",
       "kind": "Other",
@@ -869,6 +965,7 @@
       "sprite": "assets/sprites/ranged/adamantite-particle-accelerator.png"
     },
     {
+      "gameId": "CalamityMod/Alluvion",
       "name": "Alluvion",
       "origin": "Calamity",
       "kind": "Bow",
@@ -878,6 +975,7 @@
       "sprite": "assets/sprites/ranged/alluvion.png"
     },
     {
+      "gameId": "CalamityMod/AngelicShotgun",
       "name": "Angelic Shotgun",
       "origin": "Calamity",
       "kind": "Gun",
@@ -887,6 +985,7 @@
       "sprite": "assets/sprites/ranged/angelic-shotgun.png"
     },
     {
+      "gameId": "CalamityMod/Animosity",
       "name": "Animosity",
       "origin": "Calamity",
       "kind": "Gun",
@@ -896,6 +995,7 @@
       "sprite": "assets/sprites/ranged/animosity.png"
     },
     {
+      "gameId": "CalamityMod/AntiMaterielRifle",
       "name": "Anti-materiel Rifle",
       "origin": "Calamity",
       "kind": "Gun",
@@ -905,6 +1005,7 @@
       "sprite": "assets/sprites/ranged/anti-materiel-rifle.png"
     },
     {
+      "gameId": "CalamityMod/AquashardShotgun",
       "name": "Aquashard Shotgun",
       "origin": "Calamity",
       "kind": "Gun",
@@ -914,6 +1015,7 @@
       "sprite": "assets/sprites/ranged/aquashard-shotgun.png"
     },
     {
+      "gameId": "CalamityMod/Arbalest",
       "name": "Arbalest",
       "origin": "Calamity",
       "kind": "Bow",
@@ -923,6 +1025,7 @@
       "sprite": "assets/sprites/ranged/arbalest.png"
     },
     {
+      "gameId": "CalamityMod/ArcNovaDiffuser",
       "name": "Arc Nova Diffuser",
       "origin": "Calamity",
       "kind": "Other",
@@ -932,6 +1035,7 @@
       "sprite": "assets/sprites/ranged/arc-nova-diffuser.png"
     },
     {
+      "gameId": "CalamityMod/Archerfish",
       "name": "Archerfish",
       "origin": "Calamity",
       "kind": "Gun",
@@ -941,6 +1045,7 @@
       "sprite": "assets/sprites/ranged/archerfish.png"
     },
     {
+      "gameId": "CalamityMod/Arietes41",
       "name": "Arietes 41",
       "origin": "Calamity",
       "kind": "Gun",
@@ -950,6 +1055,7 @@
       "sprite": "assets/sprites/ranged/arietes-41.png"
     },
     {
+      "gameId": "CalamityMod/ArterialAssault",
       "name": "Arterial Assault",
       "origin": "Calamity",
       "kind": "Bow",
@@ -959,6 +1065,7 @@
       "sprite": "assets/sprites/ranged/arterial-assault.png"
     },
     {
+      "gameId": "CalamityMod/AstralBlaster",
       "name": "Astral Blaster",
       "origin": "Calamity",
       "kind": "Gun",
@@ -968,6 +1075,7 @@
       "sprite": "assets/sprites/ranged/astral-blaster.png"
     },
     {
+      "gameId": "CalamityMod/AstrealDefeat",
       "name": "Astreal Defeat",
       "origin": "Calamity",
       "kind": "Bow",
@@ -977,6 +1085,7 @@
       "sprite": "assets/sprites/ranged/astreal-defeat.png"
     },
     {
+      "gameId": "CalamityMod/Auralis",
       "name": "Auralis",
       "origin": "Calamity",
       "kind": "Gun",
@@ -986,6 +1095,7 @@
       "sprite": "assets/sprites/ranged/auralis.png"
     },
     {
+      "gameId": "CalamityMod/AuroraBlazer",
       "name": "Aurora Blazer",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -995,6 +1105,7 @@
       "sprite": "assets/sprites/ranged/aurora-blazer.png"
     },
     {
+      "gameId": "CalamityMod/Nidhogg",
       "name": "B-GSS: Nidhogg",
       "origin": "Calamity",
       "kind": "Other",
@@ -1004,6 +1115,7 @@
       "sprite": "assets/sprites/ranged/b-gss-nidhogg.png"
     },
     {
+      "gameId": "CalamityMod/Barinade",
       "name": "Barinade",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1013,6 +1125,7 @@
       "sprite": "assets/sprites/ranged/barinade.png"
     },
     {
+      "gameId": "CalamityMod/Barinautical",
       "name": "Barinautical",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1022,6 +1135,7 @@
       "sprite": "assets/sprites/ranged/barinautical.png"
     },
     {
+      "gameId": "CalamityMod/BarracudaGun",
       "name": "Barracuda Gun",
       "origin": "Calamity",
       "kind": "Other",
@@ -1031,6 +1145,7 @@
       "sprite": "assets/sprites/ranged/barracuda-gun.png"
     },
     {
+      "gameId": "CalamityMod/BladedgeRailbow",
       "name": "Bladedge Railbow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1040,6 +1155,7 @@
       "sprite": "assets/sprites/ranged/bladedge-railbow.png"
     },
     {
+      "gameId": "CalamityMod/BlightSpewer",
       "name": "Blight Spewer",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1049,6 +1165,7 @@
       "sprite": "assets/sprites/ranged/blight-spewer.png"
     },
     {
+      "gameId": "CalamityMod/BlissfulBombardier",
       "name": "Blissful Bombardier",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1058,6 +1175,7 @@
       "sprite": "assets/sprites/ranged/blissful-bombardier.png"
     },
     {
+      "gameId": "CalamityMod/BloodBoiler",
       "name": "Blood Boiler",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1067,6 +1185,7 @@
       "sprite": "assets/sprites/ranged/blood-boiler.png"
     },
     {
+      "gameId": "CalamityMod/BlossomFlux",
       "name": "Blossom Flux",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1076,6 +1195,7 @@
       "sprite": "assets/sprites/ranged/blossom-flux.png"
     },
     {
+      "gameId": "CalamityMod/BrimstoneFury",
       "name": "Brimstone Fury",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1085,6 +1205,7 @@
       "sprite": "assets/sprites/ranged/brimstone-fury.png"
     },
     {
+      "gameId": "CalamityMod/BulletFilledShotgun",
       "name": "Bullet-Filled Shotgun",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1094,6 +1215,7 @@
       "sprite": "assets/sprites/ranged/bullet-filled-shotgun.png"
     },
     {
+      "gameId": "CalamityMod/Buzzkill",
       "name": "Buzzkill",
       "origin": "Calamity",
       "kind": "Other",
@@ -1103,6 +1225,7 @@
       "sprite": "assets/sprites/ranged/buzzkill.png"
     },
     {
+      "gameId": "CalamityMod/ChickenCannon",
       "name": "Chicken Cannon",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1112,6 +1235,7 @@
       "sprite": "assets/sprites/ranged/chicken-cannon.png"
     },
     {
+      "gameId": "CalamityMod/ChromaticEruption",
       "name": "Chromatic Eruption",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1121,6 +1245,7 @@
       "sprite": "assets/sprites/ranged/chromatic-eruption.png"
     },
     {
+      "gameId": "CalamityMod/ClamorRifle",
       "name": "Clamor Rifle",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1130,6 +1255,7 @@
       "sprite": "assets/sprites/ranged/clamor-rifle.png"
     },
     {
+      "gameId": "CalamityMod/CleansingBlaze",
       "name": "Cleansing Blaze",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1139,6 +1265,7 @@
       "sprite": "assets/sprites/ranged/cleansing-blaze.png"
     },
     {
+      "gameId": "CalamityMod/ClockworkBow",
       "name": "Clockwork Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1148,6 +1275,7 @@
       "sprite": "assets/sprites/ranged/clockwork-bow.png"
     },
     {
+      "gameId": "CalamityMod/Condemnation",
       "name": "Condemnation",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1157,6 +1285,7 @@
       "sprite": "assets/sprites/ranged/condemnation.png"
     },
     {
+      "gameId": "CalamityMod/ConferenceCall",
       "name": "Conference Call",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1166,6 +1295,7 @@
       "sprite": "assets/sprites/ranged/conference-call.png"
     },
     {
+      "gameId": "CalamityMod/Contagion",
       "name": "Contagion",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1175,6 +1305,7 @@
       "sprite": "assets/sprites/ranged/contagion.png"
     },
     {
+      "gameId": "CalamityMod/ContinentalGreatbow",
       "name": "Continental Greatbow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1184,6 +1315,7 @@
       "sprite": "assets/sprites/ranged/continental-greatbow.png"
     },
     {
+      "gameId": "CalamityMod/CorinthPrime",
       "name": "Corinth Prime",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1193,6 +1325,7 @@
       "sprite": "assets/sprites/ranged/corinth-prime.png"
     },
     {
+      "gameId": "CalamityMod/CorrodedCaustibow",
       "name": "Corroded Caustibow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1202,6 +1335,7 @@
       "sprite": "assets/sprites/ranged/corroded-caustibow.png"
     },
     {
+      "gameId": "CalamityMod/CrackshotColt",
       "name": "Crackshot Colt",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1211,6 +1345,7 @@
       "sprite": "assets/sprites/ranged/crackshot-colt.png"
     },
     {
+      "gameId": "CalamityMod/DaemonsFlame",
       "name": "Daemon's Flame",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1220,6 +1355,7 @@
       "sprite": "assets/sprites/ranged/daemon-s-flame.png"
     },
     {
+      "gameId": "CalamityMod/DarkechoGreatbow",
       "name": "Darkecho Greatbow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1229,6 +1365,7 @@
       "sprite": "assets/sprites/ranged/darkecho-greatbow.png"
     },
     {
+      "gameId": "CalamityMod/DeadSunsWind",
       "name": "Dead Sun's Wind",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1238,6 +1375,7 @@
       "sprite": "assets/sprites/ranged/dead-sun-s-wind.png"
     },
     {
+      "gameId": "CalamityMod/DeepcoreGK2",
       "name": "Deepcore GK2",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1247,6 +1385,7 @@
       "sprite": "assets/sprites/ranged/deepcore-gk2.png"
     },
     {
+      "gameId": "CalamityMod/DragonsBreath",
       "name": "Dragon's Breath",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1256,6 +1395,7 @@
       "sprite": "assets/sprites/ranged/dragon-s-breath.png"
     },
     {
+      "gameId": "CalamityMod/DragoonDrizzlefish",
       "name": "Dragoon Drizzlefish",
       "origin": "Calamity",
       "kind": "Other",
@@ -1265,6 +1405,7 @@
       "sprite": "assets/sprites/ranged/dragoon-drizzlefish.png"
     },
     {
+      "gameId": "CalamityMod/Drataliornus",
       "name": "Drataliornus",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1274,6 +1415,7 @@
       "sprite": "assets/sprites/ranged/drataliornus.png"
     },
     {
+      "gameId": "CalamityMod/DriftwoodBow",
       "name": "Driftwood Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1283,6 +1425,7 @@
       "sprite": "assets/sprites/ranged/driftwood-bow.png"
     },
     {
+      "gameId": "CalamityMod/EternalBlizzard",
       "name": "Eternal Blizzard",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1292,6 +1435,7 @@
       "sprite": "assets/sprites/ranged/eternal-blizzard.png"
     },
     {
+      "gameId": "CalamityMod/Eviscerator",
       "name": "Eviscerator",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1301,6 +1445,7 @@
       "sprite": "assets/sprites/ranged/eviscerator.png"
     },
     {
+      "gameId": "CalamityMod/FetidEmesis",
       "name": "Fetid Emesis",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1310,6 +1455,7 @@
       "sprite": "assets/sprites/ranged/fetid-emesis.png"
     },
     {
+      "gameId": "CalamityMod/FirestormCannon",
       "name": "Firestorm Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -1319,6 +1465,7 @@
       "sprite": "assets/sprites/ranged/firestorm-cannon.png"
     },
     {
+      "gameId": "CalamityMod/FlakKraken",
       "name": "Flak Kraken",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1328,6 +1475,7 @@
       "sprite": "assets/sprites/ranged/flak-kraken.png"
     },
     {
+      "gameId": "CalamityMod/FlakToxicannon",
       "name": "Flak Toxicannon",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1337,6 +1485,7 @@
       "sprite": "assets/sprites/ranged/flak-toxicannon.png"
     },
     {
+      "gameId": "CalamityMod/FlarewingBow",
       "name": "Flarewing Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1346,6 +1495,7 @@
       "sprite": "assets/sprites/ranged/flarewing-bow.png"
     },
     {
+      "gameId": "CalamityMod/FlurrystormCannon",
       "name": "Flurrystorm Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -1355,6 +1505,7 @@
       "sprite": "assets/sprites/ranged/flurrystorm-cannon.png"
     },
     {
+      "gameId": "CalamityMod/FreedomStar",
       "name": "Freedom Star",
       "origin": "Calamity",
       "kind": "Other",
@@ -1364,6 +1515,7 @@
       "sprite": "assets/sprites/ranged/freedom-star.png"
     },
     {
+      "gameId": "CalamityMod/FrostbiteBlaster",
       "name": "Frostbite Blaster",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1373,6 +1525,7 @@
       "sprite": "assets/sprites/ranged/frostbite-blaster.png"
     },
     {
+      "gameId": "CalamityMod/Fungicide",
       "name": "Fungicide",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1382,6 +1535,7 @@
       "sprite": "assets/sprites/ranged/fungicide.png"
     },
     {
+      "gameId": "CalamityMod/Galeforce",
       "name": "Galeforce",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1391,6 +1545,7 @@
       "sprite": "assets/sprites/ranged/galeforce.png"
     },
     {
+      "gameId": "CalamityMod/GoldenEagle",
       "name": "Golden Eagle",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1400,6 +1555,7 @@
       "sprite": "assets/sprites/ranged/golden-eagle.png"
     },
     {
+      "gameId": "CalamityMod/Goobow",
       "name": "Goobow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1409,6 +1565,7 @@
       "sprite": "assets/sprites/ranged/goobow.png"
     },
     {
+      "gameId": "CalamityMod/GunkShot",
       "name": "Gunk Shot",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1418,6 +1575,7 @@
       "sprite": "assets/sprites/ranged/gunk-shot.png"
     },
     {
+      "gameId": "CalamityMod/HalibutCannon",
       "name": "Halibut Cannon",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1427,6 +1585,7 @@
       "sprite": "assets/sprites/ranged/halibut-cannon.png"
     },
     {
+      "gameId": "CalamityMod/HalleysInferno",
       "name": "Halley's Inferno",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1436,6 +1595,7 @@
       "sprite": "assets/sprites/ranged/halley-s-inferno.png"
     },
     {
+      "gameId": "CalamityMod/HandheldTank",
       "name": "Handheld Tank",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1445,6 +1605,7 @@
       "sprite": "assets/sprites/ranged/handheld-tank.png"
     },
     {
+      "gameId": "CalamityMod/HavocsBreath",
       "name": "Havoc's Breath",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1454,6 +1615,7 @@
       "sprite": "assets/sprites/ranged/havoc-s-breath.png"
     },
     {
+      "gameId": "CalamityMod/HeavenlyGale",
       "name": "Heavenly Gale",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1463,6 +1625,7 @@
       "sprite": "assets/sprites/ranged/heavenly-gale.png"
     },
     {
+      "gameId": "CalamityMod/Hellborn",
       "name": "Hellborn",
       "origin": "Calamity",
       "kind": "Other",
@@ -1472,6 +1635,7 @@
       "sprite": "assets/sprites/ranged/hellborn.png"
     },
     {
+      "gameId": "CalamityMod/Helstorm",
       "name": "Helstorm",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1481,6 +1645,7 @@
       "sprite": "assets/sprites/ranged/helstorm.png"
     },
     {
+      "gameId": "CalamityMod/HoarfrostBow",
       "name": "Hoarfrost Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1490,6 +1655,7 @@
       "sprite": "assets/sprites/ranged/hoarfrost-bow.png"
     },
     {
+      "gameId": "CalamityMod/Hydra",
       "name": "Hydra",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1499,6 +1665,7 @@
       "sprite": "assets/sprites/ranged/hydra.png"
     },
     {
+      "gameId": "CalamityMod/Infinity",
       "name": "Infinity",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1508,6 +1675,7 @@
       "sprite": "assets/sprites/ranged/infinity.png"
     },
     {
+      "gameId": "CalamityMod/Karasawa",
       "name": "Karasawa",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1517,6 +1685,7 @@
       "sprite": "assets/sprites/ranged/karasawa.png"
     },
     {
+      "gameId": "CalamityMod/Kingsbane",
       "name": "Kingsbane",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1526,6 +1695,7 @@
       "sprite": "assets/sprites/ranged/kingsbane.png"
     },
     {
+      "gameId": "CalamityMod/Leviatitan",
       "name": "Leviatitan",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1535,6 +1705,7 @@
       "sprite": "assets/sprites/ranged/leviatitan.png"
     },
     {
+      "gameId": "CalamityMod/LunarianBow",
       "name": "Lunarian Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1544,6 +1715,7 @@
       "sprite": "assets/sprites/ranged/lunarian-bow.png"
     },
     {
+      "gameId": "CalamityMod/M1Garand",
       "name": "M1 Garand",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1553,6 +1725,7 @@
       "sprite": "assets/sprites/ranged/m1-garand.png"
     },
     {
+      "gameId": "CalamityMod/MagnaCannon",
       "name": "Magna Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -1562,6 +1735,7 @@
       "sprite": "assets/sprites/ranged/magna-cannon.png"
     },
     {
+      "gameId": "CalamityMod/MagnomalyCannon",
       "name": "Magnomaly Cannon",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1571,6 +1745,7 @@
       "sprite": "assets/sprites/ranged/magnomaly-cannon.png"
     },
     {
+      "gameId": "CalamityMod/Malevolence",
       "name": "Malevolence",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1580,6 +1755,7 @@
       "sprite": "assets/sprites/ranged/malevolence.png"
     },
     {
+      "gameId": "CalamityMod/MarksmanBow",
       "name": "Marksman Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1589,6 +1765,7 @@
       "sprite": "assets/sprites/ranged/marksman-bow.png"
     },
     {
+      "gameId": "CalamityMod/Megalodon",
       "name": "Megalodon",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1598,6 +1775,7 @@
       "sprite": "assets/sprites/ranged/megalodon.png"
     },
     {
+      "gameId": "CalamityMod/Meowthrower",
       "name": "Meowthrower",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1607,6 +1785,7 @@
       "sprite": "assets/sprites/ranged/meowthrower.png"
     },
     {
+      "gameId": "CalamityMod/MidasPrime",
       "name": "Midas Prime",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1616,6 +1795,7 @@
       "sprite": "assets/sprites/ranged/midas-prime.png"
     },
     {
+      "gameId": "CalamityMod/MineralMortar",
       "name": "Mineral Mortar",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1625,6 +1805,7 @@
       "sprite": "assets/sprites/ranged/mineral-mortar.png"
     },
     {
+      "gameId": "CalamityMod/MonolithBow",
       "name": "Monolith Bow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1634,6 +1815,7 @@
       "sprite": "assets/sprites/ranged/monolith-bow.png"
     },
     {
+      "gameId": "CalamityMod/Monsoon",
       "name": "Monsoon",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1643,6 +1825,7 @@
       "sprite": "assets/sprites/ranged/monsoon.png"
     },
     {
+      "gameId": "CalamityMod/Needler",
       "name": "Needler",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1652,6 +1835,7 @@
       "sprite": "assets/sprites/ranged/needler.png"
     },
     {
+      "gameId": "CalamityMod/NettlevineGreatbow",
       "name": "Nettlevine Greatbow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1661,6 +1845,7 @@
       "sprite": "assets/sprites/ranged/nettlevine-greatbow.png"
     },
     {
+      "gameId": "CalamityMod/NitroExpressRifle",
       "name": "Nitro Express Rifle",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1670,6 +1855,7 @@
       "sprite": "assets/sprites/ranged/nitro-express-rifle.png"
     },
     {
+      "gameId": "CalamityMod/Norfleet",
       "name": "Norfleet",
       "origin": "Calamity",
       "kind": "Other",
@@ -1679,6 +1865,7 @@
       "sprite": "assets/sprites/ranged/norfleet.png"
     },
     {
+      "gameId": "CalamityMod/NullificationPistol",
       "name": "Nullification Pistol",
       "origin": "Calamity",
       "kind": "Other",
@@ -1688,6 +1875,7 @@
       "sprite": "assets/sprites/ranged/nullification-pistol.png"
     },
     {
+      "gameId": "CalamityMod/OntologicalDespoiler",
       "name": "Ontological Despoiler",
       "origin": "Calamity",
       "kind": "Other",
@@ -1697,6 +1885,7 @@
       "sprite": "assets/sprites/ranged/ontological-despoiler.png"
     },
     {
+      "gameId": "CalamityMod/OnyxChainBlaster",
       "name": "Onyx Chain Blaster",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1706,6 +1895,7 @@
       "sprite": "assets/sprites/ranged/onyx-chain-blaster.png"
     },
     {
+      "gameId": "CalamityMod/Onyxia",
       "name": "Onyxia",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1715,6 +1905,7 @@
       "sprite": "assets/sprites/ranged/onyxia.png"
     },
     {
+      "gameId": "CalamityMod/OpalStriker",
       "name": "Opal Striker",
       "origin": "Calamity",
       "kind": "Other",
@@ -1724,6 +1915,7 @@
       "sprite": "assets/sprites/ranged/opal-striker.png"
     },
     {
+      "gameId": "CalamityMod/OverloadedBlaster",
       "name": "Overloaded Blaster",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1733,6 +1925,7 @@
       "sprite": "assets/sprites/ranged/overloaded-blaster.png"
     },
     {
+      "gameId": "CalamityMod/ShortCircuit",
       "name": "P-TSL: Short Circuit",
       "origin": "Calamity",
       "kind": "Other",
@@ -1742,6 +1935,7 @@
       "sprite": "assets/sprites/ranged/p-tsl-short-circuit.png"
     },
     {
+      "gameId": "CalamityMod/P90",
       "name": "P90",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1751,6 +1945,7 @@
       "sprite": "assets/sprites/ranged/p90.png"
     },
     {
+      "gameId": "CalamityMod/PearlGod",
       "name": "Pearl God",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1760,6 +1955,7 @@
       "sprite": "assets/sprites/ranged/pearl-god.png"
     },
     {
+      "gameId": "CalamityMod/PestilentDefiler",
       "name": "Pestilent Defiler",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1769,6 +1965,7 @@
       "sprite": "assets/sprites/ranged/pestilent-defiler.png"
     },
     {
+      "gameId": "CalamityMod/Photoviscerator",
       "name": "Photoviscerator",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1778,6 +1975,7 @@
       "sprite": "assets/sprites/ranged/photoviscerator.png"
     },
     {
+      "gameId": "CalamityMod/PlagueTaintedSMG",
       "name": "Plague Tainted SMG",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1787,6 +1985,7 @@
       "sprite": "assets/sprites/ranged/plague-tainted-smg.png"
     },
     {
+      "gameId": "CalamityMod/PlanetaryAnnihilation",
       "name": "Planetary Annihilation",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1796,6 +1995,7 @@
       "sprite": "assets/sprites/ranged/planetary-annihilation.png"
     },
     {
+      "gameId": "CalamityMod/PolarisParrotfish",
       "name": "Polaris Parrotfish",
       "origin": "Calamity",
       "kind": "Other",
@@ -1805,6 +2005,7 @@
       "sprite": "assets/sprites/ranged/polaris-parrotfish.png"
     },
     {
+      "gameId": "CalamityMod/PridefulHuntersPlanarRipper",
       "name": "Prideful Hunter's Planar Ripper",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1814,6 +2015,7 @@
       "sprite": "assets/sprites/ranged/prideful-hunter-s-planar-ripper.png"
     },
     {
+      "gameId": "CalamityMod/PrismaticBreaker",
       "name": "Prismatic Breaker",
       "origin": "Calamity",
       "kind": "Other",
@@ -1823,6 +2025,7 @@
       "sprite": "assets/sprites/ranged/prismatic-breaker.png"
     },
     {
+      "gameId": "CalamityMod/PristineFury",
       "name": "Pristine Fury",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1832,6 +2035,7 @@
       "sprite": "assets/sprites/ranged/pristine-fury.gif"
     },
     {
+      "gameId": "CalamityMod/Pumpler",
       "name": "Pumpler",
       "origin": "Calamity",
       "kind": "Other",
@@ -1841,6 +2045,7 @@
       "sprite": "assets/sprites/ranged/pumpler.png"
     },
     {
+      "gameId": "CalamityMod/HolofibreImmolator",
       "name": "R-PMA: Holofibre Immolator",
       "origin": "Calamity",
       "kind": "Other",
@@ -1850,6 +2055,7 @@
       "sprite": "assets/sprites/ranged/r-pma-holofibre-immolator.png"
     },
     {
+      "gameId": "CalamityMod/RealmRavager",
       "name": "Realm Ravager",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1859,6 +2065,7 @@
       "sprite": "assets/sprites/ranged/realm-ravager.png"
     },
     {
+      "gameId": "CalamityMod/ReedBlowgun",
       "name": "Reed Blowgun",
       "origin": "Calamity",
       "kind": "Other",
@@ -1868,6 +2075,7 @@
       "sprite": "assets/sprites/ranged/reed-blowgun.png"
     },
     {
+      "gameId": "CalamityMod/Riftburst",
       "name": "Riftburst",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1877,6 +2085,7 @@
       "sprite": "assets/sprites/ranged/riftburst.png"
     },
     {
+      "gameId": "CalamityMod/RubicoPrime",
       "name": "Rubico Prime",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1886,6 +2095,7 @@
       "sprite": "assets/sprites/ranged/rubico-prime.png"
     },
     {
+      "gameId": "CalamityMod/SDFMG",
       "name": "SDFMG",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1895,6 +2105,7 @@
       "sprite": "assets/sprites/ranged/sdfmg.png"
     },
     {
+      "gameId": "CalamityMod/Sandblaster",
       "name": "Sandblaster",
       "origin": "Calamity",
       "kind": "Other",
@@ -1904,6 +2115,7 @@
       "sprite": "assets/sprites/ranged/sandblaster.png"
     },
     {
+      "gameId": "CalamityMod/ScorchedEarth",
       "name": "Scorched Earth",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1913,6 +2125,7 @@
       "sprite": "assets/sprites/ranged/scorched-earth.png"
     },
     {
+      "gameId": "CalamityMod/Scorpio",
       "name": "Scorpio",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -1922,6 +2135,7 @@
       "sprite": "assets/sprites/ranged/scorpio.png"
     },
     {
+      "gameId": "CalamityMod/SeasSearing",
       "name": "Sea's Searing",
       "origin": "Calamity",
       "kind": "Other",
@@ -1931,6 +2145,7 @@
       "sprite": "assets/sprites/ranged/sea-s-searing.png"
     },
     {
+      "gameId": "CalamityMod/Seadragon",
       "name": "Seadragon",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1940,6 +2155,7 @@
       "sprite": "assets/sprites/ranged/seadragon.png"
     },
     {
+      "gameId": "CalamityMod/SepticSkewer",
       "name": "Septic Skewer",
       "origin": "Calamity",
       "kind": "Other",
@@ -1949,6 +2165,7 @@
       "sprite": "assets/sprites/ranged/septic-skewer.png"
     },
     {
+      "gameId": "CalamityMod/Shadethrower",
       "name": "Shadethrower",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -1958,6 +2175,7 @@
       "sprite": "assets/sprites/ranged/shadethrower.png"
     },
     {
+      "gameId": "CalamityMod/Shellshooter",
       "name": "Shellshooter",
       "origin": "Calamity",
       "kind": "Bow",
@@ -1967,6 +2185,7 @@
       "sprite": "assets/sprites/ranged/shellshooter.png"
     },
     {
+      "gameId": "CalamityMod/Shredder",
       "name": "Shredder",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1976,6 +2195,7 @@
       "sprite": "assets/sprites/ranged/shredder.png"
     },
     {
+      "gameId": "CalamityMod/Shroomer",
       "name": "Shroomer",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1985,6 +2205,7 @@
       "sprite": "assets/sprites/ranged/shroomer.png"
     },
     {
+      "gameId": "CalamityMod/SlagMagnum",
       "name": "Slag Magnum",
       "origin": "Calamity",
       "kind": "Gun",
@@ -1994,6 +2215,7 @@
       "sprite": "assets/sprites/ranged/slag-magnum.png"
     },
     {
+      "gameId": "CalamityMod/SlagfireDouser",
       "name": "Slagfire Douser",
       "origin": "Calamity",
       "kind": "Other",
@@ -2003,6 +2225,7 @@
       "sprite": "assets/sprites/ranged/slagfire-douser.png"
     },
     {
+      "gameId": "CalamityMod/SomaPrime",
       "name": "Soma Prime",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2012,6 +2235,7 @@
       "sprite": "assets/sprites/ranged/soma-prime.png"
     },
     {
+      "gameId": "CalamityMod/SparkSpreader",
       "name": "Spark Spreader",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -2021,6 +2245,7 @@
       "sprite": "assets/sprites/ranged/spark-spreader.png"
     },
     {
+      "gameId": "CalamityMod/SpectralstormCannon",
       "name": "Spectralstorm Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -2030,6 +2255,7 @@
       "sprite": "assets/sprites/ranged/spectralstorm-cannon.png"
     },
     {
+      "gameId": "CalamityMod/SpeedBlaster",
       "name": "Speed Blaster",
       "origin": "Calamity",
       "kind": "Other",
@@ -2039,6 +2265,7 @@
       "sprite": "assets/sprites/ranged/speed-blaster.png"
     },
     {
+      "gameId": "CalamityMod/Spyker",
       "name": "Spyker",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2048,6 +2275,7 @@
       "sprite": "assets/sprites/ranged/spyker.png"
     },
     {
+      "gameId": "CalamityMod/StarSputter",
       "name": "Star Sputter",
       "origin": "Calamity",
       "kind": "Other",
@@ -2057,6 +2285,7 @@
       "sprite": "assets/sprites/ranged/star-sputter.png"
     },
     {
+      "gameId": "CalamityMod/Starfleet",
       "name": "Starfleet",
       "origin": "Calamity",
       "kind": "Other",
@@ -2066,6 +2295,7 @@
       "sprite": "assets/sprites/ranged/starfleet.png"
     },
     {
+      "gameId": "CalamityMod/Starmada",
       "name": "Starmada",
       "origin": "Calamity",
       "kind": "Other",
@@ -2075,6 +2305,7 @@
       "sprite": "assets/sprites/ranged/starmada.png"
     },
     {
+      "gameId": "CalamityMod/Starmageddon",
       "name": "Starmageddon",
       "origin": "Calamity",
       "kind": "Other",
@@ -2084,6 +2315,7 @@
       "sprite": "assets/sprites/ranged/starmageddon.png"
     },
     {
+      "gameId": "CalamityMod/StellarCannon",
       "name": "Stellar Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -2093,6 +2325,7 @@
       "sprite": "assets/sprites/ranged/stellar-cannon.png"
     },
     {
+      "gameId": "CalamityMod/StormSurge",
       "name": "Storm Surge",
       "origin": "Calamity",
       "kind": "Other",
@@ -2102,6 +2335,7 @@
       "sprite": "assets/sprites/ranged/storm-surge.png"
     },
     {
+      "gameId": "CalamityMod/SulphuricAcidCannon",
       "name": "Sulphuric Acid Cannon",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -2111,6 +2345,7 @@
       "sprite": "assets/sprites/ranged/sulphuric-acid-cannon.png"
     },
     {
+      "gameId": "CalamityMod/SuperradiantSlaughterer",
       "name": "Superradiant Slaughterer",
       "origin": "Calamity",
       "kind": "Other",
@@ -2120,6 +2355,7 @@
       "sprite": "assets/sprites/ranged/superradiant-slaughterer.png"
     },
     {
+      "gameId": "CalamityMod/SurgeDriver",
       "name": "Surge Driver",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2129,6 +2365,7 @@
       "sprite": "assets/sprites/ranged/surge-driver.png"
     },
     {
+      "gameId": "CalamityMod/Svantechnical",
       "name": "Svantechnical",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2138,6 +2375,7 @@
       "sprite": "assets/sprites/ranged/svantechnical.png"
     },
     {
+      "gameId": "CalamityMod/TauCannon",
       "name": "Tau Cannon",
       "origin": "Calamity",
       "kind": "Other",
@@ -2147,6 +2385,7 @@
       "sprite": "assets/sprites/ranged/tau-cannon.png"
     },
     {
+      "gameId": "CalamityMod/TelluricGlare",
       "name": "Telluric Glare",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2156,6 +2395,7 @@
       "sprite": "assets/sprites/ranged/telluric-glare.gif"
     },
     {
+      "gameId": "CalamityMod/TheAnomalysNanogun",
       "name": "The Anomaly's Nanogun",
       "origin": "Calamity",
       "kind": "Other",
@@ -2165,6 +2405,7 @@
       "sprite": "assets/sprites/ranged/the-anomaly-s-nanogun.png"
     },
     {
+      "gameId": "CalamityMod/TheBallista",
       "name": "The Ballista",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2174,6 +2415,7 @@
       "sprite": "assets/sprites/ranged/the-ballista.png"
     },
     {
+      "gameId": "CalamityMod/TheHive",
       "name": "The Hive",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -2183,6 +2425,7 @@
       "sprite": "assets/sprites/ranged/the-hive.png"
     },
     {
+      "gameId": "CalamityMod/TheJailor",
       "name": "The Jailor",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2192,6 +2435,7 @@
       "sprite": "assets/sprites/ranged/the-jailor.png"
     },
     {
+      "gameId": "CalamityMod/TheMaelstrom",
       "name": "The Maelstrom",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2201,6 +2445,7 @@
       "sprite": "assets/sprites/ranged/the-maelstrom.png"
     },
     {
+      "gameId": "CalamityMod/OmniGun",
       "name": "The Omnigun",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2210,6 +2455,7 @@
       "sprite": "assets/sprites/ranged/the-omnigun.png"
     },
     {
+      "gameId": "CalamityMod/ThePack",
       "name": "The Pack",
       "origin": "Calamity",
       "kind": "Launcher",
@@ -2219,6 +2465,7 @@
       "sprite": "assets/sprites/ranged/the-pack.png"
     },
     {
+      "gameId": "CalamityMod/TheSevensStriker",
       "name": "The Sevens Striker",
       "origin": "Calamity",
       "kind": "Other",
@@ -2228,6 +2475,7 @@
       "sprite": "assets/sprites/ranged/the-sevens-striker.png"
     },
     {
+      "gameId": "CalamityMod/TheStorm",
       "name": "The Storm",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2237,6 +2485,7 @@
       "sprite": "assets/sprites/ranged/the-storm.gif"
     },
     {
+      "gameId": "CalamityMod/ThermoclineBlaster",
       "name": "Thermocline Blaster",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2246,6 +2495,7 @@
       "sprite": "assets/sprites/ranged/thermocline-blaster.png"
     },
     {
+      "gameId": "CalamityMod/ThreadOfEradication",
       "name": "Thread of Eradication",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2255,6 +2505,7 @@
       "sprite": "assets/sprites/ranged/thread-of-eradication.png"
     },
     {
+      "gameId": "CalamityMod/TitaniumRailgun",
       "name": "Titanium Railgun",
       "origin": "Calamity",
       "kind": "Other",
@@ -2264,6 +2515,7 @@
       "sprite": "assets/sprites/ranged/titanium-railgun.png"
     },
     {
+      "gameId": "CalamityMod/Toxibow",
       "name": "Toxibow",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2273,6 +2525,7 @@
       "sprite": "assets/sprites/ranged/toxibow.png"
     },
     {
+      "gameId": "CalamityMod/TyrannysEnd",
       "name": "Tyranny's End",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2282,6 +2535,7 @@
       "sprite": "assets/sprites/ranged/tyranny-s-end.png"
     },
     {
+      "gameId": "CalamityMod/Ultima",
       "name": "Ultima",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2291,6 +2545,7 @@
       "sprite": "assets/sprites/ranged/ultima.png"
     },
     {
+      "gameId": "CalamityMod/UniversalGenesis",
       "name": "Universal Genesis",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2300,6 +2555,7 @@
       "sprite": "assets/sprites/ranged/universal-genesis.png"
     },
     {
+      "gameId": "CalamityMod/VernalBolter",
       "name": "Vernal Bolter",
       "origin": "Calamity",
       "kind": "Bow",
@@ -2309,6 +2565,7 @@
       "sprite": "assets/sprites/ranged/vernal-bolter.png"
     },
     {
+      "gameId": "CalamityMod/Voidragon",
       "name": "Voidragon",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2318,6 +2575,7 @@
       "sprite": "assets/sprites/ranged/voidragon.png"
     },
     {
+      "gameId": "CalamityMod/Vortexpopper",
       "name": "Vortexpopper",
       "origin": "Calamity",
       "kind": "Gun",
@@ -2327,6 +2585,7 @@
       "sprite": "assets/sprites/ranged/vortexpopper.png"
     },
     {
+      "gameId": "CalamityMod/PhalanxSurge",
       "name": "W-LSR: Phalanx Surge",
       "origin": "Calamity",
       "kind": "Other",
@@ -2336,6 +2595,7 @@
       "sprite": "assets/sprites/ranged/w-lsr-phalanx-surge.png"
     },
     {
+      "gameId": "CalamityMod/WildfireBloom",
       "name": "Wildfire Bloom",
       "origin": "Calamity",
       "kind": "Flamethrower",
@@ -2345,6 +2605,7 @@
       "sprite": "assets/sprites/ranged/wildfire-bloom.png"
     },
     {
+      "gameId": "CalamityMod/WulfrumBlunderbuss",
       "name": "Wulfrum Blunderbuss",
       "origin": "Calamity",
       "kind": "Other",

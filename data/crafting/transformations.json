@@ -1,0 +1,345 @@
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "about": "Shimmer and Exhume transformations from the December 9, 2026 wiki import. Registered crafting recipes come from data/game/registry.json.",
+  "recipes": [
+    {
+      "result": "Ballista Cane",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Flameburst Cane",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ballista Rod",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Flameburst Rod",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ballista Staff",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Flameburst Staff",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Burning Sea",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Rancor",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Cinders of Lament",
+      "amount": 1,
+      "station": "Exhume",
+      "ingredients": [
+        {
+          "name": "Entropy's Vigil",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Entropy's Vigil",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Cinders of Lament",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Explosive Trap Cane",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Ballista Cane",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Explosive Trap Rod",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Ballista Rod",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Explosive Trap Staff",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Ballista Staff",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flameburst Cane",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Lightning Aura Cane",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flameburst Rod",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Lightning Aura Rod",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Flameburst Staff",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Lightning Aura Staff",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Ghastly Visage",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Gruesome Eminence",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Gray Zapinator",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Orange Zapinator",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Gruesome Eminence",
+      "amount": 1,
+      "station": "Exhume",
+      "ingredients": [
+        {
+          "name": "Ghastly Visage",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Lightning Aura Cane",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Explosive Trap Cane",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lightning Aura Rod",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Explosive Trap Rod",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Lightning Aura Staff",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Explosive Trap Staff",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Metastasis",
+      "amount": 1,
+      "station": "Exhume",
+      "ingredients": [
+        {
+          "name": "Void Eater Marionette",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Polaris Parrotfish",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Ursa Sergeant",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Rancor",
+      "amount": 1,
+      "station": "Exhume",
+      "ingredients": [
+        {
+          "name": "Burning Sea",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Snowball Cannon",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Ice Boomerang",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Void Eater Marionette",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Metastasis",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Cascade",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Hel-Fire",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Enchanted Sword",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Terragrim",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Ice Blade",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Glacier Fang",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    },
+    {
+      "result": "Terragrim",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Enchanted Sword",
+          "amount": 1
+        }
+      ],
+      "source": "calamitymod.wiki.gg"
+    },
+    {
+      "result": "Trident",
+      "amount": 1,
+      "station": "Shimmer",
+      "ingredients": [
+        {
+          "name": "Spear",
+          "amount": 1
+        }
+      ],
+      "source": "terraria.wiki.gg"
+    }
+  ]
+}

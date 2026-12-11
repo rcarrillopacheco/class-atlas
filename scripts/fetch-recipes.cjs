@@ -1,4 +1,4 @@
-// Rebuilds data/crafting/recipes.json and data/crafting/materials.json from the Terraria and Calamity wikis,
+// Rebuilds data/crafting/transformations.json and data/crafting/materials.json from the Terraria and Calamity wikis,
 // then downloads any missing material icons into assets/sprites/materials/.
 //
 //   node scripts/fetch-recipes.cjs                 fetch recipes, materials and missing icons
@@ -11,14 +11,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { root, registry, readEquipment, readOptionalJson, targetVersions } = require('./catalog.cjs');
+const { gameRecipes } = require('./build/game-recipes.cjs');
 const flags = new Set(process.argv.slice(2));
 const USER_AGENT = 'ClassAtlasFetcher/1.0 (personal fan project)';
 const DELAY_MS = 1200;
 const ICON_LIMIT = { pixels: 96, bytes: 60000 };
 const ICON_DIR = 'assets/sprites/materials';
 
-// Every source turns its wiki rows into the shared recipe shape. A new source, such as an
-// in-game export, can produce the same shape and replace or join these.
 const WIKIS = {
   Calamity: {
     host: 'calamitymod.wiki.gg', separator: '‡',
@@ -33,14 +32,6 @@ const WIKIS = {
   },
 };
 
-// Recipe groups accept any one of their members. The Calamity wiki page below lists the groups in
-// the modded game and is read on every run. These vanilla groups fill in the ones it leaves out.
-const GROUP_PAGE = 'Alternative crafting ingredients';
-const VANILLA_GROUPS = {
-  'Any Iron Bar': ['Iron Bar', 'Lead Bar'],
-  'Any Pressure Plate': ['Red Pressure Plate', 'Green Pressure Plate', 'Gray Pressure Plate', 'Brown Pressure Plate', 'Blue Pressure Plate', 'Yellow Pressure Plate', 'Lihzahrd Pressure Plate'],
-  'Any Fragment': ['Solar Fragment', 'Vortex Fragment', 'Nebula Fragment', 'Stardust Fragment'],
-};
 // Wikis name a station after its first variant. Either variant works in game.
 const STATION_LABELS = {
   'Iron Anvil': 'Iron or Lead Anvil', 'Mythril Anvil': 'Mythril or Orichalcum Anvil',
@@ -59,16 +50,6 @@ function groupLabel(name, members) {
   while (shared < Math.min(a.length, b.length) - 1 && a[a.length - 1 - shared] === b[b.length - 1 - shared]) shared++;
   if (!shared) return members.join(' or ');
   return a.slice(0, -shared).join(' ') + ' or ' + b.slice(0, -shared).join(' ') + ' ' + a.slice(-shared).join(' ');
-}
-async function recipeGroups() {
-  const groups = { ...VANILLA_GROUPS };
-  const data = await api(WIKIS.Calamity, { action: 'parse', page: GROUP_PAGE, prop: 'wikitext' });
-  for (const section of data.parse.wikitext['*'].split(/^===\s*/m).slice(1)) {
-    const name = section.slice(0, section.indexOf('===')).trim();
-    const members = [...section.matchAll(/\{\{item\|([^|}]+)/g)].map(match => decode(match[1]).trim());
-    if (name.startsWith('Any ') && members.length) groups[name] = members;
-  }
-  return groups;
 }
 // "Iron Anvil and Ecto Mist" needs both. "Alchemy Table only" excludes the Placed Bottle.
 const splitStation = text => text.replace(/\s+only$/i, '').split(/\s+and\s+/).map(part => part.trim()).filter(Boolean)
@@ -192,7 +173,7 @@ async function imageInfo(wiki, files) {
 async function main() {
   const items = new Map();
   for (const playerClass of Object.keys(registry).sort()) {
-    for (const item of readEquipment(playerClass, 'weapons')) items.set(item.name, item.origin);
+    for (const item of readEquipment(playerClass, 'weapons')) items.set(item.name, item);
   }
   const names = [...items.keys()];
   console.log('Looking up recipes for ' + names.length + ' atlas weapons.');
@@ -204,26 +185,27 @@ async function main() {
     for (const row of rows) {
       if (!wiki.current(row)) continue;
       const recipe = toRecipe(wiki, row);
-      if (!recipe || !items.has(recipe.result)) continue;
+      if (!recipe || !items.has(recipe.result) || !['Shimmer', 'Exhume'].includes(recipe.station) || recipe.ingredients.length !== 1) continue;
       if (!found.has(recipe.result)) found.set(recipe.result, new Map());
       found.get(recipe.result).set(signature(recipe), recipe);
     }
     for (const [result, recipes] of found) if (!byResult.has(result)) byResult.set(result, [...recipes.values()]);
   };
   add(WIKIS.Calamity, await cargoRecipes(WIKIS.Calamity, names));
-  const changedVanilla = names.filter(name => items.get(name) === 'Terraria' && byResult.has(name));
-  add(WIKIS.Terraria, await cargoRecipes(WIKIS.Terraria, names.filter(name => items.get(name) === 'Terraria' && !byResult.has(name))));
+  const changedVanilla = names.filter(name => items.get(name).origin === 'Terraria' && byResult.has(name));
+  add(WIKIS.Terraria, await cargoRecipes(WIKIS.Terraria, names.filter(name => items.get(name).origin === 'Terraria' && !byResult.has(name))));
   const stationKey = recipe => stationsOf(recipe).join(' + ');
   const recipes = [...byResult.values()].flat().sort((a, b) => a.result.localeCompare(b.result, 'en') || stationKey(a).localeCompare(stationKey(b), 'en'));
   console.log(byResult.size + ' weapons have ' + recipes.length + ' recipes.');
 
   // Collect every ingredient and station that is not itself an atlas weapon.
-  const groups = await recipeGroups();
+  const gameMaterials = {};
+  const registered = gameRecipes(items, gameMaterials);
+  const groups = Object.fromEntries(Object.entries(gameMaterials).filter(([, entry]) => entry.members).map(([name, entry]) => [name, entry.members]));
   const vanillaNames = new Set(), needed = new Set(), materials = {};
-  for (const recipe of recipes) {
-    for (const name of [...stationsOf(recipe), ...recipe.ingredients.flatMap(entry => entry.any || [entry.name])]) {
+  for (const recipe of [...registered, ...recipes]) {
+    for (const name of [...stationsOf(recipe), ...Object.values(recipe.locations || {}), ...recipe.ingredients.flatMap(entry => entry.any || [entry.name])]) {
       if (items.has(name)) continue;
-      if (name.startsWith('Any ') && !groups[name]) problems.push('Unknown recipe group "' + name + '": add it to VANILLA_GROUPS');
       if (groups[name]) materials[name] = { label: groupLabel(name, groups[name]), members: groups[name] };
       for (const member of groups[name] || [name]) {
         if (items.has(member)) continue;
@@ -309,7 +291,7 @@ async function main() {
   const sorted = Object.fromEntries(Object.entries(materials).sort(([a], [b]) => a.localeCompare(b, 'en')));
   const today = new Date().toISOString().slice(0, 10);
   const note = 'Generated by scripts/fetch-recipes.cjs on ' + today + '. Put manual fixes in recipe-overrides.json.';
-  fs.writeFileSync(path.join(root, 'data/crafting/recipes.json'), JSON.stringify({ targetVersions, about: note, recipes }, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, 'data/crafting/transformations.json'), JSON.stringify({ targetVersions, about: note, recipes }, null, 2) + '\n');
   fs.writeFileSync(path.join(root, 'data/crafting/materials.json'), JSON.stringify({ targetVersions, about: note, materials: sorted }, null, 2) + '\n');
   console.log('Wrote ' + recipes.length + ' recipes and ' + Object.keys(sorted).length + ' materials.');
   if (changedVanilla.length) console.log('Calamity wiki recipes used for ' + changedVanilla.length + ' Terraria weapons: ' + changedVanilla.join(', '));

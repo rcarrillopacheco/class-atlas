@@ -9,840 +9,1458 @@
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Amber_Robe",
       "sprite": "assets/sprites/terraria/amber-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AmberRobe"
+      ]
     },
     {
       "name": "Amethyst Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Amethyst_Robe",
       "sprite": "assets/sprites/terraria/amethyst-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AmethystRobe"
+      ]
     },
     {
       "name": "Ancient Cobalt armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ancient_Cobalt_armor",
       "sprite": "assets/sprites/terraria/ancient-cobalt-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AncientCobaltHelmet",
+        "AncientCobaltBreastplate",
+        "AncientCobaltLeggings"
+      ]
     },
     {
       "name": "Ancient Shadow armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ancient_Shadow_armor",
       "sprite": "assets/sprites/terraria/ancient-shadow-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AncientShadowHelmet",
+        "AncientShadowScalemail",
+        "AncientShadowGreaves"
+      ]
     },
     {
       "name": "Angler armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Angler_armor",
       "sprite": "assets/sprites/terraria/angler-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AnglerHat",
+        "AnglerVest",
+        "AnglerPants"
+      ]
     },
     {
       "name": "Ash Wood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ash_Wood_armor",
       "sprite": "assets/sprites/terraria/ash-wood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AshWoodHelmet",
+        "AshWoodBreastplate",
+        "AshWoodGreaves"
+      ]
     },
     {
       "name": "Boreal Wood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Boreal_Wood_armor",
       "sprite": "assets/sprites/terraria/boreal-wood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "BorealWoodHelmet",
+        "BorealWoodBreastplate",
+        "BorealWoodGreaves"
+      ]
     },
     {
       "name": "Cactus armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Cactus_armor",
       "sprite": "assets/sprites/terraria/cactus-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "CactusHelmet",
+        "CactusBreastplate",
+        "CactusLeggings"
+      ]
     },
     {
       "name": "Copper armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Copper_armor",
       "sprite": "assets/sprites/terraria/copper-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "CopperGreaves",
+        "CopperChainmail",
+        "CopperHelmet"
+      ]
     },
     {
       "name": "Desert Prowler armor",
       "stage": "Pre-boss",
       "url": "https://calamitymod.wiki.gg/wiki/Desert_Prowler_armor",
       "sprite": "assets/sprites/calamity/desert-prowler-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/DesertProwlerHat",
+        "CalamityMod/DesertProwlerPants",
+        "CalamityMod/DesertProwlerShirt"
+      ]
     },
     {
       "name": "Diamond Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Diamond_Robe",
       "sprite": "assets/sprites/terraria/diamond-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "DiamondRobe"
+      ]
     },
     {
       "name": "Diving Helmet",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Diving_Helmet",
       "sprite": "assets/sprites/terraria/diving-helmet.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "DivingHelmet"
+      ]
     },
     {
       "name": "Ebonwood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ebonwood_armor",
       "sprite": "assets/sprites/terraria/ebonwood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "EbonwoodHelmet",
+        "EbonwoodBreastplate",
+        "EbonwoodGreaves"
+      ]
     },
     {
       "name": "Emerald Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Emerald_Robe",
       "sprite": "assets/sprites/terraria/emerald-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "EmeraldRobe"
+      ]
     },
     {
       "name": "Empty Bucket",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Empty_Bucket",
       "sprite": "assets/sprites/terraria/empty-bucket.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "EmptyBucket"
+      ]
     },
     {
       "name": "Flinx Fur Coat",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Flinx_Fur_Coat",
       "sprite": "assets/sprites/terraria/flinx-fur-coat.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "FlinxFurCoat"
+      ]
     },
     {
       "name": "Fossil armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Fossil_armor",
       "sprite": "assets/sprites/terraria/fossil-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "FossilHelm",
+        "FossilShirt",
+        "FossilPants"
+      ]
     },
     {
       "name": "Gi",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Gi",
       "sprite": "assets/sprites/terraria/gi.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "Gi"
+      ]
     },
     {
       "name": "Gladiator armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Gladiator_armor",
       "sprite": "assets/sprites/terraria/gladiator-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "GladiatorHelmet",
+        "GladiatorBreastplate",
+        "GladiatorLeggings"
+      ]
     },
     {
       "name": "Goggles",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Goggles",
       "sprite": "assets/sprites/terraria/goggles.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "Goggles"
+      ]
     },
     {
       "name": "Gold armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Gold_armor",
       "sprite": "assets/sprites/terraria/gold-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "GoldGreaves",
+        "GoldChainmail",
+        "GoldHelmet",
+        "AncientGoldHelmet"
+      ]
     },
     {
       "name": "Green Cap",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Green_Cap",
       "sprite": "assets/sprites/terraria/green-cap.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "GreenCap"
+      ]
     },
     {
       "name": "Iron armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Iron_armor",
       "sprite": "assets/sprites/terraria/iron-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "IronGreaves",
+        "IronChainmail",
+        "IronHelmet",
+        "AncientIronHelmet"
+      ]
     },
     {
       "name": "Jungle armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Jungle_armor",
       "sprite": "assets/sprites/terraria/jungle-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "JungleHat",
+        "JungleShirt",
+        "JunglePants"
+      ]
     },
     {
       "name": "Lead armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Lead_armor",
       "sprite": "assets/sprites/terraria/lead-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "LeadHelmet",
+        "LeadChainmail",
+        "LeadGreaves"
+      ]
     },
     {
       "name": "Magic Hat",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Magic_Hat",
       "sprite": "assets/sprites/terraria/magic-hat.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MagicHat"
+      ]
     },
     {
       "name": "Marnite Architect armor",
       "stage": "Pre-boss",
       "url": "https://calamitymod.wiki.gg/wiki/Marnite_Architect_armor",
       "sprite": "assets/sprites/calamity/marnite-architect-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/MarniteArchitectHeadgear",
+        "CalamityMod/MarniteArchitectToga"
+      ]
     },
     {
       "name": "Meteor armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Meteor_armor",
       "sprite": "assets/sprites/terraria/meteor-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MeteorHelmet",
+        "MeteorSuit",
+        "MeteorLeggings"
+      ]
     },
     {
       "name": "Mining armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Mining_armor",
       "sprite": "assets/sprites/terraria/mining-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MiningHelmet",
+        "MiningShirt",
+        "MiningPants"
+      ]
     },
     {
       "name": "Moon Lord Legs",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Moon_Lord_Legs",
       "sprite": "assets/sprites/terraria/moon-lord-legs.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MoonLordLegs"
+      ]
     },
     {
       "name": "Mystic Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Mystic_Robe",
       "sprite": "assets/sprites/terraria/mystic-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "GypsyRobe"
+      ]
     },
     {
       "name": "Night Vision Helmet",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Night_Vision_Helmet",
       "sprite": "assets/sprites/terraria/night-vision-helmet.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "NightVisionHelmet"
+      ]
     },
     {
       "name": "Palm Wood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Palm_Wood_armor",
       "sprite": "assets/sprites/terraria/palm-wood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PalmWoodHelmet",
+        "PalmWoodBreastplate",
+        "PalmWoodGreaves"
+      ]
     },
     {
       "name": "Platinum armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Platinum_armor",
       "sprite": "assets/sprites/terraria/platinum-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PlatinumHelmet",
+        "PlatinumChainmail",
+        "PlatinumGreaves"
+      ]
     },
     {
       "name": "Pumpkin armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Pumpkin_armor",
       "sprite": "assets/sprites/terraria/pumpkin-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PumpkinHelmet",
+        "PumpkinBreastplate",
+        "PumpkinLeggings"
+      ]
     },
     {
       "name": "Rain armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Rain_armor",
       "sprite": "assets/sprites/terraria/rain-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "RainHat",
+        "RainCoat"
+      ]
     },
     {
       "name": "Rich Mahogany armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Rich_Mahogany_armor",
       "sprite": "assets/sprites/terraria/rich-mahogany-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "RichMahoganyHelmet",
+        "RichMahoganyBreastplate",
+        "RichMahoganyGreaves"
+      ]
     },
     {
       "name": "Ruby Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ruby_Robe",
       "sprite": "assets/sprites/terraria/ruby-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "RubyRobe"
+      ]
     },
     {
       "name": "Sapphire Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Sapphire_Robe",
       "sprite": "assets/sprites/terraria/sapphire-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SapphireRobe"
+      ]
     },
     {
       "name": "Shadewood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Shadewood_armor",
       "sprite": "assets/sprites/terraria/shadewood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ShadewoodHelmet",
+        "ShadewoodBreastplate",
+        "ShadewoodGreaves"
+      ]
     },
     {
       "name": "Shadow armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Shadow_armor",
       "sprite": "assets/sprites/terraria/shadow-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ShadowGreaves",
+        "ShadowScalemail",
+        "ShadowHelmet"
+      ]
     },
     {
       "name": "Silver armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Silver_armor",
       "sprite": "assets/sprites/terraria/silver-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SilverGreaves",
+        "SilverChainmail",
+        "SilverHelmet"
+      ]
     },
     {
       "name": "Snow armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Snow_armor",
       "sprite": "assets/sprites/terraria/snow-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "EskimoHood",
+        "EskimoCoat",
+        "EskimoPants"
+      ]
     },
     {
       "name": "Snow Ruffian armor",
       "stage": "Pre-boss",
       "url": "https://calamitymod.wiki.gg/wiki/Snow_Ruffian_armor",
       "sprite": "assets/sprites/calamity/snow-ruffian-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/SnowRuffianChestplate",
+        "CalamityMod/SnowRuffianGreaves",
+        "CalamityMod/SnowRuffianMask"
+      ]
     },
     {
       "name": "Tin armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Tin_armor",
       "sprite": "assets/sprites/terraria/tin-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TinHelmet",
+        "TinChainmail",
+        "TinGreaves"
+      ]
     },
     {
       "name": "Topaz Robe",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Topaz_Robe",
       "sprite": "assets/sprites/terraria/topaz-robe.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TopazRobe"
+      ]
     },
     {
       "name": "Tungsten armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Tungsten_armor",
       "sprite": "assets/sprites/terraria/tungsten-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TungstenHelmet",
+        "TungstenChainmail",
+        "TungstenGreaves"
+      ]
     },
     {
       "name": "Ultrabright Helmet",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Ultrabright_Helmet",
       "sprite": "assets/sprites/terraria/ultrabright-helmet.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "UltrabrightHelmet"
+      ]
     },
     {
       "name": "Viking Helmet",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Viking_Helmet",
       "sprite": "assets/sprites/terraria/viking-helmet.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "VikingHelmet"
+      ]
     },
     {
       "name": "Wizard Hat",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Wizard_Hat",
       "sprite": "assets/sprites/terraria/wizard-hat.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "WizardHat"
+      ]
     },
     {
       "name": "Wood armor",
       "stage": "Pre-boss",
       "url": "https://terraria.wiki.gg/wiki/Wood_armor",
       "sprite": "assets/sprites/terraria/wood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "WoodHelmet",
+        "WoodBreastplate",
+        "WoodGreaves"
+      ]
     },
     {
       "name": "Wulfrum armor",
       "stage": "Pre-boss",
       "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_armor",
       "sprite": "assets/sprites/calamity/wulfrum-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/WulfrumHat",
+        "CalamityMod/WulfrumJacket",
+        "CalamityMod/WulfrumOveralls"
+      ]
     },
     {
       "name": "Ninja armor",
       "stage": "King Slime",
       "url": "https://terraria.wiki.gg/wiki/Ninja_armor",
       "sprite": "assets/sprites/terraria/ninja-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "NinjaHood",
+        "NinjaShirt",
+        "NinjaPants"
+      ]
     },
     {
       "name": "Victide armor",
       "stage": "Desert Scourge",
       "url": "https://calamitymod.wiki.gg/wiki/Victide_armor",
       "sprite": "assets/sprites/calamity/victide-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/VictideBreastplate",
+        "CalamityMod/VictideGreaves",
+        "CalamityMod/VictideHeadMagic",
+        "CalamityMod/VictideHeadMelee",
+        "CalamityMod/VictideHeadRanged",
+        "CalamityMod/VictideHeadRogue",
+        "CalamityMod/VictideHeadSummon"
+      ]
     },
     {
       "name": "Sulphurous armor",
       "stage": "Eye of Cthulhu",
       "url": "https://calamitymod.wiki.gg/wiki/Sulphurous_armor",
       "sprite": "assets/sprites/calamity/sulphurous-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/SulphurousBreastplate",
+        "CalamityMod/SulphurousHelmet",
+        "CalamityMod/SulphurousLeggings"
+      ]
     },
     {
       "name": "Crimson armor",
       "stage": "Eater of Worlds or Brain of Cthulhu",
       "url": "https://terraria.wiki.gg/wiki/Crimson_armor",
       "sprite": "assets/sprites/terraria/crimson-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "CrimsonHelmet",
+        "CrimsonScalemail",
+        "CrimsonGreaves"
+      ]
     },
     {
       "name": "Molten armor",
       "stage": "Eater of Worlds or Brain of Cthulhu",
       "url": "https://terraria.wiki.gg/wiki/Molten_armor",
       "sprite": "assets/sprites/terraria/molten-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MoltenHelmet",
+        "MoltenBreastplate",
+        "MoltenGreaves"
+      ]
     },
     {
       "name": "Obsidian armor",
       "stage": "Eater of Worlds or Brain of Cthulhu",
       "url": "https://terraria.wiki.gg/wiki/Obsidian_armor",
       "sprite": "assets/sprites/terraria/obsidian-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ObsidianHelm",
+        "ObsidianShirt",
+        "ObsidianPants"
+      ]
     },
     {
       "name": "Aerospec armor",
       "stage": "Hive Mind or Perforators",
       "url": "https://calamitymod.wiki.gg/wiki/Aerospec_armor",
       "sprite": "assets/sprites/calamity/aerospec-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/AerospecBreastplate",
+        "CalamityMod/AerospecHeadMagic",
+        "CalamityMod/AerospecHeadMelee",
+        "CalamityMod/AerospecHeadRanged",
+        "CalamityMod/AerospecHeadRogue",
+        "CalamityMod/AerospecHeadSummon",
+        "CalamityMod/AerospecLeggings"
+      ]
     },
     {
       "name": "Bee armor",
       "stage": "Queen Bee",
       "url": "https://terraria.wiki.gg/wiki/Bee_armor",
       "sprite": "assets/sprites/terraria/bee-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "BeeHeadgear",
+        "BeeBreastplate",
+        "BeeGreaves"
+      ]
     },
     {
       "name": "Necro armor",
       "stage": "Skeletron",
       "url": "https://terraria.wiki.gg/wiki/Necro_armor",
       "sprite": "assets/sprites/terraria/necro-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "NecroHelmet",
+        "NecroBreastplate",
+        "NecroGreaves",
+        "AncientNecroHelmet"
+      ]
     },
     {
       "name": "Pink Snow armor",
       "stage": "Skeletron",
       "url": "https://terraria.wiki.gg/wiki/Pink_Snow_armor",
       "sprite": "assets/sprites/terraria/pink-snow-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PinkEskimoHood",
+        "PinkEskimoCoat",
+        "PinkEskimoPants"
+      ]
     },
     {
       "name": "Statigel armor",
       "stage": "The Slime God",
       "url": "https://calamitymod.wiki.gg/wiki/Statigel_armor",
       "sprite": "assets/sprites/calamity/statigel-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/StatigelArmor",
+        "CalamityMod/StatigelGreaves",
+        "CalamityMod/StatigelHeadMagic",
+        "CalamityMod/StatigelHeadMelee",
+        "CalamityMod/StatigelHeadRanged",
+        "CalamityMod/StatigelHeadRogue",
+        "CalamityMod/StatigelHeadSummon"
+      ]
     },
     {
       "name": "Cobalt armor",
       "stage": "Wall of Flesh",
       "url": "https://terraria.wiki.gg/wiki/Cobalt_armor",
       "sprite": "assets/sprites/terraria/cobalt-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "CobaltHat",
+        "CobaltHelmet",
+        "CobaltMask",
+        "CobaltBreastplate",
+        "CobaltLeggings"
+      ]
     },
     {
       "name": "Djinn's Curse",
       "stage": "Wall of Flesh",
       "url": "https://terraria.wiki.gg/wiki/Djinn%27s_Curse",
       "sprite": "assets/sprites/terraria/djinn-s-curse.gif",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "DjinnsCurse"
+      ]
     },
     {
       "name": "Mollusk armor",
       "stage": "Wall of Flesh",
       "url": "https://calamitymod.wiki.gg/wiki/Mollusk_armor",
       "sprite": "assets/sprites/calamity/mollusk-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/MolluskShelleggings",
+        "CalamityMod/MolluskShellmet",
+        "CalamityMod/MolluskShellplate"
+      ]
     },
     {
       "name": "Palladium armor",
       "stage": "Wall of Flesh",
       "url": "https://terraria.wiki.gg/wiki/Palladium_armor",
       "sprite": "assets/sprites/terraria/palladium-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PalladiumMask",
+        "PalladiumHelmet",
+        "PalladiumHeadgear",
+        "PalladiumBreastplate",
+        "PalladiumLeggings"
+      ]
     },
     {
       "name": "Pearlwood armor",
       "stage": "Wall of Flesh",
       "url": "https://terraria.wiki.gg/wiki/Pearlwood_armor",
       "sprite": "assets/sprites/terraria/pearlwood-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "PearlwoodHelmet",
+        "PearlwoodBreastplate",
+        "PearlwoodGreaves"
+      ]
     },
     {
       "name": "Spider armor",
       "stage": "Wall of Flesh",
       "url": "https://terraria.wiki.gg/wiki/Spider_armor",
       "sprite": "assets/sprites/terraria/spider-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SpiderMask",
+        "SpiderBreastplate",
+        "SpiderGreaves"
+      ]
     },
     {
       "name": "Titan Heart armor",
       "stage": "Wall of Flesh",
       "url": "https://calamitymod.wiki.gg/wiki/Titan_Heart_armor",
       "sprite": "assets/sprites/calamity/titan-heart-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/TitanHeartBoots",
+        "CalamityMod/TitanHeartMantle",
+        "CalamityMod/TitanHeartMask"
+      ]
     },
     {
       "name": "Crystal Assassin armor",
       "stage": "Queen Slime",
       "url": "https://terraria.wiki.gg/wiki/Crystal_Assassin_armor",
       "sprite": "assets/sprites/terraria/crystal-assassin-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "CrystalNinjaHelmet",
+        "CrystalNinjaChestplate",
+        "CrystalNinjaLeggings"
+      ]
     },
     {
       "name": "Apprentice armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Apprentice_armor",
       "sprite": "assets/sprites/terraria/apprentice-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ApprenticeHat",
+        "ApprenticeRobe",
+        "ApprenticeTrousers"
+      ]
     },
     {
       "name": "Huntress armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Huntress_armor",
       "sprite": "assets/sprites/terraria/huntress-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "HuntressWig",
+        "HuntressJerkin",
+        "HuntressPants"
+      ]
     },
     {
       "name": "Monk armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Monk_armor",
       "sprite": "assets/sprites/terraria/monk-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MonkBrows",
+        "MonkShirt",
+        "MonkPants"
+      ]
     },
     {
       "name": "Mythril armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Mythril_armor",
       "sprite": "assets/sprites/terraria/mythril-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MythrilHood",
+        "MythrilHelmet",
+        "MythrilHat",
+        "MythrilChainmail",
+        "MythrilGreaves"
+      ]
     },
     {
       "name": "Orichalcum armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Orichalcum_armor",
       "sprite": "assets/sprites/terraria/orichalcum-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "OrichalcumMask",
+        "OrichalcumHelmet",
+        "OrichalcumHeadgear",
+        "OrichalcumBreastplate",
+        "OrichalcumLeggings"
+      ]
     },
     {
       "name": "Squire armor",
       "stage": "First mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Squire_armor",
       "sprite": "assets/sprites/terraria/squire-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SquireGreatHelm",
+        "SquirePlating",
+        "SquireGreaves"
+      ]
     },
     {
       "name": "Adamantite armor",
       "stage": "Second mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Adamantite_armor",
       "sprite": "assets/sprites/terraria/adamantite-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AdamantiteHeadgear",
+        "AdamantiteHelmet",
+        "AdamantiteMask",
+        "AdamantiteBreastplate",
+        "AdamantiteLeggings"
+      ]
     },
     {
       "name": "Daedalus armor",
       "stage": "Second mechanical boss",
       "url": "https://calamitymod.wiki.gg/wiki/Daedalus_armor",
       "sprite": "assets/sprites/calamity/daedalus-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/DaedalusBreastplate",
+        "CalamityMod/DaedalusHeadMagic",
+        "CalamityMod/DaedalusHeadMelee",
+        "CalamityMod/DaedalusHeadRanged",
+        "CalamityMod/DaedalusHeadRogue",
+        "CalamityMod/DaedalusHeadSummon",
+        "CalamityMod/DaedalusLeggings"
+      ]
     },
     {
       "name": "Forbidden armor",
       "stage": "Second mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Forbidden_armor",
       "sprite": "assets/sprites/terraria/forbidden-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AncientBattleArmorHat",
+        "AncientBattleArmorShirt",
+        "AncientBattleArmorPants"
+      ]
     },
     {
       "name": "Forbidden Circlet",
       "stage": "Second mechanical boss",
       "url": "https://calamitymod.wiki.gg/wiki/Forbidden_Circlet",
       "sprite": "assets/sprites/calamity/forbidden-circlet.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/ForbiddenCirclet"
+      ]
     },
     {
       "name": "Frost armor",
       "stage": "Second mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Frost_armor",
       "sprite": "assets/sprites/terraria/frost-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "FrostHelmet",
+        "FrostBreastplate",
+        "FrostLeggings"
+      ]
     },
     {
       "name": "Titanium armor",
       "stage": "Second mechanical boss",
       "url": "https://terraria.wiki.gg/wiki/Titanium_armor",
       "sprite": "assets/sprites/terraria/titanium-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TitaniumMask",
+        "TitaniumHelmet",
+        "TitaniumHeadgear",
+        "TitaniumBreastplate",
+        "TitaniumLeggings"
+      ]
     },
     {
       "name": "Ancient Hallowed armor",
       "stage": "All three mechanical bosses",
       "url": "https://terraria.wiki.gg/wiki/Ancient_Hallowed_armor",
       "sprite": "assets/sprites/terraria/ancient-hallowed-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "AncientHallowedMask",
+        "AncientHallowedHelmet",
+        "AncientHallowedHeadgear",
+        "AncientHallowedHood",
+        "AncientHallowedPlateMail",
+        "AncientHallowedGreaves"
+      ]
     },
     {
       "name": "Chlorophyte armor",
       "stage": "All three mechanical bosses",
       "url": "https://terraria.wiki.gg/wiki/Chlorophyte_armor",
       "sprite": "assets/sprites/terraria/chlorophyte-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ChlorophyteMask",
+        "ChlorophyteHelmet",
+        "ChlorophyteHeadgear",
+        "ChlorophytePlateMail",
+        "ChlorophyteGreaves"
+      ]
     },
     {
       "name": "Hallowed armor",
       "stage": "All three mechanical bosses",
       "url": "https://terraria.wiki.gg/wiki/Hallowed_armor",
       "sprite": "assets/sprites/terraria/hallowed-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "HallowedPlateMail",
+        "HallowedGreaves",
+        "HallowedHelmet",
+        "HallowedHeadgear",
+        "HallowedMask",
+        "HallowedHood"
+      ]
     },
     {
       "name": "Turtle armor",
       "stage": "All three mechanical bosses",
       "url": "https://terraria.wiki.gg/wiki/Turtle_armor",
       "sprite": "assets/sprites/terraria/turtle-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TurtleHelmet",
+        "TurtleScaleMail",
+        "TurtleLeggings"
+      ]
     },
     {
       "name": "Brimflame armor",
       "stage": "Calamitas Clone",
       "url": "https://calamitymod.wiki.gg/wiki/Brimflame_armor",
       "sprite": "assets/sprites/calamity/brimflame-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/BrimflameBoots",
+        "CalamityMod/BrimflameCowl",
+        "CalamityMod/BrimflameRobes"
+      ]
     },
     {
       "name": "Umbraphile armor",
       "stage": "Calamitas Clone",
       "url": "https://calamitymod.wiki.gg/wiki/Umbraphile_armor",
       "sprite": "assets/sprites/calamity/umbraphile-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/UmbraphileBoots",
+        "CalamityMod/UmbraphileHood",
+        "CalamityMod/UmbraphileRegalia"
+      ]
     },
     {
       "name": "Reaver armor",
       "stage": "Plantera",
       "url": "https://calamitymod.wiki.gg/wiki/Reaver_armor",
       "sprite": "assets/sprites/calamity/reaver-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/ReaverCuisses",
+        "CalamityMod/ReaverHeadExplore",
+        "CalamityMod/ReaverHeadMobility",
+        "CalamityMod/ReaverHeadTank",
+        "CalamityMod/ReaverScaleMail"
+      ]
     },
     {
       "name": "Shroomite armor",
       "stage": "Plantera",
       "url": "https://terraria.wiki.gg/wiki/Shroomite_armor",
       "sprite": "assets/sprites/terraria/shroomite-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ShroomiteHeadgear",
+        "ShroomiteMask",
+        "ShroomiteHelmet",
+        "ShroomiteBreastplate",
+        "ShroomiteLeggings"
+      ]
     },
     {
       "name": "Spectre armor",
       "stage": "Plantera",
       "url": "https://terraria.wiki.gg/wiki/Spectre_armor",
       "sprite": "assets/sprites/terraria/spectre-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SpectreHood",
+        "SpectreRobe",
+        "SpectrePants",
+        "SpectreMask"
+      ]
     },
     {
       "name": "Spooky armor",
       "stage": "Plantera",
       "url": "https://terraria.wiki.gg/wiki/Spooky_armor",
       "sprite": "assets/sprites/terraria/spooky-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SpookyHelmet",
+        "SpookyBreastplate",
+        "SpookyLeggings"
+      ]
     },
     {
       "name": "Tiki armor",
       "stage": "Plantera",
       "url": "https://terraria.wiki.gg/wiki/Tiki_armor",
       "sprite": "assets/sprites/terraria/tiki-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "TikiMask",
+        "TikiShirt",
+        "TikiPants"
+      ]
     },
     {
       "name": "Fathom Swarmer armor",
       "stage": "Leviathan and Anahita",
       "url": "https://calamitymod.wiki.gg/wiki/Fathom_Swarmer_armor",
       "sprite": "assets/sprites/calamity/fathom-swarmer-armor.gif",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/FathomSwarmerBoots",
+        "CalamityMod/FathomSwarmerBreastplate",
+        "CalamityMod/FathomSwarmerVisage"
+      ]
     },
     {
       "name": "Beetle armor",
       "stage": "Golem",
       "url": "https://terraria.wiki.gg/wiki/Beetle_armor",
       "sprite": "assets/sprites/terraria/beetle-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "BeetleHelmet",
+        "BeetleScaleMail",
+        "BeetleShell",
+        "BeetleLeggings"
+      ]
     },
     {
       "name": "Dark Artist armor",
       "stage": "Golem",
       "url": "https://terraria.wiki.gg/wiki/Dark_Artist_armor",
       "sprite": "assets/sprites/terraria/dark-artist-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "ApprenticeAltHead",
+        "ApprenticeAltShirt",
+        "ApprenticeAltPants"
+      ]
     },
     {
       "name": "Hydrothermic armor",
       "stage": "Golem",
       "url": "https://calamitymod.wiki.gg/wiki/Hydrothermic_armor",
       "sprite": "assets/sprites/calamity/hydrothermic-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/HydrothermicArmor",
+        "CalamityMod/HydrothermicHeadMagic",
+        "CalamityMod/HydrothermicHeadMelee",
+        "CalamityMod/HydrothermicHeadRanged",
+        "CalamityMod/HydrothermicHeadRogue",
+        "CalamityMod/HydrothermicHeadSummon",
+        "CalamityMod/HydrothermicSubligar"
+      ]
     },
     {
       "name": "Plague Reaper armor",
       "stage": "Golem",
       "url": "https://calamitymod.wiki.gg/wiki/Plague_Reaper_armor",
       "sprite": "assets/sprites/calamity/plague-reaper-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/PlagueReaperMask",
+        "CalamityMod/PlagueReaperStriders",
+        "CalamityMod/PlagueReaperVest"
+      ]
     },
     {
       "name": "Red Riding armor",
       "stage": "Golem",
       "url": "https://terraria.wiki.gg/wiki/Red_Riding_armor",
       "sprite": "assets/sprites/terraria/red-riding-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "HuntressAltHead",
+        "HuntressAltShirt",
+        "HuntressAltPants"
+      ]
     },
     {
       "name": "Shinobi Infiltrator armor",
       "stage": "Golem",
       "url": "https://terraria.wiki.gg/wiki/Shinobi_Infiltrator_armor",
       "sprite": "assets/sprites/terraria/shinobi-infiltrator-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "MonkAltHead",
+        "MonkAltShirt",
+        "MonkAltPants"
+      ]
     },
     {
       "name": "Valhalla Knight armor",
       "stage": "Golem",
       "url": "https://terraria.wiki.gg/wiki/Valhalla_Knight_armor",
       "sprite": "assets/sprites/terraria/valhalla-knight-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SquireAltHead",
+        "SquireAltShirt",
+        "SquireAltPants"
+      ]
     },
     {
       "name": "Plaguebringer armor",
       "stage": "The Plaguebringer Goliath",
       "url": "https://calamitymod.wiki.gg/wiki/Plaguebringer_armor",
       "sprite": "assets/sprites/calamity/plaguebringer-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/PlaguebringerCarapace",
+        "CalamityMod/PlaguebringerPistons",
+        "CalamityMod/PlaguebringerVisor"
+      ]
     },
     {
       "name": "Astral armor",
       "stage": "Astrum Deus",
       "url": "https://calamitymod.wiki.gg/wiki/Astral_armor",
       "sprite": "assets/sprites/calamity/astral-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/AstralBreastplate",
+        "CalamityMod/AstralHelm",
+        "CalamityMod/AstralLeggings"
+      ]
     },
     {
       "name": "Lunic Corps armor",
       "stage": "Astrum Deus",
       "url": "https://calamitymod.wiki.gg/wiki/Lunic_Corps_armor",
       "sprite": "assets/sprites/calamity/lunic-corps-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/LunicCorpsBoots",
+        "CalamityMod/LunicCorpsHelmet",
+        "CalamityMod/LunicCorpsVest"
+      ]
     },
     {
       "name": "Empyrean armor",
       "stage": "Moon Lord",
       "url": "https://calamitymod.wiki.gg/wiki/Empyrean_armor",
       "sprite": "assets/sprites/calamity/empyrean-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/EmpyreanCloak",
+        "CalamityMod/EmpyreanCuisses",
+        "CalamityMod/EmpyreanMask"
+      ]
     },
     {
       "name": "Nebula armor",
       "stage": "Moon Lord",
       "url": "https://terraria.wiki.gg/wiki/Nebula_armor",
       "sprite": "assets/sprites/terraria/nebula-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "NebulaHelmet",
+        "NebulaBreastplate",
+        "NebulaLeggings"
+      ]
     },
     {
       "name": "Solar Flare armor",
       "stage": "Moon Lord",
       "url": "https://terraria.wiki.gg/wiki/Solar_Flare_armor",
       "sprite": "assets/sprites/terraria/solar-flare-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "SolarFlareHelmet",
+        "SolarFlareBreastplate",
+        "SolarFlareLeggings"
+      ]
     },
     {
       "name": "Stardust armor",
       "stage": "Moon Lord",
       "url": "https://terraria.wiki.gg/wiki/Stardust_armor",
       "sprite": "assets/sprites/terraria/stardust-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "StardustHelmet",
+        "StardustBreastplate",
+        "StardustLeggings"
+      ]
     },
     {
       "name": "Vortex armor",
       "stage": "Moon Lord",
       "url": "https://terraria.wiki.gg/wiki/Vortex_armor",
       "sprite": "assets/sprites/terraria/vortex-armor.webp",
-      "origin": "Terraria"
+      "origin": "Terraria",
+      "gameIds": [
+        "VortexHelmet",
+        "VortexBreastplate",
+        "VortexLeggings"
+      ]
     },
     {
       "name": "Tarragon armor",
       "stage": "Providence",
       "url": "https://calamitymod.wiki.gg/wiki/Tarragon_armor",
       "sprite": "assets/sprites/calamity/tarragon-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/TarragonBreastplate",
+        "CalamityMod/TarragonHeadMagic",
+        "CalamityMod/TarragonHeadMelee",
+        "CalamityMod/TarragonHeadRanged",
+        "CalamityMod/TarragonHeadRogue",
+        "CalamityMod/TarragonHeadSummon",
+        "CalamityMod/TarragonLeggings"
+      ]
     },
     {
       "name": "Prismatic armor",
       "stage": "Storm Weaver",
       "url": "https://calamitymod.wiki.gg/wiki/Prismatic_armor",
       "sprite": "assets/sprites/calamity/prismatic-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/PrismaticGreaves",
+        "CalamityMod/PrismaticHelmet",
+        "CalamityMod/PrismaticRegalia"
+      ]
     },
     {
       "name": "Bloodflare armor",
       "stage": "Polterghast",
       "url": "https://calamitymod.wiki.gg/wiki/Bloodflare_armor",
       "sprite": "assets/sprites/calamity/bloodflare-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/BloodflareBodyArmor",
+        "CalamityMod/BloodflareCuisses",
+        "CalamityMod/BloodflareHeadMagic",
+        "CalamityMod/BloodflareHeadMelee",
+        "CalamityMod/BloodflareHeadRanged",
+        "CalamityMod/BloodflareHeadRogue",
+        "CalamityMod/BloodflareHeadSummon"
+      ]
     },
     {
       "name": "Omega Blue armor",
       "stage": "Polterghast",
       "url": "https://calamitymod.wiki.gg/wiki/Omega_Blue_armor",
       "sprite": "assets/sprites/calamity/omega-blue-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/OmegaBlueChestplate",
+        "CalamityMod/OmegaBlueHelmet",
+        "CalamityMod/OmegaBlueTentacles"
+      ]
     },
     {
       "name": "Fearmonger armor",
       "stage": "The Devourer of Gods",
       "url": "https://calamitymod.wiki.gg/wiki/Fearmonger_armor",
       "sprite": "assets/sprites/calamity/fearmonger-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/FearmongerGreathelm",
+        "CalamityMod/FearmongerGreaves",
+        "CalamityMod/FearmongerPlateMail"
+      ]
     },
     {
       "name": "God Slayer armor",
       "stage": "The Devourer of Gods",
       "url": "https://calamitymod.wiki.gg/wiki/God_Slayer_armor",
       "sprite": "assets/sprites/calamity/god-slayer-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/GodSlayerChestplate",
+        "CalamityMod/GodSlayerHeadMelee",
+        "CalamityMod/GodSlayerHeadRanged",
+        "CalamityMod/GodSlayerHeadRogue",
+        "CalamityMod/GodSlayerLeggings"
+      ]
     },
     {
       "name": "Silva armor",
       "stage": "The Devourer of Gods",
       "url": "https://calamitymod.wiki.gg/wiki/Silva_armor",
       "sprite": "assets/sprites/calamity/silva-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/SilvaArmor",
+        "CalamityMod/SilvaHeadMagic",
+        "CalamityMod/SilvaHeadSummon",
+        "CalamityMod/SilvaLeggings"
+      ]
     },
     {
       "name": "Auric Tesla armor",
       "stage": "Yharon",
       "url": "https://calamitymod.wiki.gg/wiki/Auric_Tesla_armor",
       "sprite": "assets/sprites/calamity/auric-tesla-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/AuricTeslaBodyArmor",
+        "CalamityMod/AuricTeslaCuisses",
+        "CalamityMod/AuricTeslaHeadMagic",
+        "CalamityMod/AuricTeslaHeadMelee",
+        "CalamityMod/AuricTeslaHeadRanged",
+        "CalamityMod/AuricTeslaHeadRogue",
+        "CalamityMod/AuricTeslaHeadSummon"
+      ]
     },
     {
       "name": "Gem Tech armor",
       "stage": "Exo Mechs",
       "url": "https://calamitymod.wiki.gg/wiki/Gem_Tech_armor",
       "sprite": "assets/sprites/calamity/gem-tech-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/GemTechBodyArmor",
+        "CalamityMod/GemTechHeadgear",
+        "CalamityMod/GemTechSchynbaulds"
+      ]
     },
     {
       "name": "Demonshade armor",
       "stage": "Exo Mechs and Supreme Calamitas",
       "url": "https://calamitymod.wiki.gg/wiki/Demonshade_armor",
       "sprite": "assets/sprites/calamity/demonshade-armor.webp",
-      "origin": "Calamity"
+      "origin": "Calamity",
+      "gameIds": [
+        "CalamityMod/DemonshadeBreastplate",
+        "CalamityMod/DemonshadeGreaves",
+        "CalamityMod/DemonshadeHelm"
+      ]
     }
   ]
 }

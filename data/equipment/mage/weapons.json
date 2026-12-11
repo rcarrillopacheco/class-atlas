@@ -5,6 +5,7 @@
   },
   "entries": [
     {
+      "gameId": "CalamityMod/AbyssShocker",
       "name": "Abyss Shocker",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -14,6 +15,7 @@
       "sprite": "assets/sprites/calamity/abyss-shocker.webp"
     },
     {
+      "gameId": "AmberStaff",
       "name": "Amber Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -23,6 +25,7 @@
       "sprite": "assets/sprites/terraria/amber-staff.webp"
     },
     {
+      "gameId": "AmethystStaff",
       "name": "Amethyst Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -32,6 +35,7 @@
       "sprite": "assets/sprites/terraria/amethyst-staff.webp"
     },
     {
+      "gameId": "CrimsonRod",
       "name": "Crimson Rod",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -41,6 +45,7 @@
       "sprite": "assets/sprites/terraria/crimson-rod.webp"
     },
     {
+      "gameId": "DemonScythe",
       "name": "Demon Scythe",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -50,6 +55,7 @@
       "sprite": "assets/sprites/terraria/demon-scythe.webp"
     },
     {
+      "gameId": "DiamondStaff",
       "name": "Diamond Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -59,6 +65,7 @@
       "sprite": "assets/sprites/terraria/diamond-staff.webp"
     },
     {
+      "gameId": "EmeraldStaff",
       "name": "Emerald Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -68,6 +75,7 @@
       "sprite": "assets/sprites/terraria/emerald-staff.webp"
     },
     {
+      "gameId": "CalamityMod/FlareBolt",
       "name": "Flare Bolt",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -77,6 +85,7 @@
       "sprite": "assets/sprites/calamity/flare-bolt.webp"
     },
     {
+      "gameId": "CalamityMod/FrostBolt",
       "name": "Frost Bolt",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -86,6 +95,7 @@
       "sprite": "assets/sprites/calamity/frost-bolt.webp"
     },
     {
+      "gameId": "CalamityMod/HellwingStaff",
       "name": "Hellwing Staff",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -95,6 +105,7 @@
       "sprite": "assets/sprites/calamity/hellwing-staff.webp"
     },
     {
+      "gameId": "CalamityMod/IcicleStaff",
       "name": "Icicle Staff",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -104,6 +115,7 @@
       "sprite": "assets/sprites/calamity/icicle-staff.webp"
     },
     {
+      "gameId": "CalamityMod/ManaRose",
       "name": "Mana Rose",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -113,6 +125,7 @@
       "sprite": "assets/sprites/calamity/mana-rose.webp"
     },
     {
+      "gameId": "CalamityMod/PlasmaRod",
       "name": "Plasma Rod",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -122,6 +135,7 @@
       "sprite": "assets/sprites/calamity/plasma-rod.webp"
     },
     {
+      "gameId": "RubyStaff",
       "name": "Ruby Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -131,6 +145,7 @@
       "sprite": "assets/sprites/terraria/ruby-staff.webp"
     },
     {
+      "gameId": "SapphireStaff",
       "name": "Sapphire Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -140,6 +155,7 @@
       "sprite": "assets/sprites/terraria/sapphire-staff.webp"
     },
     {
+      "gameId": "CalamityMod/SkyGlaze",
       "name": "Sky Glaze",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -149,6 +165,7 @@
       "sprite": "assets/sprites/calamity/sky-glaze.webp"
     },
     {
+      "gameId": "SpaceGun",
       "name": "Space Gun",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -158,6 +175,7 @@
       "sprite": "assets/sprites/terraria/space-gun.webp"
     },
     {
+      "gameId": "CalamityMod/TheCauldron",
       "name": "The Cauldron",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -167,6 +185,7 @@
       "sprite": "assets/sprites/calamity/the-cauldron.webp"
     },
     {
+      "gameId": "ThunderStaff",
       "name": "Thunder Zapper",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -176,6 +195,7 @@
       "sprite": "assets/sprites/terraria/thunder-zapper.webp"
     },
     {
+      "gameId": "TopazStaff",
       "name": "Topaz Staff",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -185,6 +205,7 @@
       "sprite": "assets/sprites/terraria/topaz-staff.webp"
     },
     {
+      "gameId": "CalamityMod/VeeringWind",
       "name": "Veering Wind",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -194,6 +215,7 @@
       "sprite": "assets/sprites/calamity/veering-wind.webp"
     },
     {
+      "gameId": "Vilethorn",
       "name": "Vilethorn",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -203,6 +225,7 @@
       "sprite": "assets/sprites/terraria/vilethorn.webp"
     },
     {
+      "gameId": "WandofFrosting",
       "name": "Wand of Frosting",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -212,6 +235,7 @@
       "sprite": "assets/sprites/terraria/wand-of-frosting.webp"
     },
     {
+      "gameId": "WandofSparking",
       "name": "Wand of Sparking",
       "origin": "Terraria",
       "stage": "Pre-boss",
@@ -221,6 +245,7 @@
       "sprite": "assets/sprites/terraria/wand-of-sparking.webp"
     },
     {
+      "gameId": "CalamityMod/WulfrumProsthesis",
       "name": "Wulfrum Prosthesis",
       "origin": "Calamity",
       "stage": "Pre-boss",
@@ -230,6 +255,7 @@
       "sprite": "assets/sprites/calamity/wulfrum-prosthesis.webp"
     },
     {
+      "gameId": "CalamityMod/AquamarineStaff",
       "name": "Aquamarine Staff",
       "origin": "Calamity",
       "stage": "Desert Scourge",
@@ -239,6 +265,7 @@
       "sprite": "assets/sprites/calamity/aquamarine-staff.webp"
     },
     {
+      "gameId": "CalamityMod/CoralSpout",
       "name": "Coral Spout",
       "origin": "Calamity",
       "stage": "Desert Scourge",
@@ -248,6 +275,7 @@
       "sprite": "assets/sprites/calamity/coral-spout.webp"
     },
     {
+      "gameId": "CalamityMod/SandstreamScepter",
       "name": "Sandstream Scepter",
       "origin": "Calamity",
       "stage": "Desert Scourge",
@@ -257,6 +285,7 @@
       "sprite": "assets/sprites/calamity/sandstream-scepter.webp"
     },
     {
+      "gameId": "CalamityMod/SparklingEmpress",
       "name": "Sparkling Empress",
       "origin": "Calamity",
       "stage": "Desert Scourge",
@@ -266,6 +295,7 @@
       "sprite": "assets/sprites/calamity/sparkling-empress.webp"
     },
     {
+      "gameId": "CalamityMod/Waywasher",
       "name": "Waywasher",
       "origin": "Calamity",
       "stage": "Desert Scourge",
@@ -275,6 +305,7 @@
       "sprite": "assets/sprites/calamity/waywasher.webp"
     },
     {
+      "gameId": "CalamityMod/AcidGun",
       "name": "Acid Gun",
       "origin": "Calamity",
       "stage": "Eye of Cthulhu",
@@ -284,6 +315,7 @@
       "sprite": "assets/sprites/calamity/acid-gun.webp"
     },
     {
+      "gameId": "ZapinatorGray",
       "name": "Gray Zapinator",
       "origin": "Terraria",
       "stage": "Eye of Cthulhu",
@@ -293,6 +325,7 @@
       "sprite": "assets/sprites/terraria/gray-zapinator.webp"
     },
     {
+      "gameId": "CalamityMod/ParasiticSceptor",
       "name": "Parasitic Scepter",
       "origin": "Calamity",
       "stage": "Eye of Cthulhu",
@@ -302,6 +335,7 @@
       "sprite": "assets/sprites/calamity/parasitic-scepter.webp"
     },
     {
+      "gameId": "CalamityMod/HyphaeRod",
       "name": "Hyphae Rod",
       "origin": "Calamity",
       "stage": "Crabulon",
@@ -311,6 +345,7 @@
       "sprite": "assets/sprites/calamity/hyphae-rod.webp"
     },
     {
+      "gameId": "CalamityMod/ShaderainStaff",
       "name": "Shaderain Staff",
       "origin": "Calamity",
       "stage": "Hive Mind",
@@ -320,6 +355,7 @@
       "sprite": "assets/sprites/calamity/shaderain-staff.webp"
     },
     {
+      "gameId": "CalamityMod/BloodBath",
       "name": "Blood Bath",
       "origin": "Calamity",
       "stage": "The Perforators",
@@ -329,6 +365,7 @@
       "sprite": "assets/sprites/calamity/blood-bath.webp"
     },
     {
+      "gameId": "CalamityMod/PulsePistol",
       "name": "P-PLS: Pulse Pistol",
       "origin": "Calamity",
       "stage": "Hive Mind or Perforators",
@@ -338,6 +375,7 @@
       "sprite": "assets/sprites/calamity/p-pls-pulse-pistol.webp"
     },
     {
+      "gameId": "CalamityMod/Tradewinds",
       "name": "Tradewinds",
       "origin": "Calamity",
       "stage": "Hive Mind or Perforators",
@@ -347,6 +385,7 @@
       "sprite": "assets/sprites/calamity/tradewinds.webp"
     },
     {
+      "gameId": "BeeGun",
       "name": "Bee Gun",
       "origin": "Terraria",
       "stage": "Queen Bee",
@@ -356,6 +395,7 @@
       "sprite": "assets/sprites/terraria/bee-gun.webp"
     },
     {
+      "gameId": "WeatherPain",
       "name": "Weather Pain",
       "origin": "Terraria",
       "stage": "Deerclops",
@@ -365,6 +405,7 @@
       "sprite": "assets/sprites/terraria/weather-pain.webp"
     },
     {
+      "gameId": "AquaScepter",
       "name": "Aqua Scepter",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -374,6 +415,7 @@
       "sprite": "assets/sprites/terraria/aqua-scepter.webp"
     },
     {
+      "gameId": "CalamityMod/BlackAnurian",
       "name": "Black Anurian",
       "origin": "Calamity",
       "stage": "Skeletron",
@@ -383,6 +425,7 @@
       "sprite": "assets/sprites/calamity/black-anurian.webp"
     },
     {
+      "gameId": "BookofSkulls",
       "name": "Book of Skulls",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -392,6 +435,7 @@
       "sprite": "assets/sprites/terraria/book-of-skulls.webp"
     },
     {
+      "gameId": "Flamelash",
       "name": "Flamelash",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -401,6 +445,7 @@
       "sprite": "assets/sprites/terraria/flamelash.webp"
     },
     {
+      "gameId": "FlowerofFire",
       "name": "Flower of Fire",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -410,6 +455,7 @@
       "sprite": "assets/sprites/terraria/flower-of-fire.webp"
     },
     {
+      "gameId": "MagicMissile",
       "name": "Magic Missile",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -419,6 +465,7 @@
       "sprite": "assets/sprites/terraria/magic-missile.webp"
     },
     {
+      "gameId": "WaterBolt",
       "name": "Water Bolt",
       "origin": "Terraria",
       "stage": "Skeletron",
@@ -428,6 +475,7 @@
       "sprite": "assets/sprites/terraria/water-bolt.webp"
     },
     {
+      "gameId": "CalamityMod/AbyssalTome",
       "name": "Abyssal Tome",
       "origin": "Calamity",
       "stage": "The Slime God",
@@ -437,6 +485,7 @@
       "sprite": "assets/sprites/calamity/abyssal-tome.webp"
     },
     {
+      "gameId": "CalamityMod/EldritchTome",
       "name": "Eldritch Tome",
       "origin": "Calamity",
       "stage": "The Slime God",
@@ -446,6 +495,7 @@
       "sprite": "assets/sprites/calamity/eldritch-tome.webp"
     },
     {
+      "gameId": "CalamityMod/NightsRay",
       "name": "Night's Ray",
       "origin": "Calamity",
       "stage": "The Slime God",
@@ -455,6 +505,7 @@
       "sprite": "assets/sprites/calamity/night-s-ray.webp"
     },
     {
+      "gameId": "SharpTears",
       "name": "Blood Thorn",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -464,6 +515,7 @@
       "sprite": "assets/sprites/terraria/blood-thorn.webp"
     },
     {
+      "gameId": "ClingerStaff",
       "name": "Clinger Staff",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -473,6 +525,7 @@
       "sprite": "assets/sprites/terraria/clinger-staff.webp"
     },
     {
+      "gameId": "CalamityMod/ClothiersWrath",
       "name": "Clothier's Wrath",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -482,6 +535,7 @@
       "sprite": "assets/sprites/calamity/clothier-s-wrath.webp"
     },
     {
+      "gameId": "CrystalSerpent",
       "name": "Crystal Serpent",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -491,6 +545,7 @@
       "sprite": "assets/sprites/terraria/crystal-serpent.webp"
     },
     {
+      "gameId": "CrystalStorm",
       "name": "Crystal Storm",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -500,6 +555,7 @@
       "sprite": "assets/sprites/terraria/crystal-storm.webp"
     },
     {
+      "gameId": "CrystalVileShard",
       "name": "Crystal Vile Shard",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -509,6 +565,7 @@
       "sprite": "assets/sprites/terraria/crystal-vile-shard.webp"
     },
     {
+      "gameId": "CursedFlames",
       "name": "Cursed Flames",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -518,6 +575,7 @@
       "sprite": "assets/sprites/terraria/cursed-flames.webp"
     },
     {
+      "gameId": "CalamityMod/DeathValleyDuster",
       "name": "Death Valley Duster",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -527,6 +585,7 @@
       "sprite": "assets/sprites/calamity/death-valley-duster.webp"
     },
     {
+      "gameId": "FlowerofFrost",
       "name": "Flower of Frost",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -536,6 +595,7 @@
       "sprite": "assets/sprites/terraria/flower-of-frost.webp"
     },
     {
+      "gameId": "CalamityMod/FrigidflashBolt",
       "name": "Frigidflash Bolt",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -545,6 +605,7 @@
       "sprite": "assets/sprites/calamity/frigidflash-bolt.webp"
     },
     {
+      "gameId": "FrostStaff",
       "name": "Frost Staff",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -554,6 +615,7 @@
       "sprite": "assets/sprites/terraria/frost-staff.webp"
     },
     {
+      "gameId": "CalamityMod/GloriousEnd",
       "name": "Glorious End",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -563,6 +625,7 @@
       "sprite": "assets/sprites/calamity/glorious-end.webp"
     },
     {
+      "gameId": "GoldenShower",
       "name": "Golden Shower",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -572,6 +635,7 @@
       "sprite": "assets/sprites/terraria/golden-shower.webp"
     },
     {
+      "gameId": "IceRod",
       "name": "Ice Rod",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -581,6 +645,7 @@
       "sprite": "assets/sprites/terraria/ice-rod.webp"
     },
     {
+      "gameId": "LaserRifle",
       "name": "Laser Rifle",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -590,6 +655,7 @@
       "sprite": "assets/sprites/terraria/laser-rifle.webp"
     },
     {
+      "gameId": "SoulDrain",
       "name": "Life Drain",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -599,6 +665,7 @@
       "sprite": "assets/sprites/terraria/life-drain.webp"
     },
     {
+      "gameId": "MagicDagger",
       "name": "Magic Dagger",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -608,6 +675,7 @@
       "sprite": "assets/sprites/terraria/magic-dagger.png"
     },
     {
+      "gameId": "MedusaHead",
       "name": "Medusa Head",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -617,6 +685,7 @@
       "sprite": "assets/sprites/terraria/medusa-head.webp"
     },
     {
+      "gameId": "MeteorStaff",
       "name": "Meteor Staff",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -626,6 +695,7 @@
       "sprite": "assets/sprites/terraria/meteor-staff.webp"
     },
     {
+      "gameId": "NimbusRod",
       "name": "Nimbus Rod",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -635,6 +705,7 @@
       "sprite": "assets/sprites/terraria/nimbus-rod.webp"
     },
     {
+      "gameId": "ZapinatorOrange",
       "name": "Orange Zapinator",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -644,6 +715,7 @@
       "sprite": "assets/sprites/terraria/orange-zapinator.webp"
     },
     {
+      "gameId": "PoisonStaff",
       "name": "Poison Staff",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -653,6 +725,7 @@
       "sprite": "assets/sprites/terraria/poison-staff.webp"
     },
     {
+      "gameId": "CalamityMod/Poseidon",
       "name": "Poseidon",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -662,6 +735,7 @@
       "sprite": "assets/sprites/calamity/poseidon.webp"
     },
     {
+      "gameId": "CalamityMod/Serpentine",
       "name": "Serpentine",
       "origin": "Calamity",
       "stage": "Wall of Flesh",
@@ -671,6 +745,7 @@
       "sprite": "assets/sprites/calamity/serpentine.webp"
     },
     {
+      "gameId": "ShadowFlameHexDoll",
       "name": "Shadowflame Hex Doll",
       "origin": "Terraria",
       "stage": "Wall of Flesh",
@@ -680,6 +755,7 @@
       "sprite": "assets/sprites/terraria/shadowflame-hex-doll.webp"
     },
     {
+      "gameId": "CalamityMod/IcicleTrident",
       "name": "Icicle Trident",
       "origin": "Calamity",
       "stage": "Cryogen",
@@ -689,6 +765,7 @@
       "sprite": "assets/sprites/calamity/icicle-trident.webp"
     },
     {
+      "gameId": "CalamityMod/SnowstormStaff",
       "name": "Snowstorm Staff",
       "origin": "Calamity",
       "stage": "Cryogen",
@@ -698,6 +775,7 @@
       "sprite": "assets/sprites/calamity/snowstorm-staff.webp"
     },
     {
+      "gameId": "MagicalHarp",
       "name": "Magical Harp",
       "origin": "Terraria",
       "stage": "The Twins",
@@ -707,6 +785,7 @@
       "sprite": "assets/sprites/terraria/magical-harp.webp"
     },
     {
+      "gameId": "RainbowRod",
       "name": "Rainbow Rod",
       "origin": "Terraria",
       "stage": "The Twins",
@@ -716,6 +795,7 @@
       "sprite": "assets/sprites/terraria/rainbow-rod.webp"
     },
     {
+      "gameId": "CalamityMod/BrimroseStaff",
       "name": "Brimrose Staff",
       "origin": "Calamity",
       "stage": "First mechanical boss",
@@ -725,6 +805,7 @@
       "sprite": "assets/sprites/calamity/brimrose-staff.webp"
     },
     {
+      "gameId": "CalamityMod/BurningSea",
       "name": "Burning Sea",
       "origin": "Calamity",
       "stage": "First mechanical boss",
@@ -734,6 +815,7 @@
       "sprite": "assets/sprites/calamity/burning-sea.webp"
     },
     {
+      "gameId": "SkyFracture",
       "name": "Sky Fracture",
       "origin": "Terraria",
       "stage": "First mechanical boss",
@@ -743,6 +825,7 @@
       "sprite": "assets/sprites/terraria/sky-fracture.webp"
     },
     {
+      "gameId": "BookStaff",
       "name": "Tome of Infinite Wisdom",
       "origin": "Terraria",
       "stage": "First mechanical boss",
@@ -752,6 +835,7 @@
       "sprite": "assets/sprites/terraria/tome-of-infinite-wisdom.webp"
     },
     {
+      "gameId": "UnholyTrident",
       "name": "Unholy Trident",
       "origin": "Terraria",
       "stage": "First mechanical boss",
@@ -761,6 +845,7 @@
       "sprite": "assets/sprites/terraria/unholy-trident.webp"
     },
     {
+      "gameId": "CalamityMod/WyvernsCall",
       "name": "Wyvern's Call",
       "origin": "Calamity",
       "stage": "First mechanical boss",
@@ -770,6 +855,7 @@
       "sprite": "assets/sprites/calamity/wyvern-s-call.webp"
     },
     {
+      "gameId": "CalamityMod/BelchingSaxophone",
       "name": "Belching Saxophone",
       "origin": "Calamity",
       "stage": "Aquatic Scourge",
@@ -779,6 +865,7 @@
       "sprite": "assets/sprites/calamity/belching-saxophone.webp"
     },
     {
+      "gameId": "CalamityMod/Downpour",
       "name": "Downpour",
       "origin": "Calamity",
       "stage": "Aquatic Scourge",
@@ -788,6 +875,7 @@
       "sprite": "assets/sprites/calamity/downpour.webp"
     },
     {
+      "gameId": "CalamityMod/Miasma",
       "name": "Miasma",
       "origin": "Calamity",
       "stage": "Aquatic Scourge",
@@ -797,6 +885,7 @@
       "sprite": "assets/sprites/calamity/miasma.webp"
     },
     {
+      "gameId": "CalamityMod/SlitheringEels",
       "name": "Slithering Eels",
       "origin": "Calamity",
       "stage": "Aquatic Scourge",
@@ -806,6 +895,7 @@
       "sprite": "assets/sprites/calamity/slithering-eels.webp"
     },
     {
+      "gameId": "CalamityMod/Vulcan",
       "name": "R-GSS: Vulcan",
       "origin": "Calamity",
       "stage": "The Destroyer",
@@ -815,6 +905,7 @@
       "sprite": "assets/sprites/calamity/r-gss-vulcan.webp"
     },
     {
+      "gameId": "CalamityMod/IonBlaster",
       "name": "Ion Blaster",
       "origin": "Calamity",
       "stage": "Second mechanical boss",
@@ -824,6 +915,7 @@
       "sprite": "assets/sprites/calamity/ion-blaster.webp"
     },
     {
+      "gameId": "CalamityMod/RelicofRuin",
       "name": "Relic of Ruin",
       "origin": "Calamity",
       "stage": "Second mechanical boss",
@@ -833,6 +925,7 @@
       "sprite": "assets/sprites/calamity/relic-of-ruin.webp"
     },
     {
+      "gameId": "CalamityMod/ShadecrystalBarrage",
       "name": "Shadecrystal Barrage",
       "origin": "Calamity",
       "stage": "Second mechanical boss",
@@ -842,6 +935,7 @@
       "sprite": "assets/sprites/calamity/shadecrystal-barrage.webp"
     },
     {
+      "gameId": "SpiritFlame",
       "name": "Spirit Flame",
       "origin": "Terraria",
       "stage": "Second mechanical boss",
@@ -851,6 +945,7 @@
       "sprite": "assets/sprites/terraria/spirit-flame.webp"
     },
     {
+      "gameId": "CalamityMod/SeethingDischarge",
       "name": "Seething Discharge",
       "origin": "Calamity",
       "stage": "Brimstone Elemental",
@@ -860,6 +955,7 @@
       "sprite": "assets/sprites/calamity/seething-discharge.webp"
     },
     {
+      "gameId": "CalamityMod/ArcticBearPaw",
       "name": "Arctic Bear Paw",
       "origin": "Calamity",
       "stage": "All three mechanical bosses",
@@ -869,6 +965,7 @@
       "sprite": "assets/sprites/calamity/arctic-bear-paw.webp"
     },
     {
+      "gameId": "CalamityMod/Cryophobia",
       "name": "Cryophobia",
       "origin": "Calamity",
       "stage": "All three mechanical bosses",
@@ -878,6 +975,7 @@
       "sprite": "assets/sprites/calamity/cryophobia.webp"
     },
     {
+      "gameId": "CalamityMod/GleamingMagnolia",
       "name": "Gleaming Magnolia",
       "origin": "Calamity",
       "stage": "All three mechanical bosses",
@@ -887,6 +985,7 @@
       "sprite": "assets/sprites/calamity/gleaming-magnolia.webp"
     },
     {
+      "gameId": "CalamityMod/SHPC",
       "name": "SHPC",
       "origin": "Calamity",
       "stage": "All three mechanical bosses",
@@ -896,6 +995,7 @@
       "sprite": "assets/sprites/calamity/shpc.webp"
     },
     {
+      "gameId": "CalamityMod/ValkyrieRay",
       "name": "Valkyrie Ray",
       "origin": "Calamity",
       "stage": "All three mechanical bosses",
@@ -905,6 +1005,7 @@
       "sprite": "assets/sprites/calamity/valkyrie-ray.webp"
     },
     {
+      "gameId": "VenomStaff",
       "name": "Venom Staff",
       "origin": "Terraria",
       "stage": "All three mechanical bosses",
@@ -914,6 +1015,7 @@
       "sprite": "assets/sprites/terraria/venom-staff.webp"
     },
     {
+      "gameId": "CalamityMod/ArtAttack",
       "name": "Art Attack",
       "origin": "Calamity",
       "stage": "Calamitas Clone",
@@ -923,6 +1025,7 @@
       "sprite": "assets/sprites/calamity/art-attack.webp"
     },
     {
+      "gameId": "CalamityMod/LashesofChaos",
       "name": "Lashes of Chaos",
       "origin": "Calamity",
       "stage": "Calamitas Clone",
@@ -932,6 +1035,7 @@
       "sprite": "assets/sprites/calamity/lashes-of-chaos.webp"
     },
     {
+      "gameId": "BatScepter",
       "name": "Bat Scepter",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -941,6 +1045,7 @@
       "sprite": "assets/sprites/terraria/bat-scepter.webp"
     },
     {
+      "gameId": "BlizzardStaff",
       "name": "Blizzard Staff",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -950,6 +1055,7 @@
       "sprite": "assets/sprites/terraria/blizzard-staff.webp"
     },
     {
+      "gameId": "CalamityMod/EvergladeSpray",
       "name": "Everglade Spray",
       "origin": "Calamity",
       "stage": "Plantera",
@@ -959,6 +1065,7 @@
       "sprite": "assets/sprites/calamity/everglade-spray.webp"
     },
     {
+      "gameId": "InfernoFork",
       "name": "Inferno Fork",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -968,6 +1075,7 @@
       "sprite": "assets/sprites/terraria/inferno-fork.webp"
     },
     {
+      "gameId": "LeafBlower",
       "name": "Leaf Blower",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -977,6 +1085,7 @@
       "sprite": "assets/sprites/terraria/leaf-blower.webp"
     },
     {
+      "gameId": "MagnetSphere",
       "name": "Magnet Sphere",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -986,6 +1095,7 @@
       "sprite": "assets/sprites/terraria/magnet-sphere.webp"
     },
     {
+      "gameId": "NettleBurst",
       "name": "Nettle Burst",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -995,6 +1105,7 @@
       "sprite": "assets/sprites/terraria/nettle-burst.webp"
     },
     {
+      "gameId": "CalamityMod/Photosynthesis",
       "name": "Photosynthesis",
       "origin": "Calamity",
       "stage": "Plantera",
@@ -1004,6 +1115,7 @@
       "sprite": "assets/sprites/calamity/photosynthesis.webp"
     },
     {
+      "gameId": "CalamityMod/PrimordialEarth",
       "name": "Primordial Earth",
       "origin": "Calamity",
       "stage": "Plantera",
@@ -1013,6 +1125,7 @@
       "sprite": "assets/sprites/calamity/primordial-earth.webp"
     },
     {
+      "gameId": "RainbowGun",
       "name": "Rainbow Gun",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1022,6 +1135,7 @@
       "sprite": "assets/sprites/terraria/rainbow-gun.webp"
     },
     {
+      "gameId": "Razorpine",
       "name": "Razorpine",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1031,6 +1145,7 @@
       "sprite": "assets/sprites/terraria/razorpine.webp"
     },
     {
+      "gameId": "PrincessWeapon",
       "name": "Resonance Scepter",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1040,6 +1155,7 @@
       "sprite": "assets/sprites/terraria/resonance-scepter.webp"
     },
     {
+      "gameId": "ShadowbeamStaff",
       "name": "Shadowbeam Staff",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1049,6 +1165,7 @@
       "sprite": "assets/sprites/terraria/shadowbeam-staff.webp"
     },
     {
+      "gameId": "CalamityMod/ShiftingSands",
       "name": "Shifting Sands",
       "origin": "Calamity",
       "stage": "Plantera",
@@ -1058,6 +1175,7 @@
       "sprite": "assets/sprites/calamity/shifting-sands.webp"
     },
     {
+      "gameId": "SpectreStaff",
       "name": "Spectre Staff",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1067,6 +1185,7 @@
       "sprite": "assets/sprites/terraria/spectre-staff.webp"
     },
     {
+      "gameId": "CalamityMod/TearsofHeaven",
       "name": "Tears of Heaven",
       "origin": "Calamity",
       "stage": "Plantera",
@@ -1076,6 +1195,7 @@
       "sprite": "assets/sprites/calamity/tears-of-heaven.webp"
     },
     {
+      "gameId": "ToxicFlask",
       "name": "Toxic Flask",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1085,6 +1205,7 @@
       "sprite": "assets/sprites/terraria/toxic-flask.webp"
     },
     {
+      "gameId": "WaspGun",
       "name": "Wasp Gun",
       "origin": "Terraria",
       "stage": "Plantera",
@@ -1094,6 +1215,7 @@
       "sprite": "assets/sprites/terraria/wasp-gun.webp"
     },
     {
+      "gameId": "CalamityMod/WintersFury",
       "name": "Winter's Fury",
       "origin": "Calamity",
       "stage": "Frost Moon",
@@ -1103,6 +1225,7 @@
       "sprite": "assets/sprites/calamity/winter-s-fury.webp"
     },
     {
+      "gameId": "CalamityMod/AnahitasArpeggio",
       "name": "Anahita's Arpeggio",
       "origin": "Calamity",
       "stage": "Leviathan and Anahita",
@@ -1112,6 +1235,7 @@
       "sprite": "assets/sprites/calamity/anahita-s-arpeggio.webp"
     },
     {
+      "gameId": "CalamityMod/Atlantis",
       "name": "Atlantis",
       "origin": "Calamity",
       "stage": "Leviathan and Anahita",
@@ -1121,6 +1245,7 @@
       "sprite": "assets/sprites/calamity/atlantis.webp"
     },
     {
+      "gameId": "CalamityMod/HadalUrn",
       "name": "Hadal Urn",
       "origin": "Calamity",
       "stage": "Leviathan and Anahita",
@@ -1130,6 +1255,7 @@
       "sprite": "assets/sprites/calamity/hadal-urn.webp"
     },
     {
+      "gameId": "CalamityMod/Keelhaul",
       "name": "Keelhaul",
       "origin": "Calamity",
       "stage": "Leviathan and Anahita",
@@ -1139,6 +1265,7 @@
       "sprite": "assets/sprites/calamity/keelhaul.webp"
     },
     {
+      "gameId": "CalamityMod/UndinesRetribution",
       "name": "Undine's Retribution",
       "origin": "Calamity",
       "stage": "Leviathan and Anahita",
@@ -1148,6 +1275,7 @@
       "sprite": "assets/sprites/calamity/undine-s-retribution.webp"
     },
     {
+      "gameId": "CalamityMod/AlulaAustralis",
       "name": "Alula Australis",
       "origin": "Calamity",
       "stage": "Astrum Aureus",
@@ -1157,6 +1285,7 @@
       "sprite": "assets/sprites/calamity/alula-australis.webp"
     },
     {
+      "gameId": "CalamityMod/AstralachneaStaff",
       "name": "Astralachnea Staff",
       "origin": "Calamity",
       "stage": "Astrum Aureus",
@@ -1166,6 +1295,7 @@
       "sprite": "assets/sprites/calamity/astralachnea-staff.webp"
     },
     {
+      "gameId": "ApprenticeStaffT3",
       "name": "Betsy's Wrath",
       "origin": "Terraria",
       "stage": "Golem",
@@ -1175,6 +1305,7 @@
       "sprite": "assets/sprites/terraria/betsy-s-wrath.webp"
     },
     {
+      "gameId": "ChargedBlasterCannon",
       "name": "Charged Blaster Cannon",
       "origin": "Terraria",
       "stage": "Golem",
@@ -1184,6 +1315,7 @@
       "sprite": "assets/sprites/terraria/charged-blaster-cannon.webp"
     },
     {
+      "gameId": "CalamityMod/ForbiddenSun",
       "name": "Forbidden Sun",
       "origin": "Calamity",
       "stage": "Golem",
@@ -1193,6 +1325,7 @@
       "sprite": "assets/sprites/calamity/forbidden-sun.webp"
     },
     {
+      "gameId": "HeatRay",
       "name": "Heat Ray",
       "origin": "Terraria",
       "stage": "Golem",
@@ -1202,6 +1335,7 @@
       "sprite": "assets/sprites/terraria/heat-ray.webp"
     },
     {
+      "gameId": "CalamityMod/InfernalRift",
       "name": "Infernal Rift",
       "origin": "Calamity",
       "stage": "Golem",
@@ -1211,6 +1345,7 @@
       "sprite": "assets/sprites/calamity/infernal-rift.webp"
     },
     {
+      "gameId": "LaserMachinegun",
       "name": "Laser Machinegun",
       "origin": "Terraria",
       "stage": "Golem",
@@ -1220,6 +1355,7 @@
       "sprite": "assets/sprites/terraria/laser-machinegun.webp"
     },
     {
+      "gameId": "StaffofEarth",
       "name": "Staff of Earth",
       "origin": "Terraria",
       "stage": "Golem",
@@ -1229,6 +1365,7 @@
       "sprite": "assets/sprites/terraria/staff-of-earth.webp"
     },
     {
+      "gameId": "CalamityMod/Wingman",
       "name": "Wingman",
       "origin": "Calamity",
       "stage": "Golem",
@@ -1238,6 +1375,7 @@
       "sprite": "assets/sprites/calamity/wingman.webp"
     },
     {
+      "gameId": "BubbleGun",
       "name": "Bubble Gun",
       "origin": "Terraria",
       "stage": "Duke Fishron",
@@ -1247,6 +1385,7 @@
       "sprite": "assets/sprites/terraria/bubble-gun.webp"
     },
     {
+      "gameId": "RazorbladeTyphoon",
       "name": "Razorblade Typhoon",
       "origin": "Terraria",
       "stage": "Duke Fishron",
@@ -1256,6 +1395,7 @@
       "sprite": "assets/sprites/terraria/razorblade-typhoon.webp"
     },
     {
+      "gameId": "CalamityMod/CountermeasureMitt",
       "name": "B-LSR: Countermeasure Mitt",
       "origin": "Calamity",
       "stage": "The Plaguebringer Goliath",
@@ -1265,6 +1405,7 @@
       "sprite": "assets/sprites/calamity/b-lsr-countermeasure-mitt.webp"
     },
     {
+      "gameId": "CalamityMod/PlagueStaff",
       "name": "Plague Staff",
       "origin": "Calamity",
       "stage": "The Plaguebringer Goliath",
@@ -1274,6 +1415,7 @@
       "sprite": "assets/sprites/calamity/plague-staff.webp"
     },
     {
+      "gameId": "FairyQueenMagicItem",
       "name": "Nightglow",
       "origin": "Terraria",
       "stage": "Empress of Light",
@@ -1283,6 +1425,7 @@
       "sprite": "assets/sprites/terraria/nightglow.webp"
     },
     {
+      "gameId": "SparkleGuitar",
       "name": "Stellar Tune",
       "origin": "Terraria",
       "stage": "Empress of Light",
@@ -1292,6 +1435,7 @@
       "sprite": "assets/sprites/terraria/stellar-tune.webp"
     },
     {
+      "gameId": "CalamityMod/Hematemesis",
       "name": "Hematemesis",
       "origin": "Calamity",
       "stage": "Ravager",
@@ -1301,6 +1445,7 @@
       "sprite": "assets/sprites/calamity/hematemesis.webp"
     },
     {
+      "gameId": "CalamityMod/Vesuvius",
       "name": "Vesuvius",
       "origin": "Calamity",
       "stage": "Ravager",
@@ -1310,6 +1455,7 @@
       "sprite": "assets/sprites/calamity/vesuvius.webp"
     },
     {
+      "gameId": "CalamityMod/Apathanull",
       "name": "Apathanull",
       "origin": "Calamity",
       "stage": "Lunatic Cultist",
@@ -1319,6 +1465,7 @@
       "sprite": "assets/sprites/calamity/apathanull.webp"
     },
     {
+      "gameId": "CalamityMod/ApoctosisArray",
       "name": "Apoctosis Array",
       "origin": "Calamity",
       "stage": "Lunatic Cultist",
@@ -1328,6 +1475,7 @@
       "sprite": "assets/sprites/calamity/apoctosis-array.webp"
     },
     {
+      "gameId": "CalamityMod/ArchAmaryllis",
       "name": "Arch Amaryllis",
       "origin": "Calamity",
       "stage": "Lunatic Cultist",
@@ -1337,6 +1485,7 @@
       "sprite": "assets/sprites/calamity/arch-amaryllis.webp"
     },
     {
+      "gameId": "NebulaArcanum",
       "name": "Nebula Arcanum",
       "origin": "Terraria",
       "stage": "Lunatic Cultist",
@@ -1346,6 +1495,7 @@
       "sprite": "assets/sprites/terraria/nebula-arcanum.webp"
     },
     {
+      "gameId": "NebulaBlaze",
       "name": "Nebula Blaze",
       "origin": "Terraria",
       "stage": "Lunatic Cultist",
@@ -1355,6 +1505,7 @@
       "sprite": "assets/sprites/terraria/nebula-blaze.webp"
     },
     {
+      "gameId": "CalamityMod/PlasmaRifle",
       "name": "Plasma Rifle",
       "origin": "Calamity",
       "stage": "Lunatic Cultist",
@@ -1364,6 +1515,7 @@
       "sprite": "assets/sprites/calamity/plasma-rifle.webp"
     },
     {
+      "gameId": "CalamityMod/TheSwarmer",
       "name": "The Swarmer",
       "origin": "Calamity",
       "stage": "Lunatic Cultist",
@@ -1373,6 +1525,7 @@
       "sprite": "assets/sprites/calamity/the-swarmer.webp"
     },
     {
+      "gameId": "CalamityMod/AstralStaff",
       "name": "Astral Staff",
       "origin": "Calamity",
       "stage": "Astrum Deus",
@@ -1382,6 +1535,7 @@
       "sprite": "assets/sprites/calamity/astral-staff.webp"
     },
     {
+      "gameId": "CalamityMod/StarShower",
       "name": "Star Shower",
       "origin": "Calamity",
       "stage": "Astrum Deus",
@@ -1391,6 +1545,7 @@
       "sprite": "assets/sprites/calamity/star-shower.webp"
     },
     {
+      "gameId": "CalamityMod/AuguroftheVoid",
       "name": "Augur of the Void",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1400,6 +1555,7 @@
       "sprite": "assets/sprites/calamity/augur-of-the-void.webp"
     },
     {
+      "gameId": "CalamityMod/ChronomancersScythe",
       "name": "Chronomancer's Scythe",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1409,6 +1565,7 @@
       "sprite": "assets/sprites/calamity/chronomancer-s-scythe.webp"
     },
     {
+      "gameId": "CalamityMod/CosmicRainbow",
       "name": "Cosmic Rainbow",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1418,6 +1575,7 @@
       "sprite": "assets/sprites/calamity/cosmic-rainbow.webp"
     },
     {
+      "gameId": "CalamityMod/Effervescence",
       "name": "Effervescence",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1427,6 +1585,7 @@
       "sprite": "assets/sprites/calamity/effervescence.webp"
     },
     {
+      "gameId": "CalamityMod/Genesis",
       "name": "Genesis",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1436,6 +1595,7 @@
       "sprite": "assets/sprites/calamity/genesis.webp"
     },
     {
+      "gameId": "LastPrism",
       "name": "Last Prism",
       "origin": "Terraria",
       "stage": "Moon Lord",
@@ -1445,6 +1605,7 @@
       "sprite": "assets/sprites/terraria/last-prism.webp"
     },
     {
+      "gameId": "LunarFlareBook",
       "name": "Lunar Flare",
       "origin": "Terraria",
       "stage": "Moon Lord",
@@ -1454,6 +1615,7 @@
       "sprite": "assets/sprites/terraria/lunar-flare.webp"
     },
     {
+      "gameId": "CalamityMod/MadAlchemistsCocktailGlove",
       "name": "Mad Alchemist's Cocktail Glove",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1463,6 +1625,7 @@
       "sprite": "assets/sprites/calamity/mad-alchemist-s-cocktail-glove.webp"
     },
     {
+      "gameId": "CalamityMod/NuclearFury",
       "name": "Nuclear Fury",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1472,6 +1635,7 @@
       "sprite": "assets/sprites/calamity/nuclear-fury.webp"
     },
     {
+      "gameId": "CalamityMod/Nucleosynthesis",
       "name": "Nucleosynthesis",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1481,6 +1645,7 @@
       "sprite": "assets/sprites/calamity/nucleosynthesis.webp"
     },
     {
+      "gameId": "CalamityMod/UltraLiquidator",
       "name": "Ultra Liquidator",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1490,6 +1655,7 @@
       "sprite": "assets/sprites/calamity/ultra-liquidator.webp"
     },
     {
+      "gameId": "CalamityMod/UnstableCastersGauntlet",
       "name": "Unstable Caster's Gauntlet",
       "origin": "Calamity",
       "stage": "Moon Lord",
@@ -1499,6 +1665,7 @@
       "sprite": "assets/sprites/calamity/unstable-caster-s-gauntlet.webp"
     },
     {
+      "gameId": "CalamityMod/RougeSlash",
       "name": "Rouge Slash",
       "origin": "Calamity",
       "stage": "Dragonfolly",
@@ -1508,6 +1675,7 @@
       "sprite": "assets/sprites/calamity/rouge-slash.webp"
     },
     {
+      "gameId": "CalamityMod/Biofusillade",
       "name": "Biofusillade",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1517,6 +1685,7 @@
       "sprite": "assets/sprites/calamity/biofusillade.webp"
     },
     {
+      "gameId": "CalamityMod/NanoPurge",
       "name": "Nano Purge",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1526,6 +1695,7 @@
       "sprite": "assets/sprites/calamity/nano-purge.webp"
     },
     {
+      "gameId": "CalamityMod/PlasmaCaster",
       "name": "Plasma Caster",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1535,6 +1705,7 @@
       "sprite": "assets/sprites/calamity/plasma-caster.webp"
     },
     {
+      "gameId": "CalamityMod/PurgeGuzzler",
       "name": "Purge Guzzler",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1544,6 +1715,7 @@
       "sprite": "assets/sprites/calamity/purge-guzzler.webp"
     },
     {
+      "gameId": "CalamityMod/RecitationoftheBeast",
       "name": "Recitation of the Beast",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1553,6 +1725,7 @@
       "sprite": "assets/sprites/calamity/recitation-of-the-beast.webp"
     },
     {
+      "gameId": "CalamityMod/SanguineFlare",
       "name": "Sanguine Flare",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1562,6 +1735,7 @@
       "sprite": "assets/sprites/calamity/sanguine-flare.webp"
     },
     {
+      "gameId": "CalamityMod/ThePrince",
       "name": "The Prince",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1571,6 +1745,7 @@
       "sprite": "assets/sprites/calamity/the-prince.webp"
     },
     {
+      "gameId": "CalamityMod/ThornBlossom",
       "name": "Thorn Blossom",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1580,6 +1755,7 @@
       "sprite": "assets/sprites/calamity/thorn-blossom.webp"
     },
     {
+      "gameId": "CalamityMod/Viscera",
       "name": "Viscera",
       "origin": "Calamity",
       "stage": "Providence",
@@ -1589,6 +1765,7 @@
       "sprite": "assets/sprites/calamity/viscera.webp"
     },
     {
+      "gameId": "CalamityMod/Teslastaff",
       "name": "Teslastaff",
       "origin": "Calamity",
       "stage": "Storm Weaver",
@@ -1598,6 +1775,7 @@
       "sprite": "assets/sprites/calamity/teslastaff.webp"
     },
     {
+      "gameId": "CalamityMod/Volterion",
       "name": "Volterion",
       "origin": "Calamity",
       "stage": "Storm Weaver",
@@ -1607,6 +1785,7 @@
       "sprite": "assets/sprites/calamity/volterion.webp"
     },
     {
+      "gameId": "CalamityMod/EventHorizon",
       "name": "Event Horizon",
       "origin": "Calamity",
       "stage": "Ceaseless Void",
@@ -1616,6 +1795,7 @@
       "sprite": "assets/sprites/calamity/event-horizon.webp"
     },
     {
+      "gameId": "CalamityMod/Mistlestorm",
       "name": "Mistlestorm",
       "origin": "Calamity",
       "stage": "Ceaseless Void",
@@ -1625,6 +1805,7 @@
       "sprite": "assets/sprites/calamity/mistlestorm.webp"
     },
     {
+      "gameId": "CalamityMod/TacticiansTrumpCard",
       "name": "Tactician's Trump Card",
       "origin": "Calamity",
       "stage": "Ceaseless Void",
@@ -1634,6 +1815,7 @@
       "sprite": "assets/sprites/calamity/tactician-s-trump-card.webp"
     },
     {
+      "gameId": "CalamityMod/AethersWhisper",
       "name": "Aether's Whisper",
       "origin": "Calamity",
       "stage": "Signus",
@@ -1643,6 +1825,7 @@
       "sprite": "assets/sprites/calamity/aether-s-whisper.webp"
     },
     {
+      "gameId": "CalamityMod/MagneticMeltdown",
       "name": "Magnetic Meltdown",
       "origin": "Calamity",
       "stage": "Signus",
@@ -1652,6 +1835,7 @@
       "sprite": "assets/sprites/calamity/magnetic-meltdown.webp"
     },
     {
+      "gameId": "CalamityMod/AlphaDraconis",
       "name": "Alpha Draconis",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1661,6 +1845,7 @@
       "sprite": "assets/sprites/calamity/alpha-draconis.webp"
     },
     {
+      "gameId": "CalamityMod/DarkSpark",
       "name": "Dark Spark",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1670,6 +1855,7 @@
       "sprite": "assets/sprites/calamity/dark-spark.gif"
     },
     {
+      "gameId": "CalamityMod/EidolicWail",
       "name": "Eidolic Wail",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1679,6 +1865,7 @@
       "sprite": "assets/sprites/calamity/eidolic-wail.webp"
     },
     {
+      "gameId": "CalamityMod/EidolonStaff",
       "name": "Eidolon Staff",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1688,6 +1875,7 @@
       "sprite": "assets/sprites/calamity/eidolon-staff.webp"
     },
     {
+      "gameId": "CalamityMod/FatesReveal",
       "name": "Fate's Reveal",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1697,6 +1885,7 @@
       "sprite": "assets/sprites/calamity/fate-s-reveal.webp"
     },
     {
+      "gameId": "CalamityMod/GhastlyVisage",
       "name": "Ghastly Visage",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1706,6 +1895,7 @@
       "sprite": "assets/sprites/calamity/ghastly-visage.webp"
     },
     {
+      "gameId": "CalamityMod/PhantasmalFury",
       "name": "Phantasmal Fury",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1715,6 +1905,7 @@
       "sprite": "assets/sprites/calamity/phantasmal-fury.webp"
     },
     {
+      "gameId": "CalamityMod/ShadowboltStaff",
       "name": "Shadowbolt Staff",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1724,6 +1915,7 @@
       "sprite": "assets/sprites/calamity/shadowbolt-staff.webp"
     },
     {
+      "gameId": "CalamityMod/VenusianTrident",
       "name": "Venusian Trident",
       "origin": "Calamity",
       "stage": "Polterghast",
@@ -1733,6 +1925,7 @@
       "sprite": "assets/sprites/calamity/venusian-trident.webp"
     },
     {
+      "gameId": "CalamityMod/VitriolicViper",
       "name": "Vitriolic Viper",
       "origin": "Calamity",
       "stage": "Old Duke",
@@ -1742,6 +1935,7 @@
       "sprite": "assets/sprites/calamity/vitriolic-viper.webp"
     },
     {
+      "gameId": "CalamityMod/FaceMelter",
       "name": "Face Melter",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1751,6 +1945,7 @@
       "sprite": "assets/sprites/calamity/face-melter.webp"
     },
     {
+      "gameId": "CalamityMod/HyperdeathRiftScepter",
       "name": "Hyperdeath Rift Scepter",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1760,6 +1955,7 @@
       "sprite": "assets/sprites/calamity/hyperdeath-rift-scepter.webp"
     },
     {
+      "gameId": "CalamityMod/IceBarrage",
       "name": "Ice Barrage",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1769,6 +1965,7 @@
       "sprite": "assets/sprites/calamity/ice-barrage.webp"
     },
     {
+      "gameId": "CalamityMod/LightGodsBrilliance",
       "name": "Light God's Brilliance",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1778,6 +1975,7 @@
       "sprite": "assets/sprites/calamity/light-god-s-brilliance.webp"
     },
     {
+      "gameId": "CalamityMod/NebulousCataclysm",
       "name": "Nebulous Cataclysm",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1787,6 +1985,7 @@
       "sprite": "assets/sprites/calamity/nebulous-cataclysm.webp"
     },
     {
+      "gameId": "CalamityMod/Omicron",
       "name": "Omicron",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1796,6 +1995,7 @@
       "sprite": "assets/sprites/calamity/omicron.webp"
     },
     {
+      "gameId": "CalamityMod/PrimordialAncient",
       "name": "Primordial Ancient",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1805,6 +2005,7 @@
       "sprite": "assets/sprites/calamity/primordial-ancient.webp"
     },
     {
+      "gameId": "CalamityMod/SoulPiercer",
       "name": "Soul Piercer",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1814,6 +2015,7 @@
       "sprite": "assets/sprites/calamity/soul-piercer.webp"
     },
     {
+      "gameId": "CalamityMod/TeslaCannon",
       "name": "Tesla Cannon",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1823,6 +2025,7 @@
       "sprite": "assets/sprites/calamity/tesla-cannon.webp"
     },
     {
+      "gameId": "CalamityMod/VoltaicClimax",
       "name": "Voltaic Climax",
       "origin": "Calamity",
       "stage": "The Devourer of Gods",
@@ -1832,6 +2035,7 @@
       "sprite": "assets/sprites/calamity/voltaic-climax.webp"
     },
     {
+      "gameId": "CalamityMod/AetherfluxCannon",
       "name": "Aetherflux Cannon",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1841,6 +2045,7 @@
       "sprite": "assets/sprites/calamity/aetherflux-cannon.webp"
     },
     {
+      "gameId": "CalamityMod/HeliumFlash",
       "name": "Helium Flash",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1850,6 +2055,7 @@
       "sprite": "assets/sprites/calamity/helium-flash.webp"
     },
     {
+      "gameId": "CalamityMod/PhoenixFlameBarrage",
       "name": "Phoenix Flame Barrage",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1859,6 +2065,7 @@
       "sprite": "assets/sprites/calamity/phoenix-flame-barrage.webp"
     },
     {
+      "gameId": "CalamityMod/TheWand",
       "name": "The Wand",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1868,6 +2075,7 @@
       "sprite": "assets/sprites/calamity/the-wand.webp"
     },
     {
+      "gameId": "CalamityMod/VoidVortex",
       "name": "Void Vortex",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1877,6 +2085,7 @@
       "sprite": "assets/sprites/calamity/void-vortex.webp"
     },
     {
+      "gameId": "CalamityMod/YharimsCrystal",
       "name": "Yharim's Crystal",
       "origin": "Calamity",
       "stage": "Yharon",
@@ -1886,6 +2095,7 @@
       "sprite": "assets/sprites/calamity/yharim-s-crystal.webp"
     },
     {
+      "gameId": "CalamityMod/SubsumingVortex",
       "name": "Subsuming Vortex",
       "origin": "Calamity",
       "stage": "Exo Mechs",
@@ -1895,6 +2105,7 @@
       "sprite": "assets/sprites/calamity/subsuming-vortex.webp"
     },
     {
+      "gameId": "CalamityMod/VividClarity",
       "name": "Vivid Clarity",
       "origin": "Calamity",
       "stage": "Exo Mechs",
@@ -1904,6 +2115,7 @@
       "sprite": "assets/sprites/calamity/vivid-clarity.webp"
     },
     {
+      "gameId": "CalamityMod/GruesomeEminence",
       "name": "Gruesome Eminence",
       "origin": "Calamity",
       "stage": "Supreme Calamitas",
@@ -1913,6 +2125,7 @@
       "sprite": "assets/sprites/calamity/gruesome-eminence.webp"
     },
     {
+      "gameId": "CalamityMod/Heresy",
       "name": "Heresy",
       "origin": "Calamity",
       "stage": "Supreme Calamitas",
@@ -1922,6 +2135,7 @@
       "sprite": "assets/sprites/calamity/heresy.gif"
     },
     {
+      "gameId": "CalamityMod/Rancor",
       "name": "Rancor",
       "origin": "Calamity",
       "stage": "Supreme Calamitas",
@@ -1931,6 +2145,7 @@
       "sprite": "assets/sprites/calamity/rancor.webp"
     },
     {
+      "gameId": "CalamityMod/Vehemence",
       "name": "Vehemence",
       "origin": "Calamity",
       "stage": "Supreme Calamitas",
@@ -1940,6 +2155,7 @@
       "sprite": "assets/sprites/calamity/vehemence.webp"
     },
     {
+      "gameId": "CalamityMod/Apotheosis",
       "name": "Apotheosis",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",
@@ -1949,6 +2165,7 @@
       "sprite": "assets/sprites/calamity/apotheosis.webp"
     },
     {
+      "gameId": "CalamityMod/Eternity",
       "name": "Eternity",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",
@@ -1958,6 +2175,7 @@
       "sprite": "assets/sprites/calamity/eternity.webp"
     },
     {
+      "gameId": "CalamityMod/RainbowPartyCannon",
       "name": "Rainbow Party Cannon",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",
@@ -1967,6 +2185,7 @@
       "sprite": "assets/sprites/calamity/rainbow-party-cannon.webp"
     },
     {
+      "gameId": "CalamityMod/StaffofBlushie",
       "name": "Staff of Blushie",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",
@@ -1976,6 +2195,7 @@
       "sprite": "assets/sprites/calamity/staff-of-blushie.webp"
     },
     {
+      "gameId": "CalamityMod/Sylvestaff",
       "name": "Sylvestaff",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",
@@ -1985,6 +2205,7 @@
       "sprite": "assets/sprites/calamity/sylvestaff.webp"
     },
     {
+      "gameId": "CalamityMod/TheDanceofLight",
       "name": "The Dance of Light",
       "origin": "Calamity",
       "stage": "Exo Mechs and Supreme Calamitas",

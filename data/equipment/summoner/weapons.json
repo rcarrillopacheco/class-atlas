@@ -5,6 +5,7 @@
   },
   "entries": [
     {
+      "gameId": "BabyBirdStaff",
       "name": "Finch Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -14,6 +15,7 @@
       "sprite": "assets/sprites/summoner/finch-staff.png"
     },
     {
+      "gameId": "SlimeStaff",
       "name": "Slime Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -23,6 +25,7 @@
       "sprite": "assets/sprites/summoner/slime-staff.png"
     },
     {
+      "gameId": "FlinxStaff",
       "name": "Flinx Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -32,6 +35,7 @@
       "sprite": "assets/sprites/summoner/flinx-staff.png"
     },
     {
+      "gameId": "AbigailsFlower",
       "name": "Abigail's Flower",
       "origin": "Terraria",
       "kind": "Minion",
@@ -41,6 +45,7 @@
       "sprite": "assets/sprites/summoner/abigail-s-flower.png"
     },
     {
+      "gameId": "VampireFrogStaff",
       "name": "Vampire Frog Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -50,6 +55,7 @@
       "sprite": "assets/sprites/summoner/vampire-frog-staff.png"
     },
     {
+      "gameId": "HornetStaff",
       "name": "Hornet Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -59,6 +65,7 @@
       "sprite": "assets/sprites/summoner/hornet-staff.png"
     },
     {
+      "gameId": "ImpStaff",
       "name": "Imp Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -68,6 +75,7 @@
       "sprite": "assets/sprites/summoner/imp-staff.png"
     },
     {
+      "gameId": "SpiderStaff",
       "name": "Spider Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -77,6 +85,7 @@
       "sprite": "assets/sprites/summoner/spider-staff.png"
     },
     {
+      "gameId": "PirateStaff",
       "name": "Pirate Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -86,6 +95,7 @@
       "sprite": "assets/sprites/summoner/pirate-staff.png"
     },
     {
+      "gameId": "SanguineStaff",
       "name": "Sanguine Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -95,6 +105,7 @@
       "sprite": "assets/sprites/summoner/sanguine-staff.png"
     },
     {
+      "gameId": "Smolstar",
       "name": "Blade Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -104,6 +115,7 @@
       "sprite": "assets/sprites/summoner/blade-staff.png"
     },
     {
+      "gameId": "OpticStaff",
       "name": "Optic Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -113,6 +125,7 @@
       "sprite": "assets/sprites/summoner/optic-staff.png"
     },
     {
+      "gameId": "PygmyStaff",
       "name": "Pygmy Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -122,6 +135,7 @@
       "sprite": "assets/sprites/summoner/pygmy-staff.png"
     },
     {
+      "gameId": "StormTigerStaff",
       "name": "Desert Tiger Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -131,6 +145,7 @@
       "sprite": "assets/sprites/summoner/desert-tiger-staff.png"
     },
     {
+      "gameId": "RavenStaff",
       "name": "Raven Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -140,6 +155,7 @@
       "sprite": "assets/sprites/summoner/raven-staff.png"
     },
     {
+      "gameId": "DeadlySphereStaff",
       "name": "Deadly Sphere Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -149,6 +165,7 @@
       "sprite": "assets/sprites/summoner/deadly-sphere-staff.png"
     },
     {
+      "gameId": "XenoStaff",
       "name": "Xeno Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -158,6 +175,7 @@
       "sprite": "assets/sprites/summoner/xeno-staff.png"
     },
     {
+      "gameId": "TempestStaff",
       "name": "Tempest Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -167,6 +185,7 @@
       "sprite": "assets/sprites/summoner/tempest-staff.png"
     },
     {
+      "gameId": "StardustCellStaff",
       "name": "Stardust Cell Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -176,6 +195,7 @@
       "sprite": "assets/sprites/summoner/stardust-cell-staff.png"
     },
     {
+      "gameId": "StardustDragonStaff",
       "name": "Stardust Dragon Staff",
       "origin": "Terraria",
       "kind": "Minion",
@@ -185,6 +205,7 @@
       "sprite": "assets/sprites/summoner/stardust-dragon-staff.png"
     },
     {
+      "gameId": "EmpressBlade",
       "name": "Terraprisma",
       "origin": "Terraria",
       "kind": "Minion",
@@ -194,6 +215,7 @@
       "sprite": "assets/sprites/summoner/terraprisma.png"
     },
     {
+      "gameId": "HoundiusShootius",
       "name": "Houndius Shootius",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -203,6 +225,7 @@
       "sprite": "assets/sprites/summoner/houndius-shootius.png"
     },
     {
+      "gameId": "DD2BallistraTowerT1Popper",
       "name": "Ballista Rod",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -212,6 +235,7 @@
       "sprite": "assets/sprites/summoner/ballista-rod.png"
     },
     {
+      "gameId": "DD2ExplosiveTrapT1Popper",
       "name": "Explosive Trap Rod",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -221,6 +245,7 @@
       "sprite": "assets/sprites/summoner/explosive-trap-rod.png"
     },
     {
+      "gameId": "DD2FlameburstTowerT1Popper",
       "name": "Flameburst Rod",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -230,6 +255,7 @@
       "sprite": "assets/sprites/summoner/flameburst-rod.png"
     },
     {
+      "gameId": "DD2LightningAuraT1Popper",
       "name": "Lightning Aura Rod",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -239,6 +265,7 @@
       "sprite": "assets/sprites/summoner/lightning-aura-rod.png"
     },
     {
+      "gameId": "QueenSpiderStaff",
       "name": "Queen Spider Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -248,6 +275,7 @@
       "sprite": "assets/sprites/summoner/queen-spider-staff.png"
     },
     {
+      "gameId": "DD2BallistraTowerT2Popper",
       "name": "Ballista Cane",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -257,6 +285,7 @@
       "sprite": "assets/sprites/summoner/ballista-cane.png"
     },
     {
+      "gameId": "DD2ExplosiveTrapT2Popper",
       "name": "Explosive Trap Cane",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -266,6 +295,7 @@
       "sprite": "assets/sprites/summoner/explosive-trap-cane.png"
     },
     {
+      "gameId": "DD2FlameburstTowerT2Popper",
       "name": "Flameburst Cane",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -275,6 +305,7 @@
       "sprite": "assets/sprites/summoner/flameburst-cane.png"
     },
     {
+      "gameId": "DD2LightningAuraT2Popper",
       "name": "Lightning Aura Cane",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -284,6 +315,7 @@
       "sprite": "assets/sprites/summoner/lightning-aura-cane.png"
     },
     {
+      "gameId": "StaffoftheFrostHydra",
       "name": "Staff of the Frost Hydra",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -293,6 +325,7 @@
       "sprite": "assets/sprites/summoner/staff-of-the-frost-hydra.png"
     },
     {
+      "gameId": "DD2BallistraTowerT3Popper",
       "name": "Ballista Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -302,6 +335,7 @@
       "sprite": "assets/sprites/summoner/ballista-staff.png"
     },
     {
+      "gameId": "DD2ExplosiveTrapT3Popper",
       "name": "Explosive Trap Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -311,6 +345,7 @@
       "sprite": "assets/sprites/summoner/explosive-trap-staff.png"
     },
     {
+      "gameId": "DD2FlameburstTowerT3Popper",
       "name": "Flameburst Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -320,6 +355,7 @@
       "sprite": "assets/sprites/summoner/flameburst-staff.png"
     },
     {
+      "gameId": "DD2LightningAuraT3Popper",
       "name": "Lightning Aura Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -329,6 +365,7 @@
       "sprite": "assets/sprites/summoner/lightning-aura-staff.png"
     },
     {
+      "gameId": "MoonlordTurretStaff",
       "name": "Lunar Portal Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -338,6 +375,7 @@
       "sprite": "assets/sprites/summoner/lunar-portal-staff.png"
     },
     {
+      "gameId": "RainbowCrystalStaff",
       "name": "Rainbow Crystal Staff",
       "origin": "Terraria",
       "kind": "Sentry",
@@ -347,6 +385,7 @@
       "sprite": "assets/sprites/summoner/rainbow-crystal-staff.png"
     },
     {
+      "gameId": "BlandWhip",
       "name": "Leather Whip",
       "origin": "Terraria",
       "kind": "Whip",
@@ -356,6 +395,7 @@
       "sprite": "assets/sprites/summoner/leather-whip.png"
     },
     {
+      "gameId": "ThornWhip",
       "name": "Snapthorn",
       "origin": "Terraria",
       "kind": "Whip",
@@ -365,6 +405,7 @@
       "sprite": "assets/sprites/summoner/snapthorn.png"
     },
     {
+      "gameId": "BoneWhip",
       "name": "Spinal Tap",
       "origin": "Terraria",
       "kind": "Whip",
@@ -374,6 +415,7 @@
       "sprite": "assets/sprites/summoner/spinal-tap.png"
     },
     {
+      "gameId": "FireWhip",
       "name": "Firecracker",
       "origin": "Terraria",
       "kind": "Whip",
@@ -383,6 +425,7 @@
       "sprite": "assets/sprites/summoner/firecracker.png"
     },
     {
+      "gameId": "CoolWhip",
       "name": "Cool Whip",
       "origin": "Terraria",
       "kind": "Whip",
@@ -392,6 +435,7 @@
       "sprite": "assets/sprites/summoner/cool-whip.png"
     },
     {
+      "gameId": "SwordWhip",
       "name": "Durendal",
       "origin": "Terraria",
       "kind": "Whip",
@@ -401,6 +445,7 @@
       "sprite": "assets/sprites/summoner/durendal.png"
     },
     {
+      "gameId": "ScytheWhip",
       "name": "Dark Harvest",
       "origin": "Terraria",
       "kind": "Whip",
@@ -410,6 +455,7 @@
       "sprite": "assets/sprites/summoner/dark-harvest.png"
     },
     {
+      "gameId": "MaceWhip",
       "name": "Morning Star",
       "origin": "Terraria",
       "kind": "Whip",
@@ -419,6 +465,7 @@
       "sprite": "assets/sprites/summoner/morning-star.png"
     },
     {
+      "gameId": "RainbowWhip",
       "name": "Kaleidoscope",
       "origin": "Terraria",
       "kind": "Whip",
@@ -428,6 +475,7 @@
       "sprite": "assets/sprites/summoner/kaleidoscope.png"
     },
     {
+      "gameId": "CalamityMod/WulfrumController",
       "name": "Wulfrum Controller",
       "origin": "Calamity",
       "kind": "Minion",
@@ -437,6 +485,7 @@
       "sprite": "assets/sprites/summoner/wulfrum-controller.png"
     },
     {
+      "gameId": "CalamityMod/EnchantedKnifeStaff",
       "name": "Enchanted Knife Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -446,6 +495,7 @@
       "sprite": "assets/sprites/summoner/enchanted-knife-staff.png"
     },
     {
+      "gameId": "CalamityMod/FrostBlossomStaff",
       "name": "Frost Blossom Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -455,6 +505,7 @@
       "sprite": "assets/sprites/summoner/frost-blossom-staff.png"
     },
     {
+      "gameId": "CalamityMod/SunSpiritStaff",
       "name": "Sun Spirit Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -464,6 +515,7 @@
       "sprite": "assets/sprites/summoner/sun-spirit-staff.png"
     },
     {
+      "gameId": "CalamityMod/BelladonnaSpiritStaff",
       "name": "Belladonna Spirit Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -473,6 +525,7 @@
       "sprite": "assets/sprites/summoner/belladonna-spirit-staff.png"
     },
     {
+      "gameId": "CalamityMod/CinderBlossomStaff",
       "name": "Cinder Blossom Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -482,6 +535,7 @@
       "sprite": "assets/sprites/summoner/cinder-blossom-staff.png"
     },
     {
+      "gameId": "CalamityMod/HerringStaff",
       "name": "Herring Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -491,6 +545,7 @@
       "sprite": "assets/sprites/summoner/herring-staff.png"
     },
     {
+      "gameId": "CalamityMod/StormjawStaff",
       "name": "Stormjaw Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -500,6 +555,7 @@
       "sprite": "assets/sprites/summoner/stormjaw-staff.png"
     },
     {
+      "gameId": "CalamityMod/SquirrelSquireStaff",
       "name": "Squirrel Squire Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -509,6 +565,7 @@
       "sprite": "assets/sprites/summoner/squirrel-squire-staff.png"
     },
     {
+      "gameId": "CalamityMod/HarvestStaff",
       "name": "Harvest Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -518,6 +575,7 @@
       "sprite": "assets/sprites/summoner/harvest-staff.png"
     },
     {
+      "gameId": "CalamityMod/RustyBeaconPrototype",
       "name": "Rusty Beacon Prototype",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -527,6 +585,7 @@
       "sprite": "assets/sprites/summoner/rusty-beacon-prototype.png"
     },
     {
+      "gameId": "CalamityMod/CausticCroakerStaff",
       "name": "Caustic Croaker Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -536,6 +595,7 @@
       "sprite": "assets/sprites/summoner/caustic-croaker-staff.png"
     },
     {
+      "gameId": "CalamityMod/BrittleStarStaff",
       "name": "Brittle Star Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -545,6 +605,7 @@
       "sprite": "assets/sprites/summoner/brittle-star-staff.png"
     },
     {
+      "gameId": "CalamityMod/EnchantedConch",
       "name": "Enchanted Conch",
       "origin": "Calamity",
       "kind": "Minion",
@@ -554,6 +615,7 @@
       "sprite": "assets/sprites/summoner/enchanted-conch.png"
     },
     {
+      "gameId": "CalamityMod/PolypLauncher",
       "name": "Polyp Launcher",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -563,6 +625,7 @@
       "sprite": "assets/sprites/summoner/polyp-launcher.png"
     },
     {
+      "gameId": "CalamityMod/Cnidarian",
       "name": "Cnidarian",
       "origin": "Calamity",
       "kind": "Special",
@@ -572,6 +635,7 @@
       "sprite": "assets/sprites/summoner/cnidarian.png"
     },
     {
+      "gameId": "CalamityMod/DeathstareRod",
       "name": "Deathstare Rod",
       "origin": "Calamity",
       "kind": "Minion",
@@ -581,6 +645,7 @@
       "sprite": "assets/sprites/summoner/deathstare-rod.png"
     },
     {
+      "gameId": "CalamityMod/PuffShroom",
       "name": "Puff Shroom",
       "origin": "Calamity",
       "kind": "Minion",
@@ -590,6 +655,7 @@
       "sprite": "assets/sprites/summoner/puff-shroom.png"
     },
     {
+      "gameId": "CalamityMod/VileFeeder",
       "name": "Vile Feeder",
       "origin": "Calamity",
       "kind": "Minion",
@@ -599,6 +665,7 @@
       "sprite": "assets/sprites/summoner/vile-feeder.png"
     },
     {
+      "gameId": "CalamityMod/ScabRipper",
       "name": "Scab Ripper",
       "origin": "Calamity",
       "kind": "Minion",
@@ -608,6 +675,7 @@
       "sprite": "assets/sprites/summoner/scab-ripper.png"
     },
     {
+      "gameId": "CalamityMod/DankStaff",
       "name": "Dank Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -617,6 +685,7 @@
       "sprite": "assets/sprites/summoner/dank-staff.png"
     },
     {
+      "gameId": "CalamityMod/FleshOfInfidelity",
       "name": "Flesh of Infidelity",
       "origin": "Calamity",
       "kind": "Minion",
@@ -626,6 +695,7 @@
       "sprite": "assets/sprites/summoner/flesh-of-infidelity.png"
     },
     {
+      "gameId": "CalamityMod/AqueousHunterDrone",
       "name": "P-PMA: Aqueous Hunter Drone",
       "origin": "Calamity",
       "kind": "Minion",
@@ -635,6 +705,7 @@
       "sprite": "assets/sprites/summoner/p-pma-aqueous-hunter-drone.png"
     },
     {
+      "gameId": "CalamityMod/StaffOfNecrosteocytes",
       "name": "Staff of Necrosteocytes",
       "origin": "Calamity",
       "kind": "Minion",
@@ -644,6 +715,7 @@
       "sprite": "assets/sprites/summoner/staff-of-necrosteocytes.png"
     },
     {
+      "gameId": "CalamityMod/BlightedSlimeStaff",
       "name": "Blighted Slime Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -653,6 +725,7 @@
       "sprite": "assets/sprites/summoner/blighted-slime-staff.png"
     },
     {
+      "gameId": "CalamityMod/EyeOfNight",
       "name": "Eye of Night",
       "origin": "Calamity",
       "kind": "Minion",
@@ -662,6 +735,7 @@
       "sprite": "assets/sprites/summoner/eye-of-night.png"
     },
     {
+      "gameId": "CalamityMod/SlimePuppetStaff",
       "name": "Slime Puppet Staff",
       "origin": "Calamity",
       "kind": "Special",
@@ -671,6 +745,7 @@
       "sprite": "assets/sprites/summoner/slime-puppet-staff.png"
     },
     {
+      "gameId": "CalamityMod/BlackHawkRemote",
       "name": "Black Hawk Remote",
       "origin": "Calamity",
       "kind": "Minion",
@@ -680,6 +755,7 @@
       "sprite": "assets/sprites/summoner/black-hawk-remote.png"
     },
     {
+      "gameId": "CalamityMod/AncientIceChunk",
       "name": "Ancient Ice Chunk",
       "origin": "Calamity",
       "kind": "Minion",
@@ -689,6 +765,7 @@
       "sprite": "assets/sprites/summoner/ancient-ice-chunk.gif"
     },
     {
+      "gameId": "CalamityMod/ShellfishStaff",
       "name": "Shellfish Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -698,6 +775,7 @@
       "sprite": "assets/sprites/summoner/shellfish-staff.png"
     },
     {
+      "gameId": "CalamityMod/CausticStaff",
       "name": "Caustic Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -707,6 +785,7 @@
       "sprite": "assets/sprites/summoner/caustic-staff.png"
     },
     {
+      "gameId": "CalamityMod/HauntedScroll",
       "name": "Haunted Scroll",
       "origin": "Calamity",
       "kind": "Minion",
@@ -716,6 +795,7 @@
       "sprite": "assets/sprites/summoner/haunted-scroll.png"
     },
     {
+      "gameId": "CalamityMod/OrthoceraShell",
       "name": "Orthocera Shell",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -725,6 +805,7 @@
       "sprite": "assets/sprites/summoner/orthocera-shell.png"
     },
     {
+      "gameId": "CalamityMod/GlacialEmbrace",
       "name": "Glacial Embrace",
       "origin": "Calamity",
       "kind": "Minion",
@@ -734,6 +815,7 @@
       "sprite": "assets/sprites/summoner/glacial-embrace.png"
     },
     {
+      "gameId": "CalamityMod/TundraFlameBlossomsStaff",
       "name": "Tundra Flame Blossoms Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -743,6 +825,7 @@
       "sprite": "assets/sprites/summoner/tundra-flame-blossoms-staff.png"
     },
     {
+      "gameId": "CalamityMod/IgneousExaltation",
       "name": "Igneous Exaltation",
       "origin": "Calamity",
       "kind": "Minion",
@@ -752,6 +835,7 @@
       "sprite": "assets/sprites/summoner/igneous-exaltation.png"
     },
     {
+      "gameId": "CalamityMod/DeepseaStaff",
       "name": "Deepsea Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -761,6 +845,7 @@
       "sprite": "assets/sprites/summoner/deepsea-staff.png"
     },
     {
+      "gameId": "CalamityMod/ForgottenApexWand",
       "name": "Forgotten Apex Wand",
       "origin": "Calamity",
       "kind": "Minion",
@@ -770,6 +855,7 @@
       "sprite": "assets/sprites/summoner/forgotten-apex-wand.png"
     },
     {
+      "gameId": "CalamityMod/DaedalusGolemStaff",
       "name": "Daedalus Golem Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -779,6 +865,7 @@
       "sprite": "assets/sprites/summoner/daedalus-golem-staff.png"
     },
     {
+      "gameId": "CalamityMod/DormantBrimseeker",
       "name": "Dormant Brimseeker",
       "origin": "Calamity",
       "kind": "Minion",
@@ -788,6 +875,7 @@
       "sprite": "assets/sprites/summoner/dormant-brimseeker.png"
     },
     {
+      "gameId": "CalamityMod/MountedScanner",
       "name": "Mounted Scanner",
       "origin": "Calamity",
       "kind": "Minion",
@@ -797,6 +885,7 @@
       "sprite": "assets/sprites/summoner/mounted-scanner.png"
     },
     {
+      "gameId": "CalamityMod/CryogenicStaff",
       "name": "Cryogenic Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -806,6 +895,7 @@
       "sprite": "assets/sprites/summoner/cryogenic-staff.png"
     },
     {
+      "gameId": "CalamityMod/EntropysVigil",
       "name": "Entropy's Vigil",
       "origin": "Calamity",
       "kind": "Minion",
@@ -815,6 +905,7 @@
       "sprite": "assets/sprites/summoner/entropy-s-vigil.png"
     },
     {
+      "gameId": "CalamityMod/PlantationStaff",
       "name": "Plantation Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -824,6 +915,7 @@
       "sprite": "assets/sprites/summoner/plantation-staff.png"
     },
     {
+      "gameId": "CalamityMod/ViralSprout",
       "name": "Viral Sprout",
       "origin": "Calamity",
       "kind": "Minion",
@@ -833,6 +925,7 @@
       "sprite": "assets/sprites/summoner/viral-sprout.png"
     },
     {
+      "gameId": "CalamityMod/SandSharknadoStaff",
       "name": "Sand Sharknado Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -842,6 +935,7 @@
       "sprite": "assets/sprites/summoner/sand-sharknado-staff.png"
     },
     {
+      "gameId": "CalamityMod/VengefulSunStaff",
       "name": "Vengeful Sun Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -851,6 +945,7 @@
       "sprite": "assets/sprites/summoner/vengeful-sun-staff.png"
     },
     {
+      "gameId": "CalamityMod/GastricBelcherStaff",
       "name": "Gastric Belcher Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -860,6 +955,7 @@
       "sprite": "assets/sprites/summoner/gastric-belcher-staff.png"
     },
     {
+      "gameId": "CalamityMod/DreadmineStaff",
       "name": "Dreadmine Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -869,6 +965,7 @@
       "sprite": "assets/sprites/summoner/dreadmine-staff.png"
     },
     {
+      "gameId": "CalamityMod/AbandonedSlimeStaff",
       "name": "Abandoned Slime Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -878,6 +975,7 @@
       "sprite": "assets/sprites/summoner/abandoned-slime-staff.png"
     },
     {
+      "gameId": "CalamityMod/HivePod",
       "name": "Hive Pod",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -887,6 +985,7 @@
       "sprite": "assets/sprites/summoner/hive-pod.png"
     },
     {
+      "gameId": "CalamityMod/BorealisBomber",
       "name": "Borealis Bomber",
       "origin": "Calamity",
       "kind": "Special",
@@ -896,6 +995,7 @@
       "sprite": "assets/sprites/summoner/borealis-bomber.png"
     },
     {
+      "gameId": "CalamityMod/AmphibiansGuitar",
       "name": "Amphibian's Guitar",
       "origin": "Calamity",
       "kind": "Minion",
@@ -905,6 +1005,7 @@
       "sprite": "assets/sprites/summoner/amphibian-s-guitar.png"
     },
     {
+      "gameId": "CalamityMod/ResurrectionButterfly",
       "name": "Resurrection Butterfly",
       "origin": "Calamity",
       "kind": "Minion",
@@ -914,6 +1015,7 @@
       "sprite": "assets/sprites/summoner/resurrection-butterfly.png"
     },
     {
+      "gameId": "CalamityMod/WitherBlossomsStaff",
       "name": "Wither Blossoms Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -923,6 +1025,7 @@
       "sprite": "assets/sprites/summoner/wither-blossoms-staff.png"
     },
     {
+      "gameId": "CalamityMod/FuelCellBundle",
       "name": "Fuel Cell Bundle",
       "origin": "Calamity",
       "kind": "Minion",
@@ -932,6 +1035,7 @@
       "sprite": "assets/sprites/summoner/fuel-cell-bundle.png"
     },
     {
+      "gameId": "CalamityMod/InfectedRemote",
       "name": "Infected Remote",
       "origin": "Calamity",
       "kind": "Minion",
@@ -941,6 +1045,7 @@
       "sprite": "assets/sprites/summoner/infected-remote.png"
     },
     {
+      "gameId": "CalamityMod/PulseTurretRemote",
       "name": "Pulse Turret Remote",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -950,6 +1055,7 @@
       "sprite": "assets/sprites/summoner/pulse-turret-remote.png"
     },
     {
+      "gameId": "CalamityMod/SpikecragStaff",
       "name": "Spikecrag Staff",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -959,6 +1065,7 @@
       "sprite": "assets/sprites/summoner/spikecrag-staff.png"
     },
     {
+      "gameId": "CalamityMod/StarspawnHelixStaff",
       "name": "Starspawn Helix Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -968,6 +1075,7 @@
       "sprite": "assets/sprites/summoner/starspawn-helix-staff.png"
     },
     {
+      "gameId": "CalamityMod/TacticalPlagueEngine",
       "name": "Tactical Plague Engine",
       "origin": "Calamity",
       "kind": "Minion",
@@ -977,6 +1085,7 @@
       "sprite": "assets/sprites/summoner/tactical-plague-engine.png"
     },
     {
+      "gameId": "CalamityMod/FlowersOfMortality",
       "name": "Flowers of Mortality",
       "origin": "Calamity",
       "kind": "Minion",
@@ -986,6 +1095,7 @@
       "sprite": "assets/sprites/summoner/flowers-of-mortality.png"
     },
     {
+      "gameId": "CalamityMod/LegionofCelestia",
       "name": "Legion of Celestia",
       "origin": "Calamity",
       "kind": "Minion",
@@ -995,6 +1105,7 @@
       "sprite": "assets/sprites/summoner/legion-of-celestia.png"
     },
     {
+      "gameId": "CalamityMod/DazzlingStabberStaff",
       "name": "Dazzling Stabber Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1004,6 +1115,7 @@
       "sprite": "assets/sprites/summoner/dazzling-stabber-staff.png"
     },
     {
+      "gameId": "CalamityMod/GuidelightofOblivion",
       "name": "Guidelight of Oblivion",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1013,6 +1125,7 @@
       "sprite": "assets/sprites/summoner/guidelight-of-oblivion.png"
     },
     {
+      "gameId": "CalamityMod/SanctifiedSpark",
       "name": "Sanctified Spark",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1022,6 +1135,7 @@
       "sprite": "assets/sprites/summoner/sanctified-spark.png"
     },
     {
+      "gameId": "CalamityMod/DragonbloodDisgorger",
       "name": "Dragonblood Disgorger",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1031,6 +1145,7 @@
       "sprite": "assets/sprites/summoner/dragonblood-disgorger.png"
     },
     {
+      "gameId": "CalamityMod/SnakeEyes",
       "name": "Snake Eyes",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1040,6 +1155,7 @@
       "sprite": "assets/sprites/summoner/snake-eyes.png"
     },
     {
+      "gameId": "CalamityMod/ViridVanguard",
       "name": "Virid Vanguard",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1049,6 +1165,7 @@
       "sprite": "assets/sprites/summoner/virid-vanguard.png"
     },
     {
+      "gameId": "CalamityMod/AquasScepter",
       "name": "Aqua's Scepter",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1058,6 +1175,7 @@
       "sprite": "assets/sprites/summoner/aqua-s-scepter.png"
     },
     {
+      "gameId": "CalamityMod/StellarTorusStaff",
       "name": "Stellar Torus Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1067,6 +1185,7 @@
       "sprite": "assets/sprites/summoner/stellar-torus-staff.png"
     },
     {
+      "gameId": "CalamityMod/VoidConcentrationStaff",
       "name": "Void Concentration Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1076,6 +1195,7 @@
       "sprite": "assets/sprites/summoner/void-concentration-staff.png"
     },
     {
+      "gameId": "CalamityMod/Cosmilamp",
       "name": "Cosmilamp",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1085,6 +1205,7 @@
       "sprite": "assets/sprites/summoner/cosmilamp.png"
     },
     {
+      "gameId": "CalamityMod/KingofConstellationsTenryu",
       "name": "King of Constellations, Tenryū",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1094,6 +1215,7 @@
       "sprite": "assets/sprites/summoner/king-of-constellations-tenry.png"
     },
     {
+      "gameId": "CalamityMod/EtherealSubjugator",
       "name": "Ethereal Subjugator",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1103,6 +1225,7 @@
       "sprite": "assets/sprites/summoner/ethereal-subjugator.png"
     },
     {
+      "gameId": "CalamityMod/CalamarisLament",
       "name": "Calamari's Lament",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1112,6 +1235,7 @@
       "sprite": "assets/sprites/summoner/calamari-s-lament.png"
     },
     {
+      "gameId": "CalamityMod/Sirius",
       "name": "Sirius",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1121,6 +1245,7 @@
       "sprite": "assets/sprites/summoner/sirius.png"
     },
     {
+      "gameId": "CalamityMod/WarloksMoonFist",
       "name": "Warloks' Moon Fist",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1130,6 +1255,7 @@
       "sprite": "assets/sprites/summoner/warloks-moon-fist.png"
     },
     {
+      "gameId": "CalamityMod/GammaHeart",
       "name": "Gamma Heart",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1139,6 +1265,7 @@
       "sprite": "assets/sprites/summoner/gamma-heart.png"
     },
     {
+      "gameId": "CalamityMod/MutatedTruffle",
       "name": "Mutated Truffle",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1148,6 +1275,7 @@
       "sprite": "assets/sprites/summoner/mutated-truffle.png"
     },
     {
+      "gameId": "CalamityMod/CadaverousCarrion",
       "name": "Cadaverous Carrion",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1157,6 +1285,7 @@
       "sprite": "assets/sprites/summoner/cadaverous-carrion.png"
     },
     {
+      "gameId": "CalamityMod/VoidEaterMarionette",
       "name": "Void Eater Marionette",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1166,6 +1295,7 @@
       "sprite": "assets/sprites/summoner/void-eater-marionette.png"
     },
     {
+      "gameId": "CalamityMod/CorvidHarbringerStaff",
       "name": "Corvid Harbinger Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1175,6 +1305,7 @@
       "sprite": "assets/sprites/summoner/corvid-harbinger-staff.png"
     },
     {
+      "gameId": "CalamityMod/CosmicViperEngine",
       "name": "Cosmic Viper Engine",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1184,6 +1315,7 @@
       "sprite": "assets/sprites/summoner/cosmic-viper-engine.png"
     },
     {
+      "gameId": "CalamityMod/EndoHydraStaff",
       "name": "Endo Hydra Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1193,6 +1325,7 @@
       "sprite": "assets/sprites/summoner/endo-hydra-staff.png"
     },
     {
+      "gameId": "CalamityMod/MirrorofKalandra",
       "name": "Mirror of Kalandra",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1202,6 +1335,7 @@
       "sprite": "assets/sprites/summoner/mirror-of-kalandra.png"
     },
     {
+      "gameId": "CalamityMod/PoleWarper",
       "name": "Pole Warper",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1211,6 +1345,7 @@
       "sprite": "assets/sprites/summoner/pole-warper.png"
     },
     {
+      "gameId": "CalamityMod/YharonsKindleStaff",
       "name": "Yharon's Kindle Staff",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1220,6 +1355,7 @@
       "sprite": "assets/sprites/summoner/yharon-s-kindle-staff.png"
     },
     {
+      "gameId": "CalamityMod/MidnightSunBeacon",
       "name": "Midnight Sun Beacon",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1229,6 +1365,7 @@
       "sprite": "assets/sprites/summoner/midnight-sun-beacon.png"
     },
     {
+      "gameId": "CalamityMod/SarosPossession",
       "name": "Saros Possession",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1238,6 +1375,7 @@
       "sprite": "assets/sprites/summoner/saros-possession.png"
     },
     {
+      "gameId": "CalamityMod/LiliesOfFinality",
       "name": "Lilies of Finality",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1247,6 +1385,7 @@
       "sprite": "assets/sprites/summoner/lilies-of-finality.png"
     },
     {
+      "gameId": "CalamityMod/AresExoskeleton",
       "name": "Ares' Exoskeleton",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1256,6 +1395,7 @@
       "sprite": "assets/sprites/summoner/ares-exoskeleton.png"
     },
     {
+      "gameId": "CalamityMod/AtlasMunitionsBeacon",
       "name": "Atlas Munitions Beacon",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1265,6 +1405,7 @@
       "sprite": "assets/sprites/summoner/atlas-munitions-beacon.png"
     },
     {
+      "gameId": "CalamityMod/CosmicImmaterializer",
       "name": "Cosmic Immaterializer",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1274,6 +1415,7 @@
       "sprite": "assets/sprites/summoner/cosmic-immaterializer.png"
     },
     {
+      "gameId": "CalamityMod/Vigilance",
       "name": "Vigilance",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1283,6 +1425,7 @@
       "sprite": "assets/sprites/summoner/vigilance.png"
     },
     {
+      "gameId": "CalamityMod/Perdition",
       "name": "Perdition",
       "origin": "Calamity",
       "kind": "Sentry",
@@ -1292,6 +1435,7 @@
       "sprite": "assets/sprites/summoner/perdition.png"
     },
     {
+      "gameId": "CalamityMod/CindersOfLament",
       "name": "Cinders of Lament",
       "origin": "Calamity",
       "kind": "Special",
@@ -1301,6 +1445,7 @@
       "sprite": "assets/sprites/summoner/cinders-of-lament.png"
     },
     {
+      "gameId": "CalamityMod/Metastasis",
       "name": "Metastasis",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1310,6 +1455,7 @@
       "sprite": "assets/sprites/summoner/metastasis.png"
     },
     {
+      "gameId": "CalamityMod/Endogenesis",
       "name": "Endogenesis",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1319,6 +1465,7 @@
       "sprite": "assets/sprites/summoner/endogenesis.png"
     },
     {
+      "gameId": "CalamityMod/TemporalUmbrella",
       "name": "Temporal Umbrella",
       "origin": "Calamity",
       "kind": "Minion",
@@ -1328,6 +1475,7 @@
       "sprite": "assets/sprites/summoner/temporal-umbrella.png"
     },
     {
+      "gameId": "CalamityMod/FlamsteedRing",
       "name": "Flamsteed Ring",
       "origin": "Calamity",
       "kind": "Special",
@@ -1337,6 +1485,7 @@
       "sprite": "assets/sprites/summoner/flamsteed-ring.png"
     },
     {
+      "gameId": "CalamityMod/UniverseSplitter",
       "name": "Universe Splitter",
       "origin": "Calamity",
       "kind": "Special",

@@ -5,6 +5,7 @@
   },
   "entries": [
     {
+      "gameId": "CalamityMod/GildedDagger",
       "name": "Gilded Dagger",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -15,6 +16,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/GleamingDagger",
       "name": "Gleaming Dagger",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -25,6 +27,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/UrchinStinger",
       "name": "Urchin Stinger",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -35,6 +38,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/WulfrumKnife",
       "name": "Wulfrum Knife",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -45,6 +49,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/ContaminatedBile",
       "name": "Contaminated Bile",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -55,6 +60,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/IronFrancisca",
       "name": "Iron Francisca",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -65,6 +71,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/LeadTomahawk",
       "name": "Lead Tomahawk",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -75,6 +82,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/SeafoamBomb",
       "name": "Seafoam Bomb",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -85,6 +93,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/SporeKnife",
       "name": "Spore Knife",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -95,6 +104,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ScourgeoftheDesert",
       "name": "Scourge of the Desert",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -105,6 +115,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/SludgeSplotch",
       "name": "Sludge Splotch",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -115,6 +126,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/AshenStalactite",
       "name": "Ashen Stalactite",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -125,6 +137,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/MeteorFist",
       "name": "Meteor Fist",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -135,6 +148,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/HardenedHoneycomb",
       "name": "Hardened Honeycomb",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -145,6 +159,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/FeatherKnife",
       "name": "Feather Knife",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -155,6 +170,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/AerialTracker",
       "name": "P-LSR: Aerial Tracker",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -165,6 +181,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/RotBall",
       "name": "Rot Ball",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -175,6 +192,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/ToothBall",
       "name": "Tooth Ball",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -185,6 +203,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/GelDart",
       "name": "Gel Dart",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -195,6 +214,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/Glaive",
       "name": "Glaive",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -205,6 +225,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/Lionfish",
       "name": "Lionfish",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -215,6 +236,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/WalkingCane",
       "name": "Walking Cane",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -225,6 +247,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/ShinobiBlade",
       "name": "Shinobi Blade",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -235,6 +258,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/CobaltKunai",
       "name": "Cobalt Kunai",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -245,6 +269,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/CursedDagger",
       "name": "Cursed Dagger",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -255,6 +280,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/IchorSpear",
       "name": "Ichor Spear",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -265,6 +291,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/IceStar",
       "name": "Ice Star",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -275,6 +302,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/PalladiumJavelin",
       "name": "Palladium Javelin",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -285,6 +313,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/Prismalline",
       "name": "Prismalline",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -295,6 +324,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/Equanimity",
       "name": "Equanimity",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -305,6 +335,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/BlazingStar",
       "name": "Blazing Star",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -315,6 +346,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ScourgeoftheSeas",
       "name": "Scourge of the Seas",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -325,6 +357,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/AdamantiteThrowingAxe",
       "name": "Adamantite Throwing Axe",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -335,6 +368,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/ConsecratedWater",
       "name": "Consecrated Water",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -345,6 +379,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/CrystalPiercer",
       "name": "Crystal Piercer",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -355,6 +390,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DesecratedWater",
       "name": "Desecrated Water",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -365,6 +401,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/SkyfinBombers",
       "name": "Skyfin Bombers",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -375,6 +412,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/TotalityBreakers",
       "name": "Totality Breakers",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -385,6 +423,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/CrushsawCrasher",
       "name": "Crushsaw Crasher",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -395,6 +434,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DeepWounder",
       "name": "Deep Wounder",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -405,6 +445,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/DefectiveSphere",
       "name": "Defective Sphere",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -415,6 +456,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/FantasyTalisman",
       "name": "Fantasy Talisman",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -425,6 +467,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/LeviathanTeeth",
       "name": "Leviathan Teeth",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -435,6 +478,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/PhantasmalRuin",
       "name": "Phantasmal Ruin",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -445,6 +489,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/SamsaraSlicer",
       "name": "Samsara Slicer",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -455,6 +500,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/StellarKnife",
       "name": "Stellar Knife",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -465,6 +511,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DuststormInABottle",
       "name": "Duststorm in a Bottle",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -475,6 +522,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DoomsdayDevice",
       "name": "Doomsday Device",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -485,6 +533,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/EpidemicShredder",
       "name": "Epidemic Shredder",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -495,6 +544,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/Plaguenade",
       "name": "Plaguenade",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -505,6 +555,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/CorpusAvertor",
       "name": "Corpus Avertor",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -515,6 +566,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/CraniumSmasher",
       "name": "Cranium Smasher",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -525,6 +577,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/TheSyringe",
       "name": "The Syringe",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -535,6 +588,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/DukesDecapitator",
       "name": "Duke's Decapitator",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -545,6 +599,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/SystemBane",
       "name": "System Bane",
       "origin": "Calamity",
       "kind": "Spiky Ball",
@@ -555,6 +610,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/RadiantStar",
       "name": "Radiant Star",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -565,6 +621,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/RegulusRiot",
       "name": "Regulus Riot",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -575,6 +632,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ShardofAntumbra",
       "name": "Shard of Antumbra",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -585,6 +643,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/StarofDestruction",
       "name": "Star of Destruction",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -595,6 +654,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/CelestialReaper",
       "name": "Celestial Reaper",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -605,6 +665,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/LunarKunai",
       "name": "Lunar Kunai",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -615,6 +676,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ProfanedPartisan",
       "name": "Profaned Partisan",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -625,6 +687,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ReboundingRainbow",
       "name": "Rebounding Rainbow",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -635,6 +698,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/UtensilPoker",
       "name": "Utensil Poker",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -645,6 +709,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/CosmicKunai",
       "name": "Cosmic Kunai",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -655,6 +720,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/MoltenAmputator",
       "name": "Molten Amputator",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -665,6 +731,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/TarragonThrowingDart",
       "name": "Tarragon Throwing Dart",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -675,6 +742,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/TwistingThunder",
       "name": "Twisting Thunder",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -685,6 +753,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/WavePounder",
       "name": "Wave Pounder",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -695,6 +764,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/RealityRupture",
       "name": "Reality Rupture",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -705,6 +775,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DeepSeaDumbbell",
       "name": "Deep Sea Dumbbell",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -715,6 +786,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/JawsOfOblivion",
       "name": "Jaws of Oblivion",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -725,6 +797,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/TheOldReaper",
       "name": "The Old Reaper",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -735,6 +808,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/SealedSingularity",
       "name": "Sealed Singularity",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -745,6 +819,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ToxicantTwister",
       "name": "Toxicant Twister",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -755,6 +830,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/Vega",
       "name": "Vega",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -765,6 +841,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/DimensionTearingDisk",
       "name": "Dimension-Tearing Disk",
       "origin": "Calamity",
       "kind": "Boomerang",
@@ -775,6 +852,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ExecutionersBlade",
       "name": "Executioner's Blade",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -785,6 +863,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/PlasmaGrenade",
       "name": "Plasma Grenade",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -795,6 +874,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/TheFinalDawn",
       "name": "The Final Dawn",
       "origin": "Calamity",
       "kind": "Other Rogue",
@@ -805,6 +885,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/Wrathwing",
       "name": "Wrathwing",
       "origin": "Calamity",
       "kind": "Javelin",
@@ -815,6 +896,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/Sacrifice",
       "name": "Sacrifice",
       "origin": "Calamity",
       "kind": "Dagger",
@@ -825,6 +907,7 @@
       "approximate": false
     },
     {
+      "gameId": "CalamityMod/Supernova",
       "name": "Supernova",
       "origin": "Calamity",
       "kind": "Bomb",
@@ -835,6 +918,7 @@
       "approximate": true
     },
     {
+      "gameId": "CalamityMod/ScarletDevil",
       "name": "Scarlet Devil",
       "origin": "Calamity",
       "kind": "Javelin",

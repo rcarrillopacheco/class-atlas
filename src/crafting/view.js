@@ -28,18 +28,20 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       for (const entry of recipe.ingredients) {
         for (const name of entry.any || [entry.name]) for (const member of material(name).members || [name]) add(member);
       }
-      for (const station of recipe.stations) if (station !== 'By Hand') { add(station); stations.add(station); }
+      for (const place of [...recipe.stations, ...Object.values(recipe.locations)]) {
+        if (place !== 'By Hand') { add(place); stations.add(place); }
+      }
     }
   }
   const accepts = (name, target) => name === target || (material(name).members || []).includes(target);
-  function chip(name, amount, current) {
+  function chip(name, amount, current, label) {
     const info = material(name);
     const target = info.members ? info.members[0] : name;
     const button = element('button', 'chip' + (current && accepts(name, current) ? ' current' : ''));
     button.type = 'button';
     button.dataset.material = target;
     button.title = 'Show ' + info.label + ' in the crafting guide';
-    button.append(icon(info, 'chip-icon'), element('span', 'chip-name', info.label));
+    button.append(icon(info, 'chip-icon'), element('span', 'chip-name', label || info.label));
     if (amount !== undefined) button.append(element('span', 'amount', '×' + amount));
     button.addEventListener('click', () => openCrafting(target));
     return button;
@@ -68,6 +70,10 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     }
     if (recipe.amount > 1) station.append(element('span', 'yield', 'Makes ' + recipe.amount));
     block.append(parts, station);
+    for (const condition of recipe.conditions) {
+      const location = recipe.locations[condition];
+      block.append(location ? chip(location, undefined, current, condition) : element('p', 'recipe-label', condition));
+    }
     return block;
   }
   function recipeDropdown(weapon, expanded) {

@@ -2,12 +2,15 @@
 
 ## Choose the source of a change
 
+For evidence from the supported releases, see the [game-file reference](../reference/README.md). It maps item names, descriptions, defaults, recipes, and projectile behavior to the local source files. The table below identifies where reviewed facts belong in the atlas.
+
 | What you want to change | Where it lives |
 | --- | --- |
 | Class order, labels, damage type, or weapon kinds | [Class registry](../data/classes.json). The class ID also names its equipment folder. |
 | Progression order | [Phases and milestones](../data/phases.json). Items reference milestone names, so a rename includes the records that use it. |
 | Weapon facts or class-specific armor notes | [Equipment catalogs](../data/equipment/). Each class has a `weapons.json` and an `armor.json`. |
-| An armor set’s milestone, sprite, or wiki link | [Shared armor](../data/equipment/armor.json). Each class that uses the set references its exact name and origin and supplies its own note. |
+| An armor set’s milestone, sprite, or wiki link | [Shared armor](../data/equipment/armor.json). The shared record lists the registry IDs of its pieces. Each class that uses the set references its exact name and origin and supplies its own note. |
+| Game item IDs, base weapon stats, registered recipes, ingredient groups, and conditions | [Game registry](../data/game/registry.json), produced by the [export workflow](../reference/README.md#refresh-the-game-registry). The [game recipe reader](../scripts/build/game-recipes.cjs) maps registered tile types and item IDs to atlas names. |
 | A manual correction to imported data | [Recipe and material overrides](../data/recipe-overrides.json) or [weapon, armor, and accessory overrides](../data/stats-overrides.json). The loaders apply these after reading the imported files. |
 | A systematic change to what a wiki refresh produces | The matching `fetch-*.cjs` script in [scripts](../scripts/). Its outputs live under [crafting](../data/crafting/) or [loadout](../data/loadout/), with local images under [sprites](../assets/sprites/). |
 
@@ -17,16 +20,16 @@ The README describes the record formats and override behavior in detail. Use tho
 
 [Game versions](../data/versions.json) identifies the supported releases and the Calamity source revision used for weapon reviews. The catalog reader checks each input’s `targetVersions` against this manifest. The packaged catalog includes the manifest as `versions`. Wiki imports retain their generation dates and per-record source information.
 
-The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scripts/catalog.cjs) and runs the feature loaders in order. Put checks for item identity, milestones, class membership, and weapon kinds in the [equipment loader](../scripts/build/equipment.cjs). The [crafting loader](../scripts/build/crafting.cjs) resolves recipe results, ingredients, groups, and stations. The [loadout loader](../scripts/build/loadout.cjs) validates stats, modifiers, armor variants, and accessories.
+The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scripts/catalog.cjs) and runs the feature loaders in order. Put checks for item identity, milestones, class membership, and weapon kinds in the [equipment loader](../scripts/build/equipment.cjs). The [crafting loader](../scripts/build/crafting.cjs) combines the registered recipes with wiki-sourced transformations and applies manual overrides. Only atlas weapon recipes and their referenced materials reach the HTML. The [loadout loader](../scripts/build/loadout.cjs) validates stats, modifiers, armor variants, and accessories.
 
 The loaders supply the `classes`, `crafting`, and `loadout` fields of the embedded catalog alongside `phases` and `registry`. The [sprite helper](../scripts/build/sprites.cjs) embeds local images. The [page packager](../scripts/build/page.cjs) combines those inputs with the browser sources. A normal build uses the checked-in data. Run a wiki fetch when refreshing that data is part of the task.
 
 ## Example — a reviewed weapon
 
-Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) pin five numeric fields and its projectiles. The Calamity item definition supplies damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The `projectiles` list gives each volley's selected arrow and an icicle arrow at 70% damage, so the estimate counts 1.7 hits' worth of damage per volley. The icicle arrow's bounce and Frostbite are left to `extraDamage`, because how often they land depends on the fight. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.
+Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) record its projectiles and the sources checked for its numeric fields. Its game ID selects the loaded Calamity defaults for damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The `projectiles` list gives each volley's selected arrow and an icicle arrow at 70% damage, so the estimate counts 1.7 hits' worth of damage per volley. The icicle arrow's bounce and Frostbite are left to `extraDamage`, because how often they land depends on the fight. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.
 
 ## Example — a weapon used by two classes
 
-Prismatic Breaker appears in both Melee and Ranged. Its class records determine where it can be browsed, while recipes and weapon stats use its exact name as their key. Keep both class entries when updating its availability. A shared recipe correction belongs once in the recipe overrides.
+Prismatic Breaker appears in both Melee and Ranged. Its class records determine where it can be browsed, while both use the same game ID for registered recipes and base stats. Keep both class entries when updating its availability. A shared recipe correction belongs once in the recipe overrides.
 
 For a craftable addition, check the item under its class and milestone, open its recipe, follow an ingredient or station into Crafting, and equip the weapon in Loadout. These steps exercise the links that individual JSON files cannot verify on their own.

@@ -2,9 +2,8 @@ const assert = require('node:assert/strict');
 const { readOptionalJson, origins, damageTypes } = require('../catalog.cjs');
 const { inlineSprite } = require('./sprites.cjs');
 const { EFFECT_KEY } = require('../effects.cjs');
+const { gameWeaponStats } = require('./game-items.cjs');
 
-// Loadout data: weapon stats, armor set effects and modifiers from scripts/fetch-stats.cjs, with
-// stats-overrides.json applied on top. Only atlas weapons and armor are embedded.
 function loadLoadout(phases, classes) {
   const overrides = readOptionalJson('data/stats-overrides.json');
   const { sets = {}, modifiers = [] } = readOptionalJson('data/loadout/modifiers.json');
@@ -24,15 +23,16 @@ function loadLoadout(phases, classes) {
     assert(modifier.crit === undefined || Number.isFinite(modifier.crit), id + ' needs a numeric crit bonus');
   }
 
-  const fetchedWeapons = readOptionalJson('data/loadout/weapon-stats.json').weapons || {};
+  const modifierSets = readOptionalJson('data/loadout/weapon-modifiers.json').weapons || {};
   const weaponStats = {};
-  for (const name of new Set(Object.values(classes).flatMap(data => data.weapons.map(item => item.name)))) {
+  for (const { name, gameId } of Object.values(classes).flatMap(data => data.weapons)) {
+    if (Object.hasOwn(weaponStats, name)) continue;
     const fix = overrides.weapons?.[name];
     if (fix === null) continue;
-    const stats = { ...fetchedWeapons[name], ...fix };
+    const stats = { ...gameWeaponStats(gameId), modifiers: modifierSets[gameId], ...fix, source: 'registry' };
     if (fix) stats.corrected = true;
     const id = 'Weapon stats for ' + name;
-    assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Run npm run fetch-stats or add one to stats-overrides.json.');
+    assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Check its game ID and registry sample.');
     assert(Number.isFinite(stats.useTime) && stats.useTime > 0, id + ' need a use time');
     for (const field of ['useAnimation', 'useLimitPerAnimation', 'reuseDelay']) {
       assert(stats[field] === undefined || (Number.isInteger(stats[field]) && stats[field] >= (field === 'reuseDelay' ? 0 : 1)), id + ' have invalid ' + field);
@@ -46,6 +46,9 @@ function loadLoadout(phases, classes) {
     }
     // What one use releases, for the damage-per-second estimate: each entry is a projectile count, an optional
     // share of the shown damage, how often it comes (once every N uses), and the phrase the page shows.
+    if (stats.projectilePattern !== undefined) {
+      assert(!stats.projectiles && typeof stats.projectilePattern === 'string' && stats.projectilePattern.trim(), id + ' need one description of their variable projectile pattern');
+    }
     if (stats.projectiles !== undefined) {
       assert(Array.isArray(stats.projectiles) && stats.projectiles.length, id + ' need a list of projectiles per use');
       for (const shot of stats.projectiles) {
@@ -65,11 +68,16 @@ function loadLoadout(phases, classes) {
     weaponStats[name] = stats;
   }
   // A weapon can be reviewed more than once, for example its stats and later its projectiles.
-  const pinned = (name, field) => field === 'projectiles' ? Array.isArray(overrides.weapons[name]?.projectiles) : Number.isFinite(overrides.weapons[name]?.[field]);
+  const hasReviewedValue = (name, field) => {
+    const value = weaponStats[name]?.[field];
+    if (field === 'projectiles') return Array.isArray(value);
+    if (field === 'projectilePattern') return typeof value === 'string' && value.trim();
+    return Number.isFinite(value);
+  };
   for (const review of overrides.weaponReviews || []) {
     assert(review.sources.length && review.sources.every(url => /^https:\/\//.test(url)), 'Weapon reviews need source links');
     for (const name of review.items) {
-      assert(weaponStats[name] && review.fields.every(field => pinned(name, field)), 'Pin every reviewed value for ' + name + ' in the weapon overrides');
+      assert(weaponStats[name] && review.fields.every(field => hasReviewedValue(name, field)), 'Missing reviewed value for ' + name);
       const stats = weaponStats[name];
       stats.reviewSources = [...new Set([...(stats.reviewSources || []), ...review.sources])];
       stats.reviewedFields = [...new Set([...(stats.reviewedFields || []), ...review.fields])];
@@ -77,6 +85,7 @@ function loadLoadout(phases, classes) {
   }
   for (const [name, stats] of Object.entries(weaponStats)) {
     assert(!stats.projectiles || stats.reviewedFields?.includes('projectiles'), 'Weapon stats for ' + name + ' need a review for their projectiles');
+    assert(!stats.projectilePattern || stats.reviewedFields?.includes('projectilePattern'), 'Weapon stats for ' + name + ' need a review for their projectile pattern');
   }
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};

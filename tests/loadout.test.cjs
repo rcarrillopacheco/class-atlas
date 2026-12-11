@@ -18,6 +18,9 @@ const unchanged=(base=0,multiplier)=>multiplier!==undefined&&multiplier!==1&&sca
 const rollable=stats=>loadout.modifiers.filter(m=>loadout.sets[stats.modifiers].includes(m.group)&&(m.group==='rogue'||
  (!unchanged(stats.damage,m.damage)&&!unchanged(stats.useTime,m.speed)&&!unchanged(stats.mana,m.mana)&&!(m.knockback!==undefined&&m.knockback!==1&&!stats.knockback))));
 const modifier=(name,group)=>loadout.modifiers.find(m=>m.name===name&&(!group||m.group===group));
+const sharedBreaker = [classes.melee, classes.ranged].map(group => group.weapons.find(w => w.name === 'Prismatic Breaker').gameId);
+assert.deepEqual(sharedBreaker, ['CalamityMod/PrismaticBreaker', 'CalamityMod/PrismaticBreaker']);
+assert.equal(classes.ranged.weapons.find(w => w.name === "Jack O' Lantern Launcher").gameId, 'JackOLanternLauncher');
 assert.equal(loadout.weapons.Terrarian.modifiers,'terrarian');
 assert(rollable(loadout.weapons.Terrarian).some(m=>m.id==='84')&&!rollable(loadout.weapons.Terrarian).some(m=>m.id==='81'));
 assert.deepEqual(new Set(rollable(loadout.weapons['Wulfrum Knife']).map(m=>m.group)),new Set(['rogue']));
@@ -25,10 +28,10 @@ assert(rollable(loadout.weapons["Night's Edge"]).some(m=>m.id==='81'),'Swords ro
 assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.knockback),'No knockback modifiers without knockback');
 assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.mana),'No mana modifiers that would round to no change');
 assert.equal(loadout.weapons['Coin Gun'].damage,0);assert(loadout.weapons['Coin Gun'].corrected);
-// Terraria 1.4.4.9 summon staves cost mana (1.4.5 removed it), so they can roll mana modifiers. Tavernkeep sentries never did.
+// Terraria 1.4.4.9 summon staves cost mana (1.4.5 removed it), so they can roll mana modifiers.
 assert.deepEqual(['Imp Staff','Pygmy Staff','Flinx Staff'].map(name=>loadout.weapons[name].mana),[10,10,5]);
 assert(rollable(loadout.weapons['Imp Staff']).some(m=>m.name==='Mythical'));
-assert.equal(loadout.weapons['Ballista Cane'].mana,undefined);
+assert.equal(loadout.weapons['Ballista Cane'].mana,10);
 
 const options=id=>get(id).children.flatMap(child=>child.tag==='optgroup'?child.children:[child]);
 const stat=label=>find(get('loadout-result'),node=>node.className==='stat').find(node=>node.children[0].textContent===label)?.children[1].children[0].textContent;
@@ -47,16 +50,16 @@ select('loadout-armor','Spectre armor');
 assert.equal(get('loadout-head-field').hidden,false);
 assert.deepEqual(options('loadout-head').map(o=>o.text),['Mask','Hood']);
 assert.equal(get('loadout-head').value,'0','Magic weapons start on the Spectre Mask');
-// Mythical Spectre Staff with the Spectre Mask set, worked by hand: damage 65 x 1.15 = 74.75 -> 75, then +25% magic = 93.
+// Mythical Spectre Staff with the Spectre Mask set, worked by hand: damage 72 x 1.15 = 82.8 -> 83, then +25% magic = 103.
 // Mana 15 x 0.9 is exactly 13.5 in single precision, which rounds to even (14), then 13% cheaper = 12.18 -> 12.
-assert.deepEqual([staff.damage,staff.useTime,staff.mana,staff.crit],[65,24,15,4],'The worked example below assumes these base stats');
-assert.equal(stat('Damage'),'93');
+assert.deepEqual([staff.damage,staff.useTime,staff.mana,staff.crit],[72,24,15,4],'The worked example below assumes these base stats');
+assert.equal(stat('Damage'),'103');
 assert.equal(stat('Critical chance'),'26%');
 assert.equal(stat('Use time'),'22 frames');
 assert.equal(stat('Mana cost'),'12');
 assert.equal(stat('Knockback'),'6.9');
 const estimate=find(get('loadout-result'),node=>node.className==='estimate')[0];
-assert.equal(estimate.children[1].textContent,String(Math.round(93*1.26*60/22)));
+assert.equal(estimate.children[1].textContent,String(Math.round(103*1.26*60/22)));
 const effectRows=walk(get('loadout-bonuses')).filter(node=>node.tag==='li'&&node.dataset.effect);
 assert.equal(effectRows.find(node=>node.dataset.effect==='damage.magic').className,'applies');
 assert.notEqual(effectRows.find(node=>node.dataset.effect==='defense').className,'applies');
@@ -76,7 +79,7 @@ select('loadout-armor','');
 assert.equal(get('loadout-head-field').hidden,true);
 assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').length);
 const picked=loadout.modifiers.find(m=>m.id===get('loadout-modifier').value);
-assert.equal(stat('Damage'),String(picked.damage?scaled(65,picked.damage):65),'Without armor only the modifier changes damage');
+assert.equal(stat('Damage'),String(picked.damage?scaled(72,picked.damage):72),'Without armor only the modifier changes damage');
 
 // A shared set stays equipped across classes and switches to that class's headpiece.
 select('loadout-armor','Hallowed armor');
@@ -292,7 +295,7 @@ console.log('Equipment-to-loadout and sorting checks passed.');
 // Every weapon in every class renders without missing numbers.
 select('loadout-class','ranged');
 for (const [name, frames, rate] of [['Animosity',31,'1.46'], ["Havoc's Breath",5,'7.64'],
- ['Marksman Bow',5,'7.2'], ['Blossom Flux',3,'20'], ['Elf Melter',6,'10'], ['Wildfire Bloom',8,'6.67']]) {
+ ['Marksman Bow',5,'7.2'], ['Blossom Flux',4,'15'], ['Elf Melter',6,'10'], ['Wildfire Bloom',8,'6.67']]) {
  select('loadout-weapon', name);
  select('loadout-modifier', '');
  assert.equal(stat('Use time'), frames + ' frames');
@@ -322,9 +325,11 @@ const capped=Math.round(Number(stat('Damage'))*(1+parseFloat(stat('Critical chan
 assert.equal(estimateBox().children[1].textContent,String(capped));
 assert(estimateLines().includes('Each use fires 4 flames (12 hits per second).'));
 assert(estimateLines().includes('One enemy can take at most 12 hits per second from it, so the estimate stops there.'));
-select('loadout-weapon','Minishark');
+select('loadout-class','mage');
+select('loadout-weapon','Spectre Staff');
 assert(estimateLines().some(line=>line.endsWith('Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.')));
 assert(!estimateLines().some(line=>line.startsWith('Each use fires')));
+select('loadout-class','ranged');
 for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
  select('loadout-weapon',name);
  assert(walk(get('loadout-result')).some(node=>node.textContent===loadout.weapons[name].channelTiming));

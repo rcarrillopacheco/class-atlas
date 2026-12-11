@@ -1,5 +1,5 @@
 // Rebuilds the loadout data from the Terraria and Calamity wikis:
-//   data/loadout/weapon-stats.json  base stats and modifier set for every atlas weapon
+//   data/loadout/weapon-modifiers.json  modifier set for every atlas weapon
 //   data/loadout/armor-stats.json   full-set effects for every shared armor entry, per headpiece
 //   data/loadout/modifiers.json     weapon modifiers and the sets of them each weapon type can roll
 //
@@ -12,7 +12,7 @@ const path = require('node:path');
 const { WIKIS, api, chunks, pageFromUrl, cargoString, wikitexts, templateParams, plainText, firstNumber } = require('./wiki.cjs');
 const { setBonusTabs, expandNumbers, variant } = require('./effects.cjs');
 
-const { root, registry, damageTypes, readEquipment, readSharedArmor, targetVersions } = require('./catalog.cjs');
+const { root, registry, readEquipment, readSharedArmor, targetVersions } = require('./catalog.cjs');
 const problems = [];
 
 // Weapon modifier groups each set can roll. Terraria 1.4.4 gives summon weapons the magic set;
@@ -48,26 +48,12 @@ function modifierGroup(id) {
   return 'universal';
 }
 
-// "Magic", "True melee" or "Summon" from an infobox, as one of the damage classes armor bonuses name.
-function damageClass(text) {
-  const word = (plainText(text || '').toLowerCase().match(/[a-z]+/g) || []).find(part => part === 'true' || damageTypes.has(part));
-  return word === 'true' ? 'melee' : word || null;
-}
 const compact = record => Object.fromEntries(Object.entries(record).filter(([, value]) => value !== null && value !== undefined && value !== ''));
 // The first unnamed parameter of {{modifier|...}}, skipping ones like plural=y.
 function tagOf(text) {
   const match = /\{\{\s*modifier\s*((?:\|[^{}|]*)*)\}\}/i.exec(text || '');
   const key = match && match[1].split('|').map(part => part.trim()).find(part => part && !part.includes('='));
   return key ? key.toLowerCase() : null;
-}
-function infoboxStats(text) {
-  const box = templateParams(text, 'item infobox');
-  if (!box || firstNumber(box.damage) === null) return null;
-  return {
-    damage: firstNumber(box.damage), useTime: firstNumber(box.use ?? box.usetime), knockback: firstNumber(box.knockback),
-    crit: firstNumber(box.critical), mana: firstNumber(box.mana), velocity: firstNumber(box.velocity),
-    damageType: damageClass(box.damagetype),
-  };
 }
 async function cargoItems(names, fields) {
   const rows = [];
@@ -87,47 +73,25 @@ async function fetchWeapons() {
     }
   }
   const all = [...weapons.values()];
-  console.log('Looking up stats for ' + all.length + ' atlas weapons.');
+  console.log('Looking up modifier sets for ' + all.length + ' atlas weapons.');
   const calamityTitles = all.map(item => item.origin === 'Calamity' ? pageFromUrl(item.url).title : item.name);
   const calamityPages = await wikitexts(WIKIS.Calamity.host, calamityTitles);
   const vanilla = all.filter(item => item.origin === 'Terraria');
   const terrariaPages = await wikitexts(WIKIS.Terraria.host, vanilla.map(item => pageFromUrl(item.url).title));
-  const cargo = await cargoItems(vanilla.map(item => item.name), 'name,damage,damagetype,usetime,knockback,critical,mana,velocity');
 
   const out = {};
-  let restoredMana = 0;
   for (const item of all) {
     const calamity = calamityPages.get(item.origin === 'Calamity' ? pageFromUrl(item.url).title : item.name);
     const terraria = item.origin === 'Terraria' ? terrariaPages.get(pageFromUrl(item.url).title) : null;
-    // A vanilla weapon with its own Calamity page has Calamity's stats there.
-    let stats = calamity && calamity.text ? infoboxStats(calamity.text) : null;
-    let source = stats ? WIKIS.Calamity.host : null;
-    if (!stats && item.origin === 'Terraria') {
-      // The Coin Gun has no damage of its own, so a use time is enough to count as stats.
-      const row = cargo.find(entry => entry.name === item.name && (firstNumber(entry.damage) !== null || firstNumber(entry.usetime) !== null));
-      if (row) {
-        stats = { damage: firstNumber(row.damage), useTime: firstNumber(row.usetime), knockback: firstNumber(row.knockback), crit: firstNumber(row.critical),
-          mana: firstNumber(row.mana), velocity: firstNumber(row.velocity), damageType: damageClass(row.damagetype) };
-        source = WIKIS.Terraria.host;
-      }
-    }
-    if (!stats) { problems.push('No stats for ' + item.origin + ' weapon "' + item.name + '"'); continue; }
-    // Terraria 1.4.5 removed the mana cost of summon weapons. Their history notes keep the 1.4.4 cost.
-    const before = stats.mana === null && terraria && /removed \[\[mana\]\] cost[^(\n]*\(cost (\d+) mana previously\)/i.exec(terraria.text || '');
-    if (before) { stats.mana = Number(before[1]); restoredMana++; }
-    if (stats.damage === null) problems.push('No damage for "' + item.name + '"');
-    if (stats.useTime === null) problems.push('No use time for "' + item.name + '"');
     const tag = tagOf(calamity && calamity.text) || tagOf(terraria && terraria.text);
     const { playerClass, kind } = item.classes[0];
-    if (!stats.damageType) stats.damageType = registry[playerClass].damageType;
     let modifiers = item.name === 'Terrarian' ? 'terrarian' : TAG_SETS[tag];
     if (!modifiers) {
       if (tag && !CLASS_DEFAULT_TAGS.has(tag)) problems.push('Unknown modifier tag "' + tag + '" on "' + item.name + '"');
       modifiers = defaultSet(registry[playerClass].damageType, kind);
     }
-    out[item.name] = compact({ ...stats, modifiers, source });
+    out[item.gameId] = modifiers;
   }
-  console.log('Restored the Terraria 1.4.4 mana cost for ' + restoredMana + ' summon weapons.');
   return out;
 }
 
@@ -206,7 +170,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const about = 'Generated by scripts/fetch-stats.cjs on ' + today + '. Put manual fixes in stats-overrides.json.';
   const write = (file, body) => fs.writeFileSync(path.join(root, file), JSON.stringify({ targetVersions, about, ...body }, null, 2) + '\n');
-  write('data/loadout/weapon-stats.json', { weapons });
+  write('data/loadout/weapon-modifiers.json', { weapons });
   write('data/loadout/armor-stats.json', { armor });
   write('data/loadout/modifiers.json', { sets: SETS, modifiers });
   const unparsed = Object.values(armor).flatMap(entry => entry.variants.flatMap(item => item.notes || [])).length;

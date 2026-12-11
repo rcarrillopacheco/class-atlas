@@ -1,0 +1,4 @@
+displayName = Class Atlas Registry Export
+author = Class Atlas
+version = 0.1
+modReferences = CalamityMod

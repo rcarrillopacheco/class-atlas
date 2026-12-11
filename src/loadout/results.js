@@ -36,13 +36,16 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const estimate = element('div', 'estimate');
     const listed = labels => labels.length > 1 ? labels.slice(0, -1).join(', ') + ' and ' + labels.at(-1) : labels[0];
     const after = result.type === 'ranged' ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.';
-    if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
+    if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || stats.projectilePattern || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
       estimate.append(element('p', null, stats.projectiles ?
         'Counts expected critical strikes and assumes every projectile hits one enemy with no defense' + after :
         'Counts expected critical strikes. Assumes one hit per use against an enemy with no defense' + after +
           ' Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.'));
+    }
+    if (stats.channelTiming && stats.projectilePattern && stats.projectilePattern !== stats.channelTiming) {
+      estimate.append(element('p', 'shots', stats.projectilePattern));
     }
     if (stats.projectiles) {
       const rate = result.hitsPerSecond !== null && result.hitsPerUse !== 1 ? ' (' + round(result.hitsPerSecond) + ' hits per second)' : '';
@@ -68,10 +71,12 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       step('Mana cost: ' + stats.mana + (modifier?.mana ? ' × ' + modifier.mana + ' (' + modifier.name + ') = ' + result.itemMana : '') +
         (result.mana !== result.itemMana ? ', then ' + signed(-result.manaCost, '%') + ' mana cost = ' + result.mana : ''));
     }
-    const source = element('p', 'recipe-source', 'Stats from ' + (sourceLabels[stats.source] || 'the wikis') + (stats.corrected ? ', with a manual correction' : '') + '.');
+    const source = element('p', 'recipe-source', 'Base stats from the game registry' + (stats.corrected ? ', with reviewed weapon details' : '') + '.');
     if (stats.reviewSources) {
       const { terraria, calamity } = versions.targetVersions;
-      const checked = stats.reviewedFields.includes('projectiles') ? 'Damage, knockback, primary fire rate and projectiles per use' : 'Damage, knockback and primary fire rate';
+      const labels = { damage: 'damage', knockback: 'knockback', useTime: 'primary fire rate', projectiles: 'projectiles per use', projectilePattern: 'projectile behavior' };
+      const fields = Object.entries(labels).filter(([key]) => stats.reviewedFields.includes(key)).map(([, label]) => label);
+      const checked = fields.length ? capitalize(listed(fields)) : 'Weapon details';
       source.append(' ' + checked + ' checked for Terraria ' + terraria + ' and Calamity ' + calamity + '.');
       for (const url of stats.reviewSources) {
         const title = decodeURIComponent(url.split('/').pop()).replaceAll('_', ' ');

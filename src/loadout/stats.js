@@ -75,7 +75,7 @@ function createStatCalculator(loadout) {
     const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
     const damageBonus = bonus('damage.all') + bonus('damage.' + type);
     const damage = Math.floor(itemDamage * (1 + damageBonus / 100) + 1e-6);
-    // Summon damage, whips included, cannot critically strike. Infoboxes leave out the usual 4%.
+    // Summon damage, whips included, cannot critically strike. The registry-derived total includes the player’s base 4%.
     const canCrit = type !== 'summon', baseCrit = stats.crit ?? 4;
     const critBonus = bonus('crit.all') + bonus('crit.' + type);
     const crit = canCrit ? baseCrit + (mod.crit || 0) + critBonus : null;
@@ -104,7 +104,7 @@ function createStatCalculator(loadout) {
     const shots = stats.projectiles || [{ count: 1 }];
     const hitsPerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1), 0);
     const damagePerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1) * (shot.damage ?? 1), 0);
-    const hitsPerSecond = usesPerSecond === null ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
+    const hitsPerSecond = usesPerSecond === null || stats.projectilePattern ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
     const estimate = selfAttacking.has(weapon.kind) || hitsPerSecond === null ? null :
       damage * (damagePerUse / hitsPerUse) * (1 + Math.min(crit || 0, 100) / 100) * hitsPerSecond;
     return { stats, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
