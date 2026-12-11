@@ -10,7 +10,11 @@ class Element extends EventTarget {
   // The app only asks the list for its milestone groups, optionally the open ones.
   querySelectorAll(selector){return this.children.filter(e=>e.tag==='details'&&e.className==='group'&&(!selector.includes('[open]')||e.open))}
   querySelector(selector){return selector==='.close'?new Element('button'):this.querySelectorAll(selector)[0]}
-  focus(){} setAttribute(){}
+  focus(){}
+  setAttribute(name,value){(this.attributes||={})[name]=String(value)}
+  getAttribute(name){return this.attributes?.[name]??null}
+  // The loadout chooser is a modal dialog.
+  showModal(){this.open=true} close(){this.open=false}
 }
 
 function openAtlas() {
@@ -36,7 +40,7 @@ function openAtlas() {
   class Option {
     constructor(label, value) { this.text = label; this.value = value; }
   }
-  vm.runInNewContext(script, { document, Option });
+  vm.runInNewContext(script, { document, Option, Event });
 
   function select(id, value, type = 'change') {
     const control = get(id);

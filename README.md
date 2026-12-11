@@ -77,7 +77,7 @@ Follow the [game export instructions](reference/README.md#refresh-the-game-regis
 
 ## Loadout data
 
-The Loadout view combines one weapon with a modifier, an armor set, and accessories, then shows the final damage, critical strike chance, use time, knockback, mana cost, velocity, and an estimate of damage per second.
+The Loadout view combines one weapon with a modifier, an armor set, and accessories, then shows the final damage, critical strike chance, use time, knockback, mana cost, velocity, and an estimate of damage per second. A progression phase and latest milestone limit the choices. The weapon, modifier, armor, and accessory choosers can be searched and show the estimate each option would give, and suggestions rank the available accessories by how much they raise it.
 
 - Each weapon’s `gameId` selects an initialized item in `data/game/registry.json`. Loadout reads damage, knockback, attack timing, mana, shot speed, and damage class from that sample. Critical chance includes the player’s base 4% plus the item bonus. Summon weapons omit critical chance. The atlas groups true melee under melee, whips under summon, and Prismatic Breaker under melee for loadout calculations.
 - `data/loadout/weapon-modifiers.json` maps the same IDs to the modifier sets each weapon can roll. Shared armor records list their individual piece IDs in `gameIds`.

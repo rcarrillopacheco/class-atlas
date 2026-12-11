@@ -292,6 +292,146 @@ get('accessory-relevant').checked=true;
 get('accessory-relevant').dispatchEvent(new Event('change'));
 console.log('Equipment-to-loadout and sorting checks passed.');
 
+// Controls: rows of buttons for short choices, and a searchable chooser for long lists.
+const buttonsIn=id=>get(id).children;
+const pressed=id=>buttonsIn(id).filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.value);
+const press=(id,value)=>buttonsIn(id).find(button=>button.dataset.value===value).dispatchEvent(new Event('click'));
+click('view-loadout');
+press('loadout-class-buttons','melee');
+assert.equal(get('loadout-class').value,'melee');
+assert.deepEqual(pressed('loadout-class-buttons'),['melee']);
+assert.deepEqual(buttonsIn('loadout-phase-buttons').map(button=>button.textContent),['All phases',...Object.keys(phases)]);
+assert.deepEqual(pressed('loadout-phase-buttons'),['']);
+// A phase lists that phase's weapons and armor up to the milestone. Accessories carry over from earlier phases.
+press('loadout-phase-buttons','Hardmode');
+assert.deepEqual(options('loadout-stage').map(o=>o.value),['',...phases.Hardmode]);
+assert.equal(options('loadout-stage')[0].text,'End of Hardmode');
+const stageOf=name=>classes.melee.weapons.find(item=>item.name===name).stage;
+assert(options('loadout-weapon').length&&options('loadout-weapon').every(o=>phases.Hardmode.includes(stageOf(o.value))));
+assert(options('loadout-armor').slice(1).every(o=>phases.Hardmode.includes(classes.melee.armor.find(item=>item.name===o.value).stage)));
+assert.match(get('loadout-summary').textContent,/ in Hardmode$/);
+select('loadout-stage','Plantera');
+assert(options('loadout-weapon').every(o=>phases.Hardmode.includes(stageOf(o.value))&&reachedBy('Plantera').has(stageOf(o.value))));
+assert(slotOptions(slots()[0]).slice(1).some(name=>accessory(name).phase==='Pre-Hardmode'));
+assert(slotOptions(slots()[0]).slice(1).every(name=>accessory(name).phase!=='Post-Moon Lord'));
+press('loadout-phase-buttons','Post-Moon Lord');
+assert.equal(get('loadout-stage').value,'','A milestone outside the new phase is cleared');
+press('loadout-phase-buttons','Hardmode');select('loadout-stage','Plantera');
+
+// The chooser lists the hidden select's options with their milestone groups, icons and estimates.
+const picker=get('loadout-picker'),search=get('picker-search');
+const pickerRows=()=>find(get('picker-list'),node=>node.className.startsWith('picker-option'));
+const rowText=(row,className)=>find(row,node=>node.className===className)[0]?.textContent;
+const searchFor=text=>{search.value=text;search.dispatchEvent(new Event('input'))};
+const estimateNumber=()=>find(get('loadout-result'),node=>node.className==='estimate')[0].children[1].textContent;
+select('loadout-modifier','');select('loadout-armor','');
+// Start from a weapon with a per-second estimate.
+select('loadout-weapon',options('loadout-weapon').find(o=>!loadout.weapons[o.value].channelTiming).value);
+click('loadout-weapon-button');
+assert.equal(picker.open,true);
+assert.equal(get('picker-title').textContent,'Choose a weapon');
+assert.equal(get('picker-sort-field').hidden,false);
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-weapon').map(o=>o.value));
+assert.deepEqual(find(get('picker-list'),node=>node.className==='picker-group').map(group=>group.children[0].textContent),
+ get('loadout-weapon').children.map(group=>group.label));
+const current=pickerRows().find(row=>row.className==='picker-option selected');
+assert.equal(current.dataset.value,get('loadout-weapon').value);
+assert.equal(rowText(current,'picker-score'),estimateNumber()+' DPS','Without a modifier the row shows the same estimate as the result');
+assert.match(get('picker-count').textContent,new RegExp('^'+options('loadout-weapon').length+' weapons\\. '));
+// Sorting re-lists the open chooser.
+select('loadout-sort','name');
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-weapon').map(o=>o.value).sort(alphabetical));
+select('loadout-sort','progression');
+searchFor('zzzz');
+assert.equal(pickerRows().length,0);
+assert(find(get('picker-list'),node=>node.className==='picker-empty').length);
+const target=options('loadout-weapon').find(o=>o.value!==get('loadout-weapon').value).value;
+const plain=text=>text.normalize('NFKD').replace(/[‘’']/g,'').toLowerCase();
+searchFor(target.toUpperCase());
+assert(pickerRows().some(row=>row.dataset.value===target)&&pickerRows().every(row=>plain(rowText(row,'picker-name')+' '+rowText(row,'picker-meta')).includes(plain(target))));
+assert.match(get('picker-count').textContent,/^\d+ of \d+ weapons/);
+pickerRows().find(row=>row.dataset.value===target).dispatchEvent(new Event('click'));
+assert.equal(picker.open,false);
+assert.equal(get('loadout-weapon').value,target);
+assert.equal(rowText(get('loadout-weapon-button'),'picker-name'),target);
+// Modifiers have no sort, and the blank option stays first.
+click('loadout-modifier-button');
+assert.equal(get('picker-sort-field').hidden,true);
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-modifier').map(o=>o.value));
+const strongest=pickerRows().slice(1).sort((a,b)=>parseInt(rowText(b,'picker-score'))-parseInt(rowText(a,'picker-score')))[0];
+strongest.dispatchEvent(new Event('click'));
+assert.equal(get('loadout-modifier').value,strongest.dataset.value);
+assert.equal(rowText(strongest,'picker-score'),estimateNumber()+' DPS');
+assert.equal(rowText(get('loadout-modifier-button'),'picker-name'),loadout.modifiers.find(m=>m.id===strongest.dataset.value).name);
+// Armor: choosing a multi-class set shows its headpiece buttons.
+click('loadout-armor-button');
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-armor').map(o=>o.value));
+const multi=pickerRows().find(row=>loadout.armor[row.dataset.value]?.variants.length>1);
+multi.dispatchEvent(new Event('click'));
+assert.equal(get('loadout-armor').value,multi.dataset.value);
+assert.equal(get('loadout-head-field').hidden,false);
+assert.deepEqual(buttonsIn('loadout-head-buttons').map(button=>button.textContent),options('loadout-head').map(o=>o.text));
+press('loadout-head-buttons','1');
+assert.equal(get('loadout-head').value,'1');
+assert.deepEqual(pressed('loadout-head-buttons'),['1']);
+select('loadout-armor','');select('loadout-modifier','');
+// Accessory slots open the same chooser, and a filled slot has a remove button.
+const slotButtons=()=>find(get('accessory-list'),node=>node.className==='slot-button');
+slotButtons()[1].dispatchEvent(new Event('click'));
+assert.equal(get('picker-title').textContent,'Choose an accessory for slot 2');
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),slotOptions(slots()[1]));
+const firstAccessory=pickerRows()[1];
+firstAccessory.dispatchEvent(new Event('click'));
+assert.equal(slots()[1].value,firstAccessory.dataset.value);
+assert.equal(rowText(slotButtons()[1],'slot-name'),firstAccessory.dataset.value);
+find(get('accessory-list'),node=>node.className==='slot-remove')[0].dispatchEvent(new Event('click'));
+assert.equal(slots()[1].value,'');
+press('accessory-slot-buttons','6');
+assert.equal(slots().length,6);
+press('accessory-slot-buttons','5');
+
+// Suggestions rank accessories by how much each raises the estimate, and Add puts one in the first empty slot.
+const suggestions=()=>find(get('accessory-suggestions'),node=>node.className==='suggestion');
+const gainOf=entry=>parseFloat(find(entry,node=>node.className==='change up')[0].textContent.replace('+',''));
+press('loadout-phase-buttons','');select('loadout-stage','');
+select('loadout-weapon',"Night's Edge");
+assert.equal(get('accessory-suggestions').hidden,false);
+assert(suggestions().length>0&&suggestions().length<=4);
+assert.deepEqual(suggestions().map(gainOf),suggestions().map(gainOf).sort((a,b)=>b-a));
+assert(suggestions().every(entry=>gainOf(entry)>0&&Object.keys(accessory(entry.dataset.accessory).effects).length));
+const best=suggestions()[0],before=Number(estimateNumber());
+find(best,node=>node.className==='suggestion-add')[0].dispatchEvent(new Event('click'));
+assert.equal(slots()[0].value,best.dataset.accessory);
+// The shown estimates are whole numbers, so allow for their rounding.
+assert(Math.abs((Number(estimateNumber())/before-1)*100-gainOf(best))<100/before+0.1,'The listed gain matches the new estimate');
+assert(!suggestions().some(entry=>entry.dataset.accessory===best.dataset.accessory),'An equipped accessory is not suggested again');
+while(slots().some(node=>node.value==='')&&suggestions().length) find(suggestions()[0],node=>node.className==='suggestion-add')[0].dispatchEvent(new Event('click'));
+if(slots().every(node=>node.value)) assert(suggestions().every(entry=>find(entry,node=>node.className==='suggestion-add')[0].disabled),'Add is unavailable when every slot is full');
+for(const node of slots()){node.value='';node.dispatchEvent(new Event('change'))}
+select('loadout-stage','Skeletron');
+assert(suggestions().every(entry=>accessory(entry.dataset.accessory).phase==='Pre-Hardmode'));
+select('loadout-stage','');
+
+// Equipping from the index widens the loadout's range so nothing equipped drops out.
+press('loadout-phase-buttons','Hardmode');
+const earlier=classes.melee.weapons.find(item=>loadout.weapons[item.name]&&phases['Pre-Hardmode'].includes(item.stage));
+click('view-equipment');select('player-class','melee');chooseEquipment('Weapons');select('query',earlier.name,'input');
+equipFromIndex(earlier.name);
+assert.equal(get('loadout-phase').value,'');
+assert.equal(get('loadout-stage').value,phases.Hardmode.at(-1),'The phase’s end stays the cap');
+assert.equal(get('loadout-weapon').value,earlier.name);
+assert.match(get('dock-status').textContent,/now shows every phase/);
+click('view-loadout');press('loadout-phase-buttons','Pre-Hardmode');select('loadout-stage','Skeletron');
+const later=classes.melee.weapons.find(item=>loadout.weapons[item.name]&&phases.Hardmode.includes(item.stage));
+click('view-equipment');select('query',later.name,'input');
+equipFromIndex(later.name);
+assert.equal(get('loadout-phase').value,'');
+assert.equal(get('loadout-stage').value,later.stage);
+assert(get('dock-status').textContent.endsWith('milestone moved to '+later.stage+', with every phase shown.'));
+select('query','','input');
+click('view-loadout');select('loadout-stage','');
+console.log('Loadout control checks passed.');
+
 // Every weapon in every class renders without missing numbers.
 select('loadout-class','ranged');
 for (const [name, frames, rate] of [['Animosity',31,'1.46'], ["Havoc's Breath",5,'7.64'],

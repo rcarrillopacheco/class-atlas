@@ -1,71 +1,59 @@
 <div id="loadout-view" hidden>
   <button class="equip-button" id="dock-return" type="button" hidden>Back to equipment</button>
-  <section aria-label="Choose a loadout" class="controls">
-    <div class="field">
-      <label for="loadout-class">Class</label>
-      <div class="control select">
-        <select id="loadout-class"></select>
-      </div>
+  <section aria-label="Choose a loadout" class="controls loadout-controls">
+    <div class="field pick-class">
+      <span class="field-label" id="loadout-class-label">Class</span>
+      <div class="segmented" id="loadout-class-buttons" role="group" aria-labelledby="loadout-class-label"></div>
+      <select id="loadout-class" hidden></select>
     </div>
-    <div class="field">
-      <label for="loadout-stage">Obtainable by</label>
+    <div class="field pick-phase">
+      <span class="field-label" id="loadout-phase-label">Progression phase</span>
+      <div class="segmented" id="loadout-phase-buttons" role="group" aria-labelledby="loadout-phase-label"></div>
+      <select id="loadout-phase" hidden></select>
+    </div>
+    <div class="field pick-stage">
+      <label for="loadout-stage">Latest milestone</label>
       <div class="control select">
         <select id="loadout-stage">
           <option value="">Any milestone</option>
         </select>
       </div>
     </div>
-    <div class="field">
-      <label for="loadout-weapon">Weapon</label>
-      <div class="control select">
-        <select id="loadout-weapon"></select>
-      </div>
+    <div class="field pick-weapon">
+      <span class="field-label" id="loadout-weapon-label">Weapon</span>
+      <button class="picker-button" id="loadout-weapon-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-weapon-label loadout-weapon-button"></button>
+      <select id="loadout-weapon" hidden></select>
     </div>
-    <div class="field">
-      <label for="loadout-modifier">Modifier</label>
-      <div class="control select">
-        <select id="loadout-modifier"></select>
-      </div>
+    <div class="field pick-modifier">
+      <span class="field-label" id="loadout-modifier-label">Modifier</span>
+      <button class="picker-button" id="loadout-modifier-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-modifier-label loadout-modifier-button"></button>
+      <select id="loadout-modifier" hidden></select>
     </div>
-    <div class="field">
-      <label for="loadout-armor">Armor</label>
-      <div class="control select">
-        <select id="loadout-armor"></select>
-      </div>
+    <div class="field pick-armor">
+      <span class="field-label" id="loadout-armor-label">Armor</span>
+      <button class="picker-button" id="loadout-armor-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-armor-label loadout-armor-button"></button>
+      <select id="loadout-armor" hidden></select>
     </div>
-    <div class="field" id="loadout-head-field" hidden>
-      <label for="loadout-head">Headpiece</label>
-      <div class="control select">
-        <select id="loadout-head"></select>
-      </div>
-    </div>
-    <div class="field">
-      <label for="loadout-sort">Sort loadout choices</label>
-      <div class="control select">
-        <select id="loadout-sort">
-          <option value="progression">Progression</option>
-          <option value="name">Name A–Z</option>
-        </select>
-      </div>
+    <div class="field pick-head" id="loadout-head-field" hidden>
+      <span class="field-label" id="loadout-head-label">Headpiece</span>
+      <div class="segmented" id="loadout-head-buttons" role="group" aria-labelledby="loadout-head-label"></div>
+      <select id="loadout-head" hidden></select>
     </div>
   </section>
   <section class="accessory-panel" aria-labelledby="accessories-heading">
     <div class="accessory-head">
       <h3 id="accessories-heading">Accessories</h3>
-      <div class="field">
-        <label for="accessory-slots">Accessory slots</label>
-        <div class="control select">
-          <select id="accessory-slots">
-            <option value="5">5 slots</option>
-            <option value="6">6 slots (Demon Heart, Celestial Onion or Master Mode)</option>
-            <option value="7">7 slots (two of those)</option>
-          </select>
-        </div>
+      <div class="field slot-count">
+        <span class="field-label" id="accessory-slots-label">Slots</span>
+        <div class="segmented" id="accessory-slot-buttons" role="group" aria-labelledby="accessory-slots-label" aria-describedby="accessory-slots-hint"></div>
+        <select id="accessory-slots" hidden></select>
       </div>
       <label class="additional">
         <input id="accessory-relevant" type="checkbox" checked><span>Only list accessories for this weapon’s class</span>
       </label>
     </div>
+    <p class="slot-hint" id="accessory-slots-hint">A Demon Heart, a Celestial Onion and Master Mode each add a slot.</p>
+    <div class="suggestions" id="accessory-suggestions"></div>
     <div class="accessory-slots" id="accessory-list"></div>
   </section>
   <div class="results-head">
@@ -84,4 +72,23 @@
     </div>
     <div class="compare-scroll" id="loadout-compare"></div>
   </section>
+  <dialog class="picker" id="loadout-picker" aria-labelledby="picker-title">
+    <div class="picker-top">
+      <h2 id="picker-title">Choose</h2>
+      <button class="close" id="picker-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="picker-tools">
+      <div class="control search">
+        <input id="picker-search" type="search" autocomplete="off" aria-label="Search the list" aria-controls="picker-list">
+      </div>
+      <div class="control select" id="picker-sort-field">
+        <select id="loadout-sort" aria-label="Sort the list">
+          <option value="progression">Progression</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <p class="picker-count" id="picker-count" role="status"></p>
+    <div class="picker-list" id="picker-list"></div>
+  </dialog>
 </div>
