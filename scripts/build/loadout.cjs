@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { readOptionalJson, origins, damageTypes } = require('../catalog.cjs');
 const { inlineSprite } = require('./sprites.cjs');
 const { EFFECT_KEY } = require('../effects.cjs');
-const { gameWeaponStats } = require('./game-items.cjs');
+const { gameWeaponStats, game, items } = require('./game-items.cjs');
 
 function loadLoadout(phases, classes) {
   const overrides = readOptionalJson('data/stats-overrides.json');
@@ -23,6 +23,19 @@ function loadLoadout(phases, classes) {
     assert(modifier.crit === undefined || Number.isFinite(modifier.crit), id + ' needs a numeric crit bonus');
   }
 
+  const prefixPools = [], poolIndex = new Map(), eligible = new Map();
+  for (const row of game.weaponPrefixes) {
+    if (!row.weight) continue;
+    const id = row.vanilla ? String(row.vanilla) : 'rogue-' + row.id.split('/')[1].toLowerCase();
+    const modifier = modifiers.find(entry => entry.id === id);
+    assert(modifier && !modifier.gameId, 'Review weapon prefix ' + row.id);
+    const { name, group, id: catalogId, ...effects } = modifier;
+    assert.equal(name, row.name, row.id);
+    assert.deepEqual({ ...effects, ...overrides.weaponPrefixes?.[row.id]?.effects }, row.effects, 'Review ' + row.id);
+    Object.assign(modifier, row.effects, { gameId: row.id });
+    eligible.set(id, new Set(row.eligible));
+  }
+  assert.equal(eligible.size, modifiers.length, 'Incomplete weapon prefix export');
   const modifierSets = readOptionalJson('data/loadout/weapon-modifiers.json').weapons || {};
   const weaponStats = {};
   for (const { name, gameId } of Object.values(classes).flatMap(data => data.weapons)) {
@@ -30,6 +43,12 @@ function loadLoadout(phases, classes) {
     const fix = overrides.weapons?.[name];
     if (fix === null) continue;
     const stats = { ...gameWeaponStats(gameId), modifiers: modifierSets[gameId], ...fix, source: 'registry' };
+    // ReforgeChange.ChoosePrefix uses the Rogue pool even when the engine accepts universal prefixes.
+    const rogue = items.get(gameId).damageClass === 'CalamityMod/RogueDamageClass';
+    const pool = modifiers.filter(m => (m.group === 'rogue') === rogue && eligible.get(m.id).has(gameId)).map(m => m.id);
+    const key = pool.join(',');
+    if (!poolIndex.has(key)) poolIndex.set(key, prefixPools.push(pool) - 1);
+    stats.prefixPool = poolIndex.get(key);
     if (fix) stats.corrected = true;
     const id = 'Weapon stats for ' + name;
     assert(Number.isFinite(stats.damage) && stats.damage >= 0, id + ' need a damage value. Check its game ID and registry sample.');
@@ -89,9 +108,10 @@ function loadLoadout(phases, classes) {
   }
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};
+  const variantIds = readOptionalJson('data/equipment/armor-variants.json');
   const armorStats = {};
-  const armorNames = new Set(Object.values(classes).flatMap(data => data.armor.map(item => item.name)));
-  for (const name of armorNames) {
+  const armorSets = new Map(Object.values(classes).flatMap(data => data.armor.map(item => [item.name, item])));
+  for (const [name, set] of armorSets) {
     const fix = overrides.armor?.[name];
     if (fix === null) continue;
     const entry = fix ? { source: 'override', ...fix } : fetchedArmor[name];
@@ -104,7 +124,18 @@ function loadLoadout(phases, classes) {
       assert(!variant.notes || variant.notes.every(note => typeof note === 'string'), id + ' need text notes');
     }
     assert(entry.variants.length === 1 || entry.variants.every(variant => variant.name), id + ' need a name for each headpiece');
-    armorStats[name] = { source: entry.source, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) => ({ name, effects, notes })) };
+    const choices = variantIds[name];
+    if (entry.variants.length > 1) {
+      const ids = entry.variants.map(variant => choices?.[variant.name]);
+      assert(new Set(ids).size === ids.length && set.slotChoices.some(slot =>
+        slot.length === ids.length && ids.every(id => slot.includes(id))), 'Review armor variants for ' + name);
+    }
+    if (entry.requires) {
+      assert.deepEqual(entry.requires.map(id => items.get(id)?.armorSlot), ['head', 'body', 'legs'], id);
+      assert(set.gameIds.every(id => entry.requires.includes(id)), 'Missing required piece for ' + name);
+    }
+    armorStats[name] = { source: entry.source, requires: entry.requires, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) =>
+      ({ name, effects, notes, pieceId: choices?.[name] })) };
   }
   // Accessories: data/loadout/accessories.json from scripts/fetch-accessories.cjs. An override replaces the named
   // fields, or adds a whole accessory when the fetch does not list it.
@@ -116,7 +147,6 @@ function loadLoadout(phases, classes) {
   const phaseNames = Object.keys(phases);
   const accessoryIds = require('../catalog.cjs').readJson('data/equipment/accessories.json');
   const excluded = require('../catalog.cjs').readJson('data/equipment/accessory-exclusions.json');
-  const { items, game } = require('./game-items.cjs');
   for (const [name, reason] of Object.entries(excluded)) {
     assert(reason && !accessoryIds[name], 'Conflicting accessory exclusion for ' + name);
     accessories.delete(name);
@@ -137,7 +167,9 @@ function loadLoadout(phases, classes) {
       notes: item.notes || [], source: item.corrected ? 'override' : item.source };
     assert(accessoryIds[item.name], 'Review missing accessory ID for ' + item.name);
     out.gameId = accessoryIds[item.name];
-    if (item.wings) out.wings = true;
+    const sample = items.get(out.gameId);
+    if (sample.conflicts) out.conflicts = sample.conflicts;
+    if (sample.wingSlot > 0) out.wings = true;
     return out;
   }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));
   const accessoryPrefixes = game.accessoryPrefixes.map(({ id, name, effects, eligible }) => {
@@ -150,17 +182,17 @@ function loadLoadout(phases, classes) {
     return { id, name, effects, excludedIds };
   }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
   const ammunition = {};
-  for (const { id, name, ammo, damage, damageClass, knockBack, shootSpeed, projectile, sandAmmo } of items.values()) {
+  for (const { id, name, ammo, damage, damageClass, knockBack, shootSpeed, projectile, sandAmmo, consumable } of items.values()) {
     if (!ammo) continue;
     assert(items.has(ammo) && [damage, knockBack, shootSpeed].every(Number.isFinite), 'Invalid ammunition ' + id);
     assert(['Terraria/DefaultDamageClass', 'Terraria/RangedDamageClass'].includes(damageClass), 'Review ammo scaling for ' + id);
-    ammunition[id] = { id, name, ammo, damage, ranged: damageClass === 'Terraria/RangedDamageClass', knockBack, shootSpeed, projectile, sandAmmo };
+    ammunition[id] = { id, name, ammo, damage, ranged: damageClass === 'Terraria/RangedDamageClass', knockBack, shootSpeed, projectile, sandAmmo, consumable };
   }
   const categories = new Set(Object.values(ammunition).map(item => item.ammo));
   for (const [name, stats] of Object.entries(weaponStats)) {
     assert(!stats.usesAmmo || categories.has(stats.usesAmmo), 'Missing ammunition for ' + name);
   }
-  return { accessoryPrefixes, ammunition, weapons: weaponStats, armor: armorStats, modifiers, sets, accessories: accessoryList };
+  return { accessoryPrefixes, ammunition, weapons: weaponStats, armor: armorStats, modifiers, prefixPools, sets, accessories: accessoryList };
 }
 
 module.exports = { loadLoadout };

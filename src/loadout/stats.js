@@ -1,22 +1,23 @@
 const round = (value, digits = 2) => String(Math.round(value * 10 ** digits) / 10 ** digits);
 const signed = (value, unit = '') => (value > 0 ? '+' : value < 0 ? '−' : '') + round(Math.abs(value)) + unit;
 function modifierSummary(modifier, fields = ['damage', 'speed', 'crit', 'mana', 'knockback', 'velocity', 'size', 'stealth']) {
-  const labels = { damage: 'damage', speed: 'speed', crit: 'crit', mana: 'mana cost', knockback: 'knockback', velocity: 'velocity', size: 'size', stealth: 'stealth' };
+  const labels = { damage: 'damage', speed: 'speed', crit: 'crit', mana: 'mana cost', knockback: 'knockback', velocity: 'velocity', size: 'size', stealth: 'stealth strike damage' };
   return fields.filter(field => modifier[field] !== undefined).map(field => {
     const change = field === 'crit' ? modifier.crit : Math.round((field === 'speed' ? 1 - modifier.speed : modifier[field] - 1) * 1000) / 10;
     return change ? signed(change, '%') + ' ' + labels[field] : '';
   }).filter(Boolean).join(', ');
 }
-const effectNames = { defense: 'Defense', manaMax: 'Maximum mana', manaCost: 'Mana cost', minions: 'Minion slots', sentries: 'Sentry slots',
+const effectNames = { arrowSave: 'Chance to save arrows', woodenArrowBonus: 'Wooden arrow damage', defense: 'Defense', manaMax: 'Maximum mana', manaCost: 'Mana cost', minions: 'Minion slots', sentries: 'Sentry slots',
   stealth: 'Maximum stealth', ammoSave: 'Chance to save ammo', whipRange: 'Whip range', moveSpeed: 'Movement speed', lifeMax: 'Maximum life',
   friendlyMinions: 'Friendly pigeons', partialLifeRegen: 'Partial life regeneration', luck: 'Luck', stealthGeneration: 'Stealth generation',
   lifeRegen: 'Life regeneration', damageReduction: 'Damage reduction', armorPenetration: 'Armor penetration', aggro: 'Aggro',
   'speed.all': 'Attack speed', 'speed.melee': 'Melee speed', 'speed.whip': 'Whip speed', 'velocity.all': 'Projectile velocity', 'velocity.rogue': 'Rogue velocity' };
-const effectOrder = ['defense', 'damage', 'crit', 'speed', 'manaMax', 'manaCost', 'minions', 'sentries', 'stealth', 'ammoSave', 'velocity', 'whipRange',
+const effectOrder = ['defense', 'damage', 'crit', 'speed', 'manaMax', 'manaCost', 'minions', 'sentries', 'stealth', 'ammoSave', 'arrowSave', 'woodenArrowBonus', 'velocity', 'whipRange',
   'moveSpeed', 'lifeMax', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro', 'friendlyMinions', 'partialLifeRegen', 'luck', 'stealthGeneration'];
-const scopeOrder = ['all', 'melee', 'ranged', 'magic', 'summon', 'rogue', 'whip'];
+const scopeOrder = ['all', 'melee', 'trueMelee', 'ranged', 'arrow', 'magic', 'summon', 'rogue', 'whip'];
 function effectLabel(key) {
   const [stat, scope] = key.split('.');
+  if (key === 'damage.trueMelee') return 'True melee damage';
   if (stat === 'damage') return scope === 'all' ? 'Damage' : capitalize(scope) + ' damage';
   if (stat === 'crit') return (scope === 'all' ? 'Critical' : capitalize(scope) + ' critical') + ' strike chance';
   return effectNames[key] || key;
@@ -24,7 +25,7 @@ function effectLabel(key) {
 function effectValue(key, value) {
   if (key === 'defense') return round(value);
   if (key === 'manaCost') return signed(-value, '%');
-  return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|whipRange|stealthGeneration)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
+  return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|arrowSave|whipRange|stealthGeneration)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
 }
 const effectRank = key => {
   const [stat, scope = 'all'] = key.split('.');
@@ -33,6 +34,10 @@ const effectRank = key => {
 // Effects that change the shown weapon's numbers.
 function affectsWeapon(key, result) {
   const [stat, scope] = key.split('.');
+  if (key === 'damage.arrow') return !!result.stats.arrow;
+  if (key === 'woodenArrowBonus') return !!result.ignited;
+  if (key === 'damage.trueMelee') return !!result.stats.trueMelee;
+  if (stat === 'speed' && result.stats.noSpeed) return false;
   if (stat === 'damage' || stat === 'crit') return (scope === 'all' || scope === result.type) && (stat === 'damage' || result.canCrit);
   if (stat === 'speed') return scope === 'all' || (scope === 'melee' && (result.type === 'melee' || result.whip)) || (scope === 'whip' && result.whip);
   if (stat === 'velocity') return result.velocity !== null && (scope === 'all' || scope === result.type);
@@ -55,14 +60,7 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     return rest > 0.5 || (rest === 0.5 && floor % 2) ? floor + 1 : floor;
   }
   const scaled = (base, multiplier) => roundEven(Math.fround(base * Math.fround(multiplier)));
-  // Terraria rerolls a modifier that would change nothing, such as a knockback modifier on a weapon without knockback.
-  function canRoll(stats, modifier) {
-    if (modifier.group === 'rogue') return true;
-    const unchanged = (base = 0, multiplier) => multiplier !== undefined && multiplier !== 1 && scaled(base, multiplier) === base;
-    return !unchanged(stats.damage, modifier.damage) && !unchanged(stats.useTime, modifier.speed) && !unchanged(stats.mana, modifier.mana) &&
-      !(modifier.knockback !== undefined && modifier.knockback !== 1 && !stats.knockback);
-  }
-  const modifiersFor = stats => loadout.modifiers.filter(modifier => (loadout.sets[stats.modifiers] || []).includes(modifier.group) && canRoll(stats, modifier))
+  const modifiersFor = stats => loadout.modifiers.filter(modifier => loadout.prefixPools[stats.prefixPool].includes(modifier.id))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
   function totals(sources) {
     const sum = {};
@@ -74,14 +72,18 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const stats = loadout.weapons[weapon.name], type = stats.damageType, bonus = key => effects[key] || 0, mod = modifier || {};
     const whip = weapon.kind === 'Whip';
     const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
-    const damageBonus = bonus('damage.all') + bonus('damage.' + type);
+    const arrowBonus = stats.arrow ? bonus('damage.arrow') : 0;
+    const damageBonus = arrowBonus + bonus('damage.all') + bonus('damage.' + type) + (stats.trueMelee ? bonus('damage.trueMelee') : 0);
     const choice = loadout.ammunition[selectedAmmo()];
     const ammo = stats.usesAmmo && choice?.ammo === stats.usesAmmo ? choice : null;
     // Player.PickAmmo adds the separately scaled ammo after weapon damage has been rounded.
-    const ammoBonus = bonus('damage.all') + (ammo?.ranged ? bonus('damage.ranged') : 0);
+    const ammoBonus = arrowBonus + bonus('damage.all') + (ammo?.ranged ? bonus('damage.ranged') : 0);
     const sand = stats.sandgun && ammo?.sandAmmo;
-    const converted = sand?.projectile || stats.launcherMatches?.[ammo?.id];
-    const ammoDamage = ammo ? Math.floor(ammo.damage * (1 + ammoBonus / 100) + 5e-6) + (sand?.damage || 0) : 0;
+    const selected = stats.ammoProjectiles?.[ammo?.id] || ammo?.projectile;
+    const ignited = selected === 'WoodenArrowFriendly' && bonus('woodenArrowBonus') > 0;
+    const converted = ignited ? 'FireArrow' : stats.ammoProjectiles?.[ammo?.id];
+    const quiver = stats.arrow && bonus('arrowSave') ? 1.1 : 1;
+    const ammoDamage = ammo ? Math.floor(ammo.damage * (1 + ammoBonus / 100) + 5e-6) + (sand?.damage || 0) + (ignited ? bonus('woodenArrowBonus') : 0) : 0;
     const weaponDamage = Math.floor(itemDamage * (1 + damageBonus / 100) + 1e-6);
     const damage = weaponDamage + ammoDamage;
     // Summon damage, whips included, cannot critically strike. The registry-derived total includes the player’s base 4%.
@@ -89,12 +91,12 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const critBonus = bonus('crit.all') + bonus('crit.' + type);
     const crit = canCrit ? baseCrit + (mod.crit || 0) + critBonus : null;
     const itemUseTime = mod.speed ? scaled(stats.useTime, mod.speed) : stats.useTime;
-    const speedBonus = bonus('speed.all') + (type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
+    const speedBonus = stats.noSpeed ? 0 : bonus('speed.all') + (type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
     const useTime = Math.max(1, Math.floor(itemUseTime / (1 + speedBonus / 100) + 1e-6));
     const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;
     const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
     const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
-    const velocity = stats.velocity === undefined ? null : stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0);
+    const velocity = stats.velocity === undefined ? null : (stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0)) * (ammo ? quiver : 1);
     const itemAnimation = stats.useAnimation ?? stats.useTime;
     const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
     const speed = 1 + speedBonus / 100;
@@ -116,8 +118,8 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const hitsPerSecond = usesPerSecond === null || stats.projectilePattern ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
     const estimate = selfAttacking.has(weapon.kind) || hitsPerSecond === null ? null :
       damage * (damagePerUse / hitsPerUse) * (1 + Math.min(crit || 0, 100) / 100) * hitsPerSecond;
-    return { stats, ammo, converted, ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
-      knockback: stats.knockback * (mod.knockback || 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
+    return { stats, ammo, converted, ignited, quiverSave: stats.arrow && bonus('arrowSave'), ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
+      knockback: stats.knockback * (mod.knockback || 1) * (ammo ? quiver : 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
       limited: hitsPerSecond !== null && hitsPerSecond < usesPerSecond * hitsPerUse, estimate };
   }
 

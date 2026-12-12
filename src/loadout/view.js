@@ -65,11 +65,16 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     return (later ? '. Loadout milestone moved to ' + stage : '') + (outside ? (later ? ', with every phase shown' : '. Loadout now shows every phase') : '');
   }
 
+  function requiredPieces(item) {
+    const ids = loadout.armor[item.name]?.requires;
+    return ids ? { ...item, slotChoices: ids.map(id => [id]) } : item;
+  }
+
   function loadoutItems(kind, table) {
     const reached = reachedStages(progressCap()), phase = loadoutPhase.value;
     const selected = kind === 'weapons' ? loadoutWeapon.value : loadoutArmor.value;
     return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)) &&
-      (item.name === selected || atlas.world.allows(item)) &&
+      (item.name === selected || atlas.world.allows(requiredPieces(item))) &&
       (!phase || phases[phase].includes(item.stage)));
   }
   function loadoutOptions(select, items, groups, groupKey, first) {
@@ -108,11 +113,11 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function fillModifiers() {
     const weapon = loadoutWeaponItem();
     fillAmmo(weapon);
-    const previous = modifierById.get(loadoutModifier.value)?.name;
+    const previous = loadoutModifier.value;
     const options = weapon ? modifiersFor(loadout.weapons[weapon.name]) : [];
     loadoutModifier.replaceChildren(new Option(weapon && !options.length ? 'Cannot have modifiers' : 'No modifier', ''),
       ...options.map(modifier => new Option(modifier.name + ' · ' + modifierSummary(modifier), modifier.id)));
-    loadoutModifier.value = options.find(modifier => modifier.name === previous)?.id || '';
+    loadoutModifier.value = options.some(modifier => modifier.id === previous) ? previous : '';
     loadoutModifier.disabled = !options.length;
   }
   // Effects that belong to one damage class without naming it, such as mana for magic.
@@ -143,6 +148,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
 
   // Accessories use the same effect keys as armor, so their bonuses add to the same totals. Each one can be
   // equipped once, and only one pair of wings at a time, as in the game.
+  const prefixes = new Map();
   const accessoryByName = new Map(loadout.accessories.map(item => [item.name, item]));
   const slotCount = document.querySelector('#accessory-slots'), relevantOnly = document.querySelector('#accessory-relevant');
   const slotList = document.querySelector('#accessory-list'), suggestionBox = document.querySelector('#accessory-suggestions');
@@ -155,7 +161,39 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   let equipped = [], slotSelects = [], slotButtons = [], suggestionButtons = [];
   slotCount.replaceChildren(...['5', '6', '7'].map(count => new Option(count, count)));
   slotCount.value = '5';
-  const accessoryCapacity = () => Number(slotCount.value) || 5;
+  const accessoryCapacity = () => atlas.world.active() ? atlas.world.accessorySlots() : Number(slotCount.value) || 5;
+  const inactive = new Map();
+  function resizeSlots(count) {
+    const world = atlas.world.active();
+    document.querySelector('#manual-slots').hidden = world;
+    document.querySelector('#accessory-slots-hint').textContent = world
+      ? count + ' active slots. Set character upgrades in My World. Locked slots contribute no bonuses.'
+      : 'Choose a slot count for comparison. Equip an accessory to choose its modifier.';
+    for (let i = count; i < equipped.length; i++) {
+      if (equipped[i]) inactive.set(i, equipped[i]);
+    }
+    equipped = Array.from({ length: count }, (_, i) => equipped[i] || '');
+    const list = document.querySelector('#inactive-accessories');
+    list.replaceChildren();
+    for (const [i, name] of inactive) {
+      const item = accessoryByName.get(name);
+      if (equipped.includes(name)) {
+        inactive.delete(i);
+        continue;
+      }
+      const blocked = i >= count ? 'locked' : equipped[i] ? 'occupied' : !phaseAllowed(item) ? 'outside phase' :
+        conflict(item) ? 'incompatible' : '';
+      if (!blocked) {
+        equipped[i] = name;
+        inactive.delete(i);
+        continue;
+      }
+      const remove = element('button', 'slot-remove-inactive', 'Remove ' + name + ' (slot ' + (i + 1) + ' ' + blocked + ')');
+      remove.type = 'button';
+      remove.addEventListener('click', () => { inactive.delete(i); renderSlots(); renderLoadout(); });
+      list.append(remove);
+    }
+  }
   function updateDock(weapon) {
     const count = accessoryCapacity(), filled = equipped.filter(Boolean).length;
     dockWeapon.textContent = weapon?.name || 'No weapon selected';
@@ -175,6 +213,13 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     fillLoadout(!classChanged, atlas.isAtlasWeapon(item) ? { weapon: item.name } : { armor: item.name });
     dockStatus.textContent = 'Equipped ' + item.name + moved + '.';
   }
+  function conflict(item, replacing = -1) {
+    return equipped.find((name, i) => {
+      if (!name || i === replacing) return false;
+      const other = accessoryByName.get(name);
+      return item.gameId === other.gameId || (item.wings && other.wings) || item.conflicts?.includes(other.gameId);
+    });
+  }
   function equipAccessory(item) {
     const existing = equipped.indexOf(item.name);
     if (existing >= 0) {
@@ -187,8 +232,10 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       dockStatus.textContent = 'All accessory slots are full. Choose a slot to replace.';
       return;
     }
-    if (item.wings && slots.some((name, i) => i !== target && accessoryByName.get(name)?.wings)) {
-      dockStatus.textContent = 'Only one pair of wings can be equipped. Choose the slot that holds your wings.';
+    const blockedBy = conflict(item, target);
+    if (blockedBy) {
+      dockStatus.textContent = item.name + ' cannot be equipped with ' + blockedBy +
+        '. Choose slot ' + (equipped.indexOf(blockedBy) + 1) + ' to replace it.';
       return;
     }
     const firstVisit = prepareLoadout();
@@ -215,22 +262,30 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }
   function renderSlots(focus = -1) {
     const count = accessoryCapacity();
-    equipped = Array.from({ length: count }, (_, i) => equipped[i] || '');
+    resizeSlots(count);
+    const activeIds = new Set([...equipped, ...inactive.values()].map(name => accessoryByName.get(name)?.gameId));
+    for (const id of prefixes.keys()) if (!activeIds.has(id)) prefixes.delete(id);
     const weapon = loadoutWeaponItem(), type = loadoutType();
     const probe = weapon ? finalStats(weapon, null, {}) : null;
     slotList.replaceChildren();
     slotButtons = [];
     slotSelects = equipped.map((name, i) => {
       const chosen = accessoryByName.get(name);
-      const wingsElsewhere = equipped.some((other, j) => j !== i && accessoryByName.get(other)?.wings);
-      const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && atlas.world.allows(item) && !equipped.includes(item.name) &&
-        !(item.wings && wingsElsewhere) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
+
+      const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && atlas.world.allows(item) &&
+        !conflict(item, i) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
       const select = element('select');
       select.id = 'accessory-slot-' + (i + 1);
       select.hidden = true;
       loadoutOptions(select, options, phaseNames, 'phase', new Option('Empty', ''));
       select.value = name;
-      select.addEventListener('change', () => { equipped[i] = select.value; renderSlots(i); renderLoadout(); });
+      select.addEventListener('change', () => {
+        const next = accessoryByName.get(select.value);
+        if (next && conflict(next, i)) { select.value = name; return; }
+        equipped[i] = select.value;
+        renderSlots(i);
+        renderLoadout();
+      });
       const button = element('button', 'slot-button');
       button.type = 'button';
       button.setAttribute('aria-haspopup', 'dialog');
@@ -249,6 +304,24 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         remove.setAttribute('aria-label', 'Remove ' + chosen.name + ' from slot ' + (i + 1));
         remove.addEventListener('click', () => pick(select, ''));
         slot.append(remove);
+        const choices = loadout.accessoryPrefixes.filter(prefix => !prefix.excludedIds.includes(chosen.gameId));
+        if (choices.length) {
+          const field = element('div', 'control select slot-prefix');
+          const input = element('select');
+          input.id = 'accessory-prefix-' + (i + 1);
+          input.setAttribute('aria-label', 'Modifier for ' + chosen.name);
+          input.replaceChildren(new Option('No modifier', ''), ...choices.map(prefix =>
+            new Option(prefix.name + ' · ' + accessorySummary(prefix), prefix.id)));
+          input.value = prefixes.get(chosen.gameId)?.id || '';
+          input.addEventListener('change', () => {
+            const prefix = choices.find(row => row.id === input.value);
+            if (prefix) prefixes.set(chosen.gameId, prefix);
+            else prefixes.delete(chosen.gameId);
+            renderLoadout();
+          });
+          field.append(input);
+          slot.append(field);
+        }
       }
       slot.append(select);
       slotList.append(slot);
@@ -261,8 +334,56 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   // What-if estimates for the choosers and suggestions, using the current choices for everything not being swapped.
   const scoreOf = result => result.estimate ?? result.damage;
   const scoreText = result => result.estimate !== null ? Math.round(result.estimate) + ' DPS' : result.damage + ' damage';
+  const gloves = new Set(['FeralClaws', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
+    'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
+  const knockbackGloves = new Set(['TitanGlove', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
+    'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
+  function accessoryContributions(names) {
+    const items = names.map(name => accessoryByName.get(name)).filter(Boolean);
+    const strongest = items.filter(item => gloves.has(item.gameId))
+      .sort((a, b) => b.effects['speed.melee'] - a.effects['speed.melee'])[0];
+    const trueMeleeGlove = items.filter(item => knockbackGloves.has(item.gameId))
+      .sort((a, b) => b.effects['damage.trueMelee'] - a.effects['damage.trueMelee'])[0];
+    const quiver = items.find(item => item.effects.arrowSave);
+    const hasStone = items.some(item => item.gameId === 'CelestialStone');
+    return items.map(item => {
+      if (item.effects.arrowSave && item !== quiver) {
+        const effects = { ...item.effects };
+        delete effects.arrowSave;
+        return { ...item, effects };
+      }
+      const skipSpeed = gloves.has(item.gameId) && item !== strongest;
+      const skipDamage = knockbackGloves.has(item.gameId) && item !== trueMeleeGlove;
+      if (skipSpeed || skipDamage) {
+        const effects = { ...item.effects };
+        const notes = [...item.notes];
+        if (skipSpeed) {
+          delete effects['speed.melee'];
+          notes.push('Only the strongest glove speed applies.');
+        }
+        if (skipDamage) {
+          delete effects['damage.trueMelee'];
+          notes.push('The shared true melee bonus is already counted.');
+        }
+        return { ...item, effects, notes };
+      }
+      if (hasStone && item.gameId === 'CelestialShell') {
+        return { ...item, effects: { 'speed.melee': -10 }, notes: [
+          ...item.notes.filter(note => !note.startsWith('+')),
+          'Celestial Stone already grants the shared bonuses. Equipping both reduces melee speed by 10%.'
+        ] };
+      }
+      return item;
+    });
+  }
   function gearEffects({ armor = currentArmor()?.variant, accessories = equipped } = {}) {
-    return totals([...(armor ? [armor.effects] : []), ...accessories.map(name => accessoryByName.get(name)).filter(Boolean).map(item => item.effects)]);
+    const effects = armor ? [armor.effects] : [];
+    for (const item of accessoryContributions(accessories)) {
+      effects.push(item.effects);
+      const prefix = prefixes.get(item.gameId);
+      if (prefix) effects.push(prefix.effects);
+    }
+    return totals(effects);
   }
   function estimate({ weapon = loadoutWeaponItem(), modifier = modifierById.get(loadoutModifier.value), effects = gearEffects() } = {}) {
     return weapon ? finalStats(weapon, modifier, effects) : null;
@@ -318,9 +439,9 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     suggestionBox.hidden = !weapon;
     if (!weapon) return;
     const base = scoreOf(result), free = equipped.indexOf(''), perSecond = result.estimate !== null;
-    const wingsOn = equipped.some(name => accessoryByName.get(name)?.wings);
+
     const ranked = loadout.accessories
-      .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !equipped.includes(item.name) && !(item.wings && wingsOn) && Object.keys(item.effects).length)
+      .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !conflict(item) && Object.keys(item.effects).length)
       .map(item => ({ item, gain: base ? scoreOf(estimate({ effects: gearEffects({ accessories: [...equipped, item.name] }) })) / base - 1 : 0 }))
       .filter(entry => entry.gain >= 0.0005)
       .sort((a, b) => b.gain - a.gain || byName(a.item, b.item))
@@ -355,7 +476,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }
   function addSuggestion(name) {
     const slot = equipped.indexOf('');
-    if (slot < 0) return;
+    if (slot < 0 || conflict(accessoryByName.get(name))) return;
     equipped[slot] = name;
     renderSlots();
     renderLoadout();
@@ -379,12 +500,15 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function renderLoadout() {
     const weapon = loadoutWeaponItem(), armor = currentArmor();
     updateDock(weapon);
-    const accessories = equipped.map(name => accessoryByName.get(name)).filter(Boolean);
+    const accessories = accessoryContributions(equipped);
     const notice = document.querySelector('#world-loadout');
     notice.hidden = !atlas.world.active();
     if (!notice.hidden) {
       const set = classes[loadoutClass.value].armor.find(item => item.name === loadoutArmor.value);
-      const selected = [weapon, set, ...accessories].filter(Boolean);
+      const piece = armor?.variant.pieceId;
+      const selectedSet = piece && set ? { ...set, name: set.name + ' · ' + armor.variant.name,
+        selectedPiece: piece, slotChoices: set.slotChoices.map(slot => slot.includes(piece) ? [piece] : slot) } : set && requiredPieces(set);
+      const selected = [weapon, selectedSet, ...accessories].filter(Boolean);
       notice.textContent = selected.map(item => item.name + ' — ' + atlas.world.status(item)).join(' · ');
     }
     const effects = gearEffects();
@@ -395,7 +519,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       const link = equipmentRecipes({ gameId: result.ammo.id });
       if (link) document.querySelector('#loadout-result').append(link);
     }
-    renderBonuses(armor, accessories, effects, result);
+    renderBonuses(armor, accessories, effects, result, prefixes);
     renderCompare(weapon, modifier, effects);
     renderSuggestions(weapon, result);
     syncControls();
@@ -434,5 +558,5 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   dockReturn.hidden = true;
   updateDock();
 
-  return { equipItem, viewChanged, worldChanged() { if (loadoutClass.dataset.ready) fillLoadout(); } };
+  return { equipItem, viewChanged, worldChanged() { if (loadoutClass.dataset.ready) fillLoadout(); else updateDock(); } };
 }

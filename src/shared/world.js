@@ -24,6 +24,9 @@ function createWorld(atlas) {
     control('checks').append(group);
   }
   for (const [phase, stages] of Object.entries(phases)) section(phase, stages.filter(s => !combined.includes(s)));
+  const heart = 'Demon Heart slot (also Onion used in Master)';
+  const onion = 'Celestial Onion used outside Master';
+  section('Character upgrades', [heart, onion]);
   const reviewed = Object.values(index.sources).flat().filter(row => row.access);
   const quests = reviewed.filter(row => row.quest).sort((a, b) => a.quest - b.quest);
   section('Fishing access and merchant visits', [...new Set(reviewed.filter(row => ['fish', 'travel'].includes(row.kind)).map(row => row.access))]);
@@ -129,7 +132,9 @@ function createWorld(atlas) {
       const useStage = found.get(item.gameId).source?.useStage;
       return useStage && !reached.has(useStage) ? 'Outside progress' : 'Modeled route';
     }
-    if (item.slotChoices?.every(slot => slot.some(id => found.has(id)))) return 'Modeled set · check variant';
+    if (item.slotChoices?.every(slot => slot.some(id => found.has(id)))) {
+      return item.selectedPiece ? 'Modeled set' : 'Modeled set · check variant';
+    }
     const outside = id => !index.recipes[id] && index.sources[id]?.length &&
       index.sources[id].every(row => row.access ? !meetsSource(row) || (row.key && !found.has(row.key)) : !compatible(row.conditions));
     if (item.slotChoices?.some(slot => slot.every(outside))) return 'Outside progress';
@@ -172,6 +177,13 @@ function createWorld(atlas) {
   try { restore(JSON.parse(localStorage.getItem(storageKey)) || defaults); }
   catch { restore(defaults); }
   update();
-  return { status, allows, active, compatible, meetsSource, listen, route: id => active() && found.has(id),
+  // Player.IsItemSlotUnlockedAndUsable, ILChanges.MasterModeCelestialOnionCheck
+  // and CelestialOnion.UseItem in the supported game.
+  function accessorySlots() {
+    const expertSlot = profile.difficulty !== 'Classic' && reached.has(heart);
+    const masterSlot = profile.difficulty === 'Master' || reached.has(onion);
+    return 5 + Number(expertSlot) + Number(masterSlot);
+  }
+  return { accessorySlots, status, allows, active, compatible, meetsSource, listen, route: id => active() && found.has(id),
     missingDiscovery: key => active() && flags.has(key) && !reached.has(key) };
 }

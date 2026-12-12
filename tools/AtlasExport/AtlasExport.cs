@@ -19,6 +19,39 @@ public class RegistryExport : ModSystem
         if (!Main.dedServ || string.IsNullOrEmpty(output))
             return;
 
+        try {
+            Export(output);
+        } catch (Exception error) {
+            Console.Error.WriteLine(error);
+            Environment.Exit(1);
+        }
+    }
+
+    internal static Dictionary<string, double> Stats(Player player)
+    {
+        var cal = player.GetModPlayer<CalamityMod.CalPlayer.CalamityPlayer>();
+        return new() {
+            ["defense"] = (int)player.statDefense, ["damageReduction"] = player.endurance * 100d,
+            ["damage.all"] = player.GetDamage(DamageClass.Generic).Additive * 100d,
+            ["damage.melee"] = player.GetDamage(DamageClass.Melee).Additive * 100d,
+            ["damage.ranged"] = player.GetDamage(DamageClass.Ranged).Additive * 100d,
+            ["damage.summon"] = player.GetDamage(DamageClass.Summon).Additive * 100d,
+            ["crit.melee"] = player.GetCritChance(DamageClass.Melee),
+            ["crit.ranged"] = player.GetCritChance(DamageClass.Ranged),
+            ["crit.magic"] = player.GetCritChance(DamageClass.Magic),
+            ["damage.magic"] = player.GetDamage(DamageClass.Magic).Additive * 100d,
+            ["crit.all"] = player.GetCritChance(DamageClass.Generic),
+            ["armorPenetration"] = player.GetArmorPenetration(DamageClass.Generic),
+            ["speed.melee"] = player.GetAttackSpeed(DamageClass.Melee) * 100d,
+            ["moveSpeed"] = player.moveSpeed * 100d, ["manaMax"] = player.statManaMax2,
+            ["manaCost"] = -player.manaCost * 100d, ["lifeMax"] = player.statLifeMax2,
+            ["luck"] = cal.calamityBonusLuck, ["partialLifeRegen"] = cal.partialLifeRegen,
+            ["friendlyMinions"] = cal.friendlyMinions, ["stealthGeneration"] = cal.accStealthGenBoost * 100d
+        };
+    }
+
+    private static void Export(string output)
+    {
         var mods = ModLoader.Mods.ToDictionary(mod => mod.Name, mod => mod.Version.ToString());
         string ItemKey(int type) => ContentSamples.ItemPersistentIdsByNetIds[type];
         // Mirror Player.PickAmmo_TryFindingSpecificMatches, including one fallback lookup.
@@ -36,12 +69,28 @@ public class RegistryExport : ModSystem
             return result.Count > 0 ? result : null;
         }
         var upgrades = CalamityMod.UI.CalamitasEnchants.EnchantmentManager.ItemUpgradeRelationship;
+        var conflicts = new Dictionary<int, List<string>>();
+        void Reject(Item a, Item b)
+        {
+            if (!conflicts.TryGetValue(a.type, out var ids)) conflicts[a.type] = ids = new();
+            ids.Add(ItemKey(b.type));
+        }
+        var functional = ContentSamples.ItemsByType.Values.Where(i => i.type > 0 && i.accessory && !i.vanity)
+            .DistinctBy(i => i.type).OrderBy(i => i.type).ToArray();
+        var testPlayer = new Player();
+        for (int a = 0; a < functional.Length; a++)
+            for (int b = a + 1; b < functional.Length; b++)
+                if (!ItemLoader.CanAccessoryBeEquippedWith(testPlayer, functional[a], functional[b])) {
+                    Reject(functional[a], functional[b]);
+                    Reject(functional[b], functional[a]);
+                }
         var items = ContentSamples.ItemsByType.Values.Where(item => item.type > 0)
             .DistinctBy(item => item.type).OrderBy(item => item.type)
             .Select(item => new {
                 id = ItemKey(item.type), name = Lang.GetItemNameValue(item.type),
                 developerBag = ItemID.Sets.BossBag[item.type] && !ItemID.Sets.PreHardmodeLikeBossBag[item.type] ? (bool?)true : null,
                 item.rare, item.value, item.maxStack, item.consumable, item.material, item.vanity,
+                conflicts = conflicts.GetValueOrDefault(item.type),
                 item.accessory, item.wingSlot, item.defense, item.pick, item.axe, item.hammer, item.fishingPole,
                 item.channel, item.autoReuse, item.ArmorPenetration, item.ResearchUnlockCount,
                 ammo = item.ammo > 0 ? ItemKey(item.ammo) : null,
@@ -98,24 +147,6 @@ public class RegistryExport : ModSystem
                 id = ItemKey(e.Item.type), e.Item.shopCustomPrice, e.Item.shopSpecialCurrency,
                 conditions = e.Conditions.Select(c => c.Description.Key)
             }) });
-        var functional = ContentSamples.ItemsByType.Values.Where(i => i.type > 0 && i.accessory && !i.vanity)
-            .DistinctBy(i => i.type).OrderBy(i => i.type).ToArray();
-        Dictionary<string, double> Stats(Player player)
-        {
-            var cal = player.GetModPlayer<CalamityMod.CalPlayer.CalamityPlayer>();
-            return new() {
-                ["defense"] = (int)player.statDefense, ["damageReduction"] = player.endurance * 100d,
-                ["damage.all"] = player.GetDamage(DamageClass.Generic).Additive * 100d,
-                ["damage.magic"] = player.GetDamage(DamageClass.Magic).Additive * 100d,
-                ["crit.all"] = player.GetCritChance(DamageClass.Generic),
-                ["armorPenetration"] = player.GetArmorPenetration(DamageClass.Generic),
-                ["speed.melee"] = player.GetAttackSpeed(DamageClass.Melee) * 100d,
-                ["moveSpeed"] = player.moveSpeed * 100d, ["manaMax"] = player.statManaMax2,
-                ["manaCost"] = -player.manaCost * 100d, ["lifeMax"] = player.statLifeMax2,
-                ["luck"] = cal.calamityBonusLuck, ["partialLifeRegen"] = cal.partialLifeRegen,
-                ["friendlyMinions"] = cal.friendlyMinions, ["stealthGeneration"] = cal.accStealthGenBoost * 100d
-            };
-        }
         var accessoryPrefixes = new List<object>();
         for (int prefix = 1; prefix < PrefixLoader.PrefixCount; prefix++) {
             if (PrefixID.Search.GetName(prefix) == "ModLoader/UnloadedPrefix") continue;
@@ -132,7 +163,76 @@ public class RegistryExport : ModSystem
             accessoryPrefixes.Add(new { id = PrefixID.Search.GetName(prefix), name = Lang.prefix[prefix].Value,
                 effects, eligible = eligible.Select(item => ItemKey(item.type)).ToArray() });
         }
-        var registry = new { accessoryPrefixes, drops, shops, schema = 2, projectiles, npcs, terraria = Main.versionNumber, mods, items, groups, recipes };
+        // Observe immediate equip hooks only. Later ticks and world conditions need separate tests.
+        var accessorySamples = new List<object>();
+        foreach (var original in functional) {
+            var item = original.Clone();
+            string id = ItemKey(item.type);
+            string restriction = item.masterOnly ? "Master" : item.expertOnly ? "Expert" : null;
+            if (restriction != null) {
+                accessorySamples.Add(new { id, restriction });
+                continue;
+            }
+            var player = new Player { statDefense = Player.DefenseStat.Default };
+            player.ResetEffects();
+            var before = Stats(player);
+            player.armor[3] = item;
+            player.GrantArmorBenefits(item);
+            // Spore Sac and unreviewed mod hooks may need world tiles or spawn projectiles.
+            bool functionalHook = item.ModItem == null ? id != "SporeSac" : id == "CalamityMod/ElementalGauntlet";
+            if (functionalHook) player.ApplyEquipFunctional(item, false);
+            var effects = Stats(player).Select(pair => new { pair.Key, delta = Math.Round(pair.Value - before[pair.Key], 4) })
+                .Where(pair => pair.delta != 0).ToDictionary(pair => pair.Key, pair => pair.delta);
+            accessorySamples.Add(new { id, functionalHook, effects });
+        }
+        var weapons = ContentSamples.ItemsByType.Values.Where(i => i.type > 0 && i.damage > 0 && !i.accessory)
+            .DistinctBy(i => i.type).OrderBy(i => i.type).ToArray();
+        var weaponPrefixes = new List<object>();
+        var multipliers = typeof(Item).GetMethod("TryGetPrefixStatMultipliersForItem",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        for (int prefix = 1; prefix < PrefixLoader.PrefixCount; prefix++) {
+            string id = PrefixID.Search.GetName(prefix);
+            if (id == "ModLoader/UnloadedPrefix") continue;
+            var eligible = weapons.Where(item => item.CanApplyPrefix(prefix) && item.Clone().Prefix(prefix)).ToArray();
+            if (eligible.Length == 0) continue;
+            object[] args = { prefix, null, null, null, null, null, null, null };
+            if (!(bool)multipliers.Invoke(eligible[0], args)) throw new InvalidOperationException(id);
+            var fields = new[] { "damage", "knockback", "speed", "size", "velocity", "mana", "crit" };
+            var effects = new Dictionary<string, double>();
+            for (int n = 0; n < fields.Length; n++) {
+                double value = Math.Round(Convert.ToDouble(args[n + 1]), 5);
+                if (value != (fields[n] == "crit" ? 0 : 1)) effects[fields[n]] = value;
+            }
+            var modPrefix = PrefixLoader.GetPrefix(prefix);
+            if (modPrefix is CalamityMod.Prefixes.RogueWeaponPrefix rogue && rogue.stealthDmgMult != 1f)
+                effects["stealth"] = Math.Round(rogue.stealthDmgMult, 5);
+            weaponPrefixes.Add(new { id, vanilla = prefix < PrefixID.Count ? prefix : 0, effects,
+                weight = modPrefix?.RollChance(eligible[0]) ?? 1f,
+                name = Lang.prefix[prefix].Value, eligible = eligible.Select(item => ItemKey(item.type)).ToArray() });
+        }
+        var ammoSelections = new List<object>();
+        var ammoItems = ContentSamples.ItemsByType.Values.Where(i => i.type > 0 && i.ammo > 0)
+            .DistinctBy(i => i.type).OrderBy(i => i.type).ToLookup(i => i.ammo);
+        foreach (var weapon in ContentSamples.ItemsByType.Values.Where(i => i.type > 0 && i.useAmmo > 0)
+            .DistinctBy(i => i.type).OrderBy(i => i.type)) {
+            var player = new Player();
+            player.ResetEffects();
+            player.selectedItem = 0;
+            var choices = new List<object>();
+            foreach (var ammo in ammoItems[weapon.useAmmo]) {
+                player.inventory[0] = weapon.Clone();
+                player.inventory[54] = ammo.Clone();
+                bool fired = player.PickAmmo(player.inventory[0], out int projectile, out float speed, out int damage,
+                    out float knockback, out int used, dontConsume: true);
+                bool compatible = fired && used == ammo.type;
+                choices.Add(new { id = ItemKey(ammo.type), compatible,
+                    projectile = compatible && projectile > 0 ? ProjectileID.Search.GetName(projectile) : null,
+                    damage, speed, knockback });
+            }
+            ammoSelections.Add(new { id = ItemKey(weapon.type), weapon.consumeAmmoOnFirstShotOnly,
+                weapon.consumeAmmoOnLastShotOnly, arrow = AmmoID.Sets.IsArrow[weapon.useAmmo], choices });
+        }
+        var registry = new { ammoSelections, weaponPrefixes, accessorySamples, accessoryPrefixes, drops, shops, schema = 2, projectiles, npcs, terraria = Main.versionNumber, mods, items, groups, recipes };
         string temporary = output + ".tmp";
         using (var file = File.Create(temporary))
             JsonSerializer.Serialize(file, registry, new JsonSerializerOptions {

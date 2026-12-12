@@ -435,6 +435,8 @@
 }
 
 .slot.filled {
+  flex-direction: column;
+  min-width: 0;
   border-style: solid;
   border-color: #e3dfed;
   background: #fbfaff;
@@ -456,6 +458,15 @@
 
 .slot.filled .slot-button {
   padding-right: 40px;
+}
+
+.slot-prefix {
+  margin: 0 10px 10px;
+  min-width: 0;
+}
+
+.slot-prefix select {
+  font-size: .85rem;
 }
 
 .slot-button:hover {

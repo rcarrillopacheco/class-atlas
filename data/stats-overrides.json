@@ -4,6 +4,12 @@
     "calamity": "2.2.4"
   },
   "about": "Reviewed attack behavior and targeted corrections to registry defaults, armor effects and accessories. Use null to leave an entry out of Loadout.",
+  "weaponPrefixes": {
+    "CalamityMod/Serrated": {
+      "effects": { "speed": 0.9 },
+      "reason": "Item.TryGetPrefixStatMultipliersForItem with CalamityMod.Prefixes.Serrated gives a 0.90 use-time multiplier. The imported wiki value is 0.85."
+    }
+  },
   "weapons": {
     "Eternal Blizzard": {
       "projectiles": [
@@ -1993,7 +1999,200 @@
       "channelTiming": "A 50-round magazine alternates bullets and void blasts. The number of hits determines the strength of the jet fired during reload."
     }
   },
-  "armor": {},
+  "armor": {
+    "Chlorophyte armor": {
+      "reason": "The initialized Terraria 1.4.4.9 and Calamity 2.2.4 registry has Mask, Helmet and Headgear. No Chlorophyte Visor is registered.",
+      "variants": [
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 51,
+            "damageReduction": 5,
+            "damage.melee": 16,
+            "damage.all": 5,
+            "crit.melee": 6,
+            "crit.all": 15,
+            "moveSpeed": 5
+          },
+          "notes": [
+            "Summons a Leaf Crystal minion above the player. It periodically fires green, laser-like bolts of energy that instantly hit the target and deals 100 base damage and knockback."
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 44,
+            "damage.ranged": 16,
+            "damage.all": 5,
+            "crit.all": 15,
+            "ammoSave": 20,
+            "moveSpeed": 5
+          },
+          "notes": [
+            "Summons a Leaf Crystal minion above the player. It periodically fires green, laser-like bolts of energy that instantly hit the target and deals 100 base damage and knockback."
+          ]
+        },
+        {
+          "name": "Headgear",
+          "effects": {
+            "defense": 38,
+            "damage.magic": 16,
+            "damage.all": 5,
+            "crit.all": 15,
+            "manaMax": 80,
+            "manaCost": 17,
+            "moveSpeed": 5
+          },
+          "notes": [
+            "Summons a Leaf Crystal minion above the player. It periodically fires green, laser-like bolts of energy that instantly hit the target and deals 100 base damage and knockback."
+          ]
+        }
+      ]
+    },
+    "Ancient Hallowed armor": {
+      "reason": "The four Ancient Hallowed variants use the corresponding Hallowed equipment bonuses. Compare Player.UpdateArmorSets and the four paired EquipmentLab cases.",
+      "variants": [
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 50,
+            "damage.melee": 10,
+            "damage.all": 7,
+            "crit.melee": 10,
+            "crit.all": 7,
+            "speed.melee": 10,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Upon enemy hits, the player receives the Holy Protection buff, which grants the ability to dodge the next attack dealt by an enemy or other damage source. It has a 30-second cooldown after the dodge has been activated."
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 35,
+            "damage.ranged": 15,
+            "damage.all": 7,
+            "crit.ranged": 8,
+            "crit.all": 7,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Upon enemy hits, the player receives the Holy Protection buff, which grants the ability to dodge the next attack dealt by an enemy or other damage source. It has a 30-second cooldown after the dodge has been activated."
+          ]
+        },
+        {
+          "name": "Headgear",
+          "effects": {
+            "defense": 31,
+            "damage.magic": 12,
+            "damage.all": 7,
+            "crit.magic": 12,
+            "crit.all": 7,
+            "manaMax": 100,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Upon enemy hits, the player receives the Holy Protection buff, which grants the ability to dodge the next attack dealt by an enemy or other damage source. It has a 30-second cooldown after the dodge has been activated."
+          ]
+        },
+        {
+          "name": "Hood",
+          "effects": {
+            "defense": 27,
+            "damage.summon": 10,
+            "damage.all": 7,
+            "crit.all": 7,
+            "minions": 3,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Upon enemy hits, the player receives the Holy Protection buff, which grants the ability to dodge the next attack dealt by an enemy or other damage source. It has a 30-second cooldown after the dodge has been activated."
+          ]
+        }
+      ]
+    },
+    "Squire armor": {
+      "reason": "EquipmentLab protocol 1 with Terraria Player.UpdateEquips and Calamity PostUpdateMiscEffects. Compared individual armor pieces and the equipped set in two disposable worlds. Movement is recorded before the default Calamity multiplier.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 51,
+            "damage.melee": 15,
+            "crit.melee": 15,
+            "damage.summon": 30,
+            "sentries": 2,
+            "moveSpeed": 15,
+            "lifeRegen": 2
+          },
+          "notes": [
+            "Ballista sentries gain projectile speed and piercing. Taking damage triggers Ballista Panic! for 5 seconds."
+          ]
+        }
+      ]
+    },
+    "Valhalla Knight armor": {
+      "reason": "EquipmentLab protocol 1 with Terraria Player.UpdateEquips and Calamity PostUpdateMiscEffects. Compared individual armor pieces and the equipped set in two disposable worlds. Movement is recorded before the default Calamity multiplier.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 60,
+            "damage.melee": 15,
+            "crit.melee": 15,
+            "damage.summon": 50,
+            "sentries": 3,
+            "moveSpeed": 20,
+            "lifeRegen": 4
+          },
+          "notes": [
+            "Ballista sentries gain projectile speed, fire rate and piercing. Taking damage triggers Ballista Panic! for 5 seconds."
+          ]
+        }
+      ]
+    },
+    "Molten armor": {
+      "reason": "EquipmentLab protocol 1 with Terraria Player.UpdateEquips and Calamity PostUpdateMiscEffects. Compared individual armor pieces and the equipped set in two disposable worlds. Movement is recorded before the default Calamity multiplier.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 25,
+            "damage.melee": 14,
+            "crit.melee": 7,
+            "speed.melee": 7,
+            "damage.trueMelee": 10
+          },
+          "notes": [
+            "Immunity to the On Fire! and Burning debuffs"
+          ]
+        }
+      ]
+    },
+    "Forbidden Circlet": {
+      "reason": "ForbiddenCirclet.IsArmorSet requires item types 3777 and 3778. UpdateEquip adds 10% summon damage and 15% Rogue velocity. UpdateArmorSet adds 105 maximum stealth. EquipmentLab individual observations supply defense, damage, mana and minion totals. Variable stealth damage is excluded.",
+      "requires": [
+        "CalamityMod/ForbiddenCirclet",
+        "AncientBattleArmorShirt",
+        "AncientBattleArmorPants"
+      ],
+      "variants": [
+        {
+          "effects": {
+            "defense": 21,
+            "damage.summon": 20,
+            "damage.magic": 10,
+            "velocity.rogue": 15,
+            "manaMax": 80,
+            "minions": 2,
+            "stealth": 105
+          },
+          "notes": [
+            "Includes Forbidden Robes and Forbidden Treads. The circlet alone grants 1 defense, 10% summon damage and 15% Rogue velocity.",
+            "The set enables the ancient storm and changes how summons interact with stealth strikes. Variable stealth damage is excluded."
+          ]
+        }
+      ]
+    }
+  },
   "accessories": {
     "Ankh Shield": {
       "effects": {
@@ -2003,9 +2202,10 @@
     },
     "Arcane Flower": {
       "effects": {
-        "manaCost": 8
+        "manaCost": 8,
+        "damage.magic": 5
       },
-      "reason": "Calamity runs on Terraria 1.4.4.9. Its page history says Terraria 1.4.5.7 added 5% magic damage and critical strike chance."
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds magic damage without the later Terraria magic crit bonus."
     },
     "Band of Regeneration": {
       "effects": {
@@ -2028,19 +2228,21 @@
     },
     "Celestial Shell": {
       "effects": {
-        "speed.melee": 10,
         "damage.all": 10,
         "crit.all": 2,
         "lifeRegen": 1,
         "defense": 4
       },
+      "immediate": {
+        "speed.melee": -10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase.",
       "notes": [
         "Turns the holder into a werewolf at night",
         "Turns the holder into a merfolk when entering water",
         "+15% mining speed",
         "+0.5 summon knockback"
-      ],
-      "reason": "The tooltip says \"minor increase\". Its page says it combines the Celestial Stone's stat bonuses, at all times, with the Moon Shell, so it uses the Celestial Stone's numbers."
+      ]
     },
     "Charm of Myths": {
       "effects": {
@@ -2082,6 +2284,143 @@
         "Stealth generates 4% faster"
       ],
       "reason": "Splits \"+10 maximum stealth, and stealth generates 4% faster\" into the stealth bonus and a note."
+    },
+    "Celestial Stone": {
+      "effects": {
+        "damage.all": 10,
+        "crit.all": 2,
+        "lifeRegen": 1,
+        "defense": 4
+      },
+      "immediate": {
+        "speed.melee": -10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase."
+    },
+    "Sun Stone": {
+      "effects": {},
+      "immediate": {
+        "speed.melee": -10
+      },
+      "notes": [
+        "During daytime, grants the shared celestial bonuses to damage, critical chance, life regeneration, defense, mining speed and minion knockback. Conditional effects excluded."
+      ],
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase. The setup sample is daytime."
+    },
+    "Moon Stone": {
+      "effects": {},
+      "notes": [
+        "At night or during an eclipse, grants the shared celestial bonuses to damage, critical chance, life regeneration, defense, mining speed and minion knockback. Conditional effects excluded."
+      ],
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase. Active at night or during an eclipse."
+    },
+    "Feral Claws": {
+      "effects": {
+        "speed.melee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. CalamityPlayer.OtherBuffEffects grants 10% melee speed at glove level 1."
+    },
+    "Fire Gauntlet": {
+      "effects": {
+        "damage.melee": 14,
+        "speed.melee": 14,
+        "damage.trueMelee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds 2% melee damage and replaces vanilla speed with 14% at glove level 4 in CalamityPlayer.OtherBuffEffects. Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Recon Scope": {
+      "effects": {
+        "damage.ranged": 15,
+        "crit.ranged": 5
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds 5% ranged damage and removes 5 points of ranged crit."
+    },
+    "Sniper Scope": {
+      "effects": {
+        "crit.ranged": 12
+      },
+      "notes": [
+        "Increases view range for guns (right click to zoom out)",
+        "Calamity adds 15% critical damage. This bonus is excluded from the estimate."
+      ],
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity cancels the ranged damage bonus, adds 2 points of ranged crit and increases critDamage by 0.15."
+    },
+    "Titan Glove": {
+      "effects": {
+        "damage.trueMelee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Power Glove": {
+      "effects": {
+        "speed.melee": 12,
+        "damage.trueMelee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Berserker's Glove": {
+      "effects": {
+        "defense": 8,
+        "speed.melee": 12,
+        "damage.trueMelee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Mechanical Glove": {
+      "effects": {
+        "damage.melee": 12,
+        "speed.melee": 12,
+        "damage.trueMelee": 10
+      },
+      "reason": "Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Elemental Gauntlet": {
+      "effects": {
+        "damage.melee": 15,
+        "speed.melee": 15,
+        "crit.melee": 5,
+        "damage.trueMelee": 20
+      },
+      "notes": [
+        "Increased melee knockback by 100%",
+        "+10% size for melee weapons",
+        "Enables autoswing for all melee weapons and whips",
+        "Melee attacks inflict the Elemental Mix debuff"
+      ],
+      "reason": "ElementalGauntlet.UpdateAccessory grants 10% true melee damage and sets kbGlove. CalamityPlayer.OtherBuffEffects grants 15% melee damage, 5% melee crit and level 5 glove speed. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+    },
+    "Magic Quiver": {
+      "effects": {
+        "damage.arrow": 10,
+        "arrowSave": 20
+      },
+      "notes": [
+        "Quivers share a single 10% boost to arrow velocity and weapon knockback and a single ammo saving roll."
+      ],
+      "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance."
+    },
+    "Molten Quiver": {
+      "effects": {
+        "damage.arrow": 10,
+        "arrowSave": 20,
+        "woodenArrowBonus": 2
+      },
+      "notes": [
+        "Quivers share a single 10% boost to arrow velocity and weapon knockback and a single ammo saving roll.",
+        "Converts ordinary wooden arrow projectiles to fire arrows."
+      ],
+      "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance."
+    },
+    "Stalker's Quiver": {
+      "effects": {
+        "damage.arrow": 10,
+        "arrowSave": 20
+      },
+      "notes": [
+        "Quivers share a single 10% boost to arrow velocity and weapon knockback and a single ammo saving roll.",
+        "Enemies are less likely to target you"
+      ],
+      "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance."
     }
   },
   "weaponReviews": [

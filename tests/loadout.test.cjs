@@ -14,9 +14,7 @@ for(const [playerClass,data] of Object.entries(classes)){
 }
 const roundEven=value=>{const floor=Math.floor(value),rest=value-floor;return rest>0.5||(rest===0.5&&floor%2)?floor+1:floor};
 const scaled=(base,multiplier)=>roundEven(Math.fround(base*Math.fround(multiplier)));
-const unchanged=(base=0,multiplier)=>multiplier!==undefined&&multiplier!==1&&scaled(base,multiplier)===base;
-const rollable=stats=>loadout.modifiers.filter(m=>loadout.sets[stats.modifiers].includes(m.group)&&(m.group==='rogue'||
- (!unchanged(stats.damage,m.damage)&&!unchanged(stats.useTime,m.speed)&&!unchanged(stats.mana,m.mana)&&!(m.knockback!==undefined&&m.knockback!==1&&!stats.knockback))));
+const rollable=stats=>loadout.modifiers.filter(m=>loadout.prefixPools[stats.prefixPool].includes(m.id));
 const modifier=(name,group)=>loadout.modifiers.find(m=>m.name===name&&(!group||m.group===group));
 const sharedBreaker = [classes.melee, classes.ranged].map(group => group.weapons.find(w => w.name === 'Prismatic Breaker').gameId);
 assert.deepEqual(sharedBreaker, ['CalamityMod/PrismaticBreaker', 'CalamityMod/PrismaticBreaker']);
@@ -25,11 +23,11 @@ assert.equal(loadout.weapons.Terrarian.modifiers,'terrarian');
 assert(rollable(loadout.weapons.Terrarian).some(m=>m.id==='84')&&!rollable(loadout.weapons.Terrarian).some(m=>m.id==='81'));
 assert.deepEqual(new Set(rollable(loadout.weapons['Wulfrum Knife']).map(m=>m.group)),new Set(['rogue']));
 assert(rollable(loadout.weapons["Night's Edge"]).some(m=>m.id==='81'),'Swords roll melee modifiers');
-assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.knockback),'No knockback modifiers without knockback');
-assert(!rollable(loadout.weapons['Wand of Sparking']).some(m=>m.mana),'No mana modifiers that would round to no change');
-assert.equal(loadout.weapons['Coin Gun'].damage,0);assert(loadout.weapons['Coin Gun'].corrected);
-// Terraria 1.4.4.9 summon staves cost mana (1.4.5 removed it), so they can roll mana modifiers.
-assert.deepEqual(['Imp Staff','Pygmy Staff','Flinx Staff'].map(name=>loadout.weapons[name].mana),[10,10,5]);
+// Loaded Calamity accepts modifiers even when one component has no effect.
+assert(rollable(loadout.weapons['Wand of Sparking']).some(m=>m.id==='83'));
+assert(!rollable(loadout.weapons['Coin Gun']).length);
+assert(!rollable(loadout.weapons['Wulfrum Knife']).some(m=>m.id==='rogue-glorious'));
+assert.equal(modifier('Serrated').speed, 0.9);
 assert(rollable(loadout.weapons['Imp Staff']).some(m=>m.name==='Mythical'));
 assert.equal(loadout.weapons['Ballista Cane'].mana,10);
 
@@ -86,6 +84,13 @@ select('loadout-armor','Hallowed armor');
 select('loadout-class','melee');
 assert.equal(get('loadout-armor').value,'Hallowed armor');
 assert.equal(options('loadout-head')[Number(get('loadout-head').value)].text,'Mask');
+select('loadout-armor', 'Ancient Hallowed armor');
+assert.deepEqual(options('loadout-head').map(o=>o.text), ['Mask', 'Helmet', 'Headgear', 'Hood']);
+assert.equal(loadout.armor['Ancient Hallowed armor'].variants[3].pieceId, 'AncientHallowedHood');
+select('loadout-armor', 'Chlorophyte armor');
+assert.deepEqual(options('loadout-head').map(o=>o.text), ['Mask', 'Helmet', 'Headgear']);
+assert.equal(loadout.armor['Beetle armor'].variants.find(v=>v.name==='Shell').pieceId, 'BeetleShell');
+select('loadout-armor', 'Hallowed armor');
 // Milestones limit the weapons and armor on offer.
 const reachedBy=stageName=>new Set([...stageOrder.slice(0,stageOrder.indexOf(stageName)+1),completes[stageName]]);
 select('loadout-stage','Plantera');
@@ -105,6 +110,21 @@ assert(options('loadout-modifier').some(o=>o.value==='81'),'Whips can be Legenda
 select('loadout-class','rogue');
 select('loadout-weapon','Wulfrum Knife');
 assert(options('loadout-modifier').slice(1).every(o=>o.value.startsWith('rogue-')));
+assert(!options('loadout-modifier').some(o=>o.value==='rogue-glorious'));
+select('loadout-modifier','rogue-serrated');
+assert.equal(stat('Use time'), scaled(loadout.weapons['Wulfrum Knife'].useTime, 0.9) + ' frames');
+select('loadout-modifier','');
+const prefixExport = require('../data/game/registry.json').weaponPrefixes;
+for (const row of loadout.modifiers) {
+ const sample = prefixExport.find(prefix=>prefix.id===row.gameId);
+ assert(sample.weight>0);
+ const accepted = new Set(sample.eligible);
+ for (const [key, group] of Object.entries(classes)) for (const weapon of group.weapons) {
+  const stats = loadout.weapons[weapon.name];
+  const expected = accepted.has(weapon.gameId) && (row.group==='rogue')===(stats.damageType==='rogue');
+  assert.equal(loadout.prefixPools[stats.prefixPool].includes(row.id), expected, weapon.name+' '+row.id);
+ }
+}
 // Accessories: bundled data, slot rules, and their bonuses in the totals.
 const {accessories}=loadout;
 assert(accessories.length>100,'Expected the combat accessory list');
@@ -114,13 +134,13 @@ const accessory=name=>accessories.find(item=>item.name===name);
 assert.deepEqual(accessory('Warrior Emblem').effects,{'damage.melee':15});
 assert.deepEqual(accessory('Destroyer Emblem').effects,{'damage.all':10,'crit.all':8});
 assert.equal(accessory('Mechanical Glove').effects['speed.melee'],12,'"12% increased melee damage and speed" covers both');
-assert.deepEqual(accessory('Magic Quiver').effects,{ammoSave:20});
-assert(accessory('Magic Quiver').notes.some(note=>/arrow damage by 10%/.test(note)),'Bonuses the tool cannot add up stay as text');
+assert.deepEqual(accessory('Magic Quiver').effects,{'damage.arrow':10,arrowSave:20});
+assert(accessory('Magic Quiver').notes.some(note=>/single ammo saving roll/.test(note)),'Shared conservation is explained');
 assert(!Object.keys(accessory('Sun Stone').effects).length&&accessory('Sun Stone').notes.length,'Daytime-only bonuses are kept as text');
 assert.equal(accessory('Band of Starpower').effects.manaMax,20,'Terraria 1.4.4.9 numbers, as Calamity uses');
 assert.equal(accessory('Band of Starpower').source,'override');
 assert(!accessory('Catalyst Band'),'Terraria 1.4.5 accessories are left out');
-const slots=()=>walk(get('accessory-list')).filter(node=>node.tag==='select');
+const slots=()=>walk(get('accessory-list')).filter(node=>node.tag==='select' && node.id.startsWith('accessory-slot-'));
 const slotOptions=node=>node.children.flatMap(child=>child.tag==='optgroup'?child.children:[child]).map(option=>option.value);
 const equip=(index,name)=>{const node=slots()[index];node.value=name;node.dispatchEvent(new Event('change'))};
 const totalRow=key=>walk(get('loadout-bonuses')).find(node=>node.tag==='li'&&node.dataset.effect===key);
@@ -136,7 +156,79 @@ assert.equal(stat('Damage'),String(Math.floor(edge.damage*1.25+1e-6)),'Damage bo
 assert.equal(stat('Critical chance'),(edge.crit??4)+8+'%');
 assert.equal(totalRow('damage.melee').className,'applies');
 assert.match(totalRow('crit.all').title,/Destroyer Emblem \+8%/);
+const prefixSlot = index => walk(get('accessory-list')).find(node => node.id === 'accessory-prefix-' + index);
+function setPrefix(index, value) {
+ const input = prefixSlot(index);
+ assert(slotOptions(input).includes(value));
+ input.value = value;
+ input.dispatchEvent(new Event('change'));
+}
+assert.equal(prefixSlot(1).children.length, 24);
+setPrefix(1, 'Menacing');
+setPrefix(2, 'Menacing');
+assert.equal(stat('Damage'), String(Math.floor(edge.damage * 1.33 + 1e-6)));
+assert.match(totalRow('damage.all').title, /Menacing · Warrior Emblem/);
+setPrefix(1, 'Warding');
+setPrefix(2, 'Armored');
+assert.equal(totalRow('defense').children[1].textContent, '6');
+assert.equal(totalRow('damageReduction').children[1].textContent, '+1.5%');
+select('accessory-slots','6');
+assert.equal(prefixSlot(1).value, 'Warding');
+equip(0, 'Mechanical Glove');
+assert.equal(prefixSlot(1).value, '');
+equip(0, 'Warrior Emblem');
+assert.equal(prefixSlot(1).value, '');
+equip(1, '');
+assert(!prefixSlot(2) && !totalRow('damageReduction'));
+equip(1, 'Destroyer Emblem');
+select('accessory-slots','5');
+assert.equal(prefixSlot(2).value, '');
 assert.deepEqual(walk(get('accessory-list')).filter(node=>node.className==='slot filled').map(node=>node.dataset.slot),['1','2']);
+assert.deepEqual(accessory('Arcane Flower').effects, { manaCost: 8, 'damage.magic': 5 });
+assert.deepEqual(accessory('Sniper Scope').effects, { 'crit.ranged': 12 });
+assert.deepEqual(accessory('Recon Scope').effects, { 'damage.ranged': 15, 'crit.ranged': 5 });
+equip(2, 'Feral Claws');
+assert.match(totalRow('speed.melee').title, /10%/);
+equip(3, 'Fire Gauntlet');
+assert.match(totalRow('speed.melee').title, /^Fire Gauntlet .*14%$/);
+assert.match(totalRow('damage.melee').title, /Fire Gauntlet .*14%/);
+setPrefix(3, 'Warding');
+assert(totalRow('defense'));
+equip(3, '');
+assert.match(totalRow('speed.melee').title, /Feral Claws/);
+equip(2, 'Celestial Shell');
+assert(!totalRow('speed.melee'));
+equip(3, 'Celestial Stone');
+assert.equal(totalRow('defense').children[1].textContent, '4');
+assert.match(totalRow('speed.melee').title, /Celestial Shell .*10%/);
+equip(2, '');
+assert(!totalRow('speed.melee'));
+equip(3, '');
+// True melee glove damage is shared even when the gloves have different speed tiers.
+equip(0, '');
+equip(1, '');
+select('loadout-weapon', 'Volcano');
+equip(0, 'Titan Glove');
+assert.equal(stat('Damage'), '44');
+equip(1, 'Fire Gauntlet');
+assert.equal(stat('Damage'), '49');
+equip(2, 'Elemental Gauntlet');
+assert.equal(stat('Damage'), '59');
+assert.match(totalRow('damage.trueMelee').title, /^Elemental Gauntlet .*20%$/);
+assert.match(totalRow('speed.melee').title, /^Elemental Gauntlet .*15%$/);
+select('loadout-weapon', 'Arkhalis');
+assert.equal(stat('Damage'), '37');
+assert.equal(stat('Use time'), loadout.weapons.Arkhalis.useTime + ' frames');
+assert.equal(totalRow('damage.trueMelee').className, 'applies');
+assert.notEqual(totalRow('speed.melee').className, 'applies');
+select('loadout-weapon', 'Enchanted Boomerang');
+assert.equal(stat('Damage'), '27');
+assert.notEqual(totalRow('damage.trueMelee').className, 'applies');
+assert.equal(stat('Use time'), loadout.weapons['Enchanted Boomerang'].useTime + ' frames');
+equip(2, '');
+equip(1, 'Destroyer Emblem');
+equip(0, 'Warrior Emblem');
+select('loadout-weapon', "Night's Edge");
 // The class filter hides other classes' accessories unless it is turned off.
 const relevant=get('accessory-relevant');
 select('loadout-class','mage');
@@ -144,6 +236,17 @@ assert.deepEqual(slots().slice(0,2).map(node=>node.value),['Warrior Emblem','Des
 assert(slotOptions(slots()[2]).includes('Sorcerer Emblem')&&!slotOptions(slots()[2]).includes('Ranger Emblem'));
 relevant.checked=false;relevant.dispatchEvent(new Event('change'));
 assert(slotOptions(slots()[2]).includes('Ranger Emblem'));
+// A conflicting item may replace its counterpart but cannot occupy another slot.
+for (const [first, second] of [['Feather Crown','Moonstone Crown'], ['Profaned Soul Artifact','Profaned Soul Crystal']]) {
+ equip(2,first);
+ assert(!slotOptions(slots()[3]).includes(second));
+ assert(slotOptions(slots()[2]).includes(second));
+ equip(3,second);
+ assert.equal(slots()[3].value,'');
+ equip(2,second);
+ assert(!slotOptions(slots()[3]).includes(first));
+ equip(2,'');
+}
 // Wings: one pair at a time.
 const wings=accessories.filter(item=>item.wings);
 if(wings.length>1){
@@ -160,10 +263,37 @@ select('loadout-stage','');
 // More slots, then fewer: accessories in removed slots come off.
 select('accessory-slots','7');assert.equal(slots().length,7);
 equip(6,'Sorcerer Emblem');
+setPrefix(7, 'Warding');
 assert(totalRow('damage.magic'));
 select('accessory-slots','5');assert.equal(slots().length,5);
 assert(!totalRow('damage.magic'),'The seventh slot is gone with its emblem');
 assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').length);
+select('world-mode', 'My World');
+const toggleUpgrade = label => {
+ const box = find(get('world-checks'), node => node.value === label)[0];
+ box.checked = !box.checked;
+ box.dispatchEvent(new Event('change'));
+};
+assert(get('manual-slots').hidden);
+toggleUpgrade('Demon Heart slot (also Onion used in Master)');
+assert.equal(slots().length, 5);
+select('world-difficulty', 'Expert');
+assert.equal(slots().length, 6);
+toggleUpgrade('Celestial Onion used outside Master');
+assert.equal(slots().length, 7);
+assert.equal(prefixSlot(7).value, 'Warding');
+assert(totalRow('damage.magic'));
+select('world-difficulty', 'Master');
+assert.equal(slots().length, 7);
+toggleUpgrade('Demon Heart slot (also Onion used in Master)');
+assert.equal(slots().length, 6);
+assert(!totalRow('damage.magic'));
+get('inactive-accessories').children[0].dispatchEvent(new Event('click'));
+select('world-mode', 'Guide');
+select('accessory-slots', '7');
+assert(!prefixSlot(7));
+assert(!totalRow('damage.magic'));
+select('accessory-slots', '5');
 console.log('Accessory checks passed.',{accessories:accessories.length,withStats:accessories.filter(item=>Object.keys(item.effects).length).length,wings:wings.length});
 
 // Equipment can change the same loadout while preserving its catalog filters.
@@ -225,6 +355,13 @@ assert.equal(get('dock-weapon').textContent,'Terrarian');
 select('query','','input');chooseEquipment('Accessories');
 assert.equal(get('equipment-stage-field').hidden,true);
 assert.equal(get('dock-target-field').hidden,false);
+equipFromIndex('Feather Crown');
+equipFromIndex('Moonstone Crown');
+assert.match(get('dock-status').textContent,/cannot be equipped with Feather Crown/);
+select('dock-target','0');
+equipFromIndex('Moonstone Crown');
+assert.equal(slots()[0].value,'Moonstone Crown');
+equip(0,'');
 select('phase','Hardmode');select('source','Terraria');
 assert.deepEqual(rowNames().sort(),accessories.filter(item=>item.phase==='Hardmode'&&item.origin==='Terraria').map(item=>item.name).sort());
 select('equipment-sort','bonus');

@@ -22,6 +22,18 @@ function world() {
   return { ...atlas, check, inspect };
 }
 
+test('Equipment dock follows character slots before opening Loadout', () => {
+  const { get, select, check } = world();
+  select('world-difficulty', 'Master');
+  assert.equal(get('dock-target').children.length, 7);
+  check('Demon Heart slot (also Onion used in Master)');
+  assert.equal(get('dock-target').children.length, 8);
+  select('dock-target', '6');
+  select('world-difficulty', 'Classic');
+  assert.equal(get('dock-target').value, '');
+  assert.equal(get('dock-target').children.length, 6);
+});
+
 test('My World evaluates distinct mechanical wins and altar progression independently', () => {
   const { select, check, inspect } = world();
   check('Wall of Flesh');

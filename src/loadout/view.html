@@ -48,7 +48,7 @@
   <section class="accessory-panel" aria-labelledby="accessories-heading">
     <div class="accessory-head">
       <h3 id="accessories-heading">Accessories</h3>
-      <div class="field slot-count">
+      <div class="field slot-count" id="manual-slots">
         <span class="field-label" id="accessory-slots-label">Slots</span>
         <div class="segmented" id="accessory-slot-buttons" role="group" aria-labelledby="accessory-slots-label" aria-describedby="accessory-slots-hint"></div>
         <select id="accessory-slots" hidden></select>
@@ -57,7 +57,8 @@
         <input id="accessory-relevant" type="checkbox" checked><span>Only list accessories for this weapon’s class</span>
       </label>
     </div>
-    <p class="slot-hint" id="accessory-slots-hint">A Demon Heart, a Celestial Onion and Master Mode each add a slot.</p>
+    <p class="slot-hint" id="accessory-slots-hint">Choose a slot count for comparison. Equip an accessory to choose its modifier.</p>
+    <div id="inactive-accessories"></div>
     <div class="suggestions" id="accessory-suggestions"></div>
     <div class="accessory-slots" id="accessory-list"></div>
   </section>

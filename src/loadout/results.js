@@ -32,7 +32,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (result.mana !== null) grid.append(statBox('Mana cost', String(result.mana), result.mana !== stats.mana ? stats.mana + ' base' : 'Base'));
     if (result.velocity !== null) grid.append(statBox('Velocity', round(result.velocity), result.velocity !== stats.velocity ? round(stats.velocity) + ' base' : 'Base'));
     if (modifier?.size) grid.append(statBox('Size', signed(Math.round((modifier.size - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
-    if (modifier?.stealth) grid.append(statBox('Stealth generation', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
+    if (modifier?.stealth) grid.append(statBox('Stealth strike damage', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
     const estimate = element('div', 'estimate');
     const listed = labels => labels.length > 1 ? labels.slice(0, -1).join(', ') + ' and ' + labels.at(-1) : labels[0];
     const after = result.ammo ? ', with ' + result.ammo.name + '.' : stats.usesAmmo ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.';
@@ -56,9 +56,19 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       const ammo = result.ammo;
       estimate.append(element('p', 'shots', ammo.name + ' · ' + signed(result.ammoDamage) + ' damage, ' +
         signed(ammo.shootSpeed, '') + ' velocity and ' + signed(ammo.knockBack, '') + ' knockback.' +
-        (result.converted ? ' Registered projectile: ' + result.converted + '.' : ammo.projectile ? ' Default projectile: ' + ammo.projectile + '.' : '') +
-        ' Other conversions, ammo effects and consumption are outside this estimate.'));
+        ' Selected projectile: ' + (result.converted || ammo.projectile) + '. Firing effects can change this selection.'));
+      const consumption = [];
+      if (!ammo.consumable) consumption.push('This ammunition is nonconsumable.');
+      else {
+        if (stats.ammoTiming) consumption.push('Only the ' + stats.ammoTiming + ' shot of each use can consume ammo.');
+        if (stats.ammoSavings || result.quiverSave) {
+          const spent = (1 - (stats.ammoSavings || 0)) * (1 - (result.quiverSave || 0) / 100);
+          consumption.push('Ammo saved by weapon and quivers: ' + round(100 * (1 - spent)) + '% before other effects.');
+        }
+      }
+      if (consumption.length) estimate.append(element('p', 'shots', consumption.join(' ')));
     }
+    if (stats.noSpeed) estimate.append(element('p', 'shots', 'This damage class ignores equipment attack speed. Weapon modifiers still affect base timing.'));
     if (stats.extraDamage) estimate.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
     const steps = element('ul', 'breakdown');
     const step = text => steps.append(element('li', null, text));
@@ -100,16 +110,20 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (steps.children.length) loadoutResult.append(steps);
     loadoutResult.append(source);
   }
-  function renderBonuses(armor, accessories, effects, result) {
+  function renderBonuses(armor, accessories, effects, result, prefixes) {
     loadoutBonuses.replaceChildren(element('h3', null, 'Equipment bonuses'));
     const sources = [...(armor ? [{ name: armor.name, effects: armor.variant.effects, notes: armor.variant.notes, source: armor.entry.source }] : []),
       ...accessories.map(item => ({ name: item.name, effects: item.effects, notes: item.notes, source: item.source }))];
+    for (const item of accessories) {
+      const prefix = prefixes.get(item.gameId);
+      if (prefix) sources.push({ name: prefix.name + ' · ' + item.name, effects: prefix.effects, notes: [], source: 'prefix' });
+    }
     if (!sources.length) {
       loadoutBonuses.append(element('p', 'loadout-empty', 'No armor or accessories selected. Choose them above to add their bonuses.'));
       return;
     }
     if (armor) loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? ' · with ' + armor.variant.name : '')));
-    if (accessories.length) loadoutBonuses.append(element('p', 'loadout-accessory-names', accessories.map(item => item.name).join(' · ')));
+    if (accessories.length) loadoutBonuses.append(element('p', 'loadout-accessory-names', accessories.map(item => [prefixes.get(item.gameId)?.name, item.name].filter(Boolean).join(' ')).join(' · ')));
     const keys = Object.keys(effects).filter(key => effects[key]).sort((a, b) => effectRank(a) - effectRank(b));
     if (keys.length) {
       const ul = element('ul', 'effects');
@@ -130,7 +144,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       for (const note of source.notes) notes.append(element('li', null, note));
       loadoutBonuses.append(notes);
     }
-    const hosts = [...new Set(sources.map(source => sourceLabels[source.source] || 'the wikis'))];
+    const hosts = [...new Set(sources.map(source => source.source === 'prefix' ? 'in-game prefix samples' : sourceLabels[source.source] || 'the wikis'))];
     loadoutBonuses.append(element('p', 'recipe-source', 'Bonuses from ' + hosts.join(' and ') + '.'));
   }
   function renderCompare(weapon, current, effects) {
@@ -146,7 +160,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const score = row => perSecond ? row.result.estimate : row.result.damage;
     const baseline = score(rows[0]);
     rows.sort((a, b) => score(b) - score(a) || (a.modifier?.name || '').localeCompare(b.modifier?.name || '', 'en'));
-    compareNote.textContent = options.length + ' modifiers this weapon can roll, with the equipment above, sorted by ' +
+    compareNote.textContent = options.length + ' compatible modifiers with the equipment above, sorted by ' +
       (perSecond ? 'estimated damage per second.' : 'damage.') + ' Select one to equip it.';
     const canCrit = rows[0].result.canCrit, mana = rows[0].result.mana !== null;
     const otherFields = ['velocity', 'size', 'stealth'], other = options.some(modifier => modifierSummary(modifier, otherFields));

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { openAtlas, find } = require('./support/atlas.cjs');
+const { openAtlas, find, walk } = require('./support/atlas.cjs');
 
 test('ammo follows the weapon category and contributes to estimates and comparisons', () => {
   const { get, select, loadout } = openAtlas();
@@ -42,9 +42,15 @@ test('ammo follows the weapon category and contributes to estimates and comparis
   assert.equal(stat('Damage'), '4');
   select('loadout-ammo', 'MusketBall');
   assert.equal(+stat('Damage'), 4 + loadout.ammunition.MusketBall.damage);
+  assert(find(result, node => node.textContent?.includes('33.33% before other effects')).length);
+  select('loadout-ammo', 'EndlessMusketPouch');
+  assert(find(result, node => node.textContent?.includes('nonconsumable')).length);
+  select('loadout-weapon', 'Clockwork Assault Rifle');
+  select('loadout-ammo', 'MusketBall');
+  assert(find(result, node => node.textContent?.includes('last shot')).length);
   select('loadout-weapon', 'Grenade Launcher');
   select('loadout-ammo', 'RocketI');
-  assert(find(result, node => node.textContent?.includes('Registered projectile: GrenadeI')).length);
+  assert(find(result, node => node.textContent?.includes('Selected projectile: GrenadeI')).length);
   select('loadout-weapon', 'Sandgun');
   select('loadout-ammo', 'SandBlock');
   const sandDamage = +stat('Damage');
@@ -56,4 +62,32 @@ test('ammo follows the weapon category and contributes to estimates and comparis
   select('loadout-weapon', 'Spectre Staff');
   assert.equal(ammo.value, '');
   assert(get('loadout-ammo-field').hidden);
+});
+
+test('quivers share conservation and velocity while damage stacks after projectile selection', () => {
+  const { get, select } = openAtlas();
+  get('view-loadout').dispatchEvent(new Event('click'));
+  select('loadout-class', 'ranged');
+  select('loadout-weapon', 'Wooden Bow');
+  select('loadout-armor', '');
+  select('loadout-ammo', 'WoodenArrow');
+  const result = get('loadout-result');
+  const stat = label => find(result, node => node.className === 'stat' && node.children[0].textContent === label)[0].children[1].children[0].textContent;
+  const equip = (i, name) => {
+    const slot = walk(get('accessory-list')).find(node => node.id === 'accessory-slot-' + i);
+    slot.value = name;
+    slot.dispatchEvent(new Event('change'));
+  };
+  equip(1, 'Magic Quiver');
+  assert.equal(stat('Velocity'), '10.01');
+  equip(2, 'Molten Quiver');
+  assert.equal(stat('Velocity'), '10.01');
+  assert.equal(stat('Damage'), '12');
+  assert(find(result, node => node.textContent?.includes('Selected projectile: FireArrow')).length);
+  assert(find(result, node => node.textContent?.includes('20% before other effects')).length);
+  select('loadout-weapon', "The Bee's Knees");
+  assert(find(result, node => node.textContent?.includes('Selected projectile: BeeArrow')).length);
+  select('loadout-weapon', 'Minishark');
+  select('loadout-ammo', 'MusketBall');
+  assert(find(result, node => node.textContent?.includes('33.33% before other effects')).length);
 });

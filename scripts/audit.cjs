@@ -20,7 +20,60 @@ for (const item of game.items) {
   names.get(item.name).push(item.id);
 }
 const ids = rows => rows.map(i => i.id);
+// A missing delta can reflect a later hook or a conditional buff. Never infer zero.
+const samples = new Map(game.accessorySamples.map(row => [row.id, row]));
+const accessoryReview = { functionalHookPending: [], explained: [], differences: [], unobserved: [], matches: 0 };
+for (const { name, effects } of accessories) {
+  const id = links[name], sample = samples.get(id);
+  if (!sample) continue;
+  if (!sample.functionalHook) accessoryReview.functionalHookPending.push(id);
+  const current = overrides.accessories?.[name]?.effects ?? effects;
+  for (const [key, observed] of Object.entries(sample.effects)) {
+    if (current[key] === observed) accessoryReview.matches++;
+    else if (overrides.accessories?.[name]?.immediate?.[key] === observed) {
+      accessoryReview.explained.push({ id, key, observed, reason: overrides.accessories[name].reason });
+    } else accessoryReview.differences.push({ id, key, observed, catalog: current[key] ?? null });
+  }
+  const keys = Object.keys(current).filter(key => !Object.hasOwn(sample.effects, key));
+  if (keys.length) accessoryReview.unobserved.push({ id, keys });
+}
+const observations = readJson('data/game/equipment-effects.json');
+require('./measure-effects.cjs').validate(observations);
+const worldEffects = { matches: 0, scaledMovement: [], differences: [], unobserved: [], limitations: [], variantReview: [] };
+const accessoryNames = new Map(Object.entries(links).map(([name, id]) => [id, name]));
+const catalogEffects = new Map(accessories.map(item => [item.name, overrides.accessories?.[item.name]?.effects ?? item.effects]));
+const armorStats = readJson('data/loadout/armor-stats.json').armor;
+const variantIds = readJson('data/equipment/armor-variants.json');
+for (const row of observations.samples) {
+  if (row.limitation) { worldEffects.limitations.push(row); continue; }
+  const [id] = row.ids;
+  let current;
+  if (row.kind === 'accessory') current = catalogEffects.get(accessoryNames.get(id));
+  if (row.kind === 'combination' || row.kind === 'piece') {
+    const entry = armor.find(item => row.ids.every(key => item.gameIds.includes(key)) ||
+      overrides.armor?.[item.name]?.requires?.every(key => row.ids.includes(key)));
+    if (!entry || (row.kind === 'piece' && entry.gameIds.length > 1)) continue;
+    if (row.kind === 'piece' && overrides.armor?.[entry.name]?.requires) continue;
+    const variants = (overrides.armor?.[entry.name] ?? armorStats[entry.name])?.variants;
+    const matches = variants?.length === 1 ? variants : variants?.filter(v =>
+      row.ids.includes(variantIds[entry.name]?.[v.name]));
+    if (matches?.length !== 1) { worldEffects.variantReview.push(row.ids); continue; }
+    current = matches[0].effects;
+  }
+  if (!current) continue;
+  for (const [key, observed] of Object.entries(row.effects)) {
+    // CalamityPlayer.PostUpdateMiscEffects multiplies movement by DefaultMoveSpeedBoost.
+    if (key === 'moveSpeed' && Math.abs(current[key] * observations.baseline.moveSpeed / 100 - observed) < 0.0001) {
+      worldEffects.scaledMovement.push({ ids: row.ids, observed, catalog: current[key] });
+    } else if (current[key] === observed) worldEffects.matches++;
+    else worldEffects.differences.push({ ids: row.ids, key, observed, catalog: current[key] ?? null });
+  }
+  const keys = Object.keys(current).filter(key => !Object.hasOwn(row.effects, key));
+  if (keys.length) worldEffects.unobserved.push({ ids: row.ids, keys });
+}
 const report = {
+  worldEffects,
+  accessoryReview,
   versions: game.targetVersions,
   counts: { items: game.items.length, recipes: game.recipes.length, weapons: new Set(weapons.map(w => w.gameId)).size,
     armor: armor.length, accessories: accessories.length, reviews: overrides.weaponReviews.length },
