@@ -1,5 +1,5 @@
 // Follow one edge per click. Cyclic conversions never expand recursively.
-function createRecipeExplorer(index, openGuide) {
+function createRecipeExplorer(index, openGuide, world) {
   const { labels, members, recipes, sources } = index;
   const yields = new Map();
   const panel = document.querySelector('#recipe-explorer');
@@ -13,7 +13,12 @@ function createRecipeExplorer(index, openGuide) {
     if (entries) return;
     entries = Object.keys(labels).sort((a,b) => labels[a].localeCompare(labels[b], 'en'));
     for (const [result, rows] of Object.entries(sources)) {
-      for (const { from, kind } of rows) {
+      for (const { from, kind, key } of rows) {
+        if (key) {
+          if (!yields.has(key)) yields.set(key, new Map());
+          if (!yields.get(key).has('unlock')) yields.get(key).set('unlock', new Set());
+          yields.get(key).get('unlock').add(result);
+        }
         if (!yields.has(from)) yields.set(from, new Map());
         const groups = yields.get(from);
         if (!groups.has(kind)) groups.set(kind, new Set());
@@ -64,6 +69,14 @@ function createRecipeExplorer(index, openGuide) {
   function conditionText(key) {
     const name = key.split(/[.+]/).at(-1);
     const known = {
+      HalloweenWeapons: 'Halloween · eligible weak enemies',
+      YoyoCascade: 'Before Hardmode · after Skeletron · near the bottom of the world',
+      YoyosAmarok: 'Hardmode · Snow biome', YoyosYelets: 'Hardmode · Jungle · after any mechanical boss',
+      YoyosKraken: 'Hardmode · Dungeon · after Plantera',
+      YoyosHelFire: 'Hardmode · deep Cavern or Underworld · outside the Dungeon',
+      JungleKeyCondition: 'Hardmode · Jungle', CorruptKeyCondition: 'Hardmode · Corruption',
+      CrimsonKeyCondition: 'Hardmode · Crimson', HallowKeyCondition: 'Hardmode · Hallow',
+      FrozenKeyCondition: 'Hardmode · Snow', DesertKeyCondition: 'Hardmode · Desert',
       IsExpert: 'Expert or Master', NotExpert: 'Below Expert', IsMasterMode: 'Master mode',
       NotMasterMode: 'Below Master', DownedMechBossAll: 'All three mechanical bosses defeated',
       DownedMechBossAny: 'At least one mechanical boss defeated',
@@ -75,13 +88,28 @@ function createRecipeExplorer(index, openGuide) {
     return name.replace(/^LegacyHack_/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
   }
   function showSources(id) {
-    const verbs = { npc: 'Dropped by', item: 'Open', shop: 'Sold by', shimmer: 'Shimmer input' };
-    const headings = { npc: 'Reported drops', item: 'Possible contents', shop: 'Registered stock', shimmer: 'Shimmer output' };
+    const verbs = { growth: 'Harvest', global: 'Rule', developer: 'Developer reward from', chest: 'Loot', fish: 'Catch', travel: 'Rotating stock', quest: 'Reward', npc: 'Dropped by', item: 'Open', shop: 'Sold by', shimmer: 'Shimmer input', exhume: 'Exhume input' };
+    const headings = { growth: 'Possible growth', global: 'Conditional rewards', developer: 'Possible developer rewards', chest: 'Possible loot', unlock: 'Unlocks', fish: 'Possible catches', travel: 'Possible stock', quest: 'Quest rewards', npc: 'Reported drops', item: 'Possible contents', shop: 'Registered stock', shimmer: 'Shimmer output', exhume: 'Exhume output' };
     if (sources[id]) {
       detail.append(element('h4', null, 'Possible sources'));
       const shown = new Set();
-      for (const { from, kind, quantity, conditions = [], specialCurrency } of sources[id]) {
+      for (const source of sources[id]) {
+        const { from, kind, quantity, conditions = [], specialCurrency } = source;
         const notes = conditions.map(conditionText);
+        if (kind === 'global') notes.push('Eligible enemies only');
+        if (source.access) {
+          if (source.evil) notes.push(source.evil + ' world');
+          if (source.useStage) notes.push('Usable after ' + source.useStage);
+          if (source.key && world.active() && !world.route(source.key)) notes.push('Key still needed');
+          if (source.quest) notes.push('Quest ' + source.quest);
+          if (source.stage) notes.push('After ' + source.stage);
+          if (source.beforeHardmode) notes.push('Pre-Hardmode only');
+          if (source.any) notes.push('Defeat one of ' + source.any.join(', '));
+          if (source.note) notes.push(source.note);
+          if (!source.referenceOnly && world.active() && !world.meetsSource(source)) notes.unshift('Access or progress still needed');
+        }
+        if (!world.compatible(conditions)) notes.unshift('Outside your world settings');
+        if (kind === 'exhume') notes.push('Enchant with Calamitas');
         if (specialCurrency) notes.push('Special currency');
         const text = [quantity && 'Yield × ' + quantity, ...notes].filter(Boolean).join(' · ');
         const key = JSON.stringify([kind, from, text]);
@@ -89,6 +117,7 @@ function createRecipeExplorer(index, openGuide) {
         shown.add(key);
         const row = element('div', 'source-row');
         row.append(element('span', null, verbs[kind]), link(from), element('small', null, text));
+        if (source.key) row.append(element('span', null, 'Requires'), link(source.key));
         detail.append(row);
       }
     }
@@ -96,7 +125,7 @@ function createRecipeExplorer(index, openGuide) {
       detail.append(element('h4', null, headings[kind]), ...Array.from(results, key => link(key)));
     }
   }
-  function visit(id) {
+  function visit(id, scroll = true) {
     prepare();
     history.push(id);
     detail.replaceChildren();
@@ -105,6 +134,8 @@ function createRecipeExplorer(index, openGuide) {
       visit(history.pop());
     }));
     detail.append(element('h3', null, labels[id]));
+    if (world.active()) detail.append(element('p', null, world.route(id) ?
+      'My World · Modeled route found' : 'My World · No confirmed route. Showing reference information.'));
     if (members[id]?.length) {
       detail.append(element('p', null, id.startsWith('tile:') ? 'Items placing this tile' : 'Accepted alternatives'));
       detail.append(...members[id].map(key => link(key)));
@@ -115,7 +146,8 @@ function createRecipeExplorer(index, openGuide) {
         ...row.inputs.map(([key, amount]) => link(key, amount)),
         element('p', null, row.stations.length ? 'Required stations' : 'By hand'),
         ...row.stations.map(key => link(key)));
-      for (const condition of row.conditions) block.append(element('p', null, condition));
+      for (const condition of row.conditions) block.append(element('p', null,
+        (world.missingDiscovery(condition) ? 'Still needed · ' : '') + condition));
       detail.append(block);
     }
     showSources(id);
@@ -126,10 +158,10 @@ function createRecipeExplorer(index, openGuide) {
       detail.append(element('h4', null, 'Used to make'));
       detail.append(...Array.from(uses.get(id), key => link(key)));
     }
-    detail.scrollIntoView?.({ block: 'nearest' });
+    if (scroll && panel.open && !document.querySelector('#crafting-view').hidden) detail.scrollIntoView?.({ block: 'nearest' });
   }
   query.addEventListener('input', search);
-  return function equipmentRecipes(item) {
+  function equipmentRecipes(item) {
     const ids = (item.gameIds || [item.gameId]).filter(id => recipes[id] || sources[id]);
     if (!ids.length) return null;
     const box = element('div', 'recipe-links');
@@ -143,5 +175,6 @@ function createRecipeExplorer(index, openGuide) {
       panel.scrollIntoView?.({ block: 'start' });
     }));
     return box;
-  };
+  }
+  return { equipmentRecipes, refresh() { if (history.length) visit(history.pop(), false); } };
 }

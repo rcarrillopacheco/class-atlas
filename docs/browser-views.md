@@ -7,14 +7,22 @@ Each feature folder has a `view.html` template, a `styles.css` stylesheet, and a
 | Feature | Responsibilities |
 | --- | --- |
 | [Equipment](../src/equipment/) | Class filters, the From and To milestone range, search, sorting, grouping, and equipment rows. |
-| [Crafting](../src/crafting/) | Recipe dropdowns, material and station lookups, and links back to the weapons that use them. The explorer in [explorer.js](../src/crafting/explorer.js) follows registered recipes and possible sources by ID, indexes yields on first use and keeps its own history. Equipment uses the same dropdown renderer. |
+| [Crafting](../src/crafting/) | Recipe dropdowns, material and station lookups, and links back to the weapons that use them. The explorer in [explorer.js](../src/crafting/explorer.js) follows registered recipes and possible sources by ID, links Shimmer and Exhume inputs to their outputs, indexes yields on first use and keeps its own history. Equipment uses the same dropdown renderer. |
 | [Loadout](../src/loadout/) | The progression phase and milestone limits, equipped items, accessory slots and suggestions, and modifier selection. Change calculations in [stats.js](../src/loadout/stats.js), result cards or comparison tables in [results.js](../src/loadout/results.js), and the searchable chooser and rows of buttons in [picker.js](../src/loadout/picker.js). |
 
 Shell markup and navigation buttons live in [index.html](../src/index.html). Use the [shared stylesheet](../src/styles.css) for theme tokens, common controls, and page layout. Reuse the [DOM helpers](../src/shared/dom.js) for common elements and the [browser catalog helpers](../src/shared/catalog.js) for class options, weapon ownership, and progression lookups.
 
+## World profiles
+
+[World settings](../src/shared/world.js) owns profile validation, storage and progression state. [Shared progression](../src/shared/progression.js) constructs routes and resolves dependencies for both the browser and command-line reports. The browser applies world-specific requirements before resolving routes. Guide mode skips this calculation. Use the shared eligibility and status functions in all three views. Profile changes refresh the explorer without adding history and preserve equipped items for comparison.
+
 ## Connect views through the app
 
 The [app entry point](../src/app.js) constructs the views and passes callbacks between them. Equipment rows call `equipItem` for weapons, armor, and accessories. Loadout owns the selection and updates the dock and results. A change to the Equip button’s placement belongs in Equipment. A change to what happens to the selected loadout milestone belongs in Loadout.
+
+My World uses explicit access flags for fishing locations and Traveling Merchant visits. Fishing access describes the actual biome, independent of native world evil. Mark a Dungeon chest and its matching key separately. The opposite-evil island checkbox confirms an opened chest. Its unlock requirements remain unverified. World evil determines the island and Dungeon alternatives in standard seeds. Crafting distinguishes obtaining Murasama from unlocking its use in Equipment and Loadout. Choose the highest Angler milestone reached to include earlier rewards. The explorer retains reference links when requirements are unmet. A modeled catch or rotating sale means it is possible under the selected conditions.
+
+The native ammunition select matches registry `usesAmmo` and `ammo` categories by persistent ID. The calculator checks compatibility again for each preview. Changing weapons keeps a compatible choice and clears incompatible ammo. The Crafting explorer supplies acquisition links for the selected ammo.
 
 Each Loadout chooser and row of buttons drives a hidden select that holds the value, the options and their milestone groups. The view's change handlers listen to the select, and the tests set the select directly or click the visible control. Fill a new select from the view script rather than the template, because the test harness does not read template options.
 

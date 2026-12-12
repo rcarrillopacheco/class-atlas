@@ -1,6 +1,6 @@
 {
   "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
-  "about": "Candidate starting points for review in the ordered Classic guide. Basic resources assume accessible terrain, alternate ores where present, and ordinary gathering. Boss IDs refer to registered encounters. No player-facing stages are imported from this file.",
+  "about": "Candidate starting points for review in the ordered guide. Basic resources assume accessible terrain, alternate ores where present, and ordinary gathering. Boss IDs refer to registered encounters. No player-facing stages are imported from this file.",
   "resources": {
     "Pre-boss": ["Wood", "StoneBlock", "DirtBlock", "SandBlock", "ClayBlock", "Cactus", "Cobweb", "Acorn", "CopperOre", "TinOre", "IronOre", "LeadOre", "SilverOre", "TungstenOre", "GoldOre", "PlatinumOre"],
     "Wall of Flesh": ["CobaltOre", "PalladiumOre"],
@@ -36,7 +36,7 @@
     "Plantera": ["Plantera"],
     "Leviathan and Anahita": ["CalamityMod/Leviathan", "CalamityMod/Anahita"],
     "Astrum Aureus": ["CalamityMod/AstrumAureus"],
-    "Golem": ["Golem"],
+    "Golem": ["Golem", "CalamityMod/Melter", "CalamityMod/PestilentSlime", "CalamityMod/PlaguebringerMiniboss", "CalamityMod/PlagueCharger", "CalamityMod/PlagueChargerLarge", "CalamityMod/Plagueshell", "CalamityMod/Viruling"],
     "Duke Fishron": ["DukeFishron"],
     "The Plaguebringer Goliath": ["CalamityMod/PlaguebringerGoliath"],
     "Empress of Light": ["HallowBoss"],

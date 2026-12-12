@@ -26,6 +26,11 @@ function gameWeaponStats(id) {
     crit: 4 + item.crit
   };
   if (item.useLimitPerAnimation != null) stats.useLimitPerAnimation = item.useLimitPerAnimation;
+  if (item.usesAmmo) {
+    stats.usesAmmo = item.usesAmmo;
+    if (item.launcherMatches) stats.launcherMatches = item.launcherMatches;
+    if (item.projectile === 'SandBallGun') stats.sandgun = true;
+  }
   if (item.mana) stats.mana = item.mana;
   if (item.shootSpeed) stats.velocity = item.shootSpeed;
   return stats;

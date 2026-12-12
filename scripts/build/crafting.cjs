@@ -3,7 +3,7 @@ const { readOptionalJson, origins } = require('../catalog.cjs');
 const { inlineSprite } = require('./sprites.cjs');
 const { gameRecipes } = require('./game-recipes.cjs');
 
-// Combine registered recipes with independently sourced transformations before applying corrections.
+// Combine game recipes and transformations before applying corrections.
 // The filtered guide covers weapons. The separate ID index includes every registered recipe.
 function loadCrafting(classes) {
   const atlas = new Map();
@@ -18,8 +18,7 @@ function loadCrafting(classes) {
   const registered = gameRecipes(atlas, materials);
   for (const [name, fields] of Object.entries(overrides.materials || {})) materials[name] = { ...materials[name], ...fields };
   const byResult = {};
-  const transformations = readOptionalJson('data/crafting/transformations.json').recipes;
-  for (const recipe of [...registered, ...transformations]) (byResult[recipe.result] ??= []).push(recipe);
+  for (const recipe of registered) (byResult[recipe.result] ??= []).push(recipe);
   for (const [result, list] of Object.entries(overrides.recipes || {})) {
     if (list === null) delete byResult[result];
     else byResult[result] = list.map(recipe => ({ source: 'override', ...recipe, result }));

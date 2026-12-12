@@ -1,5 +1,6 @@
 function startAtlas() {
   const atlas = createAtlas(JSON.parse(document.querySelector('#catalog').textContent));
+  atlas.world = createWorld(atlas);
   const viewSwitch = document.querySelector('#views');
   const names = ['equipment', 'crafting', 'loadout'];
   const views = Object.fromEntries(names.map(name => [name, document.querySelector('#' + name + '-view')]));
@@ -27,12 +28,17 @@ function startAtlas() {
       viewSwitch.scrollIntoView?.({ block: 'start' });
     },
   });
-  const loadout = createLoadoutView(atlas, { equipmentClass: () => equipment.selectedClass(), setView });
+  const loadout = createLoadoutView(atlas, { equipmentRecipes: crafting.equipmentRecipes, equipmentClass: () => equipment.selectedClass(), setView });
   const equipment = createEquipmentView(atlas, {
     recipeDropdown: crafting.recipeDropdown,
     equipItem: loadout.equipItem,
   });
 
+  atlas.world.listen(() => {
+    equipment.render();
+    crafting.worldChanged();
+    loadout.worldChanged();
+  });
   for (const name of names) buttons[name].addEventListener('click', () => setView(name));
   const guide = document.querySelector('#guide');
   document.querySelector('#notes').addEventListener('click', () => guide.showModal());

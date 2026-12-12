@@ -10,7 +10,7 @@ const phases = readJson('data/phases.json');
 const classes = loadEquipment(phases, registry);
 const crafting = loadCrafting(classes);
 const loadout = loadLoadout(phases, classes);
-const catalog = { phases, classes, crafting, loadout, registry, versions };
+const catalog = { phases, classes, crafting, loadout, registry, versions, guide: readJson('data/progression/guide.json') };
 const html = renderPage(catalog);
 
 const dist = path.join(root, 'dist');

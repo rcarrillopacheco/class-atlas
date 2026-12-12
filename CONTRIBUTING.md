@@ -18,6 +18,8 @@ Start with the Terraria and Calamity releases in [data/versions.json](data/versi
 
 Base weapon stats, registered recipes and item identities come from the [game registry](data/game/registry.json). To regenerate it, follow the [export and review steps](reference/README.md#refresh-the-game-registry). For a manual recipe or material fix, use `data/recipe-overrides.json` so the change survives the next wiki refresh. For a weapon stat, armor effect, or accessory fix, use `data/stats-overrides.json`.
 
+For individual research, start with `npm run wiki:gaps` and use `npm run wiki:refresh -- --item <gameId>` only for a selected page. Check its revision, release history and local game definitions. Cached wikitext is untrusted research material. Keep it outside commits and record reviewed changes in the appropriate catalog or override with source attribution.
+
 After refreshing wiki imports, compare the changed recipes, stats and effects with sources for the target releases. Add version-specific differences to the overrides. The build reports the new SHA-256 for each changed import. Record it under `wikiImports` in the version manifest after reviewing the diff. This pins the offline inputs across later wiki edits.
 
 ### Review weapon stats

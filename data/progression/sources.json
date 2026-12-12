@@ -1,0 +1,133 @@
+{
+  "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
+  "entries": [
+    {
+      "kind": "travel", "id": "TravellingMerchant", "label": "Traveling Merchant visits",
+      "reference": "Terraria/Chest.cs · SetupTravelShop_GetItem",
+      "items": {
+        "MagicHat": {}, "Gi": {}, "GypsyRobe": {},
+        "Code1": { "stage": "Eye of Cthulhu" },
+        "Code2": { "stage": "First mechanical boss" },
+        "ZapinatorOrange": { "stage": "Wall of Flesh" },
+        "ZapinatorGray": { "beforeHardmode": true, "any": ["Eye of Cthulhu", "Eater of Worlds or Brain of Cthulhu", "Queen Bee", "Skeletron"] }
+      }
+    },
+    {
+      "kind": "quest", "id": "Angler", "label": "Angler fishing quests",
+      "reference": "Terraria/Player.cs · GetAnglerReward_MainReward",
+      "items": {
+        "FuzzyCarrot": { "quest": 5 }, "AnglerHat": { "quest": 10 },
+        "AnglerVest": { "quest": 15 }, "AnglerPants": { "quest": 20 },
+        "BottomlessBucket": { "quest": 25 }, "GoldenFishingRod": { "quest": 30 }
+      }
+    },
+    {
+      "kind": "fish", "id": "corruption", "label": "Fishing in the Corruption",
+      "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
+      "items": { "PurpleClubberfish": {}, "Toxikarp": { "stage": "Wall of Flesh" } }
+    },
+    {
+      "kind": "fish", "id": "crimson", "label": "Fishing in the Crimson",
+      "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
+      "items": { "Bladetongue": { "stage": "Wall of Flesh" } }
+    },
+    {
+      "kind": "fish", "id": "hallow", "label": "Fishing in the Hallow",
+      "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
+      "items": { "CrystalSerpent": { "stage": "Wall of Flesh" } }
+    },
+    {
+      "kind": "fish", "id": "ocean", "label": "Fishing in the Ocean",
+      "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
+      "items": { "Swordfish": { "note": "Standard world · surface ocean near the map edge with over 1,000 water tiles" } }
+    },
+    {
+      "kind": "fish", "id": "lava", "label": "Fishing in lava",
+      "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
+      "items": { "ObsidianSwordfish": { "stage": "Wall of Flesh" } }
+    },
+    {
+      "kind": "fish", "id": "brimstone", "label": "Lava fishing in the Brimstone Crag",
+      "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
+      "items": { "CalamityMod/DragoonDrizzlefish": {} }
+    },
+    {
+      "kind": "fish", "id": "sunken", "label": "Fishing in the Sunken Sea",
+      "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
+      "items": {
+        "CalamityMod/SparklingEmpress": { "stage": "Desert Scourge" },
+        "CalamityMod/SeaSpiritAmulet": { "stage": "Desert Scourge" },
+        "CalamityMod/SerpentsBite": { "stage": "Wall of Flesh" }
+      }
+    },
+    {
+      "kind": "fish", "id": "astral", "label": "Fishing in the Astral Infection",
+      "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
+      "items": {
+        "CalamityMod/GacruxianMollusk": {},
+        "CalamityMod/PolarisParrotfish": {},
+        "CalamityMod/UrsaSergeant": {}
+      }
+    },
+    {
+      "kind": "chest", "id": "dungeon-jungle", "label": "Dungeon · Jungle Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"PiranhaGun": {"key": "JungleKey", "stage": "Plantera"}}
+    },
+    {
+      "kind": "chest", "id": "dungeon-hallow", "label": "Dungeon · Hallowed Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"RainbowGun": {"key": "HallowedKey", "stage": "Plantera"}}
+    },
+    {
+      "kind": "chest", "id": "dungeon-ice", "label": "Dungeon · Ice Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"StaffoftheFrostHydra": {"key": "FrozenKey", "stage": "Plantera"}}
+    },
+    {
+      "kind": "chest", "id": "dungeon-desert", "label": "Dungeon · Desert Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"StormTigerStaff": {"key": "DungeonDesertKey", "stage": "Plantera"}}
+    },
+    {
+      "kind": "chest", "id": "dungeon-corruption", "label": "Dungeon · Corruption Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"ScourgeoftheCorruptor": {"key": "CorruptionKey", "stage": "Plantera", "evil": "Corruption"}}
+    },
+    {
+      "kind": "chest", "id": "dungeon-crimson", "label": "Dungeon · Crimson Chest",
+      "reference": "tModLoader.dll · WorldGen.MakeDungeon, Player.TileInteractionsUse, Chest.Unlock",
+      "items": {"VampireKnives": {"key": "CrimsonKey", "stage": "Plantera", "evil": "Crimson"}}
+    },
+    {
+      "kind": "chest", "id": "evil-island", "label": "Opposite-evil floating island chest",
+      "reference": "CalamityMod.dll · WorldEvilIsland.PlaceEvilIsland and EvilIslandHouse",
+      "items": {"VampireKnives": {"evil": "Corruption"}, "ScourgeoftheCorruptor": {"evil": "Crimson"}}
+    },
+    {
+      "kind": "chest", "id": "wooden", "label": "Wooden Chest loot",
+      "reference": "tModLoader.dll · WorldGen.AddBuriedChest",
+      "items": {"Spear": {}, "Blowpipe": {}}
+    },
+    {
+      "kind": "chest", "id": "hell-lab", "label": "Underworld laboratory · Security Chest",
+      "reference": "CalamityMod.dll · DraedonStructures.FillHellLaboratoryChest and Murasama.IDUnlocked",
+      "items": {"CalamityMod/Murasama": {"useStage": "The Devourer of Gods"}}
+    },
+    {
+      "kind": "chest", "id": "drunk", "label": "Drunk world chests",
+      "reference": "tModLoader.dll · WorldGen.FinishDrunkGen",
+      "items": {"MoonLordLegs": {"referenceOnly": true, "note": "Special seed · Drunk world generation"}}
+    },
+    {
+      "kind": "growth", "id": "tombstone", "label": "Grass near a Tombstone",
+      "reference": "tModLoader.dll · WorldGen.TryGrowingAbigailsFlower and HasValidGroundForAbigailsFlowerBelowSpot",
+      "items": { "AbigailsFlower": { "note": "Wait for the flower to grow on suitable grass near a Tombstone, then harvest it." } }
+    },
+    {
+      "kind": "growth", "id": "crags", "label": "Walled Brimstone Crag growth site",
+      "reference": "CalamityMod.dll · WorldMiscUpdateSystem.HandleTileGrowth",
+      "items": { "CalamityMod/LiliesOfFinality": { "stage": "Yharon", "note": "Look for growth on dry, walled Crag terrain in the Underworld." } }
+    }
+  ]
+}

@@ -1,6 +1,19 @@
-function createLoadoutView(atlas, { equipmentClass, setView }) {
+function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes }) {
   const { loadout, classes, registry, phases, phaseNames, stageOrder, stageOptions, reachedStages, classOptions } = atlas;
-  const calculator = createStatCalculator(loadout);
+  const ammoSelect = document.querySelector('#loadout-ammo');
+  const calculator = createStatCalculator(loadout, () => ammoSelect.value);
+  function fillAmmo(weapon) {
+    const category = weapon && loadout.weapons[weapon.name].usesAmmo;
+    const previous = ammoSelect.value;
+    const choices = category ? Object.values(loadout.ammunition).filter(item => item.ammo === category).sort(byName) : [];
+    const options = choices.map(item => {
+      const route = !atlas.world.active() ? '' : atlas.world.route(item.id) ? ' · Modeled route' : ' · Unverified route';
+      return new Option(item.name + (item.damage > 0 ? ' · +' + item.damage + ' damage' : '') + route, item.id);
+    });
+    ammoSelect.replaceChildren(new Option('Base weapon only', ''), ...options);
+    ammoSelect.value = choices.some(item => item.id === previous) ? previous : '';
+    document.querySelector('#loadout-ammo-field').hidden = !category;
+  }
   const { modifiersFor, totals, finalStats } = calculator;
   const loadoutClass = document.querySelector('#loadout-class'), loadoutStage = document.querySelector('#loadout-stage');
   const loadoutPhase = document.querySelector('#loadout-phase');
@@ -54,7 +67,9 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
 
   function loadoutItems(kind, table) {
     const reached = reachedStages(progressCap()), phase = loadoutPhase.value;
+    const selected = kind === 'weapons' ? loadoutWeapon.value : loadoutArmor.value;
     return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)) &&
+      (item.name === selected || atlas.world.allows(item)) &&
       (!phase || phases[phase].includes(item.stage)));
   }
   function loadoutOptions(select, items, groups, groupKey, first) {
@@ -92,6 +107,7 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   }
   function fillModifiers() {
     const weapon = loadoutWeaponItem();
+    fillAmmo(weapon);
     const previous = modifierById.get(loadoutModifier.value)?.name;
     const options = weapon ? modifiersFor(loadout.weapons[weapon.name]) : [];
     loadoutModifier.replaceChildren(new Option(weapon && !options.length ? 'Cannot have modifiers' : 'No modifier', ''),
@@ -207,7 +223,7 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
     slotSelects = equipped.map((name, i) => {
       const chosen = accessoryByName.get(name);
       const wingsElsewhere = equipped.some((other, j) => j !== i && accessoryByName.get(other)?.wings);
-      const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && !equipped.includes(item.name) &&
+      const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && atlas.world.allows(item) && !equipped.includes(item.name) &&
         !(item.wings && wingsElsewhere) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
       const select = element('select');
       select.id = 'accessory-slot-' + (i + 1);
@@ -283,7 +299,7 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   }
   const estimateNote = 'Estimates use the rest of your current loadout.';
   weaponButton.addEventListener('click', () => picker.open({ title: 'Choose a weapon', noun: 'weapon', nouns: 'weapons', sortable: true,
-    select: () => loadoutWeapon, describe: option => weaponInfo(option.value, true), note: 'Estimates use your armor and accessories, without a modifier.' }));
+    select: () => loadoutWeapon, describe: option => weaponInfo(option.value, true), note: 'Estimates use your armor and accessories, without a modifier. Selected ammo applies to compatible weapons.' }));
   modifierButton.addEventListener('click', () => picker.open({ title: 'Choose a modifier', noun: 'modifier', nouns: 'modifiers',
     select: () => loadoutModifier, describe: option => modifierInfo(option.value, true), note: estimateNote }));
   armorButton.addEventListener('click', () => picker.open({ title: 'Choose armor', noun: 'armor set', nouns: 'armor sets', sortable: true,
@@ -304,7 +320,7 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
     const base = scoreOf(result), free = equipped.indexOf(''), perSecond = result.estimate !== null;
     const wingsOn = equipped.some(name => accessoryByName.get(name)?.wings);
     const ranked = loadout.accessories
-      .filter(item => phaseAllowed(item) && !equipped.includes(item.name) && !(item.wings && wingsOn) && Object.keys(item.effects).length)
+      .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !equipped.includes(item.name) && !(item.wings && wingsOn) && Object.keys(item.effects).length)
       .map(item => ({ item, gain: base ? scoreOf(estimate({ effects: gearEffects({ accessories: [...equipped, item.name] }) })) / base - 1 : 0 }))
       .filter(entry => entry.gain >= 0.0005)
       .sort((a, b) => b.gain - a.gain || byName(a.item, b.item))
@@ -364,10 +380,21 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
     const weapon = loadoutWeaponItem(), armor = currentArmor();
     updateDock(weapon);
     const accessories = equipped.map(name => accessoryByName.get(name)).filter(Boolean);
+    const notice = document.querySelector('#world-loadout');
+    notice.hidden = !atlas.world.active();
+    if (!notice.hidden) {
+      const set = classes[loadoutClass.value].armor.find(item => item.name === loadoutArmor.value);
+      const selected = [weapon, set, ...accessories].filter(Boolean);
+      notice.textContent = selected.map(item => item.name + ' — ' + atlas.world.status(item)).join(' · ');
+    }
     const effects = gearEffects();
     const modifier = modifierById.get(loadoutModifier.value);
     const result = weapon ? finalStats(weapon, modifier, effects) : null;
     renderResult(weapon, modifier, result);
+    if (result?.ammo) {
+      const link = equipmentRecipes({ gameId: result.ammo.id });
+      if (link) document.querySelector('#loadout-result').append(link);
+    }
     renderBonuses(armor, accessories, effects, result);
     renderCompare(weapon, modifier, effects);
     renderSuggestions(weapon, result);
@@ -391,6 +418,7 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   loadoutStage.addEventListener('change', () => fillLoadout());
   loadoutSort.addEventListener('change', () => { fillLoadout(); picker.refresh(); });
   loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderSlots(); renderLoadout(); });
+  ammoSelect.addEventListener('change', renderLoadout);
   loadoutModifier.addEventListener('change', renderLoadout);
   loadoutArmor.addEventListener('change', () => { fillHeads(false); renderLoadout(); });
   loadoutHead.addEventListener('change', renderLoadout);
@@ -406,5 +434,5 @@ function createLoadoutView(atlas, { equipmentClass, setView }) {
   dockReturn.hidden = true;
   updateDock();
 
-  return { equipItem, viewChanged };
+  return { equipItem, viewChanged, worldChanged() { if (loadoutClass.dataset.ready) fillLoadout(); } };
 }

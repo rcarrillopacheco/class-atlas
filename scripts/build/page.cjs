@@ -3,7 +3,7 @@ const { read } = require('../catalog.cjs');
 
 const views = ['equipment', 'crafting', 'loadout'];
 const appScripts = [
-  'shared/dom', 'shared/catalog',
+  'shared/dom', 'shared/catalog', 'shared/progression', 'shared/world',
   'loadout/stats', 'loadout/results', 'loadout/picker',
   'crafting/explorer', 'crafting/view', 'loadout/view', 'equipment/view',
   'app',

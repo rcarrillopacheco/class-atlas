@@ -115,9 +115,15 @@ function loadLoadout(phases, classes) {
   }
   const phaseNames = Object.keys(phases);
   const accessoryIds = require('../catalog.cjs').readJson('data/equipment/accessories.json');
-  const { items } = require('./game-items.cjs');
+  const excluded = require('../catalog.cjs').readJson('data/equipment/accessory-exclusions.json');
+  const { items, game } = require('./game-items.cjs');
+  for (const [name, reason] of Object.entries(excluded)) {
+    assert(reason && !accessoryIds[name], 'Conflicting accessory exclusion for ' + name);
+    accessories.delete(name);
+  }
+  assert.equal(new Set(Object.values(accessoryIds)).size, Object.keys(accessoryIds).length, 'Duplicate accessory ID');
   for (const [name, gameId] of Object.entries(accessoryIds)) {
-    assert(items.get(gameId)?.accessory, 'Invalid accessory ID for ' + name);
+    assert(accessories.has(name) && items.get(gameId)?.accessory && !items.get(gameId).vanity, 'Invalid accessory ID for ' + name);
   }
   const accessoryList = [...accessories.values()].map(item => {
     const id = 'Accessory ' + item.name;
@@ -129,11 +135,32 @@ function loadLoadout(phases, classes) {
     assert(!item.notes || (Array.isArray(item.notes) && item.notes.every(note => typeof note === 'string')), id + ' needs text notes');
     const out = { name: item.name, origin: item.origin, url: item.url, sprite: inlineSprite(item.sprite || '', id), phase: item.phase, effects: item.effects,
       notes: item.notes || [], source: item.corrected ? 'override' : item.source };
-    if (accessoryIds[item.name]) out.gameId = accessoryIds[item.name];
+    assert(accessoryIds[item.name], 'Review missing accessory ID for ' + item.name);
+    out.gameId = accessoryIds[item.name];
     if (item.wings) out.wings = true;
     return out;
   }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));
-  return { weapons: weaponStats, armor: armorStats, modifiers, sets, accessories: accessoryList };
+  const accessoryPrefixes = game.accessoryPrefixes.map(({ id, name, effects, eligible }) => {
+    const allowed = new Set(eligible);
+    const excludedIds = accessoryList.filter(item => !allowed.has(item.gameId)).map(item => item.gameId);
+    for (const [key, value] of Object.entries(effects)) {
+      assert((EFFECT_KEY.test(key) || ['luck', 'stealthGeneration', 'friendlyMinions', 'partialLifeRegen'].includes(key)) &&
+        Number.isFinite(value), 'Review prefix effect ' + id + '/' + key);
+    }
+    return { id, name, effects, excludedIds };
+  }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const ammunition = {};
+  for (const { id, name, ammo, damage, damageClass, knockBack, shootSpeed, projectile, sandAmmo } of items.values()) {
+    if (!ammo) continue;
+    assert(items.has(ammo) && [damage, knockBack, shootSpeed].every(Number.isFinite), 'Invalid ammunition ' + id);
+    assert(['Terraria/DefaultDamageClass', 'Terraria/RangedDamageClass'].includes(damageClass), 'Review ammo scaling for ' + id);
+    ammunition[id] = { id, name, ammo, damage, ranged: damageClass === 'Terraria/RangedDamageClass', knockBack, shootSpeed, projectile, sandAmmo };
+  }
+  const categories = new Set(Object.values(ammunition).map(item => item.ammo));
+  for (const [name, stats] of Object.entries(weaponStats)) {
+    assert(!stats.usesAmmo || categories.has(stats.usesAmmo), 'Missing ammunition for ' + name);
+  }
+  return { accessoryPrefixes, ammunition, weapons: weaponStats, armor: armorStats, modifiers, sets, accessories: accessoryList };
 }
 
 module.exports = { loadLoadout };

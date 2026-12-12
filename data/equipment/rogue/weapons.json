@@ -350,11 +350,11 @@
       "name": "Scourge of the Seas",
       "origin": "Calamity",
       "kind": "Javelin",
-      "stage": "First mechanical boss",
-      "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-First Mechanical Boss. Earliest unlock not verified.",
+      "stage": "Aquatic Scourge",
+      "note": "Defeat the Aquatic Scourge. Scourge of the Seas can drop directly in Classic or from its Treasure Bag in Expert and Master.",
       "url": "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Seas",
       "sprite": "assets/sprites/rogue/scourge-of-the-seas.png",
-      "approximate": true
+      "approximate": false
     },
     {
       "gameId": "CalamityMod/AdamantiteThrowingAxe",
@@ -549,10 +549,10 @@
       "origin": "Calamity",
       "kind": "Bomb",
       "stage": "Golem",
-      "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Post-Golem. Earliest unlock not verified.",
+      "note": "After Golem, collect Plague Cell Canisters from plague enemies in the Jungle. Craft with 100 Beenades and 15 Plague Cell Canisters at a Mythril or Orichalcum Anvil.",
       "url": "https://calamitymod.wiki.gg/wiki/Plaguenade",
       "sprite": "assets/sprites/rogue/plaguenade.png",
-      "approximate": true
+      "approximate": false
     },
     {
       "gameId": "CalamityMod/CorpusAvertor",
@@ -823,11 +823,11 @@
       "name": "Toxicant Twister",
       "origin": "Calamity",
       "kind": "Boomerang",
-      "stage": "Polterghast",
-      "note": "Check the linked item page for crafting ingredients or drops. Guide tier: Pre-Devourer of Gods. Earliest unlock not verified.",
+      "stage": "Old Duke",
+      "note": "Defeat the Old Duke. Toxicant Twister can drop directly in Classic or from its Treasure Bag in Expert and Master.",
       "url": "https://calamitymod.wiki.gg/wiki/Toxicant_Twister",
       "sprite": "assets/sprites/rogue/toxicant-twister.png",
-      "approximate": true
+      "approximate": false
     },
     {
       "gameId": "CalamityMod/Vega",

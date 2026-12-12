@@ -9,10 +9,11 @@ function modifierSummary(modifier, fields = ['damage', 'speed', 'crit', 'mana', 
 }
 const effectNames = { defense: 'Defense', manaMax: 'Maximum mana', manaCost: 'Mana cost', minions: 'Minion slots', sentries: 'Sentry slots',
   stealth: 'Maximum stealth', ammoSave: 'Chance to save ammo', whipRange: 'Whip range', moveSpeed: 'Movement speed', lifeMax: 'Maximum life',
+  friendlyMinions: 'Friendly pigeons', partialLifeRegen: 'Partial life regeneration', luck: 'Luck', stealthGeneration: 'Stealth generation',
   lifeRegen: 'Life regeneration', damageReduction: 'Damage reduction', armorPenetration: 'Armor penetration', aggro: 'Aggro',
   'speed.all': 'Attack speed', 'speed.melee': 'Melee speed', 'speed.whip': 'Whip speed', 'velocity.all': 'Projectile velocity', 'velocity.rogue': 'Rogue velocity' };
 const effectOrder = ['defense', 'damage', 'crit', 'speed', 'manaMax', 'manaCost', 'minions', 'sentries', 'stealth', 'ammoSave', 'velocity', 'whipRange',
-  'moveSpeed', 'lifeMax', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro'];
+  'moveSpeed', 'lifeMax', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro', 'friendlyMinions', 'partialLifeRegen', 'luck', 'stealthGeneration'];
 const scopeOrder = ['all', 'melee', 'ranged', 'magic', 'summon', 'rogue', 'whip'];
 function effectLabel(key) {
   const [stat, scope] = key.split('.');
@@ -23,7 +24,7 @@ function effectLabel(key) {
 function effectValue(key, value) {
   if (key === 'defense') return round(value);
   if (key === 'manaCost') return signed(-value, '%');
-  return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|whipRange)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
+  return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|whipRange|stealthGeneration)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
 }
 const effectRank = key => {
   const [stat, scope = 'all'] = key.split('.');
@@ -45,7 +46,7 @@ function accessorySummary(item) {
   return parts.join(', ') + (keys.length > 3 ? ', and more' : '');
 }
 
-function createStatCalculator(loadout) {
+function createStatCalculator(loadout, selectedAmmo = () => '') {
   const selfAttacking = new Set(['Minion', 'Sentry', 'Special']);
 
   // Terraria applies modifiers in single precision and rounds with .NET Math.Round, which rounds halves to even.
@@ -74,7 +75,15 @@ function createStatCalculator(loadout) {
     const whip = weapon.kind === 'Whip';
     const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
     const damageBonus = bonus('damage.all') + bonus('damage.' + type);
-    const damage = Math.floor(itemDamage * (1 + damageBonus / 100) + 1e-6);
+    const choice = loadout.ammunition[selectedAmmo()];
+    const ammo = stats.usesAmmo && choice?.ammo === stats.usesAmmo ? choice : null;
+    // Player.PickAmmo adds the separately scaled ammo after weapon damage has been rounded.
+    const ammoBonus = bonus('damage.all') + (ammo?.ranged ? bonus('damage.ranged') : 0);
+    const sand = stats.sandgun && ammo?.sandAmmo;
+    const converted = sand?.projectile || stats.launcherMatches?.[ammo?.id];
+    const ammoDamage = ammo ? Math.floor(ammo.damage * (1 + ammoBonus / 100) + 5e-6) + (sand?.damage || 0) : 0;
+    const weaponDamage = Math.floor(itemDamage * (1 + damageBonus / 100) + 1e-6);
+    const damage = weaponDamage + ammoDamage;
     // Summon damage, whips included, cannot critically strike. The registry-derived total includes the player’s base 4%.
     const canCrit = type !== 'summon', baseCrit = stats.crit ?? 4;
     const critBonus = bonus('crit.all') + bonus('crit.' + type);
@@ -85,7 +94,7 @@ function createStatCalculator(loadout) {
     const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;
     const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
     const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
-    const velocity = stats.velocity === undefined ? null : stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100);
+    const velocity = stats.velocity === undefined ? null : stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0);
     const itemAnimation = stats.useAnimation ?? stats.useTime;
     const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
     const speed = 1 + speedBonus / 100;
@@ -107,8 +116,8 @@ function createStatCalculator(loadout) {
     const hitsPerSecond = usesPerSecond === null || stats.projectilePattern ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
     const estimate = selfAttacking.has(weapon.kind) || hitsPerSecond === null ? null :
       damage * (damagePerUse / hitsPerUse) * (1 + Math.min(crit || 0, 100) / 100) * hitsPerSecond;
-    return { stats, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
-      knockback: stats.knockback * (mod.knockback || 1), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
+    return { stats, ammo, converted, ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
+      knockback: stats.knockback * (mod.knockback || 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
       limited: hitsPerSecond !== null && hitsPerSecond < usesPerSecond * hitsPerUse, estimate };
   }
 

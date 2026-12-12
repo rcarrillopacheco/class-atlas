@@ -1,4 +1,5 @@
 <div id="loadout-view" hidden>
+  <p id="world-loadout" role="status" hidden></p>
   <button class="equip-button" id="dock-return" type="button" hidden>Back to equipment</button>
   <section aria-label="Choose a loadout" class="controls loadout-controls">
     <div class="field pick-class">
@@ -28,6 +29,10 @@
       <span class="field-label" id="loadout-modifier-label">Modifier</span>
       <button class="picker-button" id="loadout-modifier-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-modifier-label loadout-modifier-button"></button>
       <select id="loadout-modifier" hidden></select>
+    </div>
+    <div class="field pick-ammo" id="loadout-ammo-field" hidden>
+      <label for="loadout-ammo">Ammunition</label>
+      <div class="control select"><select id="loadout-ammo"></select></div>
     </div>
     <div class="field pick-armor">
       <span class="field-label" id="loadout-armor-label">Armor</span>

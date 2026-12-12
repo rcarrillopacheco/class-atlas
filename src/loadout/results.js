@@ -35,7 +35,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (modifier?.stealth) grid.append(statBox('Stealth generation', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
     const estimate = element('div', 'estimate');
     const listed = labels => labels.length > 1 ? labels.slice(0, -1).join(', ') + ' and ' + labels.at(-1) : labels[0];
-    const after = result.type === 'ranged' ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.';
+    const after = result.ammo ? ', with ' + result.ammo.name + '.' : stats.usesAmmo ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.';
     if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || stats.projectilePattern || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
@@ -52,12 +52,19 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       estimate.append(element('p', 'shots', 'Each use fires ' + listed(stats.projectiles.map(shot => shot.label)) + rate + '.'));
     }
     if (result.limited) estimate.append(element('p', 'shots', 'One enemy can take at most ' + round(stats.hitLimit) + ' hits per second from it, so the estimate stops there.'));
+    if (result.ammo) {
+      const ammo = result.ammo;
+      estimate.append(element('p', 'shots', ammo.name + ' · ' + signed(result.ammoDamage) + ' damage, ' +
+        signed(ammo.shootSpeed, '') + ' velocity and ' + signed(ammo.knockBack, '') + ' knockback.' +
+        (result.converted ? ' Registered projectile: ' + result.converted + '.' : ammo.projectile ? ' Default projectile: ' + ammo.projectile + '.' : '') +
+        ' Other conversions, ammo effects and consumption are outside this estimate.'));
+    }
     if (stats.extraDamage) estimate.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
     const steps = element('ul', 'breakdown');
     const step = text => steps.append(element('li', null, text));
     if (modifier?.damage || result.damageBonus) {
       step('Damage: ' + stats.damage + (modifier?.damage ? ' × ' + modifier.damage + ' (' + modifier.name + ') = ' + result.itemDamage : '') +
-        (result.damageBonus ? ', then ' + signed(result.damageBonus, '%') + ' ' + result.type + ' damage = ' + result.damage : ''));
+        (result.damageBonus ? ', then ' + signed(result.damageBonus, '%') + ' ' + result.type + ' damage = ' + result.weaponDamage : ''));
     }
     if (result.canCrit && result.crit !== result.baseCrit) {
       step('Critical chance: ' + result.baseCrit + '% base' + (modifier?.crit ? ' ' + signed(modifier.crit, '%') + ' ' + modifier.name : '') +

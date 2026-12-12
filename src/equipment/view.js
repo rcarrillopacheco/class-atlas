@@ -107,6 +107,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const link=element('a',null,item.name);link.href=item.url;link.target='_blank';link.rel='noopener';
     identity.append(tile,link);
     const meta = [item.kind, sort !== 'progression' && (item.stage || item.phase)].filter(Boolean);
+    if (atlas.world.active()) meta.push(atlas.world.status(item));
     const metric = equipmentSorts[sort]?.metric?.(item);
     if (metric !== undefined) meta.push(equipmentSorts[sort].format(metric));
     if (meta.length) identity.append(element('small','item-kind',meta.join(' · ')));
@@ -172,7 +173,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const matches = catalog.filter(item => {
       const progressionMatches = item.phase ? !accessoryPhases || accessoryPhases.includes(item.phase) :
         (!phaseStages || phaseStages.includes(item.stage)) && (!included || included.has(item.stage));
-      return progressionMatches && (!source.value || item.origin === source.value) && normalize(item.name).includes(term);
+      return atlas.world.allows(item) && progressionMatches && (!source.value || item.origin === source.value) && normalize(item.name).includes(term);
     });
     const span = single ? '' : from && to ? ' from ' + from + ' to ' + to : from ? ' from ' + from + ' on' : ' up to ' + to;
     document.querySelector('#heading').textContent = ranged && !accessories ?
@@ -271,5 +272,5 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   updateWeaponKinds();
   phaseChanged();
 
-  return { selectedClass: () => classFilter.value, showInAtlas };
+  return { selectedClass: () => classFilter.value, showInAtlas, render };
 }

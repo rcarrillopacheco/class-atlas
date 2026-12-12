@@ -13,8 +13,8 @@ const path = require('node:path');
 const { root, registry, readEquipment, readOptionalJson, targetVersions } = require('./catalog.cjs');
 const { gameRecipes } = require('./build/game-recipes.cjs');
 const flags = new Set(process.argv.slice(2));
-const USER_AGENT = 'ClassAtlasFetcher/1.0 (personal fan project)';
-const DELAY_MS = 1200;
+const { request, api: wikiApi, decode, chunks } = require('./wiki.cjs');
+const api = (wiki, params) => wikiApi(wiki.host, params);
 const ICON_LIMIT = { pixels: 96, bytes: 60000 };
 const ICON_DIR = 'assets/sprites/materials';
 
@@ -56,40 +56,6 @@ const splitStation = text => text.replace(/\s+only$/i, '').split(/\s+and\s+/).ma
   .map(name => STATION_ALIASES[name] || name);
 const NO_ICON = new Set(['By Hand', 'None']);
 
-const sleep = ms => new Promise(done => setTimeout(done, ms));
-let lastRequest = 0;
-async function request(url) {
-  for (let attempt = 0; attempt < 7; attempt++) {
-    const wait = lastRequest + DELAY_MS - Date.now();
-    if (wait > 0) await sleep(wait);
-    lastRequest = Date.now();
-    let response;
-    try {
-      response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
-    } catch (error) {
-      await sleep(5000 * (attempt + 1));
-      continue;
-    }
-    if (response.ok) return response;
-    if (response.status === 404) return null;
-    if (response.status === 429 || response.status >= 500) {
-      const retry = Number(response.headers.get('retry-after')) || 5 * 2 ** attempt;
-      console.warn('  ' + response.status + ', waiting ' + retry + ' s');
-      await sleep(retry * 1000);
-      continue;
-    }
-    throw new Error(response.status + ' for ' + url);
-  }
-  throw new Error('Gave up on ' + url);
-}
-async function api(wiki, params) {
-  const url = 'https://' + wiki.host + '/api.php?' + new URLSearchParams({ format: 'json', ...params });
-  const data = await (await request(url)).json();
-  if (data.error) throw new Error(wiki.host + ': ' + JSON.stringify(data.error));
-  return data;
-}
-const decode = text => String(text ?? '').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, i * size + size));
 const pageUrl = (wiki, title) => 'https://' + wiki.host + '/wiki/' + encodeURIComponent(title.replaceAll(' ', '_')).replace(/%3A/g, ':').replace(/%2C/g, ',').replace(/'/g, '%27');
 const fileSlug = name => name.toLowerCase().normalize('NFKD').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

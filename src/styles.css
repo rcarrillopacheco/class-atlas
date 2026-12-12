@@ -631,3 +631,34 @@ dialog .top {
     padding: 8px 4px;
   }
 }
+
+.world {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-size: .88rem;
+}
+.world-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.world-bar label { font-weight: 600; }
+.world-bar :is(button, select, .world-action) {
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.world-bar select { margin-left: 4px; }
+.world-action { position: relative; overflow: hidden; }
+.world-action input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.world-action:focus-within { outline: 2px solid var(--violet); }
+.world summary { margin: 10px 0; color: var(--violet); cursor: pointer; font-weight: 650; }
+#world-summary { flex: 1 1 180px; color: var(--muted); }
+#world-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; }
+.world-group { min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; }
+.world-group legend { color: var(--violet); font-weight: 650; }
+.world-choice { display: flex; gap: 5px; align-items: baseline; padding: 3px; cursor: pointer; }
+.world-choice input { accent-color: var(--violet); }
+#world-loadout { padding: 10px; background: var(--tint); border-radius: 8px; }

@@ -18,7 +18,7 @@ for (const recipe of raw.recipes) {
 }
 const rows = entries => entries.map(entry => '    ' + JSON.stringify(entry)).join(',\n');
 const destination = path.join(root, 'data/game/registry.json');
-const tables = ['npcs', 'projectiles', 'shops', 'drops'];
+const tables = ['accessoryPrefixes', 'npcs', 'projectiles', 'shops', 'drops'];
 if (process.argv.includes('--diff')) {
   const previous = JSON.parse(fs.readFileSync(destination));
   const report = {};

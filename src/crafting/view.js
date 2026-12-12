@@ -76,7 +76,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     }
     return block;
   }
-  const equipmentRecipes = createRecipeExplorer(crafting.index, openGuide);
+  const { equipmentRecipes, refresh } = createRecipeExplorer(crafting.index, openGuide, atlas.world);
   function recipeDropdown(weapon, expanded) {
     if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
@@ -99,7 +99,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   function visibleUses(name, reached = reachedStages(craftingStage.value)) {
     return (uses.get(name) || []).flatMap(({ owners, recipe }) => {
       const owner = owners.find(entry => (!craftingClass.value || entry.playerClass === craftingClass.value) &&
-        (!reached || reached.has(entry.item.stage)));
+        atlas.world.allows(entry.item) && (!reached || reached.has(entry.item.stage)));
       return owner ? [{ owner, recipe }] : [];
     });
   }
@@ -154,7 +154,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     if (info.url) {
       const link = element('a', null, 'Wiki page'); link.href = info.url; link.target = '_blank'; link.rel = 'noopener'; meta.append(link);
     }
-    if (info.owner) {
+    if (info.owner && atlas.world.allows(info.owner.item)) {
       const show = element('button', 'show-in-atlas', 'Show in atlas'); show.type = 'button';
       show.addEventListener('click', () => showInAtlas(info.owner)); meta.append(show);
     }
@@ -215,5 +215,5 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   craftingClass.addEventListener('change', renderCrafting);
   craftingStage.addEventListener('change', renderCrafting);
 
-  return { render: renderCrafting, recipeDropdown };
+  return { render: renderCrafting, recipeDropdown, equipmentRecipes, worldChanged() { refresh(); renderCrafting(); } };
 }

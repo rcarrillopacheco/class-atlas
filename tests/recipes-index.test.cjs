@@ -38,7 +38,8 @@ test('reported sources link to stock, loot and Shimmer outputs', () => {
   const detail = get('recipe-detail');
   for (const [id, from] of [
     ['Gel', 'npc:BlueSlime'], ['UnluckyYarn', 'GoodieBag'],
-    ['CalamityMod/ArcticBearPaw', 'shop:CalamityMod/Archmage'], ['TinOre', 'IronOre']
+    ['CalamityMod/ArcticBearPaw', 'shop:CalamityMod/Archmage'], ['TinOre', 'IronOre'],
+    ['CalamityMod/ShatteredCommunity', 'CalamityMod/TheCommunity'], ['BabyBirdStaff', 'LivingWoodWand']
   ]) {
     select('recipe-search', labels[id], 'input');
     const follow = (root, key) => find(root, node => node.dataset.key === key)[0].dispatchEvent(new Event('click'));
@@ -51,4 +52,36 @@ test('reported sources link to stock, loot and Shimmer outputs', () => {
   const { omitted } = require('../scripts/build/acquisition.cjs').acquisitionIndex({}, id => id);
   assert(omitted.some(row => row.dropRate <= 0));
   assert(omitted.some(row => row.conditions.some(c => c.endsWith('+NeverTrue'))));
+});
+
+test('game transformations reconcile the wiki snapshot without inferring access', () => {
+  const { crafting, guide } = openAtlas();
+  const { compareTransformations } = require('../scripts/build/transformations.cjs');
+  const report = compareTransformations(new Set(['BabyBirdStaff', 'CalamityMod/ShatteredCommunity']));
+  assert.equal(report.confirmed, 26);
+  assert.deepEqual(report.unresolved.map(row => row.input), ['Ice Boomerang', 'Glacier Fang']);
+  assert.deepEqual(report.additional.map(row => row.from).sort(), ['CalamityMod/TheCommunity', 'LivingWoodWand']);
+  for (const row of report.unresolved) {
+    assert(!crafting.recipes[row.result]?.some(recipe => recipe.stations.includes(row.station)));
+  }
+  const conversions = Object.values(crafting.recipes).flat().filter(r => r.stations.some(s => ['Exhume', 'Shimmer'].includes(s)));
+  assert.equal(conversions.length, 27);
+  assert(conversions.every(r => r.source === 'Terraria 1.4.4.9 with Calamity 2.2.4'));
+  const { indexRoutes } = require('../src/shared/progression.js');
+  const upgrades = indexRoutes(crafting.index, guide).filter(route => route.method === 'exhume');
+  assert.equal(upgrades.length, 5);
+  assert(upgrades.every(route => route.blocked.length));
+});
+
+test('conditional enemy drops stay separate from specific NPCs and developer rolls require obtainable bags', () => {
+  const { crafting } = openAtlas();
+  const { sources } = crafting.index;
+  assert(sources.Yelets.some(row => row.kind === 'global' && row.conditions[0].endsWith('+YoyosYelets')));
+  for (const id of ['RedsYoyo', 'ValkyrieYoyo', 'Arkhalis']) {
+    const bags = sources[id].filter(row => row.kind === 'developer');
+    assert.equal(bags.length, 29);
+    assert(bags.some(row => row.from === 'DestroyerBossBag'));
+    assert(!bags.some(row => row.from === 'CultistBossBag' || row.from === 'KingSlimeBossBag'));
+    assert(bags.every(row => sources[row.from].some(source => source.kind === 'npc')));
+  }
 });

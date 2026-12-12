@@ -36,9 +36,9 @@ test('ordered guide traces recipe groups, ore gates and boss drops independently
   assert.equal(found.get('MythrilAnvil').stage, 'First mechanical boss');
   assert.equal(found.get('TitaniumOre').stage, 'Second mechanical boss');
   const rogue = explain('CalamityMod/ScourgeoftheSeas');
-  assert.equal(rogue.current, 'First mechanical boss');
+  assert.equal(rogue.current, 'Aquatic Scourge');
   assert.equal(rogue.candidate, 'Aquatic Scourge');
-  assert.equal(rogue.status, 'differs');
+  assert.equal(rogue.status, 'matches');
   const shop = explain('CalamityMod/ArcticBearPaw');
   assert.equal(shop.candidate, null);
   assert(shop.alternatives.some(r => r.blocked.includes('Conditions.DownedMechBossAll')));
@@ -46,4 +46,31 @@ test('ordered guide traces recipe groups, ore gates and boss drops independently
   const gold = explain(set);
   assert.equal(gold.candidate, 'Pre-boss');
   for (const id of ['GoldGreaves', 'GoldChainmail', 'GoldHelmet']) assert(gold.path.some(step => step.id === id));
+});
+
+test('Rogue boss drops and Jungle plague recipes follow the difficulty-specific route', () => {
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    const { explain } = analyze(difficulty);
+    for (const [weapon, boss, bag, stage] of [
+      ['ScourgeoftheSeas', 'AquaticScourgeHead', 'AquaticScourgeBag', 'Aquatic Scourge'],
+      ['ToxicantTwister', 'OldDuke', 'OldDukeBag', 'Old Duke']
+    ]) {
+      const row = explain('CalamityMod/' + weapon);
+      assert.equal(row.approximate, false);
+      assert.equal(row.current, stage);
+      assert.equal(row.candidate, stage);
+      assert.deepEqual(row.path.slice(1).map(step => step.id), [
+        ...(difficulty === 'Classic' ? [] : ['CalamityMod/' + bag]), 'npc:CalamityMod/' + boss
+      ]);
+    }
+    const grenade = explain('CalamityMod/Plaguenade');
+    assert.equal(grenade.candidate, 'Golem');
+    assert.equal(grenade.status, 'matches');
+    assert.deepEqual(grenade.path[0].inputs, [['Beenade', 100], ['CalamityMod/PlagueCellCanister', 15]]);
+    assert(grenade.path.some(step => step.id === 'tile:MythrilAnvil'));
+    assert(grenade.path.some(step => step.id === 'npc:CalamityMod/Melter'));
+    assert(!grenade.path.some(step => step.id === 'npc:CalamityMod/PlaguebringerGoliath'));
+    assert.equal(grenade.path.some(step => step.id === 'QueenBeeBossBag'), difficulty !== 'Classic');
+  }
+  assert.throws(() => analyze('Unknown'), /Expected Classic/);
 });

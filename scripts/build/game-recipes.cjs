@@ -42,6 +42,10 @@ function gameRecipes(atlas, materials) {
     recipes.push({ result, amount: row.amount, station: places.length ? places : 'By Hand',
       ingredients, conditions: row.conditions.map(c => c.text), locations, source });
   }
+  for (const { from, to, station } of require('./transformations.cjs').transformations()) {
+    const result = atlasNames.get(to);
+    if (result) recipes.push({ result, amount: 1, station, ingredients: [{ name: materialName(from), amount: 1 }], source });
+  }
   return recipes;
 }
 

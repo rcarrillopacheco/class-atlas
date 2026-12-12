@@ -36,9 +36,14 @@ function loadEquipment(phases, registry) {
   const armor = prepareItems(readSharedArmor(), stages);
   for (const set of armor) {
     assert(Array.isArray(set.gameIds) && set.gameIds.length && new Set(set.gameIds).size === set.gameIds.length, 'Invalid armor piece list for ' + set.name);
+    const slots = new Map();
     for (const id of set.gameIds) {
       assert(gameItems.get(id)?.armorSlot && origin(id) === set.origin, 'Invalid armor piece for ' + set.name + ': ' + id);
+      const slot = gameItems.get(id).armorSlot;
+      if (!slots.has(slot)) slots.set(slot, []);
+      slots.get(slot).push(id);
     }
+    set.slotChoices = [...slots.values()];
   }
   const weaponNames = new Map();
   const weaponIds = new Map();

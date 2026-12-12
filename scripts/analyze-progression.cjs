@@ -4,10 +4,10 @@ const { game, items } = require('./build/game-items.cjs');
 const { recipeIndex } = require('./build/recipe-index.cjs');
 const { resolve, guideRoutes } = require('./progression.cjs');
 
-function analyze() {
+function analyze(difficulty = 'Classic') {
   const stages = Object.values(readJson('data/phases.json')).flat();
   const index = recipeIndex();
-  const routes = guideRoutes(game, index, readJson('data/progression/guide.json'));
+  const routes = guideRoutes(game, index, readJson('data/progression/guide.json'), difficulty);
   const targets = new Map();
   for (const playerClass of Object.keys(registry)) {
     for (const weapon of readEquipment(playerClass, 'weapons')) {
@@ -80,14 +80,17 @@ function analyze() {
 }
 
 if (require.main === module) {
-  const [flag, value, ...rest] = process.argv.slice(2);
-  assert(!rest.length && (!flag || (flag === '--item' && value) || (flag === '--class' && Object.hasOwn(registry, value))),
+  const { values } = require('node:util').parseArgs({ options: {
+    item: { type: 'string' }, class: { type: 'string' }, difficulty: { type: 'string', default: 'Classic' }
+  } });
+  const { item, class: playerClass, difficulty } = values;
+  assert(!(item && playerClass) && (!playerClass || Object.hasOwn(registry, playerClass)),
     'Use --item <persistent ID> or --class <class ID>');
-  const { targets, describe, explain } = analyze();
-  const report = { targetVersions, assumptions: 'Ordered Classic guide, default ore rework, alternative ore types considered. Candidates require review.' };
-  if (flag === '--item') report.item = explain(value);
+  const { targets, describe, explain } = analyze(difficulty);
+  const report = { targetVersions, difficulty, assumptions: 'Ordered guide, default ore rework, alternative ore types considered. Candidates require review.' };
+  if (item) report.item = explain(item);
   else {
-    report.items = [...targets.keys()].map(describe).filter(row => !flag || row.classes?.includes(value));
+    report.items = [...targets.keys()].map(describe).filter(row => !playerClass || row.classes?.includes(playerClass));
     report.totals = { catalog: {}, classificationPending: {} };
     for (const row of report.items) {
       const counts = row.classificationPending ? report.totals.classificationPending : report.totals.catalog;

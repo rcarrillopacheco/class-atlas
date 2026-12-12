@@ -577,7 +577,7 @@
   grid-column: span 4;
 }
 
-.pick-modifier,.pick-armor,.pick-head {
+.pick-ammo,.pick-modifier,.pick-armor,.pick-head {
   grid-column: span 2;
 }
 
@@ -904,7 +904,7 @@ dialog.picker .picker-empty {
   .loadout-controls {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-  .pick-class,.pick-phase,.pick-stage,.pick-weapon {
+  .pick-class,.pick-phase,.pick-stage,.pick-weapon,.pick-ammo {
     grid-column: 1/-1;
   }
   .pick-modifier,.pick-armor,.pick-head {

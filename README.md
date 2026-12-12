@@ -6,9 +6,17 @@ The catalog targets Terraria **1.4.4.9** and Calamity **2.2.4**. Guide notes in 
 
 The [game-file reference](reference/README.md) identifies the exact-version files available locally for item descriptions, stats, recipes, and behavior. The [weapon reviews](data/stats-overrides.json) identify which fields have been checked and link their supporting sources. Earlier reviews use the public Calamity 2.2.2 source snapshot and the two subsequent hotfix notes. Other imported records retain their wiki sources and may still reflect newer Terraria values.
 
+## My World
+
+Guide mode follows the ordered milestones. Switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.
+
+A modeled route uses the selected conditions and registered dependencies. A guide-only entry relies on its catalog milestone. Approximate entries and phase-only accessories are marked unverified. The explorer keeps reference routes visible and flags incompatible conditions. Calamity mode checks known Revengeance requirements. Dynamic drops, shops, special seeds and temporary conditions still need review.
+
+Settings stay in the browser when storage is available. Export and import a JSON profile to move between copies of the offline file. Reset restores Guide defaults. Loadout keeps equipped choices when a profile changes and labels those outside progress.
+
 ## Development
 
-Run `npm run progression:analyze -- --class rogue` to compare candidate unlocks with the equipment guide. For a dependency trace, run `npm run progression:analyze -- --item CalamityMod/GildedDagger`. The [progression review guide](docs/catalog-and-build.md#review-progression-candidates) explains the assumptions and gaps.
+Run `npm run progression:analyze -- --class rogue` to compare candidate unlocks with the equipment guide. Add `--difficulty Expert` or `--difficulty Master` to follow difficulty-specific drops and treasure bags. Classic is the default. For a dependency trace, run `npm run progression:analyze -- --item CalamityMod/GildedDagger`. The [progression review guide](docs/catalog-and-build.md#review-progression-candidates) explains the assumptions and gaps.
 
 Use `npm run data:audit` for a JSON inventory of catalog coverage and unresolved records. The [local export workflow](reference/README.md#refresh-the-game-registry) describes how to stage and compare game data without network access. The offline build uses the checked-in registry.
 
@@ -36,7 +44,7 @@ On pushes to `main`, GitHub Actions builds and tests the app, then publishes the
 | data/equipment/ | One folder per class with weapons and armor. Shared milestones, wiki links and sprites for armor live in data/equipment/armor.json |
 | data/phases.json | Ordered phases and their milestones |
 | data/game/registry.json | Loaded item IDs, base fields, recipe groups, and active recipes from the supported game and mod |
-| data/crafting/transformations.json, data/crafting/materials.json | Shimmer and Exhume transformations, material labels, wiki links, and icons |
+| data/crafting/transformations.json, data/crafting/materials.json | Wiki comparison snapshot, material labels, wiki links, and icons |
 | data/recipe-overrides.json | Manual recipe and material fixes, kept across re-fetches |
 | data/loadout/weapon-modifiers.json, data/loadout/armor-stats.json, data/loadout/modifiers.json | Per-weapon modifier sets, armor effects, and modifier definitions for the loadout tool |
 | data/loadout/accessories.json | Generated combat accessories and their stat effects for the loadout tool |
@@ -44,7 +52,7 @@ On pushes to `main`, GitHub Actions builds and tests the app, then publishes the
 | assets/sprites/ | Original item images grouped by game; material icons live in assets/sprites/materials/ and accessory icons in assets/sprites/accessories/ |
 | scripts/catalog.cjs | Catalog paths and readers shared by the build and wiki importers |
 | scripts/build.cjs, scripts/build/ | Build entry point, catalog loaders for each feature, and the single-file packager |
-| scripts/fetch-recipes.cjs | Refreshes supplementary transformations and material metadata from the wikis |
+| scripts/fetch-recipes.cjs | Refreshes the comparison snapshot of transformations and material metadata from the wikis |
 | scripts/fetch-stats.cjs, scripts/effects.cjs, scripts/wiki.cjs | Refreshes the loadout data from the wikis, turns bonus text into stat effects, and holds the shared wiki helpers |
 | scripts/fetch-accessories.cjs | Refreshes the accessory list and icons from the wikis |
 | tests/ | Regression checks |
@@ -71,11 +79,13 @@ Edit `data/equipment/melee/weapons.json` for melee weapons and `data/equipment/m
 
 ## Recipes and the crafting guide
 
-Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The **Recipes and acquisition sources** explorer searches registered recipes, reported enemy and container drops, shop stock and direct Shimmer mappings across classes and milestones. Follow a source to see its other items. Conditions can be incomplete, especially for custom rules. Run `npm run --silent acquisition:build` to print the source index and omitted outcomes as JSON. Armor and linked accessory rows open their component recipes there. Follow an ingredient, station or group to its alternatives and uses. Back retraces the chain. The explorer shows raw registered recipes, while the filtered weapon guide combines three sources.
+Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The **Recipes and acquisition sources** explorer searches registered recipes, conditional enemy drops, developer rewards, chest loot, growth sites, shop stock, fishing, Angler rewards, direct Shimmer mappings and Exhume upgrades across classes and milestones. Follow a source to see its other items. Conditions can be incomplete, especially for custom rules. Run `npm run --silent acquisition:build` to print the source index and omitted outcomes as JSON. Armor and linked accessory rows open their component recipes there. Follow an ingredient, station or group to its alternatives and uses. Back retraces the chain. The explorer shows raw registered recipes, while the filtered weapon guide combines three sources.
 
 - The [game registry](data/game/registry.json) supplies registered recipes for equipment across all classes. Each recipe records persistent item IDs, quantities, accepted groups, required tile types, and conditions. Each equipment weapon supplies its persistent `gameId` for recipe lookup. Both views display world and schematic conditions.
-- [Transformations](data/crafting/transformations.json) supplies supplementary single-ingredient Shimmer and Exhume conversions from the wikis. [Material metadata](data/crafting/materials.json) supplies labels, icons, and links. An ingredient without a saved icon displays its initial.
+- Both views use the game registry for direct Shimmer and Exhume conversions. Run `npm run data:audit` to compare these with the [wiki snapshot](data/crafting/transformations.json). Unmatched wiki conversions stay in the review report. [Material metadata](data/crafting/materials.json) supplies labels, icons, and links. An ingredient without a saved icon displays its initial.
 - [Overrides](data/recipe-overrides.json) are applied last. Under `recipes`, map a result name to a replacement recipe list or to `null` to hide it. Each recipe takes `amount`, `station` (one name or a list), `ingredients`, optional `conditions` (display strings), and `source`. An ingredient is `{"name":"Hellstone Bar","amount":17}` or `{"any":["Demon Bow","Tendon Bow"],"amount":1}`. Use `materials` to correct a label, group, link, or sprite.
+
+Run `npm run wiki:gaps` offline to list catalog IDs with missing indexed acquisition sources, approximate milestones, missing weapon reviews or stale evidence. The index includes reviewed fishing, Angler, rotating merchant, chest, plant growth and developer reward sources. A source records a possible acquisition method. Its presence does not establish full access, item availability in every world or a confirmed progression milestone. The audit separates `noRegisteredSource` from `noKnownSource`, which also accounts for these reviewed routes. Use `npm run wiki:refresh -- --item CalamityMod/GildedDagger` to request a specific linked page. Use `npm run wiki:refresh -- --changed` to refresh previously cached records whose local game facts or links changed. Neither command starts a site crawl. Review the returned evidence file against both target releases before editing the catalog.
 
 Follow the [game export instructions](reference/README.md#refresh-the-game-registry) when changing game versions. An ordinary build reads the saved registry with Node alone. Use `npm run fetch-recipes` for an intentional wiki refresh of transformations and material metadata.
 
@@ -101,4 +111,4 @@ Run `node scripts/fetch-accessories.cjs` (or `npm run fetch-accessories`) to ref
 
 The Loadout view has five accessory slots by default, or six or seven for the Demon Heart, the Celestial Onion, and Master Mode. Each accessory can be equipped once, and only one pair of wings at a time. Every bonus is added to the total, even where the game does not stack an accessory with its own upgrade, and conditional effects, such as bonuses at night or below half health, stay in the notes.
 
-The app applies modifiers the way Terraria does: in single precision, rounding halves to even, and skipping any modifier that would change nothing, such as a knockback modifier on a weapon without knockback. The estimate assumes an enemy with no defense. For a weapon with `projectiles`, it counts every listed projectile hitting, up to the `hitLimit`, and shows what one use fires and anything it leaves out. Other weapons count one hit per use, and Loadout says that their extra projectiles and lingering damage have not been checked. The estimate leaves out ammo damage and stealth strikes, and it is not shown for minions and sentries.
+The app applies modifiers the way Terraria does: in single precision, rounding halves to even, and skipping any modifier that would change nothing, such as a knockback modifier on a weapon without knockback. The estimate assumes an enemy with no defense. For a weapon with `projectiles`, it counts every listed projectile hitting, up to the `hitLimit`, and shows what one use fires and anything it leaves out. Other weapons count one hit per use, and Loadout says that their extra projectiles and lingering damage have not been checked. The estimate excludes stealth strikes and is hidden for minions and sentries. Weapons that use ammunition start with a base-only comparison. Selecting ammo adds its separately scaled damage, knockback and velocity to the estimate and modifier comparisons. My World marks modeled routes and leaves unverified ammo available for comparison. Follow the selected ammo’s recipe or source link when available. Loadout shows registered launcher substitutions and applies Sandgun bonuses. Other conversions, special ammo effects and consumption remain unmodeled.
