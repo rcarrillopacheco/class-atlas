@@ -80,7 +80,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   function recipeDropdown(weapon, expanded) {
     if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
-    if (!recipes || !isAtlasWeapon(weapon)) return null;
+    if (!recipes) return equipmentRecipes(weapon);
     const details = element('details', 'recipes');
     details.append(element('summary', null, recipes.length > 1 ? recipes.length + ' recipes' : 'Recipe'));
     const fill = () => {

@@ -8,6 +8,8 @@ The [game-file reference](reference/README.md) identifies the exact-version file
 
 ## Development
 
+Run `npm run progression:analyze -- --class rogue` to compare candidate unlocks with the equipment guide. For a dependency trace, run `npm run progression:analyze -- --item CalamityMod/GildedDagger`. The [progression review guide](docs/catalog-and-build.md#review-progression-candidates) explains the assumptions and gaps.
+
 Use `npm run data:audit` for a JSON inventory of catalog coverage and unresolved records. The [local export workflow](reference/README.md#refresh-the-game-registry) describes how to stage and compare game data without network access. The offline build uses the checked-in registry.
 
 Start with the [architecture guide](docs/architecture.md) to decide where a change belongs. See the [contributing guide](CONTRIBUTING.md) for catalog edits and pull requests. Coding agents should also read the [repository instructions](AGENTS.md).
@@ -69,7 +71,7 @@ Edit `data/equipment/melee/weapons.json` for melee weapons and `data/equipment/m
 
 ## Recipes and the crafting guide
 
-Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The **All registered recipes** explorer searches the full game registry across classes and milestones. Armor and linked accessory rows open their component recipes there. Follow an ingredient, station or group to its alternatives and uses. Back retraces the chain. The explorer shows raw registered recipes, while the filtered weapon guide combines three sources.
+Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The **Recipes and acquisition sources** explorer searches registered recipes, reported enemy and container drops, shop stock and direct Shimmer mappings across classes and milestones. Follow a source to see its other items. Conditions can be incomplete, especially for custom rules. Run `npm run --silent acquisition:build` to print the source index and omitted outcomes as JSON. Armor and linked accessory rows open their component recipes there. Follow an ingredient, station or group to its alternatives and uses. Back retraces the chain. The explorer shows raw registered recipes, while the filtered weapon guide combines three sources.
 
 - The [game registry](data/game/registry.json) supplies registered recipes for equipment across all classes. Each recipe records persistent item IDs, quantities, accepted groups, required tile types, and conditions. Each equipment weapon supplies its persistent `gameId` for recipe lookup. Both views display world and schematic conditions.
 - [Transformations](data/crafting/transformations.json) supplies supplementary single-ingredient Shimmer and Exhume conversions from the wikis. [Material metadata](data/crafting/materials.json) supplies labels, icons, and links. An ingredient without a saved icon displays its initial.

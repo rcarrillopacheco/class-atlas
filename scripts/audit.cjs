@@ -11,8 +11,8 @@ const overrides = readJson('data/stats-overrides.json');
 const displayed = new Set([...weapons.map(w => w.gameId), ...armor.flatMap(a => a.gameIds), ...Object.values(links)]);
 const missing = game.items.filter(i => !displayed.has(i.id));
 const recipes = new Set(game.recipes.map(r => r.result));
-const sources = new Set([...recipes, ...game.drops.flatMap(d => d.results.map(r => r.id)),
-  ...game.shops.flatMap(s => s.entries.map(e => e.id)), ...game.items.map(i => i.shimmer)]);
+const acquisition = require('./build/acquisition.cjs').acquisitionIndex({}, id => id);
+const sources = new Set([...recipes, ...Object.keys(acquisition.sources)]);
 const names = new Map();
 for (const item of game.items) {
   if (!names.has(item.name)) names.set(item.name, []);
@@ -36,6 +36,7 @@ const report = {
   },
   noRegisteredSource: [...displayed].filter(id => !sources.has(id)),
   craftablePiecesAndAccessories: [...armor.flatMap(a => a.gameIds), ...Object.values(links)].filter(id => recipes.has(id)),
+  omittedDropOutcomes: acquisition.omitted.length,
   unreportedDropRules: game.drops.filter(d => !d.results.length).length,
   staleWeaponOverrides: Object.keys(overrides.weapons).filter(name => !weapons.some(w => w.name === name))
 };

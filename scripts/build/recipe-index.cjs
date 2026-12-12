@@ -36,6 +36,7 @@ function recipeIndex() {
     const label = tile.split('/').at(-1).replace(/([a-z])([A-Z])/g, '$1 $2');
     labels[key] = (variants.length === 1 ? labels[variants[0]] : label) + ' · station';
   }
-  return { labels, members, recipes };
+  const { sources } = require('./acquisition.cjs').acquisitionIndex(labels, item);
+  return { labels, members, recipes, sources };
 }
 module.exports = { recipeIndex };

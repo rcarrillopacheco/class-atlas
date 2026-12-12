@@ -376,3 +376,5 @@
 #recipe-explorer strong { margin-right: 10px; }
 #recipe-results { max-height: 14rem; overflow: auto; }
 #recipe-detail { margin-top: 12px; }
+.source-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.source-row small { overflow-wrap: anywhere; }

@@ -41,3 +41,5 @@ For example, when adding items to the equipment filters, include recipes for any
 Run `npm test` for app and catalog changes. For a progression edit, find the item in the built app with its class and phase selected and confirm it appears under the intended milestone. For a layout change, check the affected view in both themes.
 
 Keep a pull request focused on one change. Describe what changed and how you checked it. Link the relevant wiki page for data corrections and include a screenshot when it helps reviewers see a UI change. Include source files and required sprites in the diff. The build produces the shareable HTML locally.
+
+For a progression review, run `npm run progression:analyze -- --class rogue` (substitute the class ID) and inspect individual paths as described in the [progression review guide](docs/catalog-and-build.md#review-progression-candidates). Treat inferred stages as review leads. Keep the existing source checks for each milestone.

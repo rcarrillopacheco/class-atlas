@@ -6,6 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "progression:analyze": "node scripts/analyze-progression.cjs",
+    "acquisition:build": "node scripts/build/acquisition.cjs",
     "game:export": "node scripts/export.cjs",
     "game:import": "node scripts/import-game-registry.cjs reference/game-files/export-work/candidate.json",
     "data:audit": "node scripts/audit.cjs",

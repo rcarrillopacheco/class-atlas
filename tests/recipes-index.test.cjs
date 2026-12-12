@@ -27,3 +27,28 @@ test('registered recipes include group alternatives, stations and intermediate r
   follow('GoldBar');
   follow('GoldOre');
 });
+
+test('reported sources link to stock, loot and Shimmer outputs', () => {
+  const { get, select, crafting } = openAtlas();
+  const { sources, labels } = crafting.index;
+  for (const [id, rows] of Object.entries(sources)) {
+    assert(labels[id]);
+    for (const row of rows) assert(labels[row.from], row.from);
+  }
+  const detail = get('recipe-detail');
+  for (const [id, from] of [
+    ['Gel', 'npc:BlueSlime'], ['UnluckyYarn', 'GoodieBag'],
+    ['CalamityMod/ArcticBearPaw', 'shop:CalamityMod/Archmage'], ['TinOre', 'IronOre']
+  ]) {
+    select('recipe-search', labels[id], 'input');
+    const follow = (root, key) => find(root, node => node.dataset.key === key)[0].dispatchEvent(new Event('click'));
+    follow(get('recipe-results'), id);
+    follow(detail, from);
+    follow(detail, id);
+    assert.equal(detail.children[1].textContent, labels[id]);
+  }
+  assert.equal(sources.SlimeStaff.filter(row => row.from === 'npc:BlueSlime').length, 2);
+  const { omitted } = require('../scripts/build/acquisition.cjs').acquisitionIndex({}, id => id);
+  assert(omitted.some(row => row.dropRate <= 0));
+  assert(omitted.some(row => row.conditions.some(c => c.endsWith('+NeverTrue'))));
+});
