@@ -368,3 +368,11 @@
 [data-theme="dark"] .use+.use {
   border-color: #383342;
 }
+
+#recipe-explorer { min-height: 0; margin-bottom: 16px; padding: 16px; }
+#recipe-explorer summary { font-weight: 650; cursor: pointer; }
+#recipe-explorer .chip, .recipe-links .chip { margin: 4px 5px 0 0; padding: 5px 8px; white-space: normal; }
+#recipe-explorer .recipe { padding: 10px 0; }
+#recipe-explorer strong { margin-right: 10px; }
+#recipe-results { max-height: 14rem; overflow: auto; }
+#recipe-detail { margin-top: 12px; }

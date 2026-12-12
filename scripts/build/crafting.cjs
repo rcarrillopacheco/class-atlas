@@ -4,7 +4,7 @@ const { inlineSprite } = require('./sprites.cjs');
 const { gameRecipes } = require('./game-recipes.cjs');
 
 // Combine registered recipes with independently sourced transformations before applying corrections.
-// Only recipes for atlas weapons are embedded; others can stay in the data for later use.
+// The filtered guide covers weapons. The separate ID index includes every registered recipe.
 function loadCrafting(classes) {
   const atlas = new Map();
   for (const data of Object.values(classes)) {
@@ -64,7 +64,7 @@ function loadCrafting(classes) {
     if (entry.sprite) out.sprite = inlineSprite(entry.sprite, name);
     embedded[name] = out;
   }
-  return { recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
+  return { index: require('./recipe-index.cjs').recipeIndex(), recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
 }
 
 module.exports = { loadCrafting };

@@ -6,6 +6,8 @@ From the repository root, use Node.js 20 or newer and run `npm test`. This build
 
 ## Add or correct equipment
 
+Use `npm run data:audit` to identify candidates and unresolved accessory names. Record verified accessory IDs in `data/equipment/accessories.json`. On a release upgrade, revisit the pinned mod versions and expected inventory in `scripts/validate-export.cjs` against a fresh isolated export before importing it.
+
 Start with the Terraria and Calamity releases in [data/versions.json](data/versions.json). Use the [local game-file reference](reference/README.md) to find exact-release item defaults, tooltip text, recipe definitions, and Calamity adjustments. When citing a local definition, record the release, file, and internal item or method name so others can locate it in their copy. On a release upgrade, review the evidence for affected items before changing their catalog files’ `targetVersions`.
 
 1. Start with a neighboring entry in `data/equipment/<class>/weapons.json` or `data/equipment/<class>/armor.json`. Check the item's acquisition method against its official wiki page, including any Calamity changes. Set its stage to the earliest milestone where it can be obtained and explain the drop, purchase, or crafting requirement in the note.

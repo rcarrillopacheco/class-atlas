@@ -6,6 +6,12 @@
     "node": ">=20"
   },
   "scripts": {
+    "game:export": "node scripts/export.cjs",
+    "game:import": "node scripts/import-game-registry.cjs reference/game-files/export-work/candidate.json",
+    "data:audit": "node scripts/audit.cjs",
+    "data:diff": "node scripts/import-game-registry.cjs reference/game-files/export-work/candidate.json --diff",
+    "data:refresh": "npm run game:export && npm run data:diff",
+    "data:validate": "npm test && npm run data:audit",
     "build": "node scripts/build.cjs",
     "fetch-accessories": "node scripts/fetch-accessories.cjs",
     "fetch-recipes": "node scripts/fetch-recipes.cjs",

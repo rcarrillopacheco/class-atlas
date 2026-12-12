@@ -2,6 +2,8 @@
 
 ## Choose the source of a change
 
+Run `npm run data:audit` for coverage and unresolved candidates. The persistent accessory ID map in `data/equipment/accessories.json` links imported display names to registered accessories. Keep unmapped names visible for review. The wiki hosting an effect description can differ from the item's game origin.
+
 For evidence from the supported releases, see the [game-file reference](../reference/README.md). It maps item names, descriptions, defaults, recipes, and projectile behavior to the local source files. The table below identifies where reviewed facts belong in the atlas.
 
 | What you want to change | Where it lives |
@@ -20,7 +22,7 @@ The README describes the record formats and override behavior in detail. Use tho
 
 [Game versions](../data/versions.json) identifies the supported releases and the Calamity source revision used for weapon reviews. The catalog reader checks each input’s `targetVersions` against this manifest. The packaged catalog includes the manifest as `versions`. Wiki imports retain their generation dates and per-record source information.
 
-The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scripts/catalog.cjs) and runs the feature loaders in order. Put checks for item identity, milestones, class membership, and weapon kinds in the [equipment loader](../scripts/build/equipment.cjs). The [crafting loader](../scripts/build/crafting.cjs) combines the registered recipes with wiki-sourced transformations and applies manual overrides. Only atlas weapon recipes and their referenced materials reach the HTML. The [loadout loader](../scripts/build/loadout.cjs) validates stats, modifiers, armor variants, and accessories.
+The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scripts/catalog.cjs) and runs the feature loaders in order. Put checks for item identity, milestones, class membership, and weapon kinds in the [equipment loader](../scripts/build/equipment.cjs). The [crafting loader](../scripts/build/crafting.cjs) combines the registered recipes with wiki-sourced transformations and applies manual overrides. The filtered weapon guide embeds recipes and their referenced materials. The separate [recipe index](../scripts/build/recipe-index.cjs) packages all registered recipes by persistent ID for chain navigation, with distinct group and tile keys. The [loadout loader](../scripts/build/loadout.cjs) validates stats, modifiers, armor variants, and accessories.
 
 The loaders supply the `classes`, `crafting`, and `loadout` fields of the embedded catalog alongside `phases` and `registry`. The [sprite helper](../scripts/build/sprites.cjs) embeds local images. The [page packager](../scripts/build/page.cjs) combines those inputs with the browser sources. A normal build uses the checked-in data. Run a wiki fetch when refreshing that data is part of the task.
 

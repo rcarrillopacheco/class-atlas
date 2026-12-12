@@ -114,6 +114,11 @@ function loadLoadout(phases, classes) {
     else accessories.set(name, { ...accessories.get(name), ...fix, name, corrected: true });
   }
   const phaseNames = Object.keys(phases);
+  const accessoryIds = require('../catalog.cjs').readJson('data/equipment/accessories.json');
+  const { items } = require('./game-items.cjs');
+  for (const [name, gameId] of Object.entries(accessoryIds)) {
+    assert(items.get(gameId)?.accessory, 'Invalid accessory ID for ' + name);
+  }
   const accessoryList = [...accessories.values()].map(item => {
     const id = 'Accessory ' + item.name;
     assert(origins.includes(item.origin), id + ' needs an origin');
@@ -124,6 +129,7 @@ function loadLoadout(phases, classes) {
     assert(!item.notes || (Array.isArray(item.notes) && item.notes.every(note => typeof note === 'string')), id + ' needs text notes');
     const out = { name: item.name, origin: item.origin, url: item.url, sprite: inlineSprite(item.sprite || '', id), phase: item.phase, effects: item.effects,
       notes: item.notes || [], source: item.corrected ? 'override' : item.source };
+    if (accessoryIds[item.name]) out.gameId = accessoryIds[item.name];
     if (item.wings) out.wings = true;
     return out;
   }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));

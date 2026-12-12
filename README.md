@@ -8,6 +8,8 @@ The [game-file reference](reference/README.md) identifies the exact-version file
 
 ## Development
 
+Use `npm run data:audit` for a JSON inventory of catalog coverage and unresolved records. The [local export workflow](reference/README.md#refresh-the-game-registry) describes how to stage and compare game data without network access. The offline build uses the checked-in registry.
+
 Start with the [architecture guide](docs/architecture.md) to decide where a change belongs. See the [contributing guide](CONTRIBUTING.md) for catalog edits and pull requests. Coding agents should also read the [repository instructions](AGENTS.md).
 
 Use Node.js 20 or newer. No package installation is required. From the project directory, run `node scripts/build.cjs` to build and `node --test` to test the build. With npm installed, you can also use these shortcuts:
@@ -67,7 +69,7 @@ Edit `data/equipment/melee/weapons.json` for melee weapons and `data/equipment/m
 
 ## Recipes and the crafting guide
 
-Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The build combines three sources.
+Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredients and stations and links back to each weapon. The **All registered recipes** explorer searches the full game registry across classes and milestones. Armor and linked accessory rows open their component recipes there. Follow an ingredient, station or group to its alternatives and uses. Back retraces the chain. The explorer shows raw registered recipes, while the filtered weapon guide combines three sources.
 
 - The [game registry](data/game/registry.json) supplies registered recipes for equipment across all classes. Each recipe records persistent item IDs, quantities, accepted groups, required tile types, and conditions. Each equipment weapon supplies its persistent `gameId` for recipe lookup. Both views display world and schematic conditions.
 - [Transformations](data/crafting/transformations.json) supplies supplementary single-ingredient Shimmer and Exhume conversions from the wikis. [Material metadata](data/crafting/materials.json) supplies labels, icons, and links. An ingredient without a saved icon displays its initial.

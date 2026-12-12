@@ -27,6 +27,10 @@ Workshop directory labels identify tModLoader release lines. Read the package he
 
 ## Refresh the game registry
 
+After the isolated environment below is prepared, run `npm run data:refresh` to rebuild the exporter, write an ignored candidate and compare its records against the current registry. Use `npm run data:diff` to repeat the comparison. Both commands require the supported releases. Review the changes before running `npm run game:import`, which replaces the registry. Run `npm run data:validate` afterward. Keep a copy of the previous registry for rollback.
+
+Schema 2 includes initialized projectile samples, positive NPC identities, reported NPC and container loot, standard NPC shop entries, direct Shimmer mappings and item properties. Reported drop outcomes retain condition class names. Custom rules can report no outcomes or omit context. Global NPC rules, dynamic stock and world generation need separate research. Treat these rows as research evidence and avoid assuming a reported rate is unconditional. The current acquisition audit counts only registered sources and cannot establish unobtainability.
+
 The [checked-in registry](../data/game/registry.json) contains initialized item samples and active registered recipes from an English dedicated server using the default mod configuration. Vanilla IDs such as `LightDisc` and mod IDs such as `CalamityMod/AerialTracker` identify items across the export. Ingredient groups contain their concrete member IDs. Conditions retain both their localization keys and display text. Loadout reads item defaults by ID, including burst duration, reuse delay and any limit on uses per animation. It adds the player’s base 4% to the item’s crit bonus. Equipment checks armor piece IDs against the exported head, body and leg slots.
 
 On Windows, run the following from the repository root with the matching tModLoader installation. Set `$install` to the installed tModLoader folder. Use a fresh work directory for each release so the server loads only the listed mods with default settings. The server copy keeps export logs and mod builds separate from a play profile.

@@ -7,7 +7,7 @@ Each feature folder has a `view.html` template, a `styles.css` stylesheet, and a
 | Feature | Responsibilities |
 | --- | --- |
 | [Equipment](../src/equipment/) | Class filters, the From and To milestone range, search, sorting, grouping, and equipment rows. |
-| [Crafting](../src/crafting/) | Recipe dropdowns, material and station lookups, and links back to the weapons that use them. Equipment uses the same dropdown renderer. |
+| [Crafting](../src/crafting/) | Recipe dropdowns, material and station lookups, and links back to the weapons that use them. The explorer in [explorer.js](../src/crafting/explorer.js) follows registered recipes by ID and keeps its own history. Equipment uses the same dropdown renderer. |
 | [Loadout](../src/loadout/) | The progression phase and milestone limits, equipped items, accessory slots and suggestions, and modifier selection. Change calculations in [stats.js](../src/loadout/stats.js), result cards or comparison tables in [results.js](../src/loadout/results.js), and the searchable chooser and rows of buttons in [picker.js](../src/loadout/picker.js). |
 
 Shell markup and navigation buttons live in [index.html](../src/index.html). Use the [shared stylesheet](../src/styles.css) for theme tokens, common controls, and page layout. Reuse the [DOM helpers](../src/shared/dom.js) for common elements and the [browser catalog helpers](../src/shared/catalog.js) for class options, weapon ownership, and progression lookups.

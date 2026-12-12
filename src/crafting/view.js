@@ -76,7 +76,9 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     }
     return block;
   }
+  const equipmentRecipes = createRecipeExplorer(crafting.index, openGuide);
   function recipeDropdown(weapon, expanded) {
+    if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
     if (!recipes || !isAtlasWeapon(weapon)) return null;
     const details = element('details', 'recipes');
@@ -86,6 +88,8 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       details.append(...recipes.map((recipe, i) => recipeBlock(recipe, recipes.length > 1 ? 'Recipe ' + (i + 1) : '')));
       const sources = [...new Set(recipes.map(recipe => sourceLabels[recipe.source] || recipe.source))];
       details.append(element('p', 'recipe-source', 'Recipe data from ' + sources.join(' and ') + '.'));
+      const chain = equipmentRecipes(weapon);
+      if (chain) details.append(chain);
     };
     details.addEventListener('toggle', () => { if (details.open) fill(); });
     if (expanded) { fill(); details.open = true; }
