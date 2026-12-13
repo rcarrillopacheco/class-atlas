@@ -11,6 +11,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     return box;
   }
   function renderResult(weapon, modifier, result, gearSave = 0) {
+    const expanded = loadoutResult.querySelector('details')?.open;
     loadoutResult.replaceChildren();
     if (!weapon) {
       loadoutResult.append(element('p', 'uses-empty', 'No weapons with stats are obtainable by this milestone. Choose a later milestone.'));
@@ -44,17 +45,22 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
         'Counts expected critical strikes. Assumes one hit per use against an enemy with no defense' + after +
           ' Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.'));
     }
+    const details = element('details', 'calculation');
+    details.open = Boolean(expanded);
+    const model = { reviewed: 'Reviewed estimate', basic: 'Basic estimate', perHit: 'Damage per hit' };
+    details.append(element('summary', null, model[stats.classification] + ' · Calculation details'));
+    estimate.append(details);
     if (stats.channelTiming && stats.projectilePattern && stats.projectilePattern !== stats.channelTiming) {
-      estimate.append(element('p', 'shots', stats.projectilePattern));
+      details.append(element('p', 'shots', stats.projectilePattern));
     }
     if (stats.projectiles) {
       const rate = result.hitsPerSecond !== null && result.hitsPerUse !== 1 ? ' (' + round(result.hitsPerSecond) + ' hits per second)' : '';
-      estimate.append(element('p', 'shots', 'Each use fires ' + listed(stats.projectiles.map(shot => shot.label)) + rate + '.'));
+      details.append(element('p', 'shots', 'Each use fires ' + listed(stats.projectiles.map(shot => shot.label)) + rate + '.'));
     }
-    if (result.limited) estimate.append(element('p', 'shots', 'One enemy can take at most ' + round(stats.hitLimit) + ' hits per second from it, so the estimate stops there.'));
+    if (result.limited) details.append(element('p', 'shots', 'One enemy can take at most ' + round(stats.hitLimit) + ' hits per second from it, so the estimate stops there.'));
     if (result.ammo) {
       const ammo = result.ammo;
-      estimate.append(element('p', 'shots', ammo.name + ' · ' + signed(result.ammoDamage) + ' damage, ' +
+      details.append(element('p', 'shots', ammo.name + ' · ' + signed(result.ammoDamage) + ' damage, ' +
         signed(ammo.shootSpeed, '') + ' velocity and ' + signed(ammo.knockBack, '') + ' knockback.' +
         ' Selected projectile: ' + (result.converted || ammo.projectile) + '. Firing effects can change this selection.'));
       const consumption = [];
@@ -67,12 +73,23 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
           consumption.push('Ammo saved (' + sources.join(', ') + '): ' + round(100 * (1 - spent)) + '% before other effects.');
         }
       }
-      if (consumption.length) estimate.append(element('p', 'shots', consumption.join(' ')));
-    }
-    if (stats.noSpeed) estimate.append(element('p', 'shots', 'This damage class ignores equipment attack speed. Weapon modifiers still affect base timing.'));
-    if (stats.extraDamage) estimate.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
+      if (consumption.length) details.append(element('p', 'shots', consumption.join(' ')));
+    } else if (stats.usesAmmo) details.append(element('p', 'shots', 'Base weapon only. Ammo damage and effects are excluded.'));
+    if (stats.noSpeed) details.append(element('p', 'shots', 'This damage class ignores equipment attack speed. Weapon modifiers still affect base timing.'));
+    if (stats.extraDamage) details.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
     const steps = element('ul', 'breakdown');
     const step = text => steps.append(element('li', null, text));
+    if (result.estimate === null) {
+      step('Comparisons use ' + result.damage + ' damage per hit before critical strikes. Attack speed does not affect this ranking.');
+      if (result.type === 'rogue') step('Assumes zero stealth and excludes stealth strikes.');
+    } else {
+      step('Assumes continuous primary attacks with sufficient resources.');
+      const basis = stats.timing === 'holdout' ? 'Held attack' : 'Full cycle including recovery';
+      step(basis + ' · 60 × ' + result.cycleUses + (result.cycleUses === 1 ? ' use ÷ ' : ' uses ÷ ') + result.cycleFrames + ' ticks ≈ ' + round(result.usesPerSecond) + ' uses per second.');
+      step(result.damage + ' damage × ' + round(result.damagePerUse / result.hitsPerUse) + ' average damage share × ' +
+        round(result.critMultiplier) + ' critical multiplier ≈ ' + round(result.meanHit) + ' damage per hit.');
+      step(round(result.meanHit) + ' × ' + round(result.hitsPerSecond) + ' hits per second ≈ ' + Math.round(result.estimate) + ' DPS.');
+    }
     if (modifier?.damage || result.damageBonus) {
       step('Damage: ' + stats.damage + (modifier?.damage ? ' × ' + modifier.damage + ' (' + modifier.name + ') = ' + result.itemDamage : '') +
         (result.damageBonus ? ', then ' + signed(result.damageBonus, '%') + ' ' + result.type + ' damage = ' + result.weaponDamage : ''));
@@ -92,7 +109,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const source = element('p', 'recipe-source', 'Base stats from the game registry' + (stats.corrected ? ', with reviewed weapon details' : '') + '.');
     if (stats.reviewSources) {
       const { terraria, calamity } = versions.targetVersions;
-      const labels = { damage: 'damage', knockback: 'knockback', useTime: 'primary fire rate', projectiles: 'projectiles per use', projectilePattern: 'projectile behavior' };
+      const labels = { damage: 'damage', knockback: 'knockback', useTime: 'item use time', projectiles: 'projectiles per use', projectilePattern: 'projectile behavior' };
       const fields = Object.entries(labels).filter(([key]) => stats.reviewedFields.includes(key)).map(([, label]) => label);
       const checked = fields.length ? capitalize(listed(fields)) : 'Weapon details';
       source.append(' ' + checked + ' checked for Terraria ' + terraria + ' and Calamity ' + calamity + '.');
@@ -108,7 +125,8 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     loadoutResult.append(head);
     if (stats.note) loadoutResult.append(element('p', 'loadout-note', stats.note));
     loadoutResult.append(grid, estimate);
-    if (steps.children.length) loadoutResult.append(steps);
+    details.append(steps);
+    if (stats.timingSource) details.append(element('p', 'recipe-source', stats.timingSource));
     loadoutResult.append(source);
   }
   function renderBonuses(armor, accessories, effects, result, prefixes) {
@@ -168,11 +186,11 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const baseline = score(rows[0]);
     rows.sort((a, b) => score(b) - score(a) || (a.modifier?.name || '').localeCompare(b.modifier?.name || '', 'en'));
     compareNote.textContent = options.length + ' compatible modifiers with the equipment above, sorted by ' +
-      (perSecond ? 'estimated damage per second.' : 'damage.') + ' Select one to equip it.';
+      (perSecond ? 'estimated damage per second.' : 'damage per hit.') + ' Select one to equip it.';
     const canCrit = rows[0].result.canCrit, mana = rows[0].result.mana !== null;
     const otherFields = ['velocity', 'size', 'stealth'], other = options.some(modifier => modifierSummary(modifier, otherFields));
     const table = element('table', 'compare-table'), head = element('tr');
-    for (const label of ['Modifier', 'Damage', ...(canCrit ? ['Crit'] : []), 'Use time', 'Knockback', ...(mana ? ['Mana'] : []), ...(other ? ['Other'] : []),
+    for (const label of ['Modifier', perSecond ? 'Damage' : 'Damage per hit', ...(canCrit ? ['Crit'] : []), 'Use time', 'Knockback', ...(mana ? ['Mana'] : []), ...(other ? ['Other'] : []),
       perSecond ? 'Est. DPS' : 'Change']) {
       const th = element('th', label === 'Other' ? 'other' : null, label); th.scope = 'col'; head.append(th);
     }

@@ -2,27 +2,15 @@
 
 Follow the [fixed-snapshot plan](game-data-plan.md). The working branch is `codex/game-pipeline`. Keep the current patch and estimate-only Loadout. Do not start a graphical game client or build an updater. No merge, push or publication is part of this work.
 
-## Next task — M7B
+## M7B — Estimate classification and comparisons
 
-Start with the estimate classification and timing safeguards in the plan. Read [browser views](browser-views.md), [catalog and build](catalog-and-build.md) and [contributing](../CONTRIBUTING.md). Inspect the working tree before editing.
+Run `npm run estimates:audit` for the report included under `estimates` in the full audit. The 1,074 unique IDs across 1,075 class entries have 179 reviewed estimates, 511 basic estimates and 384 per-hit results. The latter include 140 autonomous summons, 82 variable attacks and 162 channel attacks without a supported interval (109 Melee, 47 Mage, 6 Rogue).
 
-1. Map each unique displayed weapon ID to its registry item and existing Loadout calculation. Reuse reviewed timings, projectile patterns and hit limits. Carry the game channel flag through the build.
-2. Audit the 162 channel-flagged weapons currently using the single-hit assumption. Prioritize explained per-hit fallbacks where firing rates lack support. Do not apply an ordinary item cycle to a held attack without evidence.
-3. Add the shared classification report, calculation details and comparison tests specified in M7B. Verify the packaged HTML before moving to the Rogue pilot.
+The six Ranged channel cases were checked against the shipped assembly. Chicken Cannon, Mineral Mortar and Surge Driver have explicit intervals. Barracuda Gun depends on release and contact. Contagion and Riftburst ramp up over time. Preserve per-hit comparisons for these three until a supported model covers those conditions. Use the saved timing sources in the overrides.
 
-### Starting calculation inventory
+### Next chunk — M4 Rogue pilot
 
-Count unique IDs once across class views. These are existing calculation paths, not final classifications.
-
-| Current path | Weapons |
-| --- | ---: |
-| Reviewed projectile calculations | 182 |
-| Default single-hit calculation | 673 |
-| Variable timing or projectile pattern with DPS withheld | 79 |
-| Minions, sentries and special summons | 140 |
-| Total | 1,074 |
-
-The 162 flagged cases are a subset of the 673. They include 109 Melee, 47 Mage and 6 Rogue entries. The 261 Ranged entries have reviewed projectile or variable behavior. Review records can cover multiple weapons.
+Recount registered candidates, displayed items and approximate stages before editing. Start with a bounded group at the earliest applicable milestone. Follow the plan for sources, eligibility, sprites, crafting, progression and zero-stealth behavior. Keep the remaining groups in the handoff.
 
 ## Current snapshot and open work
 
@@ -36,4 +24,4 @@ The 162 flagged cases are a subset of the 673. They include 109 Melee, 47 Mage a
 
 ## Last checks
 
-All 40 Node tests passed. The audit reported 1,001 direct equipment effect matches, zero unstable cases and no missing sprites for the currently audited equipment. Edge checks at 492 and 1,256 CSS pixels in both themes verified the single estimate, armor changes, ammo changes, autonomous attack fallback and layout width. These focused checks cover the cleanup. Run the full matrix in the plan before final delivery.
+All 43 Node tests passed. Both audit commands agreed on the classification totals with no missing reasons or orphaned weapon overrides. Offline Edge checks covered 12 weapons in both themes at 390 and 1,256 CSS pixels, expanded details, ammo, armor, modifiers and view switching. Repeat the full cross-feature matrix before final delivery.

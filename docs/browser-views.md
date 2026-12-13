@@ -54,4 +54,4 @@ Rogue estimates use zero accumulated stealth. Maximum stealth is capacity, not a
 
 ## Loadout estimates
 
-Use the same calculation in the result card, modifier table and accessory suggestions. Compare expected DPS for a fixed attack rate. When the calculator returns a null estimate, explain the limitation and compare damage per hit. Never treat a missing rate as zero. The result card describes projectile assumptions and exclusions. Check both cases in the packaged app after changing the calculation.
+The build assigns each weapon a classification and timing model. Keep the DPS and hit rate null for per-hit comparisons. Calculation details use the same cycle length, weighted hits and critical multiplier as the result. Keep the disclosure open across gear changes. Use the same calculation in the result card, modifier table and accessory suggestions. Compare expected DPS for a fixed attack rate. When the calculator returns a null estimate, explain the limitation and compare damage per hit. Never treat a missing rate as zero. The result card describes projectile assumptions and exclusions. Check both cases in the packaged app after changing the calculation.

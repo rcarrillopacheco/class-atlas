@@ -334,7 +334,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
 
   // What-if estimates for the choosers and suggestions, using the current choices for everything not being swapped.
   const scoreOf = result => result.estimate ?? result.damage;
-  const scoreText = result => result.estimate !== null ? Math.round(result.estimate) + ' DPS' : result.damage + ' damage';
+  const scoreText = result => result.estimate !== null ? Math.round(result.estimate) + ' DPS' : result.damage + ' damage per hit';
   const gloves = new Set(['FeralClaws', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
     'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
   const knockbackGloves = new Set(['TitanGlove', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',

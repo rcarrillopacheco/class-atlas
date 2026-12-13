@@ -41,7 +41,7 @@ function loadLoadout(phases, classes) {
   for (const { name, gameId } of Object.values(classes).flatMap(data => data.weapons)) {
     if (Object.hasOwn(weaponStats, name)) continue;
     const fix = overrides.weapons?.[name];
-    if (fix === null) continue;
+    assert(fix !== null && !Object.hasOwn(fix || {}, 'channel'), 'Review weapon override for ' + name);
     const stats = { ...gameWeaponStats(gameId), modifiers: modifierSets[gameId], ...fix, source: 'registry' };
     // ReforgeChange.ChoosePrefix uses the Rogue pool even when the engine accepts universal prefixes.
     const rogue = items.get(gameId).damageClass === 'CalamityMod/RogueDamageClass';
@@ -106,6 +106,8 @@ function loadLoadout(phases, classes) {
     assert(!stats.projectiles || stats.reviewedFields?.includes('projectiles'), 'Weapon stats for ' + name + ' need a review for their projectiles');
     assert(!stats.projectilePattern || stats.reviewedFields?.includes('projectilePattern'), 'Weapon stats for ' + name + ' need a review for their projectile pattern');
   }
+
+  require('./estimates.cjs').classifyWeapons(classes, weaponStats);
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};
   const variantIds = readOptionalJson('data/equipment/armor-variants.json');

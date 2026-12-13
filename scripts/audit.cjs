@@ -102,6 +102,7 @@ for (const row of observations.samples) {
   if (keys.length) worldEffects.unobserved.push({ ids: row.ids, keys });
 }
 const report = {
+  estimates: require('./audit-estimates.cjs')(),
   worldEffects,
   accessoryReview,
   versions: game.targetVersions,

@@ -126,6 +126,17 @@
   color: var(--ink);
 }
 
+.calculation summary {
+  margin-top: 8px;
+  cursor: pointer;
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+.calculation {
+  overflow-wrap: anywhere;
+}
+
 .breakdown {
   margin: 12px 0 0;
   padding-left: 18px;

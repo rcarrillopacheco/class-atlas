@@ -29,7 +29,7 @@ function gameWeaponStats(id) {
   const stats = {
     damage: item.damage, damageType: damageTypes[item.damageClass], knockback: item.knockBack,
     useTime: item.useTime, useAnimation: item.useAnimation, reuseDelay: item.reuseDelay,
-    crit: 4 + item.crit
+    channel: item.channel, crit: 4 + item.crit
   };
   if (['CalamityMod/TrueMeleeDamageClass', 'CalamityMod/TrueMeleeNoSpeedDamageClass'].includes(item.damageClass)) stats.trueMelee = true;
   if (['Terraria/MeleeNoSpeedDamageClass', 'CalamityMod/TrueMeleeNoSpeedDamageClass'].includes(item.damageClass)) stats.noSpeed = true;

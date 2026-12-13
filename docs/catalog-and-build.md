@@ -32,6 +32,10 @@ The [build entry point](../scripts/build.cjs) uses the [catalog readers](../scri
 
 The loaders supply the `classes`, `crafting`, and `loadout` fields of the embedded catalog alongside `phases` and `registry`. The [sprite helper](../scripts/build/sprites.cjs) embeds local images. The [page packager](../scripts/build/page.cjs) combines those inputs with the browser sources. A normal build uses the checked-in data. Run a wiki fetch when refreshing that data is part of the task.
 
+## Estimate coverage
+
+The [classifier](../scripts/build/estimates.cjs) checks shared identities and uses registry channel flags, reviewed attack fields and summon kinds. The [estimate report](../scripts/audit-estimates.cjs) counts each ID once overall and once in each applicable class. Run `npm run estimates:audit` for grouped counts and individual reasons. Check unknown timing, excluded contributions and orphaned overrides before extending coverage.
+
 ## Example — a reviewed weapon
 
 Eternal Blizzard’s ranged equipment entry gives its Frost Moon milestone and acquisition note. Its [stat override and review](../data/stats-overrides.json) record its projectiles and the sources checked for its numeric fields. Its game ID selects the loaded Calamity defaults for damage, knockback, use time and velocity. The Terraria player definition supplies the inherited crit chance. Loadout derives 3.33 volleys per second from the 18-frame use time. The `projectiles` list gives each volley's selected arrow and an icicle arrow at 70% damage, so the estimate counts 1.7 hits' worth of damage per volley. The icicle arrow's bounce and Frostbite are left to `extraDamage`, because how often they land depends on the fight. Follow the [weapon review steps](../CONTRIBUTING.md#review-weapon-stats) to record the same distinction for another item.

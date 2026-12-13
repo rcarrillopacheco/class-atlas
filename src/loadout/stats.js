@@ -61,7 +61,6 @@ function effectiveReduction(percent) {
 if (typeof module !== 'undefined') module.exports = { effectiveReduction };
 
 function createStatCalculator(loadout, selectedAmmo = () => '') {
-  const selfAttacking = new Set(['Minion', 'Sentry', 'Special']);
 
   // Terraria applies modifiers in single precision and rounds with .NET Math.Round, which rounds halves to even.
   function roundEven(value) {
@@ -116,23 +115,25 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     // tModLoader scales the animation in proportion to the rounded use time.
     const animationFrames = Math.max(1, Math.floor(useTime * animation / itemUseTime));
     const uses = Math.min(stats.useLimitPerAnimation ?? Infinity, Math.ceil(animationFrames / useTime));
-    const cycleFrames = animationFrames + Math.floor((stats.reuseDelay || 0) / speed + 1e-6);
-    let usesPerSecond = 60 * uses / cycleFrames;
-    if (stats.channelTiming) usesPerSecond = null;
-    if (stats.holdoutCooldownExtraFrames !== undefined) {
-      // The held projectile reads the prefixed item time directly for its own cooldown.
-      usesPerSecond = 60 / (itemUseTime + stats.holdoutCooldownExtraFrames);
-    }
+    const held = stats.timing === 'holdout';
+    const cycleUses = held ? 1 : uses;
+    const cycleFrames = !held ? animationFrames + Math.floor((stats.reuseDelay || 0) / speed + 1e-6)
+      : stats.holdoutInterval === 'animation' ? animation
+      : stats.holdoutInterval === 'useTime' ? useTime
+      : stats.holdoutInterval ?? (itemUseTime + stats.holdoutCooldownExtraFrames);
+    const usesPerSecond = stats.timing === 'unknown' ? null : 60 * cycleUses / cycleFrames;
     // Reviewed weapons list what each use releases. Every projectile is assumed to hit, at its share of the
     // shown damage, up to the hits per second one target can take. Other weapons count one hit per use.
     const shots = stats.projectiles || [{ count: 1 }];
     const hitsPerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1), 0);
     const damagePerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1) * (shot.damage ?? 1), 0);
-    const hitsPerSecond = usesPerSecond === null || stats.projectilePattern ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
-    const estimate = selfAttacking.has(weapon.kind) || hitsPerSecond === null ? null :
-      damage * (damagePerUse / hitsPerUse) * (1 + Math.min(crit || 0, 100) / 100) * hitsPerSecond;
+    const hitsPerSecond = stats.classification === 'perHit' ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
+    const critMultiplier = 1 + Math.min(crit || 0, 100) / 100;
+    const meanHit = damage * (damagePerUse / hitsPerUse) * critMultiplier;
+    const estimate = hitsPerSecond === null ? null : meanHit * hitsPerSecond;
     return { stats, ammo, converted, ignited, quiverSave: stats.arrow && bonus('arrowSave'), ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
       knockback: stats.knockback * (mod.knockback || 1) * (ammo ? quiver : 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
+      cycleUses, cycleFrames, critMultiplier, meanHit, damagePerUse,
       limited: hitsPerSecond !== null && hitsPerSecond < usesPerSecond * hitsPerUse, estimate };
   }
 

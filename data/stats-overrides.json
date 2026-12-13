@@ -1281,6 +1281,8 @@
       ]
     },
     "Mineral Mortar": {
+      "holdoutInterval": "useTime",
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll MineralMortarHoldout.HoldoutAI increments Time until Owner.itemTimeMax and resets to zero after firing.",
       "projectiles": [
         {
           "count": 1,
@@ -1561,6 +1563,8 @@
       "extraDamage": "Flames emitted in flight."
     },
     "Barracuda Gun": {
+      "channelTiming": "The four barracudas stay active while held. Release and target contact determine the interval between hits.",
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll BarracudaGun.Shoot and MechanicalBarracuda.SetDefaults use Terraria 1.4.4.9 Projectile.cs AI style 39, which maintains dummy item time while channeling.",
       "projectiles": [
         {
           "count": 4,
@@ -1843,6 +1847,8 @@
       "channelTiming": "The weapon fires bursts of stars while charging and releases a rainbow laser at full charge."
     },
     "Riftburst": {
+      "channelTiming": "The bow speeds up after 90, 180 and 270 ticks of continuous fire. Damage per hit excludes the changing volley rate.",
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll RiftburstBow.AI changes its shot countdown at three elapsed-time thresholds.",
       "projectiles": [
         {
           "count": 5,
@@ -1898,6 +1904,8 @@
       "projectilePattern": "Each shot fires a card. Its suit determines whether it heals, pierces, explodes or splits."
     },
     "Chicken Cannon": {
+      "holdoutInterval": 33,
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll ChickenCannonHeld..cctor sets FireRate to 33. AI decrements FramesTillNextShot before checking and resets it to FireRate.",
       "projectiles": [
         {
           "count": 1,
@@ -1949,10 +1957,13 @@
       "channelTiming": "Sustained fire produces a continuous beam with lingering flares."
     },
     "Surge Driver": {
+      "holdoutInterval": "animation",
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll SurgeDriver.Shoot selects SurgeDriverHoldout for primary fire. AI resets a negative countdown to useAnimation minus one before decrementing. ShootProjectiles multiplies PickAmmo damage by four.",
       "projectiles": [
         {
           "count": 1,
-          "label": "1 laser"
+          "damage": 4,
+          "label": "1 laser at four times the combined weapon and ammo damage"
         }
       ],
       "extraDamage": "The laser explodes on impact."
@@ -1965,6 +1976,8 @@
       "channelTiming": "Draw and release to fire up to nine scarlet bolts."
     },
     "Contagion": {
+      "channelTiming": "The bow speeds up after 40, 80 and 120 ticks of continuous fire. Damage per hit excludes the changing shot rate.",
+      "timingSource": "Calamity 2.2.4 CalamityMod.dll ContagionBow.AI adjusts the shot timer threshold as channel time increases.",
       "projectiles": [
         {
           "count": 1,

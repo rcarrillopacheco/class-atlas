@@ -517,7 +517,7 @@ select('loadout-sort','progression');
 searchFor('zzzz');
 assert.equal(pickerRows().length,0);
 assert(find(get('picker-list'),node=>node.className==='picker-empty').length);
-const target=options('loadout-weapon').find(o=>o.value!==get('loadout-weapon').value).value;
+const target=options('loadout-weapon').find(o=>o.value!==get('loadout-weapon').value && loadout.weapons[o.value].classification!=='perHit').value;
 const plain=text=>text.normalize('NFKD').replace(/[‘’']/g,'').toLowerCase();
 searchFor(target.toUpperCase());
 assert(pickerRows().some(row=>row.dataset.value===target)&&pickerRows().every(row=>plain(rowText(row,'picker-name')+' '+rowText(row,'picker-meta')).includes(plain(target))));
@@ -580,6 +580,20 @@ assert(!suggestions().some(entry=>entry.dataset.accessory===best.dataset.accesso
 while(slots().some(node=>node.value==='')&&suggestions().length) find(suggestions()[0],node=>node.className==='suggestion-add')[0].dispatchEvent(new Event('click'));
 if(slots().every(node=>node.value)) assert(suggestions().every(entry=>find(entry,node=>node.className==='suggestion-add')[0].disabled),'Add is unavailable when every slot is full');
 for(const node of slots()){node.value='';node.dispatchEvent(new Event('change'))}
+select('loadout-weapon','Terrarian');
+const perHitBase=Number(stat('Damage'));
+const perHitSuggestions=suggestions();
+assert(perHitSuggestions.length);
+assert.deepEqual(perHitSuggestions.map(gainOf),perHitSuggestions.map(gainOf).sort((a,b)=>b-a));
+for(const entry of perHitSuggestions){
+ const item=accessory(entry.dataset.accessory);
+ assert(item.effects['damage.all'] || item.effects['damage.melee'],item.name);
+}
+const first=perHitSuggestions[0];
+find(first,node=>node.className==='suggestion-add')[0].dispatchEvent(new Event('click'));
+assert.equal(gainOf(first),Math.round((Number(stat('Damage'))/perHitBase-1)*1000)/10);
+slots()[0].value=''; slots()[0].dispatchEvent(new Event('change'));
+select('loadout-weapon',"Night's Edge");
 select('loadout-stage','Skeletron');
 assert(suggestions().every(entry=>accessory(entry.dataset.accessory).phase==='Pre-Hardmode'));
 select('loadout-stage','');
@@ -646,17 +660,30 @@ for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
  select('loadout-weapon',name);
  assert(walk(get('loadout-result')).some(node=>node.textContent===loadout.weapons[name].channelTiming));
  assert(!walk(get('loadout-result')).some(node=>node.textContent==='Estimated damage per second'));
- assert(get('compare-note').textContent.includes('sorted by damage.'));
+ assert(get('compare-note').textContent.includes('sorted by damage per hit.'));
 }
 
 let rendered=0;
+const held = new Set();
 for(const playerClass of Object.keys(classes)){
  select('loadout-class',playerClass);
  for(const option of options('loadout-weapon')){
   select('loadout-weapon',option.value);
+  const stats = loadout.weapons[option.value];
+  const hasDps = walk(get('loadout-result')).some(node=>node.textContent==='Estimated damage per second');
+  assert.equal(hasDps, stats.classification !== 'perHit', option.value);
+  if (playerClass !== 'summoner' && stats.channel && !stats.projectiles && !stats.projectilePattern && !stats.reviewedFields) {
+    held.add(option.value);
+    assert(!hasDps && stats.channelTiming?.includes('damage per hit'), option.value);
+    assert(get('compare-note').textContent.includes('sorted by damage per hit.'), option.value);
+    click('loadout-modifier-button');
+    assert.equal(rowText(pickerRows()[0],'picker-score'),stat('Damage')+' damage per hit',option.value);
+    pickerRows()[0].dispatchEvent(new Event('click'));
+  }
   const text=walk(get('loadout-result')).map(node=>node.textContent||'').join(' ')+walk(get('loadout-compare')).map(node=>typeof node==='string'?node:node.textContent||'').join(' ');
   assert(!/\b(?:undefined|NaN|null)\b/.test(text),'Loadout for '+option.value+' shows: '+(text.match(/.{0,60}\b(?:undefined|NaN|null)\b.{0,30}/)||[])[0]);
   rendered++;
  }
 }
+assert.equal(held.size,162);
 console.log('Loadout checks passed.',{weapons:Object.keys(loadout.weapons).length,armor:Object.keys(loadout.armor).length,modifiers:loadout.modifiers.length,rendered});
