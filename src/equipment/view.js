@@ -101,7 +101,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   }
   const phaseOf = name => phaseNames.find(phase => phases[phase].includes(name));
 
-  function rowFor(item, sort = 'progression') {
+  function rowFor(item, sort, expanded) {
     const row = element('li','row'), identity = element('div','weapon');
     const tile = icon({ label: item.name, sprite: item.sprite }, 'tile');
     const link=element('a',null,item.name);link.href=item.url;link.target='_blank';link.rel='noopener';
@@ -115,7 +115,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     if (item.reference && item.reference !== item.url) {
       const ref=element('a',null,'Source');ref.href=item.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
     }
-    const recipes = recipeDropdown(item, expandRecipe === item.name);
+    const recipes = recipeDropdown(item, expanded);
     if (recipes) note.append(recipes);
     const actions = element('div', 'equipment-actions');
     actions.append(element('span','origin'+(item.origin==='Calamity'?' mod':''),item.origin));
@@ -147,6 +147,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     equipmentSort.value = keys.includes(previous) ? previous : 'progression';
     equipmentSort.dataset.kinds = kinds;
   }
+  const rows = createRowRenderer(list);
   function render() {
     const weapons = includeWeapons.checked, armor = includeArmor.checked, accessories = includeAccessories.checked;
     const hasMilestoneItems = weapons || armor;
@@ -179,6 +180,8 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     document.querySelector('#heading').textContent = ranged && !accessories ?
       (classFilter.value === 'rogue' ? 'Rogue progression (some estimates)' : 'Newly obtainable' + span) : 'Equipment index';
     document.querySelector('#summary').textContent=matches.length+' of '+catalog.length+' entries';
+    const pending = [], expanded = expandRecipe;
+    const queue = (ul, item) => pending.push(() => ul.append(rowFor(item, sort, item.name === expanded)));
     list.replaceChildren();
     if (sort !== 'progression' && matches.length) {
       const { metric } = equipmentSorts[sort];
@@ -190,20 +193,21 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       matches.sort((a, b) => score(b) - score(a) || byName(a, b));
       const group = element('section', 'group');
       const ul = element('ul', 'weapons');
-      ul.append(...matches.map(item => rowFor(item, sort)));
+      for (const item of matches) queue(ul, item);
       group.append(ul);
       list.append(group);
     }
     if (sort === 'progression') {
-      matches.sort(byName);
+      const byStage = groupItems(matches.sort(byName), item => item.stage || item.phase);
       for (const [phase, stages] of Object.entries(phases)) {
         for (const name of stages) {
-          appendEquipmentGroup(matches.filter(item => item.stage === name), name, phase, single ? '' : name);
+          appendEquipmentGroup(queue, byStage.get(name) || [], name, phase, single ? '' : name);
         }
-        appendEquipmentGroup(matches.filter(item => item.phase === phase), hasMilestoneItems ? 'Accessories' : phase,
+        appendEquipmentGroup(queue, byStage.get(phase) || [], hasMilestoneItems ? 'Accessories' : phase,
           hasMilestoneItems ? phase : '', 'accessories:' + phase);
       }
     }
+    rows.render(pending);
     expandRecipe = '';
     updateFoldAll();
     if(!matches.length) {
@@ -217,7 +221,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       empty.append(reset);list.append(empty);
     }
   }
-  function appendEquipmentGroup(rows, title, phase, foldKey) {
+  function appendEquipmentGroup(queue, rows, title, phase, foldKey) {
     if (!rows.length) return;
     const group = element(foldKey ? 'details' : 'section', 'group');
     const head = element(foldKey ? 'summary' : 'div', 'group-head'), left = element('div');
@@ -234,7 +238,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     head.append(left);
     if (phase) head.append(element('span', 'phase', phase));
     const ul = element('ul', 'weapons');
-    ul.append(...rows.map(item => rowFor(item)));
+    for (const item of rows) queue(ul, item);
     group.append(head, ul);
     list.append(group);
   }

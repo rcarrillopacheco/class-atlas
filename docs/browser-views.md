@@ -12,6 +12,14 @@ Each feature folder has a `view.html` template, a `styles.css` stylesheet, and a
 
 Shell markup and navigation buttons live in [index.html](../src/index.html). Use the [shared stylesheet](../src/styles.css) for theme tokens, common controls, and page layout. Reuse the [DOM helpers](../src/shared/dom.js) for common elements and the [browser catalog helpers](../src/shared/catalog.js) for class options, weapon ownership, and progression lookups.
 
+## Offline verification
+
+The [row renderer](../src/shared/dom.js) fills Equipment, material and recipe lists, related items and the Loadout picker in batches. Build and filter the full result set before queuing rows. Submit a fresh queue, including an empty one, on each change to cancel old work. The first 40 rows render immediately, followed by up to 80 per animation frame. The picker also renders through the selected option and finishes pending rows for keyboard navigation to the end. Wait until the relevant container clears `aria-busy` before checking all its rows.
+
+Run `npm test` and `npm run data:audit`. Open the built file with networking disabled. Check both themes at 390 and 1,256 CSS pixels, including rapid filter changes, keyboard selection, long ingredient lists and recipe navigation in both directions. Change world settings with a route open and an item equipped. Verify that filters, source details, availability notes and comparison units agree across views. Check that images decode and that no external requests occur until a source link is followed.
+
+For comparable timing, alternate the two builds in the same browser and viewport. Warm each once and take the median of seven navigations. From DOMContentLoaded, use animation frames to measure elapsed time since navigation start when the first Equipment row has a layout box and when the list finishes rendering. Record both times and the final row count alongside the build’s byte count. These are local measurements and can vary by machine.
+
 ## World profiles
 
 [World settings](../src/shared/world.js) owns profile validation, storage and progression state. [Shared progression](../src/shared/progression.js) constructs routes and resolves dependencies for both the browser and command-line reports. The browser applies world-specific requirements before resolving routes. Guide mode skips this calculation. Use the shared eligibility and status functions in all three views. Loadout resolves the selected armor variant to its registered piece ID and checks that piece in its slot, including the Beetle chest variants. Profile changes refresh the explorer without adding history and preserve equipped items for comparison.

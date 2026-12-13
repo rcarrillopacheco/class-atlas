@@ -1,11 +1,16 @@
 function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes }) {
   const { loadout, classes, registry, phases, phaseNames, stageOrder, stageOptions, reachedStages, classOptions } = atlas;
+  const byClass = Object.fromEntries(Object.entries(classes).map(([id, group]) => [id, {
+    weapons: new Map(group.weapons.map(item => [item.name, item])),
+    armor: new Map(group.armor.map(item => [item.name, item]))
+  }]));
+  const ammoByType = groupItems(Object.values(loadout.ammunition).sort(byName), item => item.ammo);
   const ammoSelect = document.querySelector('#loadout-ammo');
   const calculator = createStatCalculator(loadout, () => ammoSelect.value);
   function fillAmmo(weapon) {
     const category = weapon && loadout.weapons[weapon.name].usesAmmo;
     const previous = ammoSelect.value;
-    const choices = category ? Object.values(loadout.ammunition).filter(item => item.ammo === category).sort(byName) : [];
+    const choices = ammoByType.get(category) || [];
     const options = choices.map(item => {
       const route = !atlas.world.active() ? '' : atlas.world.route(item.id) ? ' · Modeled route' : ' · Unverified route';
       return new Option(item.name + (item.damage > 0 ? ' · +' + item.damage + ' damage' : '') + route, item.id);
@@ -79,16 +84,17 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       select.append(...[...items].sort(byName).map(option));
       return;
     }
+    const byGroup = groupItems(items, item => item[groupKey]);
     for (const name of groups) {
-      const rows = items.filter(item => item[groupKey] === name);
-      if (!rows.length) continue;
+      const rows = byGroup.get(name);
+      if (!rows) continue;
       const group = document.createElement('optgroup');
       group.label = name;
       group.append(...rows.map(option));
       select.append(group);
     }
   }
-  const loadoutWeaponItem = () => classes[loadoutClass.value].weapons.find(item => item.name === loadoutWeapon.value && loadout.weapons[item.name]);
+  const loadoutWeaponItem = () => byClass[loadoutClass.value].weapons.get(loadoutWeapon.value);
   // keepHead keeps the chosen headpiece when the armor set stays the same.
   function fillLoadout(keepHead = true, { weapon: preferredWeapon = loadoutWeapon.value, armor: preferredArmor = loadoutArmor.value } = {}) {
     const weapons = loadoutItems('weapons', loadout.weapons), armor = loadoutItems('armor', loadout.armor);
@@ -399,7 +405,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   const scoreFor = choices => { const result = estimate(choices); return result ? scoreText(result) : ''; };
 
   function weaponInfo(name, withScore) {
-    const item = classes[loadoutClass.value].weapons.find(entry => entry.name === name && loadout.weapons[entry.name]);
+    const item = byClass[loadoutClass.value].weapons.get(name);
     if (!item) return { label: 'No weapons obtainable yet', meta: 'Choose a later milestone', empty: true, disabled: true };
     const stats = loadout.weapons[name];
     return { label: name, sprite: item.sprite, meta: [item.kind, stats.damage + ' damage', withScore ? '' : item.stage].filter(Boolean).join(' · '),
@@ -414,7 +420,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function armorInfo(name, withScore) {
     const entry = loadout.armor[name];
     if (!entry) return { label: 'No armor', meta: 'No set bonus', empty: true, score: withScore ? scoreFor({ effects: gearEffects({ armor: null }) }) : '' };
-    const item = classes[loadoutClass.value].armor.find(armor => armor.name === name);
+    const item = byClass[loadoutClass.value].armor.get(name);
     const variant = name === loadoutArmor.value ? currentArmor().variant : entry.variants[suitedVariant(entry.variants)];
     return { label: name, sprite: item?.sprite, meta: accessorySummary(variant) || 'Set bonus listed as text',
       score: withScore ? scoreFor({ effects: gearEffects({ armor: variant }) }) : '' };
@@ -512,7 +518,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const notice = document.querySelector('#world-loadout');
     notice.hidden = !atlas.world.active();
     if (!notice.hidden) {
-      const set = classes[loadoutClass.value].armor.find(item => item.name === loadoutArmor.value);
+      const set = byClass[loadoutClass.value].armor.get(loadoutArmor.value);
       const piece = armor?.variant.pieceId;
       const required = armor?.variant.requires;
       const selectedSet = set && (piece || required) ? { ...set, name: set.name + ' · ' + armor.variant.name,

@@ -33,10 +33,10 @@ Start with the [architecture guide](docs/architecture.md) to decide where a chan
 
 Use Node.js 20 or newer. No package installation is required. From the project directory, run `node scripts/build.cjs` to build and `node --test` to test the build. With npm installed, you can also use these shortcuts:
 
-- `npm run build` to generate the self-contained HTML file.
+- `npm run build` to generate the self-contained HTML file and report its size in bytes.
 - `npm test` to rebuild and check the filters, milestone grouping, collapse controls, recipes, crafting guide, and loadout tool.
 
-For offline use, build the app and open `dist/Class Atlas.html` directly in your browser. Git ignores the generated `dist/` directory.
+For offline use, build the app and open `dist/Class Atlas.html` directly in your browser. The file includes its images and data. Long lists fill in batches, and searches cover the full catalog immediately. External source links require a connection. Git ignores the generated `dist/` directory.
 
 On pushes to `main`, GitHub Actions builds and tests the app, then publishes the generated HTML to GitHub Pages.
 

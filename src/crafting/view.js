@@ -5,6 +5,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   const materialList = document.querySelector('#material-list'), usesPanel = document.querySelector('#uses');
   craftingClass.replaceChildren(new Option('All classes', ''), ...classOptions());
   stageOptions(craftingStage, 'Any milestone');
+  const materialRows = createRowRenderer(materialList), resultRows = createRowRenderer(usesPanel);
   let selectedMaterial = '';
 
   function material(name) {
@@ -113,6 +114,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       .map(name => ({ name, info: material(name), count: new Set(visibleUses(name, reached).map(use => use.owner.item.name)).size }))
       .filter(entry => entry.count)
       .sort((a, b) => a.info.label.localeCompare(b.info.label, 'en'));
+    const pending = [];
     materialList.replaceChildren();
     const sections = [
       ['Crafting stations', entries.filter(e => stations.has(e.name))],
@@ -123,7 +125,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       if (!rows.length) continue;
       const section = element('section', 'material-group'), ul = element('ul', 'materials');
       section.append(element('h3', null, title + ' · ' + rows.length));
-      for (const entry of rows) {
+      for (const entry of rows) pending.push(() => {
         const li = element('li'), button = element('button', 'material');
         button.type = 'button';
         button.dataset.material = entry.name;
@@ -133,14 +135,16 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
         button.title = entry.count + ' atlas weapon' + (entry.count === 1 ? '' : 's');
         button.addEventListener('click', () => selectMaterial(entry.name));
         li.append(button); ul.append(li);
-      }
+      });
       section.append(ul); materialList.append(section);
     }
+    materialRows.render(pending);
     if (!entries.length) materialList.append(element('p', 'empty-note', 'No materials or stations match these filters.'));
     document.querySelector('#material-summary').textContent = entries.length + ' of ' + uses.size + ' ingredients and stations';
     renderUses();
   }
   function renderUses() {
+    resultRows.render([]);
     usesPanel.replaceChildren();
     if (!selectedMaterial) {
       usesPanel.append(element('p', 'uses-empty', 'Select an ingredient or station to see the atlas weapons that use it.'));
@@ -179,7 +183,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     usesPanel.append(element('p', 'uses-count', items.length + ' atlas weapon' + (items.length === 1 ? (station ? ' is' : ' uses this') : (station ? 's are' : 's use this')) +
       (station ? ' crafted here.' : '.')));
     const ul = element('ul', 'weapons uses-list');
-    for (const { owner, recipes } of items) {
+    resultRows.render(items.map(({ owner, recipes }) => () => {
       const li = element('li', 'use'), top = element('div', 'weapon');
       li.dataset.result = owner.item.name;
       const tile = element('span', 'tile'); tile.setAttribute('aria-hidden', 'true');
@@ -191,7 +195,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       top.append(show);
       li.append(top, ...recipes.map(recipe => recipeBlock(recipe, '', selectedMaterial)));
       ul.append(li);
-    }
+    }));
     usesPanel.append(ul);
   }
   // Keep the selected material's heading in view without moving the page when it is already visible.

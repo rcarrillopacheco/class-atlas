@@ -4,6 +4,16 @@ const mechOrder = {'The Twins':'First mechanical boss','The Destroyer':'Second m
 const sourceLabels = {'calamitymod.wiki.gg':'the Calamity wiki','terraria.wiki.gg':'the Terraria wiki',override:'a manual correction'};
 const normalize = value => value.normalize('NFKD').replace(/[‘’']/g,'').toLowerCase().trim();
 
+function groupItems(items, keyOf) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = keyOf(item);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return groups;
+}
+
 function createAtlas(catalog) {
   const { phases, classes, registry } = catalog;
   const stageOrder = Object.values(phases).flat();

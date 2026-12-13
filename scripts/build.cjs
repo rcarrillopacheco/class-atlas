@@ -16,7 +16,7 @@ const html = renderPage(catalog);
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, {recursive:true});
 fs.writeFileSync(path.join(dist, 'Class Atlas.html'), html);
-console.log('Built Class Atlas for ' + Object.keys(catalog.classes).join(', ') + '.');
+console.log('Built Class Atlas for ' + Object.keys(catalog.classes).join(', ') + ' (' + Buffer.byteLength(html) + ' bytes).');
 const recipeCount = Object.values(crafting.recipes).flat().length;
 const iconCount = Object.values(crafting.materials).filter(entry => entry.sprite).length;
 console.log('Embedded ' + recipeCount + ' recipes for ' + Object.keys(crafting.recipes).length + ' weapons, using ' +

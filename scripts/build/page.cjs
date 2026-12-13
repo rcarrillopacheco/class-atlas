@@ -3,11 +3,45 @@ const { read } = require('../catalog.cjs');
 
 const views = ['equipment', 'crafting', 'loadout'];
 const appScripts = [
-  'shared/dom', 'shared/catalog', 'shared/progression', 'shared/world',
+  'shared/unpack', 'shared/dom', 'shared/catalog', 'shared/progression', 'shared/world',
   'loadout/stats', 'loadout/results', 'loadout/picker',
   'crafting/explorer', 'crafting/view', 'loadout/view', 'equipment/view',
   'app',
 ];
+
+function packCatalog(catalog) {
+  const columns = [], values = [], layouts = new Map(), pool = new Map();
+  const shared = new Set(['sprite', 'reviewSources', 'reviewedFields', 'conditions', 'projectilePattern', 'channelTiming', 'extraDamage', 'projectiles']);
+  function pack(item) {
+    const fields = Object.keys(item).filter(key => item[key] !== undefined);
+    const layout = JSON.stringify(fields);
+    if (!layouts.has(layout)) layouts.set(layout, columns.push(fields) - 1);
+    const row = [layouts.get(layout)];
+    for (const field of fields) {
+      const value = item[field];
+      if (shared.has(field) && value?.length) {
+        const key = JSON.stringify(value);
+        if (!pool.has(key)) pool.set(key, values.push(value) - 1);
+        row.push({ ref: pool.get(key) });
+      } else {
+        assert(value?.ref === undefined, 'Reserved catalog reference in ' + field);
+        row.push(value);
+      }
+    }
+    return row;
+  }
+  const map = (table, convert) => Object.fromEntries(Object.entries(table).map(([key, value]) => [key, convert(value)]));
+  const rows = entries => entries.map(pack);
+  const { crafting, loadout } = catalog;
+  const { index } = crafting;
+  return {
+    ...catalog, pools: { columns, values },
+    classes: map(catalog.classes, group => ({ ...group, weapons: rows(group.weapons), armor: rows(group.armor) })),
+    crafting: { ...crafting, materials: map(crafting.materials, pack),
+      index: { ...index, recipes: map(index.recipes, rows), sources: map(index.sources, rows) } },
+    loadout: { ...loadout, accessories: rows(loadout.accessories), weapons: map(loadout.weapons, pack) }
+  };
+}
 
 function renderPage(catalog) {
   const styles = ['styles', ...views.map(view => view + '/styles')].map(name => read('src/' + name + '.css'));
@@ -18,7 +52,7 @@ function renderPage(catalog) {
     THEME: '<script>' + read('src/theme.js') + '</script>',
     ART: '<script>' + read('src/art.js') + '</script>',
     APP: '<script>(() => {\n' + app + '\n})();</script>',
-    CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(catalog).replaceAll('<', '\\u003c') + '</script>',
+    CATALOG: '<script id="catalog" type="application/json">' + JSON.stringify(packCatalog(catalog)).replaceAll('<', '\\u003c') + '</script>',
   };
   for (const view of views) blocks[view.toUpperCase()] = read('src/' + view + '/view.html').trimEnd();
 
@@ -31,4 +65,4 @@ function renderPage(catalog) {
   return html;
 }
 
-module.exports = { renderPage };
+module.exports = { renderPage, packCatalog };

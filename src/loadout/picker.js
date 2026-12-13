@@ -50,6 +50,7 @@ function createPicker() {
   const dialog = document.querySelector('#loadout-picker'), heading = document.querySelector('#picker-title');
   const search = document.querySelector('#picker-search'), list = document.querySelector('#picker-list');
   const count = document.querySelector('#picker-count'), sortField = document.querySelector('#picker-sort-field');
+  const renderer = createRowRenderer(list);
   let current = null, chosen = null;
   let buttons = [];
 
@@ -85,7 +86,8 @@ function createPicker() {
     list.replaceChildren();
     buttons = [];
     chosen = null;
-    let total = 0;
+    const pending = [];
+    let total = 0, shown = 0, first = 40;
     for (const group of groupsOf(select)) {
       const rows = [];
       for (const option of group.options) {
@@ -93,15 +95,18 @@ function createPicker() {
         if (query && !option.value) continue;
         const info = current.describe(option);
         if (query && !normalize(info.label + ' ' + (info.meta || '')).includes(query)) continue;
-        rows.push(row(option, info, option.value === select.value));
+        const selected = option.value === select.value;
+        if (selected) first = Math.max(first, pending.length + rows.length + 1);
+        if (option.value) shown++;
+        rows.push(() => row(option, info, selected));
       }
       if (!rows.length) continue;
       const section = element('section', 'picker-group');
       if (group.label) section.append(element('h3', null, group.label));
-      section.append(...rows);
+      for (const makeRow of rows) pending.push(() => section.append(makeRow()));
       list.append(section);
     }
-    const shown = buttons.filter(button => button.dataset.value).length;
+    renderer.render(pending, first);
     count.textContent = (query ? shown + ' of ' : '') + total + ' ' + (total === 1 ? current.noun : current.nouns) + '. ' + (current.note || '');
     if (!buttons.length) list.append(element('p', 'picker-empty', 'Nothing matches “' + search.value.trim() + '”.'));
   }
@@ -133,6 +138,7 @@ function createPicker() {
     if (event.key === 'Enter' && search.value.trim() && buttons.length) { event.preventDefault(); buttons[0].click(); }
   });
   list.addEventListener('keydown', event => {
+    if (event.key === 'End' || (event.key === 'ArrowDown' && event.target === buttons.at(-1))) renderer.finish();
     const index = buttons.indexOf(event.target);
     const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: buttons.length - 1 }[event.key];
     if (index < 0 || next === undefined) return;
@@ -140,6 +146,7 @@ function createPicker() {
     if (next < 0) search.focus();
     else buttons[Math.min(next, buttons.length - 1)].focus();
   });
+  dialog.addEventListener('close', () => { if (!dialog.open) renderer.render([]); });
   document.querySelector('#picker-close').addEventListener('click', () => dialog.close());
   // A click on the backdrop lands on the dialog itself.
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });

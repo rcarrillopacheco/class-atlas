@@ -17,10 +17,11 @@ class Element extends EventTarget {
   showModal(){this.open=true} close(){this.open=false}
 }
 
-function openAtlas(configureCatalog) {
+function openAtlas(configureCatalog, frames = {}) {
   const html = fs.readFileSync('dist/Class Atlas.html', 'utf8');
   const encoded = html.match(/<script id="catalog"[^>]*>(.*?)<\/script>/s)[1];
-  const catalog = JSON.parse(encoded);
+  const { unpackCatalog } = require('../../src/shared/unpack.js');
+  const catalog = unpackCatalog(JSON.parse(encoded));
   if (configureCatalog) configureCatalog(catalog);
   const ids = [...html.matchAll(/<[^<>]+?\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'Each control in the packaged HTML needs a unique ID');
@@ -30,7 +31,7 @@ function openAtlas(configureCatalog) {
     querySelector: selector => nodes.get(selector) || null,
   };
   const get = id => document.querySelector('#' + id);
-  get('catalog').textContent = configureCatalog ? JSON.stringify(catalog) : encoded;
+  get('catalog').textContent = configureCatalog ? JSON.stringify(require('../../scripts/build/page.cjs').packCatalog(catalog)) : encoded;
   get('include-weapons').checked = get('include-armor').checked = true;
   get('include-accessories').checked = false;
   get('accessory-slots').value = '5';
@@ -41,7 +42,7 @@ function openAtlas(configureCatalog) {
   class Option {
     constructor(label, value) { this.text = label; this.value = value; }
   }
-  vm.runInNewContext(script, { document, Option, Event });
+  vm.runInNewContext(script, { document, Option, Event, ...frames });
 
   function select(id, value, type = 'change') {
     const control = get(id);

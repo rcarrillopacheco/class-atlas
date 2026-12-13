@@ -11,7 +11,8 @@ function createRecipeExplorer(index, openGuide, world) {
   let entries;
   function prepare() {
     if (entries) return;
-    entries = Object.keys(labels).sort((a,b) => labels[a].localeCompare(labels[b], 'en'));
+    entries = Object.keys(labels).sort((a,b) => labels[a].localeCompare(labels[b], 'en'))
+      .map(id => ({ id, term: normalize(labels[id]) }));
     for (const [result, rows] of Object.entries(sources)) {
       for (const { from, kind, key } of rows) {
         if (key) {
@@ -52,7 +53,7 @@ function createRecipeExplorer(index, openGuide, world) {
     const term = normalize(query.value);
     results.replaceChildren();
     if (!term) return;
-    const matches = entries.filter(id => normalize(labels[id]).includes(term));
+    const matches = entries.filter(entry => entry.term.includes(term)).map(entry => entry.id);
     let offset = 0;
     function page() {
       const next = matches.slice(offset, offset + 30);
@@ -87,7 +88,13 @@ function createRecipeExplorer(index, openGuide, world) {
     if (/Lambda|SimpleItemDropRuleCondition/.test(name)) return 'Custom condition awaiting review';
     return name.replace(/^LegacyHack_/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
   }
-  function showSources(id) {
+  const relatedRows = createRowRenderer(detail);
+  function related(pendingLinks, heading, ids) {
+    const section = element('div', 'related-items');
+    for (const id of ids) pendingLinks.push(() => section.append(link(id)));
+    detail.append(element('h4', null, heading), section);
+  }
+  function showSources(id, pendingLinks) {
     const verbs = { growth: 'Harvest', global: 'Rule', developer: 'Developer reward from', chest: 'Loot', fish: 'Catch', travel: 'Rotating stock', quest: 'Reward', npc: 'Dropped by', item: 'Open', shop: 'Sold by', shimmer: 'Shimmer input', exhume: 'Exhume input' };
     const headings = { growth: 'Possible growth', global: 'Conditional rewards', developer: 'Possible developer rewards', chest: 'Possible loot', unlock: 'Unlocks', fish: 'Possible catches', travel: 'Possible stock', quest: 'Quest rewards', npc: 'Reported drops', item: 'Possible contents', shop: 'Registered stock', shimmer: 'Shimmer output', exhume: 'Exhume output' };
     if (sources[id]) {
@@ -126,12 +133,13 @@ function createRecipeExplorer(index, openGuide, world) {
       }
     }
     for (const [kind, results] of yields.get(id) || []) {
-      detail.append(element('h4', null, headings[kind]), ...Array.from(results, key => link(key)));
+      related(pendingLinks, headings[kind], results);
     }
   }
   function visit(id, scroll = true) {
     prepare();
     history.push(id);
+    const pendingLinks = [];
     detail.replaceChildren();
     if (history.length > 1) detail.append(button('← Back', () => {
       history.pop();
@@ -154,14 +162,14 @@ function createRecipeExplorer(index, openGuide, world) {
         (world.missingDiscovery(condition) ? 'Still needed · ' : '') + condition));
       detail.append(block);
     }
-    showSources(id);
+    showSources(id, pendingLinks);
     if (!recipes[id] && !members[id] && !sources[id] && !yields.has(id)) {
       detail.append(element('p', null, 'No registered source here. World generation and other methods may apply.'));
     }
     if (uses.has(id)) {
-      detail.append(element('h4', null, 'Used to make'));
-      detail.append(...Array.from(uses.get(id), key => link(key)));
+      related(pendingLinks, 'Used to make', uses.get(id));
     }
+    relatedRows.render(pendingLinks);
     if (scroll && panel.open && !document.querySelector('#crafting-view').hidden) detail.scrollIntoView?.({ block: 'nearest' });
   }
   query.addEventListener('input', search);

@@ -1,5 +1,5 @@
 function startAtlas() {
-  const atlas = createAtlas(JSON.parse(document.querySelector('#catalog').textContent));
+  const atlas = createAtlas(unpackCatalog(JSON.parse(document.querySelector('#catalog').textContent)));
   atlas.world = createWorld(atlas);
   const viewSwitch = document.querySelector('#views');
   const names = ['equipment', 'crafting', 'loadout'];
