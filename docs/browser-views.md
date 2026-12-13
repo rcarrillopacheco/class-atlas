@@ -37,3 +37,17 @@ Follow that pattern when adding another interaction. Expose the action from the 
 The [packager](../scripts/build/page.cjs) reads the view templates and styles from its `views` list. Browser scripts share a private scope in the order given by `appScripts`. When splitting a browser script, add the new file to that list before the code that needs it. A new top-level view also needs a template marker and navigation button in the shell, plus registration and wiring in the app. Each template marker appears exactly once.
 
 Run `npm test` to rebuild and exercise the [feature tests](../tests/). Their [test harness](../tests/support/atlas.cjs) runs the bundled app with a small DOM implementation. For a UI change, open the built HTML and exercise the affected control and any transition it triggers. For layout changes, check both themes and viewport sizes around the affected breakpoint.
+
+## Reviewed armor effects
+
+My World checks the required pieces of the selected armor variant. Forbidden Circlet can be compared alone or with its robes and treads. Changing profiles preserves the selection for comparison. Loadout applies generic bonuses across classes and adjusts positive damage reduction once after stacking. Equipment lab observations do not measure combat DPS.
+
+## Shared accessory bonuses
+
+Flesh Knuckles, Berserker's Glove and Hero Shield grant 25 maximum life once across the equipped group. Angelic Alliance grants 8% generic damage and another 7% for summons. Mollusk's four extra slots appear in the total capacity bonus. The two automatic Shellfish occupy those slots.
+
+Planebreaker's Pouch shares one arrow saving roll with the other quivers. Its general ammo roll is independent. For arrows, each roll saves 20%, so 80% × 80% = 64% of eligible shots consume ammunition before other effects. Fossil armor adds another 20% roll. With the pouch and arrows, the combined saving chance becomes 48.8%. The estimate labels the sources it includes and skips consumption estimates for nonconsumable ammo.
+
+Loadout separates flat life, bonuses per complete 100 base HP and the multiplier applied by The Pact during equipment reset. For example, 450 base HP gives four increments of the Affliction bonus, or 40 HP. Flight time uses 60 ticks per second. Effects that depend on time, health, mana or submersion remain in the notes unless the relevant state is modeled.
+
+Rogue estimates use zero accumulated stealth. Maximum stealth is capacity, not an active damage bonus. God Slayer Mask and Auric Tesla Plumed Helm show the additional full-life bonuses as notes. Gem Tech totals use the armor with inactive gems and describe each active gem separately. Forbidden Circlet and Gem Tech share the same item identities across class filters.

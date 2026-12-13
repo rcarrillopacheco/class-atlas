@@ -45,3 +45,9 @@ Run `npm test` for app and catalog changes. For a progression edit, find the ite
 Keep a pull request focused on one change. Describe what changed and how you checked it. Link the relevant wiki page for data corrections and include a screenshot when it helps reviewers see a UI change. Include source files and required sprites in the diff. The build produces the shareable HTML locally.
 
 For a progression review, run `npm run progression:analyze -- --class rogue` (substitute the class ID) and inspect individual paths as described in the [progression review guide](docs/catalog-and-build.md#review-progression-candidates). Treat inferred stages as review leads. Keep the existing source checks for each milestone.
+
+## Reviewed armor effects
+
+Record reviewed generic and class bonuses in `armorClassSplits.entries` in `data/stats-overrides.json`. Check the individual pieces, combination and supported game implementation before approving a split. Use variant `requires` IDs when a standalone piece and full set have different requirements. Run `npm run data:audit` and inspect `worldEffects` for discrepancies and unstable samples.
+
+Compare two independent equipment captures using the [protocol 2 controls](reference/README.md). Review differences by sample kind, IDs and state. Inspect `worldEffects.controlledChanges` before applying a new numeric effect. A conditional reading alone cannot establish a passive bonus.

@@ -10,7 +10,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     box.append(element('dt', null, label), dd);
     return box;
   }
-  function renderResult(weapon, modifier, result) {
+  function renderResult(weapon, modifier, result, gearSave = 0) {
     loadoutResult.replaceChildren();
     if (!weapon) {
       loadoutResult.append(element('p', 'uses-empty', 'No weapons with stats are obtainable by this milestone. Choose a later milestone.'));
@@ -35,7 +35,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (modifier?.stealth) grid.append(statBox('Stealth strike damage', signed(Math.round((modifier.stealth - 1) * 1000) / 10, '%'), 'From ' + modifier.name));
     const estimate = element('div', 'estimate');
     const listed = labels => labels.length > 1 ? labels.slice(0, -1).join(', ') + ' and ' + labels.at(-1) : labels[0];
-    const after = result.ammo ? ', with ' + result.ammo.name + '.' : stats.usesAmmo ? ', before ammo damage.' : result.type === 'rogue' ? ', without stealth strikes.' : '.';
+    const after = result.ammo ? ', with ' + result.ammo.name + '.' : stats.usesAmmo ? ', before ammo damage.' : result.type === 'rogue' ? ', at zero stealth. Stealth buildup and stealth strikes are excluded.' : '.';
     if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || stats.projectilePattern || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
@@ -61,9 +61,10 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       if (!ammo.consumable) consumption.push('This ammunition is nonconsumable.');
       else {
         if (stats.ammoTiming) consumption.push('Only the ' + stats.ammoTiming + ' shot of each use can consume ammo.');
-        if (stats.ammoSavings || result.quiverSave) {
-          const spent = (1 - (stats.ammoSavings || 0)) * (1 - (result.quiverSave || 0) / 100);
-          consumption.push('Ammo saved by weapon and quivers: ' + round(100 * (1 - spent)) + '% before other effects.');
+        if (stats.ammoSavings || result.quiverSave || gearSave) {
+          const spent = (1 - (stats.ammoSavings || 0)) * (1 - (result.quiverSave || 0) / 100) * (1 - gearSave / 100);
+          const sources = [stats.ammoSavings && 'weapon', result.quiverSave && 'shared quiver roll', gearSave && 'equipment'].filter(Boolean);
+          consumption.push('Ammo saved (' + sources.join(', ') + '): ' + round(100 * (1 - spent)) + '% before other effects.');
         }
       }
       if (consumption.length) estimate.append(element('p', 'shots', consumption.join(' ')));
@@ -122,7 +123,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       loadoutBonuses.append(element('p', 'loadout-empty', 'No armor or accessories selected. Choose them above to add their bonuses.'));
       return;
     }
-    if (armor) loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? ' · with ' + armor.variant.name : '')));
+    if (armor) loadoutBonuses.append(element('p', 'loadout-armor-name', armor.name + (armor.variant.name ? (armor.variant.requires ? ' · ' : ' · with ') + armor.variant.name : '')));
     if (accessories.length) loadoutBonuses.append(element('p', 'loadout-accessory-names', accessories.map(item => [prefixes.get(item.gameId)?.name, item.name].filter(Boolean).join(' ')).join(' · ')));
     const keys = Object.keys(effects).filter(key => effects[key]).sort((a, b) => effectRank(a) - effectRank(b));
     if (keys.length) {
@@ -132,10 +133,15 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
         li.dataset.effect = key;
         // Hovering a total shows where it comes from.
         li.title = sources.filter(source => source.effects[key]).map(source => source.name + ' ' + effectValue(key, source.effects[key])).join(', ');
-        li.append(element('span', null, effectLabel(key)), element('strong', null, effectValue(key, effects[key])));
+        const value = key === 'damageReduction' ? effectiveReduction(effects[key]) : effects[key];
+        li.append(element('span', null, effectLabel(key)), element('strong', null, effectValue(key, value)));
         ul.append(li);
       }
       loadoutBonuses.append(ul);
+      if (effects.damageReduction > 0) {
+        loadoutBonuses.append(element('p', 'effects-key', 'Calamity applies diminishing returns to the combined ' +
+          round(effects.damageReduction) + '% damage reduction from equipment. The total above includes that adjustment.'));
+      }
       if (result && keys.some(key => affectsWeapon(key, result))) loadoutBonuses.append(element('p', 'effects-key', 'Highlighted bonuses change this weapon’s stats.'));
     }
     for (const source of sources.filter(entry => entry.notes.length)) {
@@ -145,6 +151,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       loadoutBonuses.append(notes);
     }
     const hosts = [...new Set(sources.map(source => source.source === 'prefix' ? 'in-game prefix samples' : sourceLabels[source.source] || 'the wikis'))];
+    if (armor?.variant.reviewedSplit) hosts.push('reviewed in-game equipment tests');
     loadoutBonuses.append(element('p', 'recipe-source', 'Bonuses from ' + hosts.join(' and ') + '.'));
   }
   function renderCompare(weapon, current, effects) {

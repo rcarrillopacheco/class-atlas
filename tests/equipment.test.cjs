@@ -73,7 +73,8 @@ console.log('Class checks passed.',{ranged:classes.ranged.weapons.length+' weapo
 assert(get('player-class').children.some(option=>option.value==='rogue'&&option.text==='Rogue'));
 const rogue=classes.rogue;
 assert.equal(rogue.weapons.length,84);
-assert.equal(rogue.armor.length,20);
+assert.equal(rogue.armor.length,22);
+for(const name of ['Forbidden Circlet','Gem Tech armor']) assert(rogue.armor.some(item=>item.name===name));
 assert(rogue.weapons.every(i=>typeof i.approximate==='boolean' && (!i.approximate || i.note.includes('Earliest unlock not verified.'))));
 assert(rogue.weapons.every(i=>typeof i.sprite==='string' && i.sprite.startsWith('data:image/png;base64,')));
 assert(rogue.armor.every(i=>i.sprite.startsWith('data:image/')));

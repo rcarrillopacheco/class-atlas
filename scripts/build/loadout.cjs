@@ -109,6 +109,7 @@ function loadLoadout(phases, classes) {
 
   const fetchedArmor = readOptionalJson('data/loadout/armor-stats.json').armor || {};
   const variantIds = readOptionalJson('data/equipment/armor-variants.json');
+  const resolveArmor = require('./armor-effects.cjs').armorEffects(overrides, variantIds, readOptionalJson('data/game/equipment-effects.json'));
   const armorStats = {};
   const armorSets = new Map(Object.values(classes).flatMap(data => data.armor.map(item => [item.name, item])));
   for (const [name, set] of armorSets) {
@@ -125,17 +126,22 @@ function loadLoadout(phases, classes) {
     }
     assert(entry.variants.length === 1 || entry.variants.every(variant => variant.name), id + ' need a name for each headpiece');
     const choices = variantIds[name];
-    if (entry.variants.length > 1) {
+    if (entry.variants.some(v => v.requires)) {
+      for (const variant of entry.variants) {
+        assert(variant.requires?.length && set.gameIds.every(key => variant.requires.includes(key)), id);
+        const slots = variant.requires.map(key => items.get(key)?.armorSlot);
+        assert(slots.every(Boolean) && new Set(slots).size === slots.length, id);
+      }
+    } else if (entry.variants.length > 1) {
       const ids = entry.variants.map(variant => choices?.[variant.name]);
       assert(new Set(ids).size === ids.length && set.slotChoices.some(slot =>
         slot.length === ids.length && ids.every(id => slot.includes(id))), 'Review armor variants for ' + name);
     }
-    if (entry.requires) {
-      assert.deepEqual(entry.requires.map(id => items.get(id)?.armorSlot), ['head', 'body', 'legs'], id);
-      assert(set.gameIds.every(id => entry.requires.includes(id)), 'Missing required piece for ' + name);
-    }
-    armorStats[name] = { source: entry.source, requires: entry.requires, variants: entry.variants.map(({ name = '', effects = {}, notes = [] }) =>
-      ({ name, effects, notes, pieceId: choices?.[name] })) };
+    armorStats[name] = { source: entry.source, variants: entry.variants.map(variant => ({
+      name: variant.name || '', effects: resolveArmor(name, variant), notes: variant.notes || [],
+      pieceId: choices?.[variant.name], requires: variant.requires,
+      reviewedSplit: !!overrides.armorClassSplits.entries[choices?.[variant.name]]
+    })) };
   }
   // Accessories: data/loadout/accessories.json from scripts/fetch-accessories.cjs. An override replaces the named
   // fields, or adds a whole accessory when the fetch does not list it.

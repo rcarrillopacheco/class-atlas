@@ -38,37 +38,67 @@ for (const { name, effects } of accessories) {
   if (keys.length) accessoryReview.unobserved.push({ id, keys });
 }
 const observations = readJson('data/game/equipment-effects.json');
-require('./measure-effects.cjs').validate(observations);
-const worldEffects = { matches: 0, scaledMovement: [], differences: [], unobserved: [], limitations: [], variantReview: [] };
+const { validate, catalogDeltas, controlledChanges } = require('./measure-effects.cjs');
+validate(observations);
+const { effectiveReduction } = require('../src/loadout/stats.js');
+const worldEffects = { matches: 0, scaledMovement: [], adjustedReduction: [], scaledLife: [], conditional: [], differences: [], unobserved: [], limitations: [], variantReview: [] };
+worldEffects.controlledChanges = controlledChanges(observations);
 const accessoryNames = new Map(Object.entries(links).map(([name, id]) => [id, name]));
 const catalogEffects = new Map(accessories.map(item => [item.name, overrides.accessories?.[item.name]?.effects ?? item.effects]));
 const armorStats = readJson('data/loadout/armor-stats.json').armor;
 const variantIds = readJson('data/equipment/armor-variants.json');
+const resolveArmor = require('./build/armor-effects.cjs').armorEffects(overrides, variantIds, observations);
 for (const row of observations.samples) {
   if (row.limitation) { worldEffects.limitations.push(row); continue; }
   const [id] = row.ids;
   let current;
   if (row.kind === 'accessory') current = catalogEffects.get(accessoryNames.get(id));
   if (row.kind === 'combination' || row.kind === 'piece') {
+    const samePieces = variant => variant.requires?.length === row.ids.length && variant.requires.every(key => row.ids.includes(key));
     const entry = armor.find(item => row.ids.every(key => item.gameIds.includes(key)) ||
-      overrides.armor?.[item.name]?.requires?.every(key => row.ids.includes(key)));
+      overrides.armor?.[item.name]?.variants.some(samePieces));
     if (!entry || (row.kind === 'piece' && entry.gameIds.length > 1)) continue;
-    if (row.kind === 'piece' && overrides.armor?.[entry.name]?.requires) continue;
     const variants = (overrides.armor?.[entry.name] ?? armorStats[entry.name])?.variants;
     const matches = variants?.length === 1 ? variants : variants?.filter(v =>
-      row.ids.includes(variantIds[entry.name]?.[v.name]));
+      samePieces(v) || row.ids.includes(variantIds[entry.name]?.[v.name]));
     if (matches?.length !== 1) { worldEffects.variantReview.push(row.ids); continue; }
-    current = matches[0].effects;
+    current = resolveArmor(entry.name, matches[0]);
   }
   if (!current) continue;
-  for (const [key, observed] of Object.entries(row.effects)) {
+  const deltas = catalogDeltas(row.effects);
+  const conditional = row.kind === 'accessory' && overrides.accessories?.[accessoryNames.get(id)]?.conditionalSample;
+  const scaledLife = current.lifePer100 || current.lifeMultiplier;
+  for (const [key, observed] of Object.entries(deltas)) {
+    if (conditional && Object.hasOwn(conditional.extra, key)) {
+      const raw = (current[key] ?? 0) + conditional.extra[key];
+      const catalog = key === 'moveSpeed' ? raw * observations.baseline.moveSpeed / 100 : raw;
+      const record = { ids: row.ids, key, observed, catalog, condition: conditional.condition };
+      if (observed === catalog) worldEffects.conditional.push(record);
+      else worldEffects.differences.push(record);
+      continue;
+    }
+    if (key === 'lifeMax' && scaledLife) {
+      const base = observations.baseline.lifeMax;
+      const catalog = Math.trunc((base + (current.lifeMax ?? 0) + Math.floor(base / 100) * (current.lifePer100 ?? 0)) *
+        (current.lifeMultiplier ?? 1)) - base;
+      const record = { ids: row.ids, key, observed, catalog, base };
+      if (observed === catalog) worldEffects.scaledLife.push(record);
+      else worldEffects.differences.push(record);
+      continue;
+    }
     // CalamityPlayer.PostUpdateMiscEffects multiplies movement by DefaultMoveSpeedBoost.
     if (key === 'moveSpeed' && Math.abs(current[key] * observations.baseline.moveSpeed / 100 - observed) < 0.0001) {
       worldEffects.scaledMovement.push({ ids: row.ids, observed, catalog: current[key] });
+    } else if (key === 'damageReduction' && Math.abs(effectiveReduction(current[key]) - observed) < 0.0001) {
+      worldEffects.adjustedReduction.push({ ids: row.ids, observed, catalog: current[key] });
     } else if (current[key] === observed) worldEffects.matches++;
     else worldEffects.differences.push({ ids: row.ids, key, observed, catalog: current[key] ?? null });
   }
-  const keys = Object.keys(current).filter(key => !Object.hasOwn(row.effects, key));
+  const keys = Object.keys(current).filter(key => !Object.hasOwn(deltas,
+    key === 'lifePer100' || key === 'lifeMultiplier' ? 'lifeMax' : key));
+  if (conditional) for (const key of Object.keys(conditional.extra)) {
+    if (!Object.hasOwn(deltas, key) && !keys.includes(key)) keys.push(key);
+  }
   if (keys.length) worldEffects.unobserved.push({ ids: row.ids, keys });
 }
 const report = {

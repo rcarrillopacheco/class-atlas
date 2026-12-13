@@ -55,6 +55,11 @@
       "note": "Defeat Cryogen for Cryonic Ore; the default ore progression requires the second mechanical boss for the tools and forge. Choose Daedalus Facemask."
     },
     {
+      "name": "Forbidden Circlet",
+      "origin": "Calamity",
+      "note": "The circlet increases Rogue velocity. Wear it with Forbidden Robes and Forbidden Treads for 105 stealth capacity."
+    },
+    {
       "name": "Umbraphile armor",
       "origin": "Calamity",
       "note": "Craft from Hallowed Bars and Solar Veils from Solar Eclipse enemies after Calamitas Clone. Dedicated rogue armor."
@@ -98,6 +103,11 @@
       "name": "Auric Tesla armor",
       "origin": "Calamity",
       "note": "Upgrade earlier armor sets with Auric Bars at a Cosmic Anvil after Yharon. Choose Auric Tesla Plumed Helm."
+    },
+    {
+      "name": "Gem Tech armor",
+      "origin": "Calamity",
+      "note": "The active red gem grants Rogue damage, critical chance and stealth capacity. Loadout lists gem effects separately."
     },
     {
       "name": "Demonshade armor",

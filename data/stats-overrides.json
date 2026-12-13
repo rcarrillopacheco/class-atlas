@@ -1999,7 +1999,1079 @@
       "channelTiming": "A 50-round magazine alternates bullets and void blasts. The number of hits determines the strength of the jet fired during reload."
     }
   },
+  "armorClassSplits": {
+    "reason": "EquipmentLab protocols 1 and 2. Verify shared damage and critical chance against individual pieces, including inherited Throwing bonuses for Rogue. Set-only additions come from the Aerospec critical bonus or SetBonusSummonDamageBoost. Full-life effects and accumulating stealth are excluded. Summon totals omit shared critical chance.",
+    "entries": {
+      "CalamityMod/StatigelHeadMelee": {
+        "class": "melee",
+        "damage": 5,
+        "crit": 5
+      },
+      "CalamityMod/StatigelHeadRanged": {
+        "class": "ranged",
+        "damage": 5,
+        "crit": 5
+      },
+      "CalamityMod/StatigelHeadMagic": {
+        "class": "magic",
+        "damage": 5,
+        "crit": 5
+      },
+      "CalamityMod/DaedalusHeadMelee": {
+        "class": "melee",
+        "damage": 8,
+        "crit": 8
+      },
+      "CalamityMod/DaedalusHeadRanged": {
+        "class": "ranged",
+        "damage": 8,
+        "crit": 8
+      },
+      "CalamityMod/DaedalusHeadMagic": {
+        "class": "magic",
+        "damage": 8,
+        "crit": 8
+      },
+      "CalamityMod/HydrothermicHeadMelee": {
+        "class": "melee",
+        "damage": 13,
+        "crit": 9
+      },
+      "CalamityMod/HydrothermicHeadRanged": {
+        "class": "ranged",
+        "damage": 13,
+        "crit": 9
+      },
+      "CalamityMod/HydrothermicHeadMagic": {
+        "class": "magic",
+        "damage": 13,
+        "crit": 9
+      },
+      "CalamityMod/TarragonHeadMelee": {
+        "class": "melee",
+        "damage": 20,
+        "crit": 16
+      },
+      "CalamityMod/TarragonHeadRanged": {
+        "class": "ranged",
+        "damage": 20,
+        "crit": 16
+      },
+      "CalamityMod/TarragonHeadMagic": {
+        "class": "magic",
+        "damage": 20,
+        "crit": 16
+      },
+      "CalamityMod/BloodflareHeadMelee": {
+        "class": "melee",
+        "damage": 22,
+        "crit": 15
+      },
+      "CalamityMod/BloodflareHeadRanged": {
+        "class": "ranged",
+        "damage": 22,
+        "crit": 15
+      },
+      "CalamityMod/BloodflareHeadMagic": {
+        "class": "magic",
+        "damage": 22,
+        "crit": 15
+      },
+      "CalamityMod/GodSlayerHeadMelee": {
+        "class": "melee",
+        "damage": 26,
+        "crit": 22
+      },
+      "CalamityMod/GodSlayerHeadRanged": {
+        "class": "ranged",
+        "damage": 26,
+        "crit": 22
+      },
+      "CalamityMod/SilvaHeadMagic": {
+        "class": "magic",
+        "damage": 26,
+        "crit": 22
+      },
+      "CalamityMod/AuricTeslaHeadMelee": {
+        "class": "melee",
+        "damage": 28,
+        "crit": 20
+      },
+      "CalamityMod/AuricTeslaHeadRanged": {
+        "class": "ranged",
+        "damage": 28,
+        "crit": 20
+      },
+      "CalamityMod/AuricTeslaHeadMagic": {
+        "class": "magic",
+        "damage": 28,
+        "crit": 20
+      },
+      "CalamityMod/AerospecHeadMelee": {
+        "class": "melee",
+        "damage": 3,
+        "crit": 3,
+        "setBonus": {
+          "crit": 5
+        }
+      },
+      "CalamityMod/AerospecHeadRanged": {
+        "class": "ranged",
+        "damage": 3,
+        "crit": 3,
+        "setBonus": {
+          "crit": 5
+        }
+      },
+      "CalamityMod/AerospecHeadMagic": {
+        "class": "magic",
+        "damage": 3,
+        "crit": 3,
+        "setBonus": {
+          "crit": 5
+        }
+      },
+      "CalamityMod/AerospecHeadSummon": {
+        "class": "summon",
+        "damage": 3,
+        "crit": 3,
+        "setBonus": {
+          "damage": 11
+        }
+      },
+      "CalamityMod/StatigelHeadSummon": {
+        "class": "summon",
+        "damage": 5,
+        "crit": 5,
+        "setBonus": {
+          "damage": 15
+        }
+      },
+      "CalamityMod/DaedalusHeadSummon": {
+        "class": "summon",
+        "damage": 8,
+        "crit": 8,
+        "setBonus": {
+          "damage": 10
+        }
+      },
+      "CalamityMod/HydrothermicHeadSummon": {
+        "class": "summon",
+        "damage": 13,
+        "crit": 9,
+        "setBonus": {
+          "damage": 25
+        }
+      },
+      "CalamityMod/TarragonHeadSummon": {
+        "class": "summon",
+        "damage": 20,
+        "crit": 16,
+        "setBonus": {
+          "damage": 30
+        }
+      },
+      "CalamityMod/BloodflareHeadSummon": {
+        "class": "summon",
+        "damage": 22,
+        "crit": 15,
+        "setBonus": {
+          "damage": 30
+        }
+      },
+      "CalamityMod/SilvaHeadSummon": {
+        "class": "summon",
+        "damage": 26,
+        "crit": 22,
+        "setBonus": {
+          "damage": 40
+        }
+      },
+      "CalamityMod/AuricTeslaHeadSummon": {
+        "class": "summon",
+        "damage": 28,
+        "crit": 20,
+        "setBonus": {
+          "damage": 55
+        }
+      },
+      "CalamityMod/AerospecHeadRogue": {
+        "class": "rogue",
+        "damage": 3,
+        "crit": 3,
+        "setBonus": {
+          "crit": 5
+        }
+      },
+      "CalamityMod/StatigelHeadRogue": {
+        "class": "rogue",
+        "damage": 5,
+        "crit": 5
+      },
+      "CalamityMod/DaedalusHeadRogue": {
+        "class": "rogue",
+        "damage": 8,
+        "crit": 8
+      },
+      "CalamityMod/HydrothermicHeadRogue": {
+        "class": "rogue",
+        "damage": 13,
+        "crit": 9
+      },
+      "CalamityMod/TarragonHeadRogue": {
+        "class": "rogue",
+        "damage": 20,
+        "crit": 16
+      },
+      "CalamityMod/BloodflareHeadRogue": {
+        "class": "rogue",
+        "damage": 22,
+        "crit": 15
+      },
+      "CalamityMod/GodSlayerHeadRogue": {
+        "class": "rogue",
+        "damage": 26,
+        "crit": 22
+      },
+      "CalamityMod/AuricTeslaHeadRogue": {
+        "class": "rogue",
+        "damage": 28,
+        "crit": 20
+      }
+    }
+  },
   "armor": {
+    "Gladiator armor": {
+      "reason": "EquipmentLab protocol 2, zero stealth. GladiatorArmorSetChange applies Throwing stats and raises stealth capacity.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 16,
+            "stealth": 60,
+            "damage.rogue": 8,
+            "crit.rogue": 3,
+            "velocity.rogue": 10
+          },
+          "notes": []
+        }
+      ]
+    },
+    "Crystal Assassin armor": {
+      "reason": "EquipmentLab protocol 2, zero stealth. CalamityGlobalItem.UpdateArmorSet adds 90 stealth capacity.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 36,
+            "damage.all": 15,
+            "crit.all": 15,
+            "speed.melee": 10,
+            "ammoSave": 10,
+            "manaCost": 10,
+            "moveSpeed": 20,
+            "stealth": 90
+          },
+          "notes": [
+            "Enables a dash."
+          ]
+        }
+      ]
+    },
+    "Monk armor": {
+      "reason": "EquipmentLab protocol 2, zero stealth. MonkT2ArmorSetChange replaces melee bonuses with Rogue bonuses.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 46,
+            "damage.summon": 30,
+            "sentries": 2,
+            "moveSpeed": 20,
+            "damage.rogue": 20,
+            "crit.rogue": 15,
+            "velocity.rogue": 20,
+            "stealth": 90
+          },
+          "notes": [
+            "Lightning Aura sentry summons have increased attack rate and can deal critical hits with a fixed chance."
+          ]
+        }
+      ]
+    },
+    "Shinobi Infiltrator armor": {
+      "reason": "EquipmentLab protocol 2, zero stealth. MonkT3ArmorSetChange replaces melee bonuses with Rogue bonuses.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 54,
+            "damage.summon": 60,
+            "sentries": 3,
+            "moveSpeed": 30,
+            "damage.rogue": 20,
+            "crit.rogue": 25,
+            "velocity.rogue": 20,
+            "stealth": 110
+          },
+          "notes": [
+            "Lightning Aura sentry summons have increased attack rate, can deal critical hits with a fixed chance, and their radius is increased by 4 tiles."
+          ]
+        }
+      ]
+    },
+    "Gem Tech armor": {
+      "reason": "EquipmentLab protocol 2, zero stealth. GemTechHeadgear.UpdateArmorSet and GemTechArmorState.ProvideGemBoosts require active gems. All six regeneration countdowns were tested together.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 69
+          },
+          "notes": [
+            "Totals use the armor alone. Each active gem adds separate bonuses until lost.",
+            "Red grants 50% Rogue damage, 16 critical points and 130 stealth capacity. Yellow grants 45% melee damage, 12 critical points and 26% melee speed.",
+            "Green grants 50% ranged damage, 16 critical points and 30% ammo conservation. Blue grants 72% summon damage and four minion slots.",
+            "Purple grants 50% magic damage, 16 critical points and 100 mana. Pink grants 75 defense, 1 HP/s, 40% movement speed and 6% damage reduction before scaling."
+          ]
+        }
+      ]
+    },
+    "God Slayer armor": {
+      "variants": [
+        {
+          "name": "Horned Greathelm",
+          "effects": {
+            "defense": 120,
+            "damage.melee": 36,
+            "crit.melee": 27,
+            "speed.melee": 20,
+            "aggro": 1000,
+            "moveSpeed": 10
+          },
+          "notes": [
+            "Upon taking over 80 damage in a single hit, the player fires 8 god killer darts",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown."
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 105,
+            "damage.ranged": 36,
+            "crit.ranged": 34,
+            "ammoSave": 30,
+            "moveSpeed": 10
+          },
+          "notes": [
+            "Ranged weapons fire a god-killing shrapnel round, with a 2.5-second cooldown.",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown."
+          ]
+        },
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 100,
+            "damage.rogue": 36,
+            "crit.rogue": 34,
+            "stealth": 120,
+            "moveSpeed": 15
+          },
+          "notes": [
+            "At full life, gain another 10% Rogue damage, 10 critical points and 10% Rogue velocity. These conditional bonuses are excluded from totals.",
+            "Upon taking over 80 damage in a single hit, the player is provided 30 extra immunity frames",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown."
+          ]
+        }
+      ],
+      "reason": "EquipmentLab protocol 2 with zero stealth, tested at full life and one HP below. CalamityPlayer.OtherBuffEffects applies godSlayerThrowing only at full life."
+    },
+    "Beetle armor": {
+      "reason": "EquipmentLab confirms 250 aggro from the helmet, 400 from the shell and 250 from the leggings.",
+      "variants": [
+        {
+          "name": "Scale Mail",
+          "effects": {
+            "defense": 61,
+            "damage.melee": 14,
+            "crit.melee": 8,
+            "speed.melee": 12,
+            "moveSpeed": 12,
+            "aggro": 500
+          },
+          "notes": [
+            "The Beetle Might offensive buff: Upon dealing melee damage to enemies, melee damage and speed is increased by increments of 10%, up to 30%. The rate at which the buff increases depends on the player's and the interval between hits. The buff diminishes at an accelerating rate while the player does not deal damage. See notes for more details on its mechanics."
+          ]
+        },
+        {
+          "name": "Shell",
+          "effects": {
+            "defense": 73,
+            "damage.melee": 11,
+            "crit.melee": 5,
+            "speed.melee": 6,
+            "moveSpeed": 6,
+            "aggro": 900
+          },
+          "notes": [
+            "The Beetle Endurance defensive buff: When the player does not have this buff, after three seconds, the player gains 1 beetle, providing a damage reduction of 15%. The buff will increment in strength every 3 seconds while avoiding damage, up to 3 beetles, providing a damage reduction of 45%. Each time the player is hit, the buff is decremented by one step. This buff also has a visual effect showing one to three beetles flying around the player, indicating the buff's current strength."
+          ]
+        }
+      ]
+    },
+    "Tarragon armor": {
+      "reason": "TarragonHeadRanged applies an ammoCost multiplier. EquipmentLab confirms 25% conservation.",
+      "variants": [
+        {
+          "name": "Helm",
+          "effects": {
+            "defense": 100,
+            "damage.melee": 30,
+            "crit.melee": 21,
+            "speed.melee": 15,
+            "aggro": 800,
+            "moveSpeed": 10,
+            "damageReduction": 10,
+            "lifeRegen": 2
+          },
+          "notes": [
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death"
+          ]
+        },
+        {
+          "name": "Visage",
+          "effects": {
+            "defense": 88,
+            "damage.ranged": 30,
+            "crit.ranged": 23,
+            "moveSpeed": 10,
+            "damageReduction": 10,
+            "lifeRegen": 2,
+            "ammoSave": 25
+          },
+          "notes": [
+            "Ranged projectiles split into 2 homing life energies and leaf projectiles on hit, with a 1-second cooldown.",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death"
+          ]
+        },
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 76,
+            "damage.magic": 35,
+            "crit.magic": 26,
+            "manaMax": 100,
+            "manaCost": 15,
+            "moveSpeed": 10,
+            "damageReduction": 10,
+            "lifeRegen": 2
+          },
+          "notes": [
+            "On every fifth critical strike, the player fires a burst of 8 to 10 leaf projectiles, each dealing 20% of the attack's damage.",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death"
+          ]
+        },
+        {
+          "name": "Horned Helm",
+          "effects": {
+            "defense": 70,
+            "damage.summon": 75,
+            "minions": 3,
+            "moveSpeed": 10,
+            "damageReduction": 10,
+            "lifeRegen": 2
+          },
+          "notes": [
+            "Summons a life aura around the player that damages nearby enemies",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death"
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 84,
+            "damage.rogue": 30,
+            "crit.rogue": 23,
+            "stealth": 115,
+            "moveSpeed": 15,
+            "damageReduction": 10,
+            "lifeRegen": 2
+          },
+          "notes": [
+            "On every 50th rogue critical strike, the player is given the Tarragon Immunity buff, providing complete invincibility for 2.5 seconds. This effect has a 25-second cooldown.",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death"
+          ]
+        }
+      ]
+    },
+    "Auric Tesla armor": {
+      "reason": "AuricTeslaHeadMelee applies SetBonusAggroBoost. EquipmentLab confirms the 1200 point increase. EquipmentLab protocol 2 with zero stealth, tested at full life and one HP below. CalamityPlayer.OtherBuffEffects applies godSlayerThrowing only at full life.",
+      "variants": [
+        {
+          "name": "Royal Helm",
+          "effects": {
+            "defense": 140,
+            "damage.melee": 40,
+            "crit.melee": 20,
+            "speed.melee": 28,
+            "moveSpeed": 10,
+            "aggro": 1200
+          },
+          "notes": [
+            "Upon taking damage, the player is given the Tarra Life buff, which provides +1.5 HP/s for 5 seconds.",
+            "Pressing activates the Tarragon Cloak buff, providing 0.5x contact damage taken for 10 seconds. This effect has a 30-second cooldown.",
+            "After landing 15 true melee strikes, the player gets the Blood Frenzy buff, which provides 25% melee damage and melee critical strike chance, as well as 0.5x contact damage taken. This effect has a 30-second cooldown.",
+            "Upon taking over 80 damage in a single hit, the player fires 8 god killer darts",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown.",
+            "Immunity to the damage and knockback effects from Auric Ore",
+            "Activates a Magic Carpet effect after running out of jumps or wing time, allowing the player to briefly fly horizontally. This effect can be disabled by holding Shift and right-clicking on the leggings",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death",
+            "Enemies below 50% health will drop a heart when hit. This effect has a 5-second cooldown."
+          ]
+        },
+        {
+          "name": "Hooded Facemask",
+          "effects": {
+            "defense": 125,
+            "damage.ranged": 50,
+            "crit.ranged": 40,
+            "ammoSave": 30,
+            "moveSpeed": 10
+          },
+          "notes": [
+            "Ranged projectiles split into 2 homing life energies and leaf projectiles on hit, with a 1-second cooldown.",
+            "Ranged weapons fire bloodsplosion orbs, with a 2.5-second cooldown",
+            "Pressing fires 16 homing bloodflare souls. This effect has a 30-second cooldown.",
+            "Ranged weapons fire a god-killing shrapnel round, with a 2.5-second cooldown.",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown.",
+            "Immunity to the damage and knockback effects from Auric Ore",
+            "Activates a Magic Carpet effect after running out of jumps or wing time, allowing the player to briefly fly horizontally. This effect can be disabled by holding Shift and right-clicking on the leggings",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death",
+            "Enemies below 50% health will drop a heart when hit. This effect has a 5-second cooldown."
+          ]
+        },
+        {
+          "name": "Wire-Hemmed Visage",
+          "effects": {
+            "defense": 110,
+            "damage.magic": 50,
+            "crit.magic": 30,
+            "manaMax": 100,
+            "manaCost": 20,
+            "moveSpeed": 10,
+            "lifeRegen": 3
+          },
+          "notes": [
+            "+5% maximum run speed and acceleration",
+            "On every fifth critical strike, the player fires a burst of 8 to 10 leaf projectiles, each dealing 20% of the attack's damage.",
+            "Magic weapons fire ghostly bolts, with a 1.67-second cooldown",
+            "Magic critical strikes cause blood explosions, with a 2 second cooldown",
+            "Magic projectiles that cannot pierce cause a massive explosion upon enemy hits, with a 5-second cooldown",
+            "When the player is reduced to 0 HP, it revives the player to 1 HP and provides the Silva Immunity buff, which prevents all damage for 5 seconds.",
+            "Immunity to the damage and knockback effects from Auric Ore",
+            "Activates a Magic Carpet effect after running out of jumps or wing time, allowing the player to briefly fly horizontally. This effect can be disabled by holding Shift and right-clicking on the leggings",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death",
+            "Enemies below 50% health will drop a heart when hit. This effect has a 5-second cooldown."
+          ]
+        },
+        {
+          "name": "Space Helmet",
+          "effects": {
+            "defense": 104,
+            "damage.summon": 115,
+            "minions": 6,
+            "moveSpeed": 10,
+            "lifeRegen": 3
+          },
+          "notes": [
+            "+5% maximum run speed and acceleration",
+            "Summons a life aura around the player that damages nearby enemies",
+            "Summons 3 phantom mines that circle around the player, each exploding on enemy hits",
+            "While at or below 50% health:",
+            "Summons a silva crystal above the player that blasts enemies with pulses of life energy, similarly to the Rainbow Crystal sentry.",
+            "When the player is reduced to 0 HP, it revives the player to 1 HP and provides the Silva Immunity buff, which prevents all damage for 5 seconds.",
+            "Immunity to the damage and knockback effects from Auric Ore",
+            "Activates a Magic Carpet effect after running out of jumps or wing time, allowing the player to briefly fly horizontally. This effect can be disabled by holding Shift and right-clicking on the leggings",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death",
+            "Enemies below 50% health will drop a heart when hit. This effect has a 5-second cooldown."
+          ]
+        },
+        {
+          "name": "Plumed Helm",
+          "effects": {
+            "defense": 120,
+            "damage.rogue": 45,
+            "crit.rogue": 30,
+            "stealth": 130,
+            "moveSpeed": 15
+          },
+          "notes": [
+            "At full life, gain another 10% Rogue damage, 10 critical points and 10% Rogue velocity. These conditional bonuses are excluded from totals.",
+            "On every 50th rogue critical strike, the player is given the Tarragon Immunity buff, providing complete invincibility for 2.5 seconds. This effect has a 25-second cooldown.",
+            "Upon taking over 80 damage in a single hit, the player is provided 30 extra immunity frames",
+            "Pressing allows the player to dash towards the position of their cursor for 1.25 seconds, dealing great damage and inflicting the God Slayer Inferno debuff on contact. This effect has a 45-second cooldown.",
+            "Immunity to the damage and knockback effects from Auric Ore",
+            "Activates a Magic Carpet effect after running out of jumps or wing time, allowing the player to briefly fly horizontally. This effect can be disabled by holding Shift and right-clicking on the leggings",
+            "Heartreach Potion effect, providing increased heart pickup range",
+            "Enemies have a chance to drop extra hearts upon death",
+            "Enemies below 50% health will drop a heart when hit. This effect has a 5-second cooldown."
+          ]
+        }
+      ]
+    },
+    "Plague Reaper armor": {
+      "reason": "PlagueReaperMask applies an ammoCost multiplier. EquipmentLab confirms 25% conservation.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 44,
+            "damage.ranged": 26,
+            "crit.ranged": 16,
+            "moveSpeed": 15,
+            "ammoSave": 25
+          },
+          "notes": [
+            "+5% flight time",
+            "Immunity to the Plague debuff",
+            "The Plague debuff causes enemies to take 10% more damage from ranged projectiles",
+            "Pressing will blind the player for 5 seconds, similarly to being inflicted with the Blackout, Darkness, and Obstructed debuffs. It also provides +60% ranged damage and +20% ranged critical strike chance. This effect has a 25-second cooldown."
+          ]
+        }
+      ]
+    },
+    "Magic Hat": {
+      "reason": "Terraria Player adds 6% magic damage and six magic critical points for item 2275. CalamityGlobalItem.UpdateEquip subtracts the damage. EquipmentLab confirms only defense and critical chance remain on the standalone hat.",
+      "variants": [{ "effects": { "defense": 2, "crit.magic": 6 } }]
+    },
+    "Gi": {
+      "reason": "CalamityGlobalItem.UpdateEquip subtracts the vanilla 10% melee speed for item 2277 and adds 0.5 jump speed. EquipmentLab confirms the remaining damage, critical chance and scaled movement.",
+      "variants": [{
+        "effects": { "defense": 4, "damage.all": 5, "crit.all": 5, "moveSpeed": 10 },
+        "notes": ["Adds 0.5 jump speed."]
+      }]
+    },
+    "Spectre armor": {
+      "reason": "EquipmentLab protocol 1. Terraria Player applies a 40% magic penalty with the Hood. CalamityGlobalItem.UpdateArmorSet restores 20 points for SpectreHealing. The pieces add 15 points.",
+      "variants": [
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 42,
+            "damage.magic": 25,
+            "crit.magic": 17,
+            "manaMax": 60,
+            "manaCost": 13,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Homing orb projectiles spawn when dealing magic damage to an enemy. The orbs deal 100% of the weapon's damage and can deal critical hits (chance based on magic critical strike chance)."
+          ]
+        },
+        {
+          "name": "Hood",
+          "effects": {
+            "defense": 30,
+            "damage.magic": -5,
+            "crit.magic": 7,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Lifesteal orbs spawn when dealing magic damage to an enemy. The orbs fly to the player and restore health by 20% of damage dealt (e.g. dealing 50 magic damage heals 10 health). In multiplayer, the player with the lowest health on the team is healed instead."
+          ]
+        }
+      ]
+    },
+    "Mollusk armor": {
+      "reason": "EquipmentLab protocol 1. MolluskShellmet.UpdateArmorSet adds four slots. Shellfish.SetDefaults assigns two per summon.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 45,
+            "damage.all": 17,
+            "crit.all": 13,
+            "damageReduction": 10,
+            "minions": 4
+          },
+          "notes": [
+            "The two automatic Shellfish use two slots each, occupying all four extra minion slots.",
+            "The ability to move freely through liquids",
+            "Summons two Shellfish minions that deal 140 damage on hit, then latch onto the enemy and inflict the Shellfish Claps debuff.",
+            "Roughly -51% horizontal speed per second"
+          ]
+        }
+      ]
+    },
+    "Moon Lord Legs": {
+      "reason": "Terraria Player adds 25 movement points for item 5001. EquipmentLab observed 37.5 after Calamity movement scaling.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 3,
+            "moveSpeed": 25
+          }
+        }
+      ]
+    },
+    "Ancient Cobalt armor": {
+      "reason": "EquipmentLab protocol 1. The two sets share Player.GrantArmorBenefits and JungleArmorSetChange adjustments. Full sets matched in both worlds.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 17,
+            "crit.magic": 6,
+            "damage.magic": 6,
+            "manaMax": 60,
+            "manaCost": 10
+          }
+        }
+      ]
+    },
+    "Jungle armor": {
+      "reason": "EquipmentLab protocol 1. The two sets share Player.GrantArmorBenefits and JungleArmorSetChange adjustments. Full sets matched in both worlds.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 17,
+            "damage.magic": 6,
+            "crit.magic": 6,
+            "manaMax": 60,
+            "manaCost": 10
+          }
+        }
+      ]
+    },
+    "Ancient Shadow armor": {
+      "reason": "EquipmentLab protocol 1. Each individual piece grants five critical strike points in Player.GrantArmorBenefits.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 19,
+            "crit.all": 15
+          }
+        }
+      ]
+    },
+    "Platinum armor": {
+      "reason": "EquipmentLab protocol 1. PlatinumArmorSetChange.ApplyArmorSetBonus adds 10% endurance before CalamityPlayer.Limits.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 20,
+            "damageReduction": 10
+          }
+        }
+      ]
+    },
+    "Pumpkin armor": {
+      "reason": "EquipmentLab protocol 1. Player.UpdateArmorSets adds 10% generic damage.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 7,
+            "damage.all": 10
+          }
+        }
+      ]
+    },
+    "Tin armor": {
+      "reason": "EquipmentLab protocol 1. TinArmorSetChange.ApplyArmorSetBonus grants ten generic critical strike points.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 7,
+            "crit.all": 10
+          }
+        }
+      ]
+    },
+    "Crimson armor": {
+      "reason": "EquipmentLab protocol 1. CrimsonArmorSetChange.ApplyAnyPieceEffect adds one lifeRegen unit per piece. Two units represent one HP per second.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 19,
+            "damage.all": 9,
+            "lifeRegen": 1.5
+          },
+          "notes": [
+            "Greatly increased health regeneration rate (+50% natural regeneration, and doubles its ramp-up speed), indicated by faint red pulses around the player: Each pulse represents one health point regenerated. These become more frequent the longer the player avoids damage, and even more frequent while standing still.",
+            "The player leaves a visual trail of red bubbles while moving."
+          ]
+        }
+      ]
+    },
+    "Frost armor": {
+      "reason": "EquipmentLab protocol 1. FrostArmorSetChange.ApplyArmorSetBonus cancels both 10% damage bonuses in Player.UpdateArmorSets.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 43,
+            "damage.melee": 16,
+            "damage.ranged": 16,
+            "crit.melee": 11,
+            "crit.ranged": 11,
+            "speed.melee": 10,
+            "moveSpeed": 8
+          },
+          "notes": [
+            "Melee and ranged weapons give off blue light and particles, and inflict the Frostbite debuff for 5-14 seconds upon enemy hits."
+          ]
+        }
+      ]
+    },
+    "Solar Flare armor": {
+      "reason": "EquipmentLab protocol 1. The Solar Flare Helmet grants 20 melee crit points. Charge-dependent shield effects are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 78,
+            "damage.melee": 29,
+            "crit.melee": 20,
+            "speed.melee": 15,
+            "aggro": 900,
+            "moveSpeed": 15,
+            "lifeRegen": 3
+          },
+          "notes": [
+            "Grants the Solar Blaze buff, which builds the longer the player avoids taking damage, gaining up to a maximum of three charges. Each charge takes 3 seconds to build. The number of charges built is indicated by a shield that appears in front of the player, with two and three spikes appearing on the shield, corresponding with the charge count."
+          ]
+        }
+      ]
+    },
+    "Vortex armor": {
+      "reason": "EquipmentLab protocol 1. The individual Player.GrantArmorBenefits samples sum to 30% damage and 25 ranged crit points before stealth.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 62,
+            "damage.ranged": 30,
+            "crit.ranged": 25,
+            "ammoSave": 25,
+            "moveSpeed": 10
+          },
+          "notes": [
+            "Double-tap down to toggle stealth. Its temporary effects are excluded from the estimate."
+          ]
+        }
+      ]
+    },
+    "Prismatic armor": {
+      "reason": "EquipmentLab protocol 1. PrismaticHelmet, PrismaticRegalia and PrismaticGreaves each subtract 20% generic damage. Their magic bonuses sum to 100%, giving a net 40% magic increase.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 72,
+            "damage.magic": 100,
+            "crit.magic": 39,
+            "manaMax": 80,
+            "manaCost": 15,
+            "damage.all": -60
+          },
+          "notes": [
+            "+9 mana regeneration rate",
+            "+2% jump speed",
+            "+10% flight time",
+            "While no bosses are alive, any enemy with less than 500 maximum health will deal no contact damage to the player.",
+            "Magic attacks have a chance to fire two homing rockets that explode on hit. The explosions deal 80% of the rockets' damage.",
+            "Pressing will cause lasers to rain down at the cursor for 5 seconds. The lasers deal 30 magic damage and inflict the God Slayer Inferno debuff. This effect has a 30-second cooldown."
+          ]
+        }
+      ]
+    },
+    "Cobalt armor": {
+      "reason": "EquipmentLab protocol 1. CobaltArmorSetChange.ApplyArmorSetBonus subtracts five percentage points of melee speed for every headpiece.",
+      "variants": [
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 32,
+            "damage.melee": 15,
+            "damage.all": 3,
+            "crit.all": 5,
+            "speed.melee": 10,
+            "moveSpeed": 20
+          },
+          "notes": [
+            "Additional damage and critical chance depend on movement and are excluded."
+          ]
+        },
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 23,
+            "damage.ranged": 10,
+            "damage.all": 3,
+            "crit.ranged": 10,
+            "crit.all": 5,
+            "ammoSave": 20,
+            "moveSpeed": 10,
+            "speed.melee": -5
+          },
+          "notes": [
+            "Additional damage and critical chance depend on movement and are excluded."
+          ]
+        },
+        {
+          "name": "Hat",
+          "effects": {
+            "defense": 21,
+            "damage.magic": 10,
+            "damage.all": 3,
+            "crit.magic": 9,
+            "crit.all": 5,
+            "manaMax": 40,
+            "manaCost": 14,
+            "moveSpeed": 10,
+            "speed.melee": -5
+          },
+          "notes": [
+            "Additional damage and critical chance depend on movement and are excluded."
+          ]
+        }
+      ]
+    },
+    "Titanium armor": {
+      "reason": "EquipmentLab protocol 1. CalamityGlobalItem.UpdateEquip adds five percentage points of melee speed to TitaniumMask.",
+      "variants": [
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 49,
+            "damage.melee": 9,
+            "damage.all": 7,
+            "crit.melee": 9,
+            "crit.all": 6,
+            "speed.melee": 14,
+            "moveSpeed": 6
+          },
+          "notes": [
+            "Attacks trigger Titanium Barrier. Damage from orbiting shards is excluded."
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 34,
+            "damage.ranged": 16,
+            "damage.all": 7,
+            "crit.ranged": 7,
+            "crit.all": 6,
+            "moveSpeed": 6
+          },
+          "notes": [
+            "Attacks trigger Titanium Barrier. Damage from orbiting shards is excluded."
+          ]
+        },
+        {
+          "name": "Headgear",
+          "effects": {
+            "defense": 30,
+            "damage.magic": 16,
+            "damage.all": 7,
+            "crit.magic": 7,
+            "crit.all": 6,
+            "manaMax": 100,
+            "moveSpeed": 6
+          },
+          "notes": [
+            "Attacks trigger Titanium Barrier. Damage from orbiting shards is excluded."
+          ]
+        }
+      ]
+    },
+    "Adamantite armor": {
+      "reason": "EquipmentLab protocol 1. AdamantiteArmorSetChange.ApplyArmorSetBonus subtracts five percentage points of melee speed for the Helmet.",
+      "variants": [
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 50,
+            "damage.melee": 14,
+            "damage.all": 8,
+            "crit.melee": 7,
+            "crit.all": 7,
+            "speed.melee": 15,
+            "moveSpeed": 25
+          }
+        },
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 36,
+            "damage.ranged": 14,
+            "damage.all": 8,
+            "crit.ranged": 10,
+            "crit.all": 7,
+            "ammoSave": 25,
+            "moveSpeed": 5
+          }
+        },
+        {
+          "name": "Headgear",
+          "effects": {
+            "defense": 32,
+            "damage.magic": 12,
+            "damage.all": 8,
+            "crit.magic": 12,
+            "crit.all": 7,
+            "manaMax": 80,
+            "manaCost": 19,
+            "moveSpeed": 5
+          }
+        }
+      ]
+    },
+    "Shroomite armor": {
+      "reason": "EquipmentLab protocol 1. CalamityGlobalItem.UpdateEquip subtracts 5% ranged damage and five critical strike points on ShroomiteBreastplate. Weapon-specific and stealth bonuses are separate.",
+      "variants": [
+        {
+          "name": "Headgear",
+          "effects": {
+            "defense": 51,
+            "damage.ranged": 8,
+            "crit.ranged": 20,
+            "ammoSave": 20,
+            "moveSpeed": 12
+          },
+          "notes": [
+            "×1.12 damage of bows, repeaters, arrows, and Stakes",
+            "Standing still or moving slowly builds stealth. Its temporary effects are excluded."
+          ]
+        },
+        {
+          "name": "Mask",
+          "effects": {
+            "defense": 51,
+            "damage.ranged": 8,
+            "crit.ranged": 20,
+            "ammoSave": 20,
+            "moveSpeed": 12
+          },
+          "notes": [
+            "×1.12 damage of guns, bullets, and Candy Corn",
+            "Standing still or moving slowly builds stealth. Its temporary effects are excluded."
+          ]
+        },
+        {
+          "name": "Helmet",
+          "effects": {
+            "defense": 51,
+            "damage.ranged": 8,
+            "crit.ranged": 20,
+            "ammoSave": 20,
+            "moveSpeed": 12
+          },
+          "notes": [
+            "×1.12 damage of specialist ranged weapons (non-consumable ranged weapons that are not bows or guns) and their ammunition",
+            "Standing still or moving slowly builds stealth. Its temporary effects are excluded."
+          ]
+        }
+      ]
+    },
     "Chlorophyte armor": {
       "reason": "The initialized Terraria 1.4.4.9 and Calamity 2.2.4 registry has Mask, Helmet and Headgear. No Chlorophyte Visor is registered.",
       "variants": [
@@ -2169,13 +3241,10 @@
     },
     "Forbidden Circlet": {
       "reason": "ForbiddenCirclet.IsArmorSet requires item types 3777 and 3778. UpdateEquip adds 10% summon damage and 15% Rogue velocity. UpdateArmorSet adds 105 maximum stealth. EquipmentLab individual observations supply defense, damage, mana and minion totals. Variable stealth damage is excluded.",
-      "requires": [
-        "CalamityMod/ForbiddenCirclet",
-        "AncientBattleArmorShirt",
-        "AncientBattleArmorPants"
-      ],
       "variants": [
         {
+          "name": "Full set",
+          "requires": ["CalamityMod/ForbiddenCirclet", "AncientBattleArmorShirt", "AncientBattleArmorPants"],
           "effects": {
             "defense": 21,
             "damage.summon": 20,
@@ -2186,14 +3255,181 @@
             "stealth": 105
           },
           "notes": [
-            "Includes Forbidden Robes and Forbidden Treads. The circlet alone grants 1 defense, 10% summon damage and 15% Rogue velocity.",
+              "Includes Forbidden Robes and Forbidden Treads.",
             "The set enables the ancient storm and changes how summons interact with stealth strikes. Variable stealth damage is excluded."
           ]
+          },
+          {
+            "name": "Circlet only",
+            "requires": ["CalamityMod/ForbiddenCirclet"],
+            "effects": { "defense": 1, "damage.summon": 10, "velocity.rogue": 15 }
+        }
+      ]
+    },
+    "Amethyst Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for AmethystRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "manaCost": 4,
+            "manaMax": 20
+          }
+        }
+      ]
+    },
+    "Topaz Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for TopazRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 1,
+            "manaCost": 5,
+            "manaMax": 20
+          }
+        }
+      ]
+    },
+    "Sapphire Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for SapphireRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 1,
+            "manaCost": 6,
+            "manaMax": 40
+          }
+        }
+      ]
+    },
+    "Emerald Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for EmeraldRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 2,
+            "manaCost": 7,
+            "manaMax": 40
+          }
+        }
+      ]
+    },
+    "Ruby Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for RubyRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 2,
+            "manaCost": 8,
+            "manaMax": 60
+          }
+        }
+      ]
+    },
+    "Amber Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for AmberRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 3,
+            "manaCost": 8,
+            "manaMax": 60
+          }
+        }
+      ]
+    },
+    "Diamond Robe": {
+      "reason": "Terraria Player.GrantArmorBenefits and CalamityGlobalItem.UpdateEquip adjust mana capacity and cost for DiamondRobe. Verified by EquipmentLab protocol 1. Gem spell descriptions from newer Terraria releases are excluded.",
+      "variants": [
+        {
+          "effects": {
+            "defense": 3,
+            "manaCost": 9,
+            "manaMax": 60
+          }
         }
       ]
     }
   },
   "accessories": {
+    "Putrid Scent": {
+      "effects": {
+        "damage.all": 5,
+        "crit.all": 5,
+        "aggro": -400
+      },
+      "reason": "EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
+    },
+    "Abyssal Mirror": {
+      "effects": {
+        "aggro": -450
+      },
+      "reason": "EquipmentLab confirms the targeting change from CalamityMod/AbyssalMirror.UpdateAccessory."
+    },
+    "Eclipse Mirror": {
+      "effects": {
+        "stealth": 10,
+        "damage.rogue": 6,
+        "crit.rogue": 6,
+        "aggro": -700
+      },
+      "reason": "EquipmentLab confirms the targeting change from CalamityMod/EclipseMirror.UpdateAccessory."
+    },
+    "Mirage Mirror": {
+      "effects": {
+        "aggro": -200
+      },
+      "reason": "EquipmentLab confirms the targeting change from CalamityMod/MirageMirror.UpdateAccessory."
+    },
+    "Dragon Scales": {
+      "reason": "DragonScales.UpdateAccessory sets dragonScales for CalamityPlayer.PostUpdateRunSpeeds.",
+      "effects": {},
+      "notes": [
+        "Adds 10% to running and acceleration bonuses, separate from general movement speed.",
+        "Immunity to the Dragonfire debuff",
+        "Rogue projectiles release fireballs as they travel",
+        "Performing a stealth strike creates a massive infernado on enemy hits, which lingers for a long time. They deal 300 damage constantly, and only one infernado can exist at a time."
+      ]
+    },
+    "Occult Skull Crown": {
+      "reason": "OccultSkullCrown.UpdateEquip sets stressPills for CalamityPlayer.PostUpdateRunSpeeds.",
+      "effects": {
+        "defense": 5
+      },
+      "notes": [
+        "Adds 5% to running and acceleration bonuses, separate from general movement speed.",
+        "The Adrenaline Meter fills up 20% faster",
+        "The Rage Meter passively fills up at a rate of 1% every second, and does not fade while out of combat"
+      ]
+    },
+    "Old Duke's Scales": {
+      "reason": "OldDukeScalesPlayer.PostUpdateMiscEffects applies endurance and running multipliers only while rested.",
+      "effects": {},
+      "notes": [
+        "Grants knockback immunity and adds a stamina tracker. While rested, grants 10% damage reduction before scaling, 10% higher run speed and 25% higher dash velocity. Fatigue changes these bonuses. Conditional effects excluded."
+      ],
+      "conditionalSample": {
+        "condition": "Rested during equipment hooks",
+        "extra": {
+          "damageReduction": 10
+        }
+      }
+    },
+    "Flesh Knuckles": {
+      "reason": "CalamityGlobalItem.UpdateAccessory sets fleshKnuckles. CalamityPlayer.ResetEffects adds 25 life once for the shared flag. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional.",
+      "effects": {
+        "defense": 8,
+        "lifeMax": 25,
+        "aggro": 400
+      }
+    },
+    "Hero Shield": {
+      "reason": "CalamityGlobalItem.UpdateAccessory sets fleshKnuckles. CalamityPlayer.ResetEffects adds 25 life once for the shared flag. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional.",
+      "effects": {
+        "defense": 10,
+        "lifeMax": 25,
+        "aggro": 400
+      }
+    },
     "Ankh Shield": {
       "effects": {
         "defense": 4
@@ -2203,9 +3439,10 @@
     "Arcane Flower": {
       "effects": {
         "manaCost": 8,
-        "damage.magic": 5
+        "damage.magic": 5,
+        "aggro": -400
       },
-      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds magic damage without the later Terraria magic crit bonus."
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds magic damage without the later Terraria magic crit bonus. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
     },
     "Band of Regeneration": {
       "effects": {
@@ -2297,13 +3534,86 @@
       },
       "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase."
     },
+    "Profaned Soul Artifact": {
+      "effects": { "minions": 1 },
+      "reason": "CalamityPlayer.MiscEffects adds one maxMinions for pSoulArtifact. EquipmentLab protocol 1 confirms the capacity increase."
+    },
+    "Ascendant Insignia": {
+      "effects": { "moveSpeed": 15, "wingTime": 240 },
+      "notes": ["Increases jump speed and acceleration. Activate for four seconds of infinite flight with a 40-second cooldown. This is separate from the passive flight time bonus."],
+      "reason": "AscendantInsignia.UpdateAccessory adds FlightTimeBoostFlat to wingTimeMax. SecondsToFrames(4) matches the 240 ticks in EquipmentLab."
+    },
+    "Abyssal Diving Suit": {
+      "effects": {},
+      "conditionalSample": { "condition": "Outside water", "extra": { "moveSpeed": -60 } },
+      "notes": ["Outside water the suit subtracts 60 movement speed points before Calamity scaling. Underwater it improves movement and acceleration instead.", "Provides swimming, extended breathing, underwater light, improved mobility on ice and protection in the Abyss. Situational effects are excluded."],
+      "reason": "CalamityPlayer.OtherBuffEffects subtracts 0.6 moveSpeed when IsUnderwater is false. PostUpdateMiscEffects scales movement by 1.5."
+    },
+    "Frost Flare": {
+      "effects": {},
+      "conditionalSample": { "condition": "Above half life", "extra": { "damage.all": 10 } },
+      "notes": ["Above half life, gain 10% damage. At or below half life, gain 10 defense and increased mobility instead. These bonuses are excluded from totals.", "Attacks inflict Frostbite. Grants immunity to Chilled, Frostburn and Frozen and reduces damage from sources that inflict Chilled."],
+      "reason": "CalamityPlayer.OtherBuffEffects uses a strict greater-than comparison against half maximum life. EquipmentLab resets life before equipment updates."
+    },
+    "Mana Polarizer": {
+      "effects": { "manaMax": 40 },
+      "conditionalSample": { "condition": "20 of 60 mana after equipping", "extra": { "damage.magic": 8.3333 } },
+      "reason": "CalamityPlayer.OtherBuffEffects interpolates from 5% to 15% magic damage by current mana fraction. EquipmentLab refills 20 mana before UpdateAccessory adds 40 capacity."
+    },
+    "Ambrosial Ampoule": {
+      "effects": {},
+      "conditionalSample": { "condition": "Full life", "extra": { "lifeRegen": 1 } },
+      "reason": "CalamityPlayer.GeneralLifeRegen interpolates aAmpoule from 6 to 2 regeneration units by life fraction, then rounds. Two units give one HP/s."
+    },
+    "Radiance": {
+      "effects": {},
+      "conditionalSample": { "condition": "Full life", "extra": { "lifeRegen": 1 } },
+      "reason": "CalamityPlayer.GeneralLifeRegen interpolates purity from 8 to 2 regeneration units by life fraction, then rounds."
+    },
+    "Radiant Ooze": {
+      "effects": {},
+      "conditionalSample": { "condition": "Full life", "extra": { "lifeRegen": 0.5 } },
+      "notes": ["Adds 0.5 HP/s at full life, rising to 2.5 HP/s as health falls. Excluded from totals. Emits yellow light when visible."],
+      "reason": "CalamityPlayer.GeneralLifeRegen interpolates rOoze from 5 to 1 regeneration units by life fraction, then rounds."
+    },
+    "Affliction": {
+      "effects": { "damage.all": 10, "defense": 9, "damageReduction": 7, "lifeRegen": 0.5, "lifePer100": 10 },
+      "notes": ["The wearer benefits directly. Receiving the same buff from a teammate does not double the bonuses."],
+      "reason": "Affliction.UpdateAccessory sets affliction. CalamityPlayer.ResetEffects, MiscEffects and GeneralLifeRegen use affliction OR afflicted. EquipmentLab protocol 1 confirms the wearer bonuses."
+    },
+    "Trinket of Chi": {
+      "effects": { "lifeRegen": 0.5 },
+      "reason": "CalamityPlayer.GeneralLifeRegen adds TrinketofChi.RegenBoost once for trinketOfChi or chiRegen. The no-hit reduction remains conditional."
+    },
+    "Chalice of the Blood God": {
+      "effects": { "lifePer100": 25, "lifeRegen": 2 },
+      "notes": ["Grants immunity to Bleeding, Burning Blood, Heavy Bleeding and Laceration.", "Reduces the healing potion cooldown by 25%. Converts incoming damage beyond 5 direct damage into bleeding over time, separate from normal regeneration."],
+      "reason": "CalamityPlayer.ResetEffects adds 25 per complete 100 statLifeMax with chaliceOfTheBloodGod. EquipmentLab protocol 1 confirms the 100 HP baseline."
+    },
+    "Shattered Community": {
+      "effects": { "lifePer100": 10, "damage.all": 10, "crit.all": 5, "damageReduction": 5, "defense": 10, "lifeRegen": 1, "moveSpeed": 10 },
+      "notes": ["Increases flight time by 20%. Modifies the Rage Meter and enables it outside Revengeance and Death modes. These effects are excluded from totals."],
+      "reason": "CalamityPlayer.ResetEffects adds 10 per complete 100 statLifeMax with shatteredCommunity. EquipmentLab protocol 1 confirms the 100 HP baseline."
+    },
+    "The Pact": {
+      "effects": { "lifeMultiplier": 2 },
+      "notes": ["Doubles maximum life during equipment reset after the base-life bonuses. Incoming hits have a 25% chance to critically strike you for 2.25 times damage."],
+      "reason": "ThePact.UpdateAccessory sets CanBeCritByThePact. CalamityPlayer.ResetEffects multiplies statLifeMax2 by ThePact.MaxLifeMult (2)."
+    },
+    "Dark Sun Ring": {
+      "effects": { "defense": 4, "lifeRegen": 0.5, "damage.all": 12, "minions": 2 },
+      "notes": ["Grants knockback immunity and 120% more minion knockback.", "Extra effects excluded from totals. Day adds 2 HP/s. Night adds 16 defense. A solar eclipse adds 1 HP/s and 8 defense instead."],
+      "conditionalSample": { "condition": "Daytime outside a solar eclipse", "extra": { "lifeRegen": 2 } },
+      "reason": "DarkSunRing.UpdateAccessory, CalamityPlayer.OtherBuffEffects and GeneralLifeRegen. The daytime sample includes four extra lifeRegen units beyond the passive bonus."
+    },
     "Sun Stone": {
+      "conditionalSample": { "condition": "Daytime", "extra": { "crit.all": 2, "damage.all": 10, "defense": 4, "lifeRegen": 1 } },
       "effects": {},
       "immediate": {
         "speed.melee": -10
       },
       "notes": [
-        "During daytime, grants the shared celestial bonuses to damage, critical chance, life regeneration, defense, mining speed and minion knockback. Conditional effects excluded."
+        "During daytime, grants 10% damage, 2 critical strike points, 4 defense and 1 HP/s, plus mining speed and minion knockback. Shared celestial bonuses apply once. Conditional effects excluded."
       ],
       "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Player.UpdateEquips applies skyStoneEffects once. Calamity subtracts 10% melee speed per item before the shared 10% increase. The setup sample is daytime."
     },
@@ -2331,9 +3641,10 @@
     "Recon Scope": {
       "effects": {
         "damage.ranged": 15,
-        "crit.ranged": 5
+        "crit.ranged": 5,
+        "aggro": -400
       },
-      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds 5% ranged damage and removes 5 points of ranged crit."
+      "reason": "Terraria Player.ApplyEquipFunctional and CalamityGlobalItem.UpdateAccessory, checked against the supported registry sample. Calamity adds 5% ranged damage and removes 5 points of ranged crit. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
     },
     "Sniper Scope": {
       "effects": {
@@ -2360,11 +3671,13 @@
     },
     "Berserker's Glove": {
       "effects": {
+        "lifeMax": 25,
         "defense": 8,
         "speed.melee": 12,
-        "damage.trueMelee": 10
+        "damage.trueMelee": 10,
+        "aggro": 400
       },
-      "reason": "Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove."
+      "reason": "CalamityGlobalItem.UpdateAccessory sets fleshKnuckles. CalamityPlayer.ResetEffects adds 25 life once for the shared flag. Terraria Player.ApplyEquipFunctional sets kbGlove. CalamityPlayer.PostUpdateEquips adds 10% true melee damage once for kbGlove. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
     },
     "Mechanical Glove": {
       "effects": {
@@ -2399,6 +3712,17 @@
       ],
       "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance."
     },
+    "Planebreaker's Pouch": {
+      "effects": { "damage.ranged": 15, "crit.ranged": 7, "ammoSave": 20, "arrowSave": 20 },
+      "notes": [
+        "Can cycle through ammunition slots. The 20% general saving roll is separate from the arrow roll shared with other quivers. The shared arrow velocity and knockback boost applies once."
+      ],
+      "reason": "PlanebreakersPouch.UpdateAccessory multiplies ammoCost by 0.8 and sets magicQuiver. CalamityGlobalItem.CanConsumeAmmo checks ammoCost independently of Player.IsAmmoFreeThisShot."
+    },
+    "Angelic Alliance": {
+      "effects": { "minions": 2, "damage.all": 8, "damage.summon": 7 },
+      "reason": "EquipmentLab protocol 1. AngelicAlliance.UpdateAccessory adds DamageBoost to generic damage and only TotalSummonDamageBoost minus DamageBoost to summon damage."
+    },
     "Molten Quiver": {
       "effects": {
         "damage.arrow": 10,
@@ -2414,13 +3738,14 @@
     "Stalker's Quiver": {
       "effects": {
         "damage.arrow": 10,
-        "arrowSave": 20
+        "arrowSave": 20,
+        "aggro": -400
       },
       "notes": [
         "Quivers share a single 10% boost to arrow velocity and weapon knockback and a single ammo saving roll.",
         "Enemies are less likely to target you"
       ],
-      "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance."
+      "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
     }
   },
   "weaponReviews": [

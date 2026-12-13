@@ -35,10 +35,24 @@ public class EquipmentLab : ModSystem
         stats["sentries"] = player.maxTurrets;
         stats["lifeRegen"] = player.lifeRegen / 2d;
         stats["wingTime"] = player.wingTimeMax;
+        stats["aggro"] = player.aggro;
+        stats["whipRange"] = player.whipRangeMultiplier * 100d;
+        stats["speed.whip"] = player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) * 100d;
+        // Rogue inherits Throwing and Generic. Keep these separate for provenance.
+        stats["damage.throwing"] = player.GetDamage(DamageClass.Throwing).Additive * 100d;
+        stats["crit.throwing"] = player.GetCritChance(DamageClass.Throwing);
+        var calamity = player.GetModPlayer<CalamityMod.CalPlayer.CalamityPlayer>();
+        stats["velocity.rogue"] = calamity.rogueVelocity * 100d;
+        // Record independent conservation checks before weapon and quiver rolls.
+        stats["ammo.calamity"] = (1d - calamity.ammoCost) * 100d;
+        stats["ammo.huntress"] = player.huntressAmmoCost90 ? 10 : 0;
+        stats["ammo.chlorophyte"] = player.chloroAmmoCost80 ? 20 : 0;
+        stats["ammo.20"] = player.ammoCost80 ? 20 : 0;
+        stats["ammo.25"] = player.ammoCost75 ? 25 : 0;
         stats["damage.rogue"] = player.GetDamage<CalamityMod.RogueDamageClass>().Additive * 100d;
         stats["crit.rogue"] = player.GetCritChance<CalamityMod.RogueDamageClass>();
         stats["damage.trueMelee"] = player.GetDamage<CalamityMod.TrueMeleeDamageClass>().Additive * 100d;
-        stats["stealth"] = player.GetModPlayer<CalamityMod.CalPlayer.CalamityPlayer>().rogueStealthMax * 100d;
+        stats["stealth"] = calamity.rogueStealthMax * 100d;
         return stats;
     }
 
@@ -54,6 +68,7 @@ public class EquipmentLab : ModSystem
         Main.eclipse = Main.raining = false;
         foreach (var plan in plans.RootElement.EnumerateArray()) {
             var ids = plan.GetProperty("ids").EnumerateArray().Select(x => x.GetString()).ToArray();
+            string state = plan.GetProperty("state").GetString();
             Main.rand = new Terraria.Utilities.UnifiedRandom(184720);
             var player = Main.player[0] = new Player { whoAmI = 0, active = true };
             player.Center = new Microsoft.Xna.Framework.Vector2(Main.spawnTileX * 16, (Main.spawnTileY - 3) * 16);
@@ -65,9 +80,24 @@ public class EquipmentLab : ModSystem
             }
             try {
                 var readings = new List<Dictionary<string, double>>();
+                var modPlayer = player.GetModPlayer<CalamityMod.CalPlayer.CalamityPlayer>();
+                bool zeroStealth = state == "zeroStealth" || state == "belowFullLife" || state == "gemsInactive";
+                bool stocks = state.StartsWith("stock:");
+                int power = stocks ? int.Parse(state.Substring(6)) : 0;
+                if (stocks) modPlayer.fishStockPower = power;
                 for (int tick = 0; tick < 5; tick++) {
                     player.ResetEffects();
-                    player.statLife = player.statLifeMax2;
+                    // UpdateStealthGenStats returns zero during an item animation.
+                    // Fish Stocks rerolls when miscCounter is divisible by 60.
+                    if (zeroStealth) player.itemAnimation = 1;
+                    if (stocks) player.miscCounter = tick + 1;
+                    player.statLife = player.statLifeMax2 - (state == "belowFullLife" ? 1 : 0);
+                    if (state == "gemsInactive") {
+                        var gems = modPlayer.GemTechState;
+                        gems.RedGemRegenerationCountdown = gems.YellowGemRegenerationCountdown = 60;
+                        gems.GreenGemRegenerationCountdown = gems.BlueGemRegenerationCountdown = 60;
+                        gems.PurpleGemRegenerationCountdown = gems.PinkGemRegenerationCountdown = 60;
+                    }
                     player.statMana = player.statManaMax2;
                     // Player.Update copies functional slots before evaluating vanilla set bonuses.
                     player.head = player.armor[0].headSlot;
@@ -77,17 +107,21 @@ public class EquipmentLab : ModSystem
                     player.UpdateArmorSets(0);
                     PlayerLoader.PostUpdateEquips(player);
                     PlayerLoader.PostUpdateMiscEffects(player);
+                    if (zeroStealth && modPlayer.rogueStealth != 0f)
+                        throw new InvalidOperationException("Stealth accumulated during the control");
+                    if (stocks && (!modPlayer.fishStocks || modPlayer.fishStockPower != power))
+                        throw new InvalidOperationException("Fish Stocks control changed");
                     if (tick >= 3) readings.Add(Capture(player));
                 }
-                rows.Add(new { ids, readings });
+                rows.Add(new { ids, state, readings });
             } catch (Exception error) {
-                rows.Add(new { ids, error = error.ToString() });
+                rows.Add(new { ids, state, error = error.ToString() });
             }
             foreach (var projectile in Main.projectile)
                 if (projectile != null) projectile.active = false;
         }
         File.WriteAllText(Path.Combine(dir, "observations.json"), JsonSerializer.Serialize(new {
-            protocol = 1, mods, terraria = Main.versionNumber, rows
+            protocol = 2, mods, terraria = Main.versionNumber, rows
         }));
     }
 }

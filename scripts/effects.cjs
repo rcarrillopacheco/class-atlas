@@ -1,7 +1,7 @@
 // Turns one line of an armor or accessory bonus into stat effects.
 // Effect keys are flat so every equipment slot can add to the same totals:
 //   defense, damage.<class>, crit.<class>, speed.<all|melee|whip>, manaMax, manaCost (percent cheaper),
-//   minions, sentries, stealth, moveSpeed, lifeMax, lifeRegen (HP per second), damageReduction,
+//   minions, sentries, stealth, moveSpeed, lifeMax, lifePer100, lifeMultiplier, wingTime (ticks), lifeRegen (HP per second), damageReduction,
 //   armorPenetration, ammoSave (percent chance), velocity.<all|rogue>, whipRange, aggro
 // Reviewed true melee bonuses use damage.trueMelee.
 // where <class> is all, melee, ranged, magic, summon or rogue. Lines that match nothing stay as notes.
@@ -93,7 +93,7 @@ function parseLine(line) {
 }
 
 // Every key parseLine can produce. The build checks fetched and hand-written effects against it.
-const EFFECT_KEY = /^(?:defense|manaMax|manaCost|minions|sentries|stealth|moveSpeed|lifeMax|lifeRegen|damageReduction|armorPenetration|ammoSave|whipRange|aggro|arrowSave|woodenArrowBonus|damage\.(?:trueMelee|arrow)|(?:damage|crit)\.(?:all|melee|ranged|magic|summon|rogue)|speed\.(?:all|melee|whip)|velocity\.(?:all|rogue))$/;
+const EFFECT_KEY = /^(?:defense|manaMax|manaCost|minions|sentries|stealth|moveSpeed|lifeMax|lifePer100|lifeMultiplier|wingTime|lifeRegen|damageReduction|armorPenetration|ammoSave|whipRange|aggro|arrowSave|woodenArrowBonus|damage\.(?:trueMelee|arrow)|(?:damage|crit)\.(?:all|melee|ranged|magic|summon|rogue)|speed\.(?:all|melee|whip)|velocity\.(?:all|rogue))$/;
 
 // Armor and accessory pages summarize what the item grants, and armor sets have one tab per headpiece
 // where there are several.

@@ -8,12 +8,12 @@ function modifierSummary(modifier, fields = ['damage', 'speed', 'crit', 'mana', 
   }).filter(Boolean).join(', ');
 }
 const effectNames = { arrowSave: 'Chance to save arrows', woodenArrowBonus: 'Wooden arrow damage', defense: 'Defense', manaMax: 'Maximum mana', manaCost: 'Mana cost', minions: 'Minion slots', sentries: 'Sentry slots',
-  stealth: 'Maximum stealth', ammoSave: 'Chance to save ammo', whipRange: 'Whip range', moveSpeed: 'Movement speed', lifeMax: 'Maximum life',
+  stealth: 'Maximum stealth', ammoSave: 'Chance to save ammo', whipRange: 'Whip range', moveSpeed: 'Movement speed', lifeMax: 'Maximum life', lifePer100: 'Life per full 100 base HP', lifeMultiplier: 'Maximum life multiplier', wingTime: 'Flight time',
   friendlyMinions: 'Friendly pigeons', partialLifeRegen: 'Partial life regeneration', luck: 'Luck', stealthGeneration: 'Stealth generation',
   lifeRegen: 'Life regeneration', damageReduction: 'Damage reduction', armorPenetration: 'Armor penetration', aggro: 'Aggro',
   'speed.all': 'Attack speed', 'speed.melee': 'Melee speed', 'speed.whip': 'Whip speed', 'velocity.all': 'Projectile velocity', 'velocity.rogue': 'Rogue velocity' };
 const effectOrder = ['defense', 'damage', 'crit', 'speed', 'manaMax', 'manaCost', 'minions', 'sentries', 'stealth', 'ammoSave', 'arrowSave', 'woodenArrowBonus', 'velocity', 'whipRange',
-  'moveSpeed', 'lifeMax', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro', 'friendlyMinions', 'partialLifeRegen', 'luck', 'stealthGeneration'];
+  'moveSpeed', 'lifeMax', 'lifePer100', 'lifeMultiplier', 'wingTime', 'lifeRegen', 'damageReduction', 'armorPenetration', 'aggro', 'friendlyMinions', 'partialLifeRegen', 'luck', 'stealthGeneration'];
 const scopeOrder = ['all', 'melee', 'trueMelee', 'ranged', 'arrow', 'magic', 'summon', 'rogue', 'whip'];
 function effectLabel(key) {
   const [stat, scope] = key.split('.');
@@ -23,6 +23,8 @@ function effectLabel(key) {
   return effectNames[key] || key;
 }
 function effectValue(key, value) {
+  if (key === 'wingTime') return signed(value / 60, ' s');
+  if (key === 'lifeMultiplier') return '×' + round(value);
   if (key === 'defense') return round(value);
   if (key === 'manaCost') return signed(-value, '%');
   return signed(value, /^(?:damage|crit|speed|velocity)\.|^(?:moveSpeed|damageReduction|ammoSave|arrowSave|whipRange|stealthGeneration)$/.test(key) ? '%' : key === 'lifeRegen' ? ' HP/s' : '');
@@ -51,6 +53,13 @@ function accessorySummary(item) {
   return parts.join(', ') + (keys.length > 3 ? ', and more' : '');
 }
 
+// CalamityPlayer.Limits applies this once to the player's combined positive endurance.
+function effectiveReduction(percent) {
+  return percent > 0 ? 100 * percent / (100 + percent) : percent;
+}
+
+if (typeof module !== 'undefined') module.exports = { effectiveReduction };
+
 function createStatCalculator(loadout, selectedAmmo = () => '') {
   const selfAttacking = new Set(['Minion', 'Sentry', 'Special']);
 
@@ -64,7 +73,11 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
   function totals(sources) {
     const sum = {};
-    for (const effects of sources) for (const [key, value] of Object.entries(effects)) sum[key] = (sum[key] || 0) + value;
+    for (const effects of sources) for (const [key, value] of Object.entries(effects)) {
+      if (key === 'lifeMultiplier') sum[key] = (sum[key] ?? 1) * value;
+      else if (key === 'ammoSave') sum[key] = 100 - (100 - (sum[key] ?? 0)) * (1 - value / 100);
+      else sum[key] = (sum[key] || 0) + value;
+    }
     return sum;
   }
   // Final stats for a weapon with an optional modifier and the summed equipment effects.

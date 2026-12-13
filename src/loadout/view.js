@@ -65,16 +65,11 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     return (later ? '. Loadout milestone moved to ' + stage : '') + (outside ? (later ? ', with every phase shown' : '. Loadout now shows every phase') : '');
   }
 
-  function requiredPieces(item) {
-    const ids = loadout.armor[item.name]?.requires;
-    return ids ? { ...item, slotChoices: ids.map(id => [id]) } : item;
-  }
-
   function loadoutItems(kind, table) {
     const reached = reachedStages(progressCap()), phase = loadoutPhase.value;
     const selected = kind === 'weapons' ? loadoutWeapon.value : loadoutArmor.value;
     return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)) &&
-      (item.name === selected || atlas.world.allows(requiredPieces(item))) &&
+      (item.name === selected || atlas.world.allows(item)) &&
       (!phase || phases[phase].includes(item.stage)));
   }
   function loadoutOptions(select, items, groups, groupKey, first) {
@@ -129,6 +124,11 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   };
   // Multi-class sets open on the headpiece that suits the weapon's damage class.
   function suitedVariant(variants) {
+    if (atlas.world.active() && variants.some(v => v.requires)) {
+      const available = variants.findIndex(v => v.requires.every(atlas.world.route));
+      return available >= 0 ? available : variants.reduce((best, v, i) =>
+        v.requires.length < variants[best].requires.length ? i : best, 0);
+    }
     const type = loadoutType();
     const score = variant => Object.entries(variant.effects).filter(([, value]) => value > 0)
       .reduce((sum, [key]) => sum + (key.endsWith('.' + type) ? 3 : 0) + (classExtras[type].includes(key) ? 1 : 0), 0);
@@ -138,6 +138,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const variants = loadout.armor[loadoutArmor.value]?.variants || [];
     const previous = loadoutHead.value;
     headField.hidden = variants.length < 2;
+    document.querySelector('#loadout-head-label').textContent = variants.some(v => v.requires) ? 'Equipment' : 'Armor variant';
     loadoutHead.replaceChildren(...variants.map((variant, i) => new Option(variant.name || 'Full set', String(i))));
     loadoutHead.value = keep && Number(previous) < variants.length && previous !== '' ? previous : String(suitedVariant(variants));
   }
@@ -338,6 +339,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
   const knockbackGloves = new Set(['TitanGlove', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
     'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
+  const knuckles = new Set(['FleshKnuckles', 'BerserkerGlove', 'HeroShield']);
   function accessoryContributions(names) {
     const items = names.map(name => accessoryByName.get(name)).filter(Boolean);
     const strongest = items.filter(item => gloves.has(item.gameId))
@@ -345,6 +347,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const trueMeleeGlove = items.filter(item => knockbackGloves.has(item.gameId))
       .sort((a, b) => b.effects['damage.trueMelee'] - a.effects['damage.trueMelee'])[0];
     const quiver = items.find(item => item.effects.arrowSave);
+    const lifeSource = items.find(item => knuckles.has(item.gameId));
     const hasStone = items.some(item => item.gameId === 'CelestialStone');
     return items.map(item => {
       if (item.effects.arrowSave && item !== quiver) {
@@ -354,9 +357,14 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       }
       const skipSpeed = gloves.has(item.gameId) && item !== strongest;
       const skipDamage = knockbackGloves.has(item.gameId) && item !== trueMeleeGlove;
-      if (skipSpeed || skipDamage) {
+      const skipLife = knuckles.has(item.gameId) && item !== lifeSource;
+      if (skipSpeed || skipDamage || skipLife) {
         const effects = { ...item.effects };
         const notes = [...item.notes];
+        if (skipLife) {
+          delete effects.lifeMax;
+          notes.push('The shared 25 maximum life bonus is already counted from ' + lifeSource.name + '.');
+        }
         if (skipSpeed) {
           delete effects['speed.melee'];
           notes.push('Only the strongest glove speed applies.');
@@ -506,15 +514,17 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     if (!notice.hidden) {
       const set = classes[loadoutClass.value].armor.find(item => item.name === loadoutArmor.value);
       const piece = armor?.variant.pieceId;
-      const selectedSet = piece && set ? { ...set, name: set.name + ' · ' + armor.variant.name,
-        selectedPiece: piece, slotChoices: set.slotChoices.map(slot => slot.includes(piece) ? [piece] : slot) } : set && requiredPieces(set);
+      const required = armor?.variant.requires;
+      const selectedSet = set && (piece || required) ? { ...set, name: set.name + ' · ' + armor.variant.name,
+        selectedPiece: piece || required[0], slotChoices: required ? required.map(id => [id]) :
+          set.slotChoices.map(slot => slot.includes(piece) ? [piece] : slot) } : set;
       const selected = [weapon, selectedSet, ...accessories].filter(Boolean);
       notice.textContent = selected.map(item => item.name + ' — ' + atlas.world.status(item)).join(' · ');
     }
     const effects = gearEffects();
     const modifier = modifierById.get(loadoutModifier.value);
     const result = weapon ? finalStats(weapon, modifier, effects) : null;
-    renderResult(weapon, modifier, result);
+    renderResult(weapon, modifier, result, effects.ammoSave);
     if (result?.ammo) {
       const link = equipmentRecipes({ gameId: result.ammo.id });
       if (link) document.querySelector('#loadout-result').append(link);

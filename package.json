@@ -12,6 +12,7 @@
     "wiki:refresh": "node scripts/evidence.cjs refresh",
     "game:export": "node scripts/export.cjs",
     "effects:measure": "node scripts/export.cjs --effects",
+    "benchmark": "node scripts/benchmark.cjs",
     "game:import": "node scripts/import-game-registry.cjs reference/game-files/export-work/candidate.json",
     "data:audit": "node scripts/audit.cjs",
     "data:diff": "node scripts/import-game-registry.cjs reference/game-files/export-work/candidate.json --diff",
