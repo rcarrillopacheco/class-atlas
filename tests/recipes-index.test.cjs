@@ -59,9 +59,11 @@ test('game transformations reconcile the wiki snapshot without inferring access'
   const { compareTransformations } = require('../scripts/build/transformations.cjs');
   const report = compareTransformations(new Set(['BabyBirdStaff', 'CalamityMod/ShatteredCommunity']));
   assert.equal(report.confirmed, 26);
-  assert.deepEqual(report.unresolved.map(row => row.input), ['Ice Boomerang', 'Glacier Fang']);
+  assert.deepEqual(report.unresolved, []);
+  assert.deepEqual(report.withheld, require("../data/recipe-overrides.json").withheldTransformations);
+  assert.deepEqual(report.withheld.map(row => row.input), ['Ice Boomerang', 'Glacier Fang']);
   assert.deepEqual(report.additional.map(row => row.from).sort(), ['CalamityMod/TheCommunity', 'LivingWoodWand']);
-  for (const row of report.unresolved) {
+  for (const row of report.withheld) {
     assert(!crafting.recipes[row.result]?.some(recipe => recipe.stations.includes(row.station)));
   }
   const conversions = Object.values(crafting.recipes).flat().filter(r => r.stations.some(s => ['Exhume', 'Shimmer'].includes(s)));
@@ -78,7 +80,8 @@ test('game transformations reconcile the wiki snapshot without inferring access'
 test('conditional enemy drops stay separate from specific NPCs and developer rolls require obtainable bags', () => {
   const { crafting } = openAtlas();
   const { sources } = crafting.index;
-  assert(sources.Yelets.some(row => row.kind === 'global' && row.conditions[0].endsWith('+YoyosYelets')));
+  assert(sources.Yelets.some(row => row.kind === 'global' && row.reportedConditions[0].endsWith('+YoyosYelets') &&
+    row.stage === 'First mechanical boss' && row.access === 'Hardmode Jungle enemies'));
   for (const id of ['RedsYoyo', 'ValkyrieYoyo', 'Arkhalis']) {
     const bags = sources[id].filter(row => row.kind === 'developer');
     assert.equal(bags.length, 29);

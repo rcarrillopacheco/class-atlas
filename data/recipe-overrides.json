@@ -5,7 +5,12 @@
   },
   "about": "Manual corrections applied after registered recipes, transformations and material metadata. See README.md for the recipe format.",
   "recipes": {},
+  "withheldTransformations": [
+    { "station": "Shimmer", "input": "Ice Boomerang", "result": "Snowball Cannon", "reason": "IceBoomerang has no registered Shimmer output in the pinned registry. No custom conversion has been verified." },
+    { "station": "Shimmer", "input": "Glacier Fang", "result": "Ice Blade", "reason": "The loaded releases contain no Glacier Fang item. The input cannot be linked to a registered item." }
+  ],
   "materials": {
+    "Bone Welder": { "origin": "Terraria", "url": "https://terraria.wiki.gg/wiki/Bone_Welder" },
     "Tinkerer's Workshop": {
       "origin": "Terraria",
       "url": "https://terraria.wiki.gg/wiki/Tinkerer%27s_Workshop",

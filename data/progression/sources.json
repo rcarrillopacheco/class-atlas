@@ -2,19 +2,131 @@
   "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
   "entries": [
     {
+      "kind": "chest", "id": "void", "label": "Abyss Shrine · Void Chest",
+      "reference": "Calamity 2.2.4 UndergroundShrines.FillAbyssShrineChest IL_000d–001d",
+      "items": { "CalamityMod/AbyssShocker": {}, "CalamityMod/DepthCrusher": {}, "CalamityMod/InkBomb": {} }
+    },
+    {
+      "kind": "chest", "id": "planetoidLab", "label": "Large planetoid laboratory chest",
+      "reference": "Calamity 2.2.4 DraedonStructures.FillPlanetoidLaboratoryChest IL_0253",
+      "items": { "CalamityMod/PlasmaDriveCore": {} }
+    },
+    {
+      "kind": "fish", "id": "surfaceDay", "label": "Surface fishing during the day",
+      "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish IL_0039, IL_005a and IL_04db–0504",
+      "items": { "CalamityMod/StuffedFish": { "note": "Possible on an uncommon catch in surface water during daytime." } }
+    },
+    {
+      "kind": "fish", "id": "cavernGem", "label": "Fishing in the Cavern layer",
+      "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish IL_004f, IL_005a and IL_0507–0511",
+      "items": { "CalamityMod/GlimmeringGemfish": { "note": "Possible on an uncommon catch in cavern water." } }
+    },
+    {
+      "kind": "chest", "id": "swordShrine", "label": "Break a genuine enchanted sword shrine",
+      "reference": "Terraria 1.4.4.9 WorldGen.Check3x2 IL_2033, IL_2058 (4144 and 989)",
+      "items": {"EnchantedSword":{"note":"Possible result from a real sword in stone."},"Terragrim":{"note":"Rare alternative to the Enchanted Sword."}}
+    },
+    {
+      "kind": "chest", "id": "sulphurScrap", "label": "Rusty Chest in a Sulphurous Sea scrap pile",
+      "reference": "Calamity 2.2.4 SulphurousSea.GenerateScrapPileChest IL_007a",
+      "items": {"CalamityMod/RustyBeaconPrototype":{}}
+    },
+    {
+      "kind": "fish", "id": "DungeonFishingCrate", "label": "Fishing for crates in the Dungeon",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.DungeonFishingCrateHard",
+      "items": {"DungeonFishingCrate":{"beforeHardmode":true,"stage":"Skeletron"},"DungeonFishingCrateHard":{"stage":"Wall of Flesh","any":["Skeletron"]}}
+    },
+    {
+      "kind": "fish", "id": "JungleFishingCrate", "label": "Fishing for crates in the Jungle",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.JungleFishingCrateHard",
+      "items": {"JungleFishingCrate":{"beforeHardmode":true},"JungleFishingCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "FloatingIslandFishingCrate", "label": "Fishing for crates in the sky",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.FloatingIslandFishingCrateHard",
+      "items": {"FloatingIslandFishingCrate":{"beforeHardmode":true},"FloatingIslandFishingCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "OasisCrate", "label": "Fishing for crates in the Desert",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.OasisCrateHard",
+      "items": {"OasisCrate":{"beforeHardmode":true},"OasisCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "FrozenCrate", "label": "Fishing for crates in the Snow biome",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.FrozenCrateHard",
+      "items": {"FrozenCrate":{"beforeHardmode":true},"FrozenCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "OceanCrate", "label": "Fishing for crates in the Ocean",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.OceanCrateHard",
+      "items": {"OceanCrate":{"beforeHardmode":true},"OceanCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "HallowedFishingCrate", "label": "Fishing for crates in the Hallow",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.HallowedFishingCrateHard",
+      "items": {"HallowedFishingCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "CorruptFishingCrate", "label": "Fishing for crates in the Corruption",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.CorruptFishingCrateHard",
+      "items": {"CorruptFishingCrate":{"beforeHardmode":true},"CorruptFishingCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "fish", "id": "CrimsonFishingCrate", "label": "Fishing for crates in the Crimson",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop, rare biome crate branch and ItemID.CrimsonFishingCrateHard",
+      "items": {"CrimsonFishingCrate":{"beforeHardmode":true},"CrimsonFishingCrateHard":{"stage":"Wall of Flesh"}}
+    },
+    {
+      "kind": "chest", "id": "skyware", "label": "Skyware Chest loot",
+      "reference": "Terraria 1.4.4.9 WorldGen.IslandHouse IL_04db and AddBuriedChest, item 65",
+      "items": {"Starfury":{}}
+    },
+    {
+      "kind": "chest", "id": "deepGold", "label": "Deep Gold Chest near the Underworld",
+      "reference": "Terraria 1.4.4.9 WorldGen.AddBuriedChest IL_22b3, item 117",
+      "items": {"MeteoriteBar":{"note":"Possible bonus loot near the Underworld. Several chests may be needed."}}
+    },
+    {
+      "kind": "chest", "id": "ashen", "label": "Ashen Chest loot in the Brimstone Crag",
+      "reference": "Calamity 2.2.4 BrimstoneCrag.FillBrimstoneChests IL_0022, item 175",
+      "items": {"CalamityMod/SlagfireDouser": {}, "HellstoneBar":{"note":"An accessible Ashen Chest can supply 4–5 bars. Check multiple chests."}}
+    },
+    {
+      "kind": "fish", "id": "snowCatch", "label": "Fishing in the Snow biome",
+      "reference": "Terraria/Projectile.cs · FishingCheck, ZoneSnow and item 3197",
+      "items": { "FrostDaggerfish": { "note": "Possible on a common or uncommon fishing roll" } }
+    },
+    {
+      "kind": "growth", "id": "seedGrass", "label": "Cut grass with a Blowpipe or Blowgun in inventory",
+      "reference": "Terraria 1.4.4.9 WorldGen.KillTile_ShouldDropSeeds, drop 283 and ItemID.Sets.DropSeedsIfInInventory (281, 986)",
+      "items": { "Seed": { "note": "Carry a Blowpipe or Blowgun while cutting grass. Only eligible plants can drop Seeds." } }
+    },
+    {
+      "kind": "fish", "id": "sulphurCatch", "label": "Fishing in the Sulphurous Sea",
+      "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish · V_10, IL_0098–00da and IL_07c6–07d9",
+      "items": { "CalamityMod/AlluringBait": { "note": "Legendary fishing roll on the Abyss side of the world. Other catches can take priority." } }
+    },
+    {
       "kind": "chest", "id": "laboratory", "label": "Draedon laboratory chest",
       "reference": "Calamity 2.2.4 DraedonStructures.FillLaboratoryChest and FillSunkenSeaLaboratoryChest",
-      "items": { "CalamityMod/MysteriousCircuitry": {}, "CalamityMod/DubiousPlating": {} }
+      "items": { "CalamityMod/SuspiciousScrap": {}, "CalamityMod/MysteriousCircuitry": {}, "CalamityMod/DubiousPlating": {} }
     },
     {
       "kind": "chest", "id": "abyss", "label": "Abyss · Ancient Treasure Chest",
       "reference": "Calamity 2.2.4 Abyss.AbyssChest and AbyssTreasureChest.UnlockChest",
-      "items": { "CalamityMod/Lionfish": { "stage": "Skeletron" } }
+      "items": { "CalamityMod/Lionfish": { "stage": "Skeletron" },
+        "CalamityMod/Archerfish": { "stage": "Skeletron" },
+        "CalamityMod/HerringStaff": { "stage": "Skeletron" },
+        "CalamityMod/BlackAnurian": { "stage": "Skeletron" },
+        "CalamityMod/BallOFugu": { "stage": "Skeletron" },
+        "CalamityMod/IronBoots": { "stage": "Skeletron" },
+        "CalamityMod/DepthCharm": { "stage": "Skeletron" },
+        "CalamityMod/AnechoicPlating": { "stage": "Skeletron" } }
     },
     {
       "kind": "fish", "id": "sulphur", "label": "Fishing for crates in the Sulphurous Sea",
       "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish",
-      "items": { "CalamityMod/HydrothermalCrate": { "stage": "Wall of Flesh" } }
+      "items": { "CalamityMod/SulphurousCrate": { "beforeHardmode": true }, "CalamityMod/HydrothermalCrate": { "stage": "Wall of Flesh" } }
     },
     {
       "kind": "fish", "id": "underground", "label": "Fishing in the Underground layer",
@@ -28,17 +140,77 @@
     },
     {
       "kind": "fish", "id": "waterCrates", "label": "Fishing for crates in water",
-      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop · 2334 and 3979",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop · 2334–2336 and 3979–3981",
       "items": {
+        "GoldenCrate": { "beforeHardmode": true },
+        "GoldenCrateHard": { "stage": "Wall of Flesh" },
+        "IronCrate": { "beforeHardmode": true },
+        "IronCrateHard": { "stage": "Wall of Flesh" },
         "WoodenCrate": { "beforeHardmode": true },
         "WoodenCrateHard": { "stage": "Wall of Flesh" }
       }
     },
     {
+      "kind": "chest", "id": "DesertShrine", "label": "Desert Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillDesertShrineChest",
+      "items": { "CalamityMod/LuxorsGift": {} }
+    },
+    {
+      "kind": "chest", "id": "GraniteShrine", "label": "Granite Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillGraniteShrineChest",
+      "items": { "CalamityMod/UnstableGraniteCore": {} }
+    },
+    {
+      "kind": "chest", "id": "spider", "label": "Web Covered Chest in a Spider Cave",
+      "reference": "Terraria 1.4.4.9 · WorldGen.Spread.Spider (939)",
+      "items": { "WebSlinger": {} }
+    },
+    {
+      "kind": "chest", "id": "frozen", "label": "Ice Chest in the Underground Snow biome",
+      "reference": "Terraria 1.4.4.9 · WorldGen.AddBuriedChest (3199)",
+      "items": { "IceMirror": {} }
+    },
+    {
+      "kind": "chest", "id": "livingWood", "label": "Living Wood Chest in a Living Tree",
+      "reference": "Terraria 1.4.4.9 · WorldGen.AddBuriedChest (832, 933)",
+      "items": { "LivingWoodWand": {}, "LeafWand": {} }
+    },
+    {
+      "kind": "chest", "id": "livingMahogany", "label": "Ivy Chest in a Living Mahogany Tree",
+      "reference": "Terraria 1.4.4.9 · WorldGen.AddBuriedChest (3360, 3361)",
+      "items": { "LivingMahoganyWand": {}, "LivingMahoganyLeafWand": {} }
+    },
+    {
+      "kind": "chest", "id": "IceShrine", "label": "Ice Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillIceShrineChest",
+      "items": { "CalamityMod/FrozenCube": {} }
+    },
+    {
+      "kind": "chest", "id": "MarbleShrine", "label": "Marble Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillMarbleShrineChest",
+      "items": { "CalamityMod/GladiatorsLocket": {} }
+    },
+    {
+      "kind": "chest", "id": "MushroomShrine", "label": "Mushroom Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillMushroomShrineChest",
+      "items": { "CalamityMod/FungalSymbiote": {} }
+    },
+    {
+      "kind": "chest", "id": "SurfaceShrine", "label": "Surface Shrine chest",
+      "reference": "Calamity 2.2.4 · UndergroundShrines.FillSurfaceShrineChest",
+      "items": { "CalamityMod/TrinketofChi": {} }
+    },
+    {
       "kind": "travel", "id": "TravellingMerchant", "label": "Traveling Merchant visits",
       "reference": "Terraria/Chest.cs · SetupTravelShop_GetItem",
       "items": {
+        "DPSMeter": {}, "LifeformAnalyzer": {}, "Stopwatch": {}, "Katana": {}, "Gatligator": { "stage": "Wall of Flesh" },
+        "PulseBow": { "stage": "All three mechanical bosses" },
+        "Revolver": { "requirement": "Shadow Orb or Crimson Heart broken" },
         "MagicHat": {}, "Gi": {}, "GypsyRobe": {},
+        "BlackCounterweight": {}, "YellowCounterweight": {}, "BrickLayer": {}, "ExtendoGrip": {},
+        "PaintSprayer": {}, "PortableCementMixer": {}, "ActuationAccessory": {},
+        "SittingDucksFishingRod": { "stage": "Skeletron" },
         "Code1": { "stage": "Eye of Cthulhu" },
         "Code2": { "stage": "First mechanical boss" },
         "ZapinatorOrange": { "stage": "Wall of Flesh" },
@@ -49,9 +221,22 @@
       "kind": "quest", "id": "Angler", "label": "Angler fishing quests",
       "reference": "Terraria/Player.cs · GetAnglerReward_MainReward",
       "items": {
+        "GoldenBugNet": { "quest": 1, "note": "Random reward" },
+        "FishHook": { "quest": 1, "note": "Random reward" },
+        "BottomlessHoneyBucket": { "quest": 1, "requirement": "Bumblebee Tuna quest completed", "note": "Possible reward for this fish" },
+        "HighTestFishingLine": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "AnglerEarring": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "TackleBox": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "WeatherRadio": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "Sextant": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "FishermansGuide": { "quest": 1, "note": "Random accessory reward, subject to duplicate checks" },
+        "HoneyAbsorbantSponge": { "quest": 1, "requirement": "Bumblebee Tuna quest completed", "note": "Possible reward for this fish" },
+        "SuperAbsorbantSponge": { "quest": 11, "note": "Random reward after ten quests" },
         "FuzzyCarrot": { "quest": 5 }, "AnglerHat": { "quest": 10 },
         "AnglerVest": { "quest": 15 }, "AnglerPants": { "quest": 20 },
-        "BottomlessBucket": { "quest": 25 }, "GoldenFishingRod": { "quest": 30 }
+        "BottomlessBucket": { "quest": 25 }, "GoldenFishingRod": { "quest": 30 },
+        "HotlineFishingHook": { "quest": 26, "stage": "Wall of Flesh", "note": "Random reward starting after 25 completed quests" },
+        "FinWings": { "quest": 11, "stage": "Wall of Flesh", "note": "Random reward starting after 10 completed quests" }
       }
     },
     {
@@ -72,23 +257,40 @@
     {
       "kind": "fish", "id": "ocean", "label": "Fishing in the Ocean",
       "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
-      "items": { "Swordfish": { "note": "Standard world · surface ocean near the map edge with over 1,000 water tiles" } }
+      "items": {
+        "Swordfish": { "note": "Standard world · surface ocean near the map edge with over 1,000 water tiles" },
+        "ReaverShark": { "note": "Very rare ocean catch near the map edge with over 1,000 water tiles" },
+        "SawtoothShark": { "note": "Very rare ocean catch near the map edge with over 1,000 water tiles" }
+      }
+    },
+    {
+      "kind": "fish", "id": "deepWater", "label": "Fishing below the surface",
+      "reference": "Terraria/Projectile.cs · FishingCheck, heightLevel > 1, item 2320",
+      "items": { "Rockfish": { "note": "Very rare catch below the surface" } }
+    },
+    {
+      "kind": "fish", "id": "legendaryWater", "label": "Fishing in water",
+      "reference": "Terraria/Projectile.cs · FishingCheck, legendary roll, item 3225",
+      "items": { "BalloonPufferfish": { "note": "Requires a legendary fishing roll" } }
     },
     {
       "kind": "fish", "id": "lava", "label": "Fishing in lava",
       "reference": "Terraria/Projectile.cs · FishingCheck_RollItemDrop",
-      "items": { "ObsidianSwordfish": { "stage": "Wall of Flesh" } }
+      "items": { "BottomlessLavaBucket": { "note": "Legendary lava fishing roll" }, "LavaAbsorbantSponge": { "note": "Legendary lava fishing roll" }, "LavaCrate": { "beforeHardmode": true }, "LavaCrateHard": { "stage": "Wall of Flesh" }, "ObsidianSwordfish": { "stage": "Wall of Flesh" } }
     },
     {
       "kind": "fish", "id": "brimstone", "label": "Lava fishing in the Brimstone Crag",
       "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
-      "items": { "CalamityMod/DragoonDrizzlefish": {} }
+      "items": { "CalamityMod/SlagCrate": { "beforeHardmode": true }, "CalamityMod/BrimstoneCrate": { "stage": "Wall of Flesh" }, "CalamityMod/DragoonDrizzlefish": {} }
     },
     {
       "kind": "fish", "id": "sunken", "label": "Fishing in the Sunken Sea",
       "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
       "items": {
-        "CalamityMod/SparklingEmpress": { "stage": "Desert Scourge" },
+        "CalamityMod/EutrophicCrate": { "beforeHardmode": true },
+          "CalamityMod/PrismCrate": { "stage": "Wall of Flesh" },
+          "CalamityMod/Driftwood": {},
+          "CalamityMod/SparklingEmpress": { "stage": "Desert Scourge" },
         "CalamityMod/SeaSpiritAmulet": { "stage": "Desert Scourge" },
         "CalamityMod/SerpentsBite": { "stage": "Wall of Flesh" }
       }
@@ -98,8 +300,8 @@
       "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
       "items": {
         "CalamityMod/GacruxianMollusk": { "stage": "Wall of Flesh" },
-        "CalamityMod/PolarisParrotfish": {},
-        "CalamityMod/UrsaSergeant": {}
+        "CalamityMod/PolarisParrotfish": { "stage": "Wall of Flesh" },
+        "CalamityMod/UrsaSergeant": { "stage": "Wall of Flesh" }
       }
     },
     {

@@ -106,6 +106,10 @@ test('world evil, difficulty, boss bags and reset', () => {
   select('world-evil', 'Crimson');
   assert(inspect('CrimtaneOre'));
   assert(!inspect('DemoniteOre'));
+  check('Burrower encountered in the Cavern layer');
+  assert(inspect('DemoniteOre'));
+  check('Burrower encountered in the Cavern layer');
+  assert(!inspect('DemoniteOre'));
   check('Old Duke');
   assert(!inspect('CalamityMod/OldDukeBag'));
   select('world-difficulty', 'Expert');
@@ -219,7 +223,7 @@ test('Dungeon loot needs the chest, its key, Plantera and matching evil', () => 
   select('world-evil', 'Crimson');
   assert(inspect('ScourgeoftheCorruptor'));
   for (const [id, rows] of Object.entries(crafting.index.sources)) {
-    for (const row of rows.filter(r => r.key && !r.evil)) {
+    for (const row of rows.filter(r => r.kind === 'chest' && r.key && !r.evil)) {
       check(row.access);
       assert(!inspect(id));
       check(crafting.index.labels[row.key]);
@@ -369,4 +373,164 @@ test('all Rogue recipes and sources resolve in a fully progressed profile across
   assert(inspect('CalamityMod/Supernova'));
   check('Solar Eclipse');
   assert(!inspect('CalamityMod/Supernova'));
+});
+
+test('altar conversion requires both the hammer and access to an altar', () => {
+  const { check, inspect } = world();
+  const id = 'CalamityMod/EvilSmasher';
+  check('Demon or Crimson Altar available');
+  assert(!inspect(id));
+  check('Wall of Flesh');
+  assert(inspect(id));
+  check('Demon or Crimson Altar available');
+  assert(!inspect(id));
+});
+
+test('world access, individual victories and Death mode restrict the correct rewards', () => {
+  const { check, inspect, select } = world();
+  check('Wall of Flesh');
+  check('The Destroyer');
+  assert(!inspect('OpticStaff'));
+  check('The Twins');
+  assert(inspect('OpticStaff'));
+  check('Supreme Calamitas');
+  select('world-difficulty','Expert');
+  select('world-calamity','Revengeance');
+  assert(!inspect('CalamityMod/GaelsGreatsword'));
+  select('world-calamity','Death');
+  assert(inspect('CalamityMod/GaelsGreatsword'));
+  select('world-difficulty','Classic');
+  assert(!inspect('CalamityMod/GaelsGreatsword'));
+  check('Skeletron Prime');
+  assert(!inspect('WaffleIron'));
+  assert(!inspect('CalamityMod/HalibutCannon'));
+  check('Primordial Wyrm defeated');
+  assert(inspect('CalamityMod/HalibutCannon'));
+});
+
+test('crate fishing requires lockbox keys and the correct phase', () => {
+  const { check, inspect } = world();
+  check('Fishing in lava');
+  assert(inspect('LavaCrate') && inspect('ObsidianLockbox'));
+  assert(!inspect('Sunfury'));
+  check('Fishing for crates in the Dungeon');
+  assert(!inspect('DungeonFishingCrate'));
+  check('Skeletron');
+  assert(inspect('GoldenKey') && inspect('ShadowKey') && inspect('Sunfury'));
+  check('Wall of Flesh');
+  assert(!inspect('LavaCrate') && inspect('LavaCrateHard'));
+  assert(inspect('DungeonFishingCrateHard') && inspect('Sunfury'));
+});
+
+test('conditional purchases, gathering, events and alternate routes are reversible', () => {
+  const { check, inspect } = world();
+  assert(!inspect('SpaceGun'));
+  check('Deep Gold Chest near the Underworld');
+  assert(inspect('SpaceGun'));
+  check('Traveling Merchant visits');
+  assert(!inspect('Revolver'));
+  check('Shadow Orb or Crimson Heart broken');
+  assert(inspect('Revolver'));
+  check('Surface birds');
+  assert(!inspect('BabyBirdStaff'));
+  check('Merchant moved in');
+  assert(inspect('BabyBirdStaff'));
+  check('Acid Rain');
+  assert(!inspect('CalamityMod/AcidGun'));
+  check('Eye of Cthulhu');
+  assert(inspect('CalamityMod/AcidGun'));
+  assert(!inspect('CalamityMod/OrthoceraShell'));
+  check('Aquatic Scourge');
+  assert(inspect('CalamityMod/OrthoceraShell'));
+  check('Solar Eclipse');
+  assert(!inspect('DeadlySphereStaff'));
+  check('Plantera');
+  assert(inspect('DeadlySphereStaff'));
+  check('Solar Eclipse');
+  assert(!inspect('DeadlySphereStaff'));
+});
+
+test('fully progressed profiles can follow every eligible gear route across views', () => {
+  const { get, select, worldState, loadout, classes } = world();
+  const boxes = find(get('world-checks'), el => el.type === 'checkbox');
+  for (const box of boxes) box.checked = true;
+  boxes[0].dispatchEvent(new Event('change'));
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    select('world-difficulty', difficulty);
+    if (difficulty !== 'Classic') select('world-calamity', 'Death');
+    for (const item of [...loadout.accessories, ...loadout.supplies]) {
+      const eligible = item.gameId !== 'CalamityMod/ColdheartIcicle' && (difficulty !== 'Classic' || !item.limit);
+      assert.equal(worldState.route(item.gameId), eligible, difficulty+' '+item.gameId);
+      assert.equal(worldState.allows(item), eligible, difficulty+' '+item.gameId);
+    }
+    const misses = new Set(Object.values(classes).flatMap(row => row.weapons)
+      .filter(item => !worldState.route(item.gameId)).map(item => item.gameId));
+    // Gray Zapinator leaves the rotating shop in Hardmode. Mechdusa requires a special seed.
+    const expected = ['ZapinatorGray','WaffleIron'];
+    if (difficulty === 'Classic') expected.push('RedsYoyo','ValkyrieYoyo','Arkhalis','CalamityMod/GaelsGreatsword');
+    assert.deepEqual(misses, new Set(expected));
+  }
+});
+
+test('recordings, conditional stock, shrines and special materials require their own discoveries', () => {
+  const { check, select, worldState, crafting } = world();
+  const route = worldState.route;
+  check('Merchant moved in');
+  assert(!route('MusicBoxBoss1'));
+  check(crafting.index.sources.MusicBoxBoss1.find(s => s.kind === 'record').access);
+  assert(route('MusicBoxBoss1'));
+  assert(!route('MusicBoxBoss2'));
+  check('Merchant moved in');
+  assert(!route('MusicBoxBoss1'));
+  check('Shady Salesman visits');
+  assert(!route('CalamityMod/GladiatorsLocket'));
+  check('Marble Shrine chest');
+  assert(route('CalamityMod/GladiatorsLocket'));
+  check('Skeletron');
+  check('Shady Salesman on odd moon phases');
+  select('world-difficulty','Expert');
+  assert(!route('CalamityMod/StressPills'));
+  select('world-calamity','Revengeance');
+  assert(route('CalamityMod/StressPills'));
+  check('Ravager');
+  assert(!route('CalamityMod/BloodflareCore'));
+  check('Providence');
+  assert(route('CalamityMod/BloodflareCore'));
+  check('Wall of Flesh');
+  check('The Destroyer');
+  check('Steampunker during Blood Moon or eclipse');
+  select('world-evil','Crimson');
+  assert(route('RedSolution') && !route('PurpleSolution'));
+  check('Steampunker in a Graveyard');
+  assert(route('PurpleSolution'));
+});
+
+test('searching objectives preserves selections and reset clears the filter', () => {
+  const { select, get, check, worldState } = world();
+  check('Merchant moved in');
+  select('world-query', 'Marble Shrine', 'input');
+  const visible = find(get('world-checks'), node => node.className === 'world-choice' && !node.hidden);
+  assert.deepEqual(visible.map(row => row.children[0].value), ['Marble Shrine chest']);
+  assert(worldState.route('MusicBox'));
+  select('world-query', 'missing objective', 'input');
+  assert.equal(get('world-count').textContent, 'No matching objectives');
+  get('world-reset').dispatchEvent(new Event('click'));
+  assert.equal(get('world-query').value, '');
+  assert.equal(worldState.active(), false);
+});
+
+test('golf scores are cumulative and reforge vouchers require the Goblin Army', () => {
+  const { check, worldState } = world();
+  check('Golfer rescued');
+  assert(worldState.route('GolfClubStoneIron'));
+  assert(!worldState.route('GolfClubIron'));
+  check('Golf score over 1000');
+  assert(worldState.route('GolfClubIron'));
+  assert(worldState.route('GolfClubMythrilIron'));
+  assert(!worldState.route('GolfClubTitaniumIron'));
+  check('Shady Salesman on even moon phases');
+  assert(!worldState.route('CalamityMod/HurriedVoucher'));
+  check('Goblin Army');
+  assert(worldState.route('CalamityMod/HurriedVoucher'));
+  assert(!worldState.route('CalamityMod/OddVoucher'));
 });

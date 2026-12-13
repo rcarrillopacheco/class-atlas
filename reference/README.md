@@ -35,6 +35,20 @@ The `accessorySamples` table records immediate changes in selected fields for ea
 
 Weapon compatibility comes from Item.CanApplyPrefix and Item.Prefix on separate clones of initialized damaging items. The exporter reads TryGetPrefixStatMultipliersForItem for the first accepted item per prefix and the Rogue stealth multiplier separately. Review the 82 records in weaponPrefixes. HorribleWeaponPrefix.RollChance is zero. ReforgeChange.ChoosePrefix uses Rogue prefixes for Rogue weapons. Keep application eligibility separate from reforge odds or progression through reforge tiers.
 
+### Extract local gear
+
+Use the isolated installation above with PowerShell and Node 22 or newer for the PNG conversion. Ordinary builds use the committed snapshot. Substitute the printed directory and matching Terraria Content folder.
+
+```powershell
+node scripts/export.cjs --gear
+./scripts/gear-textures.ps1 reference/game-files/export-work/gear-XXXXXX 'E:/SteamLibrary/steamapps/common/Terraria/Content'
+node scripts/import-gear.cjs reference/game-files/export-work/gear-XXXXXX
+npm test
+npm run data:audit
+```
+
+The dedicated server records English tooltips, texture paths, animation counts and mod images. The export passes the utility-tool ID list to include grappling hooks, mobility tools, lab finders, vouchers and other items without mining or fishing power. Pair each new ID with its source routes, sprite and progression record before running the full suite. The PowerShell step reads vanilla XNB images with the local FNA decoder and supporter images from tModLoader. The importer checks versions, extracts the first raw frame and writes local PNGs and gear records. Review the diff for cropped animations, missing credits and unresolved text. Check redistribution permissions for Re-Logic, Calamity, Calamity Mod Music and tModLoader artwork before publishing. Keep extracted source files in the ignored export directory.
+
 ### Equipment measurement
 
 Run `npm run effects:measure` separately from static export. The launcher builds AtlasExport and creates a unique ignored directory under export-work. A dedicated server generates a disposable medium Classic world with seed 184720 and no UPnP. EquipmentLab runs in PostWorldGen and exits before hosting. Plans, raw observations and the normalized candidate stay in that directory. Repeat the run and compare candidates before replacing data/game/equipment-effects.json. Keep raw trials local.

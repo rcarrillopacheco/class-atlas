@@ -33,7 +33,7 @@ function resolve(stages, routes) {
 
 function difficultyRules(difficulty) {
   if (!['Classic', 'Expert', 'Master'].includes(difficulty)) throw new Error('Expected Classic, Expert or Master');
-  const allowed = new Set(['NotFromStatue', 'NotRemixSeed', 'LegacyHack_IsABoss',
+  const allowed = new Set(['NotFromStatue', 'NotRemixSeed', 'DontStarveIsNotUp', 'LegacyHack_IsABoss',
     difficulty === 'Classic' ? 'NotExpert' : 'IsExpert',
     difficulty === 'Master' ? 'IsMasterMode' : 'NotMasterMode']);
   if (difficulty === 'Classic') allowed.add('LegacyHack_IsBossAndNotExpert');
@@ -55,6 +55,9 @@ function indexRoutes(index, guide, difficulty = 'Classic') {
   for (const [stage, ids] of Object.entries(guide.encounters)) for (const id of ids) {
     routes.push({ id: 'npc:' + id, stage, biome: guide.encounterBiomes?.[id], method: 'encounter', needs: [] });
   }
+  // Altars are world stations. They have no placeable inventory equivalent.
+  const access = 'Demon or Crimson Altar available';
+  routes.push({ id: 'tile:DemonAltar', method: 'station', source: { access }, needs: [], blocked: [access] });
   for (const [id, alternatives] of Object.entries(index.members)) {
     for (const member of alternatives) routes.push({ id, method: 'alternative', needs: [member] });
   }
@@ -70,15 +73,16 @@ function indexRoutes(index, guide, difficulty = 'Classic') {
         !allowed.has(c.split('+').at(-1)));
       if (source.access) {
         // Only an explicit player profile can establish access to a reviewed world source.
-        const needs = [source.key, source.seed].filter(Boolean);
-        if (kind === 'item' || source.stage === 'Exo Mechs') needs.push(from);
+        const needs = [source.key, source.seed, source.tool].filter(Boolean);
+        if (['item', 'altar', 'shimmer', 'exhume', 'record'].includes(kind) || source.stage === 'Exo Mechs') needs.push(from);
         routes.push({ id, method: kind, source, conditions, needs, blocked: [source.access, ...blocked] });
         continue;
       }
-      if (kind === 'exhume') blocked.push('Access to Calamitas enchanting');
       if (kind === 'shimmer') blocked.push('Shimmer access and conversion requirements');
       if (kind === 'shop') blocked.push('Vendor access and inventory');
+      if (kind === 'record') blocked.push('Matching track playing');
       const needs = source.requiresBoss ? [from, source.requiresBoss] : [from];
+      if (source.key) needs.push(source.key);
       routes.push({ id, method: kind, needs, blocked, conditions });
     }
   }

@@ -43,17 +43,10 @@ test('built prefix pools and ammunition match every displayed registry identity'
   }
 });
 
-test('wing restriction applies even when the current catalog has no wing entries', () => {
+test('registered wings are exclusive in the actual Loadout picker', () => {
   const wings = game.items.filter(i => i.accessory && !i.vanity && i.wingSlot > 0).slice(0, 2);
   assert.equal(wings.length, 2);
-  const { get, select } = openAtlas(({ loadout }) => {
-    for (const wing of wings) {
-      if (!loadout.accessories.some(a => a.gameId === wing.id)) {
-        loadout.accessories.push({ name: wing.name, gameId: wing.id, wings: true, phase: 'Hardmode',
-          origin: 'Terraria', effects: {}, notes: [] });
-      }
-    }
-  });
+  const { get, select } = openAtlas();
   get('view-loadout').dispatchEvent(new Event('click'));
   select('loadout-stage', '');
   get('accessory-relevant').checked = false;

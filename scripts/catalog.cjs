@@ -22,10 +22,20 @@ function readJson(file) {
 }
 const readOptionalJson = file => Object.hasOwn(versions.wikiImports, file) || fs.existsSync(path.join(root, file)) ? readJson(file) : {};
 const registry = readJson('data/classes.json');
-const damageTypes = new Set(['melee', 'ranged', 'magic', 'summon', 'rogue']);
+const damageTypes = new Set(['melee', 'ranged', 'magic', 'summon', 'rogue', 'average']);
 const origins = ['Terraria', 'Calamity'];
 
-const readEquipment = (id, kind) => readJson('data/equipment/' + id + '/' + kind + '.json');
+function readEquipment(id, kind) {
+  if (id === 'classless' && kind === 'armor') {
+    // All classes contribute. Reuse the first existing acquisition note for each set.
+    const shared = new Map();
+    for (const key of Object.keys(registry)) if (key !== id) {
+      for (const row of readEquipment(key, kind)) if (!shared.has(row.name)) shared.set(row.name, row);
+    }
+    return [...shared.values()];
+  }
+  return readJson('data/equipment/' + id + '/' + kind + '.json');
+}
 const readSharedArmor = () => readJson('data/equipment/armor.json');
 
 module.exports = { root, read, readJson, readOptionalJson, versions, targetVersions, registry, damageTypes, origins, readEquipment, readSharedArmor };

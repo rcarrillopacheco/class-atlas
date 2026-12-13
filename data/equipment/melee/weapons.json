@@ -1299,8 +1299,8 @@
       "name": "Red's Throw",
       "origin": "Terraria",
       "kind": "Yoyo",
-      "stage": "Wall of Flesh",
-      "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+      "stage": "Cryogen",
+      "note": "A possible developer reward from eligible Expert or Master Treasure Bags. Cryogen is the first eligible encounter in guide order. Other eligible bosses work independently.",
       "url": "https://terraria.wiki.gg/wiki/Red%27s_Throw",
       "sprite": "assets/sprites/melee/reds-throw.webp"
     },
@@ -1309,8 +1309,8 @@
       "name": "Valkyrie Yoyo",
       "origin": "Terraria",
       "kind": "Yoyo",
-      "stage": "Wall of Flesh",
-      "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+      "stage": "Cryogen",
+      "note": "A possible developer reward from eligible Expert or Master Treasure Bags. Cryogen is the first eligible encounter in guide order. Other eligible bosses work independently.",
       "url": "https://terraria.wiki.gg/wiki/Valkyrie_Yoyo",
       "sprite": "assets/sprites/melee/valkyrie-yoyo.webp"
     },
@@ -1619,8 +1619,8 @@
       "name": "Arkhalis",
       "origin": "Terraria",
       "kind": "Other Melee",
-      "stage": "Wall of Flesh",
-      "note": "Open Hardmode boss Treasure Bags in Expert Mode or higher.",
+      "stage": "Cryogen",
+      "note": "A possible developer reward from eligible Expert or Master Treasure Bags. Cryogen is the first eligible encounter in guide order. Other eligible bosses work independently.",
       "url": "https://terraria.wiki.gg/wiki/Arkhalis",
       "sprite": "assets/sprites/melee/arkhalis.webp"
     },
@@ -2289,8 +2289,8 @@
       "name": "Depth Crusher",
       "origin": "Calamity",
       "kind": "Thrown",
-      "stage": "Skeletron",
-      "note": "Farm Viperfish or open the Abyss shrine’s Void Chest.",
+      "stage": "Pre-boss",
+      "note": "Look for a Void Chest in an Abyss Shrine. Viperfish can also drop this weapon.",
       "url": "https://calamitymod.wiki.gg/wiki/Depth_Crusher",
       "sprite": "assets/sprites/melee/depth-crusher.webp"
     },
@@ -3603,6 +3603,16 @@
       "note": "Craft with 1 × Dark Shard, 1 × Light Shard, 7 × Soul of Light, 7 × Soul of Night, 1 × Valor at Iron Anvil.",
       "url": "https://calamitymod.wiki.gg/wiki/Yin-Yo",
       "sprite": "assets/sprites/melee/yin-yo.webp"
+    },
+    {
+      "gameId": "CalamityMod/EvilSmasher",
+      "name": "Evil Smasher",
+      "origin": "Calamity",
+      "kind": "Other Melee",
+      "stage": "Wall of Flesh",
+      "note": "Drop a Pwnhammer on a Demon or Crimson Altar and wait for it to transform.",
+      "url": "https://calamitymod.wiki.gg/wiki/Evil_Smasher",
+      "sprite": "assets/sprites/melee/evil-smasher.png"
     }
   ]
 }

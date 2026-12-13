@@ -709,7 +709,7 @@
       "name": "Chain Gun",
       "origin": "Terraria",
       "kind": "Gun",
-      "stage": "Plantera",
+      "stage": "Frost Moon",
       "note": "Santa-NK1 drops it during a Frost Moon. The Naughty Present needs Ectoplasm, so Plantera comes first.",
       "url": "https://terraria.wiki.gg/wiki/Chain_Gun",
       "sprite": "assets/sprites/ranged/chain-gun.png"
@@ -789,7 +789,7 @@
       "name": "Snowman Cannon",
       "origin": "Terraria",
       "kind": "Launcher",
-      "stage": "Plantera",
+      "stage": "Frost Moon",
       "note": "The Ice Queen drops it during a Frost Moon after Plantera.",
       "url": "https://terraria.wiki.gg/wiki/Snowman_Cannon",
       "sprite": "assets/sprites/ranged/snowman-cannon.png"
@@ -919,7 +919,7 @@
       "name": "Elf Melter",
       "origin": "Terraria",
       "kind": "Flamethrower",
-      "stage": "Plantera",
+      "stage": "Frost Moon",
       "note": "Santa-NK1 drops it during a Frost Moon after Plantera.",
       "url": "https://terraria.wiki.gg/wiki/Elf_Melter",
       "sprite": "assets/sprites/ranged/elf-melter.png"
@@ -1039,8 +1039,8 @@
       "name": "Archerfish",
       "origin": "Calamity",
       "kind": "Gun",
-      "stage": "Pre-boss",
-      "note": "Open Hydrothermal Crates, or loot Ancient Treasure Chests in the Abyss after Skeletron. Each has a 1 in 10 chance.",
+      "stage": "Skeletron",
+      "note": "Loot Ancient Treasure Chests in the Abyss after Skeletron, or fish up Hydrothermal Crates in Hardmode.",
       "url": "https://calamitymod.wiki.gg/wiki/Archerfish",
       "sprite": "assets/sprites/ranged/archerfish.png"
     },
@@ -1580,7 +1580,7 @@
       "origin": "Calamity",
       "kind": "Gun",
       "stage": "Exo Mechs and Supreme Calamitas",
-      "note": "The Primordial Wyrm in the deepest Abyss always drops it. The fight is as hard as the final bosses.",
+      "note": "Defeat the Primordial Wyrm. Chaos State in the Abyss can summon it. The guide placement reflects difficulty. Neither final boss is a prerequisite.",
       "url": "https://calamitymod.wiki.gg/wiki/Halibut_Cannon",
       "sprite": "assets/sprites/ranged/halibut-cannon.png"
     },
@@ -2149,8 +2149,8 @@
       "name": "Seadragon",
       "origin": "Calamity",
       "kind": "Gun",
-      "stage": "Storm Weaver",
-      "note": "Upgrade a Megalodon with Armored Shells, Necroplasm and Sea Prisms at a Mythril or Orichalcum Anvil. Storm Weaver drops the shells.",
+      "stage": "Polterghast",
+      "note": "At a Mythril or Orichalcum Anvil, combine a Megalodon, 9 Necroplasm from Polterghast, 10 Sea Prisms and 3 Armored Shells from Storm Weaver.",
       "url": "https://calamitymod.wiki.gg/wiki/Seadragon",
       "sprite": "assets/sprites/ranged/seadragon.png"
     },
@@ -2613,6 +2613,196 @@
       "note": "Craft from 10 Wulfrum Metal Scraps at an Iron or Lead Anvil. It fires the scraps, or Silver Coins, as ammo.",
       "url": "https://calamitymod.wiki.gg/wiki/Wulfrum_Blunderbuss",
       "sprite": "assets/sprites/ranged/wulfrum-blunderbuss.png"
+    },
+    {
+      "gameId": "Shuriken",
+      "name": "Shuriken",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Buy from the Merchant.",
+      "url": "https://terraria.wiki.gg/wiki/Shuriken",
+      "sprite": "assets/sprites/ranged/shuriken.png"
+    },
+    {
+      "gameId": "Bone",
+      "name": "Bone",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Skeletron",
+      "note": "Collect from Dungeon enemies after defeating Skeletron.",
+      "url": "https://terraria.wiki.gg/wiki/Bone",
+      "sprite": "assets/sprites/ranged/bone.png"
+    },
+    {
+      "gameId": "SpikyBall",
+      "name": "Spiky Ball",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Collect during the Goblin Army or buy from the rescued Goblin Tinkerer.",
+      "url": "https://terraria.wiki.gg/wiki/Spiky_Ball",
+      "sprite": "assets/sprites/ranged/spiky-ball.png"
+    },
+    {
+      "gameId": "Grenade",
+      "name": "Grenade",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Buy from the Demolitionist.",
+      "url": "https://terraria.wiki.gg/wiki/Grenade",
+      "sprite": "assets/sprites/ranged/grenade.png"
+    },
+    {
+      "gameId": "ThrowingKnife",
+      "name": "Throwing Knife",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Buy from the Merchant during a Blood Moon.",
+      "url": "https://terraria.wiki.gg/wiki/Throwing_Knife",
+      "sprite": "assets/sprites/ranged/throwing-knife.png"
+    },
+    {
+      "gameId": "PoisonedKnife",
+      "name": "Poisoned Knife",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Combine Throwing Knives with Vile or Vicious Powder.",
+      "url": "https://terraria.wiki.gg/wiki/Poisoned_Knife",
+      "sprite": "assets/sprites/ranged/poisoned-knife.png"
+    },
+    {
+      "gameId": "Beenade",
+      "name": "Beenade",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Queen Bee",
+      "note": "Defeat Queen Bee or craft from Grenades and Bee Wax.",
+      "url": "https://terraria.wiki.gg/wiki/Beenade",
+      "sprite": "assets/sprites/ranged/beenade.png"
+    },
+    {
+      "gameId": "RottenEgg",
+      "name": "Rotten Egg",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Open Goodie Bags during Halloween.",
+      "url": "https://terraria.wiki.gg/wiki/Rotten_Egg",
+      "sprite": "assets/sprites/ranged/rotten-egg.png"
+    },
+    {
+      "gameId": "StarAnise",
+      "name": "Star Anise",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Open Presents during Christmas.",
+      "url": "https://terraria.wiki.gg/wiki/Star_Anise",
+      "sprite": "assets/sprites/ranged/star-anise.png"
+    },
+    {
+      "gameId": "StickyGrenade",
+      "name": "Sticky Grenade",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Combine a Grenade with Gel.",
+      "url": "https://terraria.wiki.gg/wiki/Sticky_Grenade",
+      "sprite": "assets/sprites/ranged/sticky-grenade.png"
+    },
+    {
+      "gameId": "MolotovCocktail",
+      "name": "Molotov Cocktail",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Craft from Ale, Gel, Silk and a Torch.",
+      "url": "https://terraria.wiki.gg/wiki/Molotov_Cocktail",
+      "sprite": "assets/sprites/ranged/molotov-cocktail.png"
+    },
+    {
+      "gameId": "Javelin",
+      "name": "Javelin",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Collect from Hoplites in Marble Caves.",
+      "url": "https://terraria.wiki.gg/wiki/Javelin",
+      "sprite": "assets/sprites/ranged/javelin.png"
+    },
+    {
+      "gameId": "BouncyGrenade",
+      "name": "Bouncy Grenade",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Combine a Grenade with Pink Gel.",
+      "url": "https://terraria.wiki.gg/wiki/Bouncy_Grenade",
+      "sprite": "assets/sprites/ranged/bouncy-grenade.png"
+    },
+    {
+      "gameId": "FrostDaggerfish",
+      "name": "Frost Daggerfish",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Fish in the Snow biome.",
+      "url": "https://terraria.wiki.gg/wiki/Frost_Daggerfish",
+      "sprite": "assets/sprites/ranged/frost-daggerfish.png"
+    },
+    {
+      "gameId": "BoneJavelin",
+      "name": "Bone Javelin",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Craft from Sturdy Fossils at an anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Bone_Javelin",
+      "sprite": "assets/sprites/ranged/bone-javelin.png"
+    },
+    {
+      "gameId": "BoneDagger",
+      "name": "Bone Throwing Knife",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Craft from Sturdy Fossils at an anvil.",
+      "url": "https://terraria.wiki.gg/wiki/Bone_Throwing_Knife",
+      "sprite": "assets/sprites/ranged/bone-throwing-knife.png"
+    },
+    {
+      "gameId": "PartyGirlGrenade",
+      "name": "Happy Grenade",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Dropped by the Party Girl. She can also sell it while you carry one.",
+      "url": "https://terraria.wiki.gg/wiki/Happy_Grenade",
+      "sprite": "assets/sprites/ranged/happy-grenade.png"
+    },
+    {
+      "gameId": "PaperAirplaneA",
+      "name": "Paper Airplane",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Look for one inside a balloon slime on windy days.",
+      "url": "https://terraria.wiki.gg/wiki/Paper_Airplane",
+      "sprite": "assets/sprites/ranged/paper-airplane.png"
+    },
+    {
+      "gameId": "PaperAirplaneB",
+      "name": "White Paper Airplane",
+      "origin": "Terraria",
+      "kind": "Consumable",
+      "stage": "Pre-boss",
+      "note": "Look for one inside a balloon slime on windy days.",
+      "url": "https://terraria.wiki.gg/wiki/White_Paper_Airplane",
+      "sprite": "assets/sprites/ranged/white-paper-airplane.png"
     }
   ]
 }

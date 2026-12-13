@@ -138,14 +138,14 @@ test('held primary attacks use their own intervals and combined ammo damage', ()
 
 test('estimate totals count shared weapons once and preserve reviewed cooldowns', () => {
   const report = estimateReport();
-  assert.deepEqual(report.totals, { total: 1139, reviewed: 657, basic: 0, perHit: 482 });
+  assert.deepEqual(report.totals, { total: 1165, reviewed: 671, basic: 0, perHit: 494 });
   assert.deepEqual(report.missingReasons, []);
   assert.deepEqual(report.orphanedOverrides, []);
   for (const id of ['MagicMissile', 'WoodenBoomerang', 'CalamityMod/MantisClaws', 'CalamityMod/Terratomere', 'CalamityMod/MawOfInfinity']) {
     assert.equal(report.byId[id].timing, 'unknown', id);
   }
   assert.equal(report.byId['CalamityMod/WildfireBloom'].timing, 'holdout');
-  assert.equal(Object.values(report.byClass).reduce((n, group) => n + group.totals.total, 0), 1140);
+  assert.equal(Object.values(report.byClass).reduce((n, group) => n + group.totals.total, 0), 1166);
 });
 
 test('missing channel flags and conflicting shared attack models fail the build', () => {

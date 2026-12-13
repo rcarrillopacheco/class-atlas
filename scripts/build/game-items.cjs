@@ -11,6 +11,8 @@ const ammoSavings = new Map([
 ]);
 const origin = id => id.startsWith('CalamityMod/') ? 'Calamity' : 'Terraria';
 const damageTypes = {
+  'CalamityMod/AllClassDamageClass': 'melee',
+  'CalamityMod/AverageDamageClass': 'average',
   'Terraria/MeleeDamageClass': 'melee',
   'Terraria/MeleeNoSpeedDamageClass': 'melee',
   'CalamityMod/TrueMeleeDamageClass': 'melee',
@@ -46,6 +48,7 @@ function gameWeaponStats(id) {
     if (row.arrow) stats.arrow = true;
     if (item.projectile === 'SandBallGun') stats.sandgun = true;
   }
+  if (item.damageClass === 'CalamityMod/AllClassDamageClass') stats.allClasses = true;
   if (item.mana) stats.mana = item.mana;
   if (item.shootSpeed) stats.velocity = item.shootSpeed;
   return stats;

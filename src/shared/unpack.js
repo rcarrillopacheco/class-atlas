@@ -20,6 +20,7 @@ function unpackCatalog(catalog) {
     for (const name of Object.keys(table)) table[name] = expand(table[name]);
   }
   loadout.accessories = loadout.accessories.map(expand);
+  loadout.supplies = loadout.supplies.map(expand);
   for (const group of Object.values(catalog.classes)) {
     group.weapons = group.weapons.map(expand);
     group.armor = group.armor.map(expand);

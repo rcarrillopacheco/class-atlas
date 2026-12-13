@@ -39,7 +39,7 @@ function packCatalog(catalog) {
     classes: map(catalog.classes, group => ({ ...group, weapons: rows(group.weapons), armor: rows(group.armor) })),
     crafting: { ...crafting, materials: map(crafting.materials, pack),
       index: { ...index, recipes: map(index.recipes, rows), sources: map(index.sources, rows) } },
-    loadout: { ...loadout, accessories: rows(loadout.accessories), weapons: map(loadout.weapons, pack) }
+    loadout: { ...loadout, accessories: rows(loadout.accessories), supplies: rows(loadout.supplies), weapons: map(loadout.weapons, pack) }
   };
 }
 

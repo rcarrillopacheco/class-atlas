@@ -95,8 +95,8 @@ function createRecipeExplorer(index, openGuide, world) {
     detail.append(element('h4', null, heading), section);
   }
   function showSources(id, pendingLinks) {
-    const verbs = { growth: 'Harvest', global: 'Rule', developer: 'Developer reward from', chest: 'Loot', fish: 'Catch', travel: 'Rotating stock', quest: 'Reward', npc: 'Dropped by', item: 'Open', shop: 'Sold by', shimmer: 'Shimmer input', exhume: 'Exhume input' };
-    const headings = { growth: 'Possible growth', global: 'Conditional rewards', developer: 'Possible developer rewards', chest: 'Possible loot', unlock: 'Unlocks', fish: 'Possible catches', travel: 'Possible stock', quest: 'Quest rewards', npc: 'Reported drops', item: 'Possible contents', shop: 'Registered stock', shimmer: 'Shimmer output', exhume: 'Exhume output' };
+    const verbs = { gather: 'Gather from', structure: 'Find in', altar: 'Transform at an altar with', patron: 'Supporter set from', record: 'Record with', growth: 'Harvest', global: 'Rule', developer: 'Developer reward from', chest: 'Loot', fish: 'Catch', travel: 'Rotating stock', quest: 'Reward', npc: 'Dropped by', item: 'Open', shop: 'Sold by', shimmer: 'Shimmer input', exhume: 'Exhume input' };
+    const headings = { gather: 'Gathered items', structure: 'Possible furniture', altar: 'Altar conversion', patron: 'Possible supporter sets', record: 'Recordable tracks', growth: 'Possible growth', global: 'Conditional rewards', developer: 'Possible developer rewards', chest: 'Possible loot', unlock: 'Unlocks', fish: 'Possible catches', travel: 'Possible stock', quest: 'Quest rewards', npc: 'Reported drops', item: 'Possible contents', shop: 'Registered stock', shimmer: 'Shimmer output', exhume: 'Exhume output' };
     if (sources[id]) {
       detail.append(element('h4', null, 'Possible sources'));
       const shown = new Set();
@@ -105,9 +105,11 @@ function createRecipeExplorer(index, openGuide, world) {
         const notes = conditions.map(conditionText);
         if (source.victory) notes.push('Complete the entire boss encounter');
         if (source.requiresBoss) notes.push('After ' + labels[source.requiresBoss].split(' · ')[0]);
+        if (kind === 'altar') notes.push('Drop the Pwnhammer on a Demon or Crimson Altar and wait for it to transform.');
+        if (kind === 'record') notes.push('Equip a blank Music Box while the matching track plays. Recording takes a random amount of time.');
         if (kind === 'global') notes.push('Eligible enemies only');
         if (source.access) {
-          if (['npc', 'item', 'shop', 'global'].includes(kind)) notes.push(source.access);
+          if (['npc', 'item', 'shop', 'global', 'shimmer'].includes(kind)) notes.push(source.access);
           if (source.evil) notes.push(source.evil + ' world');
           if (source.useStage) notes.push('Usable after ' + source.useStage);
           if (source.key && world.active() && !world.route(source.key)) notes.push('Key still needed');
@@ -115,9 +117,11 @@ function createRecipeExplorer(index, openGuide, world) {
           if (source.stage) notes.push('After ' + source.stage);
           if (source.beforeHardmode) notes.push('Pre-Hardmode only');
           if (source.any) notes.push((source.any.length === 1 ? 'Requires ' : 'Defeat one of ') + source.any.join(', '));
-          if (source.note) notes.push(source.note);
+          if (source.requirement) notes.push(source.requirement);
+
           if (!source.referenceOnly && world.active() && !world.meetsSource(source)) notes.unshift('Access or progress still needed');
         }
+        if (source.note) notes.push(source.note);
         if (!world.compatible(conditions)) notes.unshift('Outside your world settings');
         if (kind === 'exhume') notes.push('Enchant with Calamitas');
         if (specialCurrency) notes.push('Special currency');
@@ -127,6 +131,7 @@ function createRecipeExplorer(index, openGuide, world) {
         shown.add(key);
         const row = element('div', 'source-row');
         row.append(element('span', null, verbs[kind]), link(from), element('small', null, text));
+        if (source.tool) row.append(element('span', null, 'Use'), link(source.tool));
         if (source.seed) row.append(element('span', null, 'Plant'), link(source.seed));
         if (source.key) row.append(element('span', null, 'Requires'), link(source.key));
         detail.append(row);

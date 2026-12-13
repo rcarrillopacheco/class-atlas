@@ -9,9 +9,19 @@ test('world audit reconciles reviewed conditions separately from passive effects
   const output = execFileSync(process.execPath, [require.resolve('../scripts/audit.cjs')], {
     encoding: 'utf8', maxBuffer: 16 * 1024 * 1024
   });
-  const { worldEffects: audit } = JSON.parse(output);
+  const { worldEffects: audit, classifications, counts, noKnownSource } = JSON.parse(output);
+  assert.equal(new Set(Object.values(classifications).flat()).size, counts.items);
+  assert.equal(classifications.weapon.length, counts.weapons);
+  assert.equal(classifications.tool.length, counts.tools);
+  assert.deepEqual(noKnownSource, []);
   assert.deepEqual(audit.differences, []);
   assert.deepEqual(audit.unobserved, []);
+  assert.equal(audit.descriptive.length, 8);
+  assert.deepEqual([...new Set(audit.descriptive.map(row => row.id))].sort(), ['CalamityMod/TheCommunity','EmpressFlightBooster']);
+  for (const row of audit.descriptive) assert(row.reason);
+  const harpy = audit.scaledMovement.find(row => row.ids[0] === 'CalamityMod/HarpyRing');
+  assert.equal(harpy.catalog, 20);
+  assert.equal(harpy.observed, 30);
   const overrides = require('../data/stats-overrides.json').accessories;
   const ids = require('../data/equipment/accessories.json').entries;
   for (const [name, fix] of Object.entries(overrides)) {
@@ -26,7 +36,7 @@ test('world audit reconciles reviewed conditions separately from passive effects
   }
   assert.equal(audit.conditional.filter(row => row.ids[0] === 'SunStone').length, 4);
   assert.deepEqual(audit.scaledLife.map(row => row.ids[0]).sort(), [
-    'CalamityMod/Affliction', 'CalamityMod/ChaliceOfTheBloodGod',
+    'CalamityMod/Affliction', 'CalamityMod/BloodPact', 'CalamityMod/ChaliceOfTheBloodGod',
     'CalamityMod/ShatteredCommunity', 'CalamityMod/ThePact'
   ]);
 });

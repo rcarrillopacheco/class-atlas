@@ -19,7 +19,7 @@ for(const [result,list] of Object.entries(recipes)){
 for(const entry of Object.values(materials)) for(const member of entry.members||[]) assert(atlas.has(member)||materials[member],'Unresolved group member '+member);
 assert(get('player-class').children.some(option=>option.value==='melee'&&option.text==='Melee'));
 const melee=classes.melee;
-assert.equal(melee.weapons.length,360);
+assert.equal(melee.weapons.length,361);
 assert.equal(melee.armor.length,39);
 assert(melee.weapons.every(item=>item.sprite.startsWith('data:image/')));
 assert.equal(melee.weapons.find(item=>item.name==='Zenith').stage,'Yharon');

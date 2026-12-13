@@ -11,6 +11,32 @@
     }
   },
   "weapons": {
+    "Evil Smasher": {"modifiers":"melee","projectilePattern":"Charge duration changes strike damage and timing. Shows the base hit without the tile explosion."},
+    "Aestheticus": {"modifiers":"none","projectilePattern":"Crystal explosions and Vaporfied depend on impact location and uptime."},
+    "Lunic Eye": {"modifiers":"none","projectilePattern":"Seeking bolts can miss or change targets. Marked for Death is excluded."},
+    "Eye of Magnus": {"modifiers":"none","projectilePattern":"Seeking projectiles and the resulting cloud have variable overlap."},
+    "Relic of Deliverance": {"modifiers":"none","projectilePattern":"Charge and dash duration depend on release timing and active bosses."},
+    "Claret Cannon": {"modifiers":"none","projectilePattern":"Ten-second cooldown. Explosion overlap, defense reduction and orb pickups vary."},
+    "Stratus Sphere": {"modifiers":"none","projectilePattern":"Singularity contact depends on positioning and switching to the barrier ends the effect."},
+    "Shuriken": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Bone": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Spiky Ball": {"modifiers":"none","projectilePattern":"Contact frequency depends on where the ball lands."},
+    "Grenade": {"modifiers":"none","projectiles":[{"count":1,"label":"1 explosion"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Throwing Knife": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Poisoned Knife": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Beenade": {"modifiers":"none","projectilePattern":"The number of bees that reach one enemy varies."},
+    "Rotten Egg": {"modifiers":"none","projectilePattern":"This throw targets townsfolk. Its damage is unsuitable for an enemy DPS comparison."},
+    "Star Anise": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Sticky Grenade": {"modifiers":"none","projectiles":[{"count":1,"label":"1 explosion"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Molotov Cocktail": {"modifiers":"none","projectilePattern":"The explosion and lingering flames can overlap for different lengths of time."},
+    "Javelin": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Bouncy Grenade": {"modifiers":"none","projectiles":[{"count":1,"label":"1 explosion"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Frost Daggerfish": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Bone Javelin": {"modifiers":"none","projectilePattern":"Attached javelins deal additional damage that depends on active stacks."},
+    "Bone Throwing Knife": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Happy Grenade": {"modifiers":"none","projectiles":[{"count":1,"label":"1 explosion"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "Paper Airplane": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
+    "White Paper Airplane": {"modifiers":"none","projectiles":[{"count":1,"label":"1 direct hit"}],"extraDamage":"Additional contacts, status damage and secondary effects. Assumes a continuous supply."},
     "Abyss Shocker": {"projectiles":[{"count":1,"label":"1 magic projectile"}],"hitLimit":6,"extraDamage":"repeat contacts, secondary effects and lingering damage."},
     "Amber Staff": {"projectiles":[{"count":1,"label":"1 amber bolt"}],"hitLimit":6,"extraDamage":"repeat contacts, secondary effects and lingering damage."},
     "Amethyst Staff": {"projectiles":[{"count":1,"label":"1 magic projectile"}],"hitLimit":6,"extraDamage":"repeat contacts, secondary effects and lingering damage."},
@@ -6111,7 +6137,98 @@
       "reason": "Player.ApplyEquipFunctional adds 10% arrow damage per quiver and sets magicQuiver once. Player.PickAmmo applies velocity and knockback once and adds two flat damage for the Molten conversion. Player.IsAmmoFreeThisShot checks the shared 1 in 5 save chance. EquipmentLab confirms the targeting change from Player.ApplyEquipFunctional."
     }
   },
+  "gearEffects": {
+    "CalamityMod/AeroStone": {
+      "effects": {
+        "wingTime": 50
+      },
+      "note": "Adds 50 ticks to wing flight capacity. Flight requires wings.",
+      "reference": "AeroStone.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/AngelTreads": {
+      "effects": {
+        "moveSpeed": 12
+      },
+      "reference": "AngelTreads.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/HarpyRing": {
+      "effects": {
+        "moveSpeed": 20
+      },
+      "note": "Flight scaling depends on equipped wings and is excluded.",
+      "reference": "HarpyRing.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/InterstellarStompers": {
+      "effects": {
+        "moveSpeed": 6
+      },
+      "reference": "InterstellarStompers.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/MoonWalkers": {
+      "effects": {
+        "moveSpeed": 14
+      },
+      "reference": "MoonWalkers.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/SeraphTracers": {
+      "effects": {
+        "moveSpeed": 18
+      },
+      "reference": "SeraphTracers.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/VoidStriders": {
+      "effects": {
+        "moveSpeed": 16
+      },
+      "reference": "VoidStriders.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/BloodPact": {
+      "effects": {
+        "lifePer100": 25
+      },
+      "note": "Adds 25 life for each full 100 base HP. Healing potion effects are separate.",
+      "reference": "CalamityPlayer.ResetEffects IL_00d1–0146"
+    },
+    "CalamityMod/MOAB": {
+      "effects": {
+        "luck": 0.05
+      },
+      "reference": "MOAB.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/OldDie": {
+      "effects": {
+        "luck": 0.2
+      },
+      "reference": "OldDie.UpdateAccessory and protocol 2 isolated sample"
+    },
+    "CalamityMod/TheCommunity": {
+      "effects": {},
+      "note": "Damage, critical chance, defense, damage reduction, maximum life and mobility scale with boss victories. These bonuses are excluded from totals.",
+      "reference": "TheCommunity.CalculatePower and CalamityPlayer.ResetEffects",
+      "descriptive": [
+        "crit.all",
+        "damage.all",
+        "damageReduction",
+        "defense",
+        "lifeMax",
+        "moveSpeed"
+      ]
+    },
+    "EmpressFlightBooster": {
+      "effects": {},
+      "note": "Movement and flight depend on the current flight equipment and state. The isolated flight sample is excluded from totals.",
+      "reference": "Terraria Player.ApplyEquipFunctional and protocol 2 isolated sample",
+      "descriptive": [
+        "moveSpeed",
+        "wingTime"
+      ]
+    }
+  },
   "weaponReviews": [
+    {"items":["Evil Smasher"],"fields":["damage","knockback","useTime","useAnimation","crit","projectilePattern"],"reason":"Terraria 1.4.4.9 with Calamity 2.2.4 · EvilSmasher.SetDefaults, AllClassDamageClass.GetModifierInheritance and EvilSmasherSacrifice.Update (Pwnhammer on tile 26).","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
+    {"items":["Aestheticus","Lunic Eye","Eye of Magnus","Relic of Deliverance","Claret Cannon","Stratus Sphere"],"fields":["damage","useTime","useAnimation","crit","projectilePattern"],"reason":"Terraria 1.4.4.9 with Calamity 2.2.4. Registry defaults, English item tooltips, AverageDamageClass.GetModifierInheritance and TwentyPercentBoost. Treat charge, seeking, splash, cooldown and persistent effects as per-hit comparisons.","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
+    {"items":["Shuriken","Bone","Grenade","Throwing Knife","Poisoned Knife","Star Anise","Sticky Grenade","Javelin","Bouncy Grenade","Frost Daggerfish","Bone Throwing Knife","Happy Grenade","Paper Airplane","White Paper Airplane"],"fields":["damage","knockback","crit","useTime","useAnimation","velocity","projectiles"],"reason":"Terraria 1.4.4.9 Item.SetDefaults, registered projectile and tooltip with Calamity 2.2.4 loaded. Consumable throws have no eligible prefixes. Compare a single landed impact per throw only where supportable. Shuriken, Bone, Grenade, ThrowingKnife, PoisonedKnife, StarAnise, StickyGrenade, Javelin, BouncyGrenade, FrostDaggerfish, BoneDagger, PartyGirlGrenade, PaperAirplaneA, PaperAirplaneB","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
+    {"items":["Spiky Ball","Beenade","Rotten Egg","Molotov Cocktail","Bone Javelin"],"fields":["damage","knockback","crit","useTime","useAnimation","velocity","projectilePattern"],"reason":"Terraria 1.4.4.9 Item.SetDefaults, registered projectile and tooltip with Calamity 2.2.4 loaded. Consumable throws have no eligible prefixes. Compare a single landed impact per throw only where supportable. SpikyBall, Beenade, RottenEgg, MolotovCocktail, BoneJavelin","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
     {"items":["Abyss Shocker","Sky Glaze","Veering Wind","Waywasher","Acid Gun","Hyphae Rod","Tradewinds","Abyssal Tome","Eldritch Tome","Night's Ray","Clothier's Wrath","Icicle Trident","Brimrose Staff","Slithering Eels","Cryophobia","Everglade Spray","Atlantis","Astral Staff","Effervescence","Nuclear Fury"],"fields":["damage","knockback","useTime","useAnimation","crit","velocity","mana","hitLimit","projectiles"],"reason":"CalamityMod.dll 2.2.4 item SetDefaults and primary firing overrides with inherited Terraria 1.4.4.9 defaults. Shared target limit from 60 divided by the registered projectile idStaticNPCHitCooldown. Registry item IDs and default projectiles before firing overrides: AbyssShocker (LightningArc), SkyGlaze (StickyFeather), VeeringWind (VeeringWindAirWave), Waywasher (WaywasherProj), AcidGun (AcidGunStream), HyphaeRod (TruffleSpore), Tradewinds (TradewindsProjectile), AbyssalTome (AbyssBall), EldritchTome (EldritchTentacle), NightsRay (NightsRayBeam), ClothiersWrath (ClothiersCurse), IcicleTrident (TridentIcicle), BrimroseStaff (BrimroseBeam), SlitheringEels (SlitheringEelProjectile), Cryophobia (CryoBlast), EvergladeSpray (EvergladeSprayProjectile), Atlantis (AtlantisSpear), AstralStaff (AstralCrystal), Effervescence (UberBubble), NuclearFury (NuclearFuryProjectile).","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
     {"items":["Amber Staff","Sky Fracture"],"fields":["damage","knockback","useTime","useAnimation","crit","velocity","mana","reuseDelay","hitLimit","projectiles"],"reason":"Terraria 1.4.4.9 Item.SetDefaults and Player.ItemCheck_Shoot with CalamityMod.dll 2.2.4 CalamityGlobalItem tweaks. Shared target limit from 60 divided by the registered projectile idStaticNPCHitCooldown. Registry item IDs and default projectiles before firing overrides: AmberStaff (AmberBolt), SkyFracture (SkyFracture).","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},
     {"items":["Amethyst Staff","Demon Scythe","Diamond Staff","Ruby Staff","Sapphire Staff","Space Gun","Thunder Zapper","Topaz Staff","Vilethorn","Wand of Frosting","Wand of Sparking","Aqua Scepter","Book of Skulls","Flower of Fire","Water Bolt","Crystal Serpent","Crystal Storm","Crystal Vile Shard","Cursed Flames","Flower of Frost","Frost Staff","Golden Shower","Ice Rod","Meteor Staff","Magical Harp","Unholy Trident","Blizzard Staff","Inferno Fork","Leaf Blower","Nettle Burst","Resonance Scepter","Shadowbeam Staff","Spectre Staff","Toxic Flask","Heat Ray","Staff of Earth","Bubble Gun"],"fields":["damage","knockback","useTime","useAnimation","crit","velocity","mana","hitLimit","projectiles"],"reason":"Terraria 1.4.4.9 Item.SetDefaults and Player.ItemCheck_Shoot with CalamityMod.dll 2.2.4 CalamityGlobalItem tweaks. Shared target limit from 60 divided by the registered projectile idStaticNPCHitCooldown. Registry item IDs and default projectiles before firing overrides: AmethystStaff (AmethystBolt), DemonScythe (DemonScythe), DiamondStaff (DiamondBolt), RubyStaff (RubyBolt), SapphireStaff (SapphireBolt), SpaceGun (GreenLaser), ThunderStaff (ThunderStaffShot), TopazStaff (TopazBolt), Vilethorn (VilethornBase), WandofFrosting (WandOfFrostingFrost), WandofSparking (WandOfSparkingSpark), AquaScepter (WaterStream), BookofSkulls (BookOfSkullsSkull), FlowerofFire (BallofFire), WaterBolt (WaterBolt), CrystalSerpent (CrystalPulse), CrystalStorm (CrystalStorm), CrystalVileShard (CrystalVileShardShaft), CursedFlames (CursedFlameFriendly), FlowerofFrost (BallofFrost), FrostStaff (FrostBoltStaff), GoldenShower (GoldenShowerFriendly), IceRod (IceBlock), MeteorStaff (Meteor1), MagicalHarp (QuarterNote), UnholyTrident (UnholyTridentFriendly), BlizzardStaff (Blizzard), InfernoFork (InfernoFriendlyBolt), LeafBlower (Leaf), NettleBurst (NettleBurstRight), PrincessWeapon (PrincessWeapon), ShadowbeamStaff (ShadowBeamFriendly), SpectreStaff (LostSoulFriendly), ToxicFlask (ToxicFlask), HeatRay (HeatRay), StaffofEarth (BoulderStaffOfEarth), BubbleGun (Bubble).","sources":["https://terraria.wiki.gg/wiki/1.4.4.9","https://calamitymod.wiki.gg/wiki/2.2.4"]},

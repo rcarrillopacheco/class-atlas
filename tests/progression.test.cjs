@@ -81,11 +81,12 @@ test('ordered guide traces recipe groups, ore gates and boss drops independently
   assert.equal(rogue.status, 'matches');
   const shop = explain('CalamityMod/ArcticBearPaw');
   assert.equal(shop.candidate, null);
-  assert(shop.alternatives.some(r => r.blocked.includes('Conditions.DownedMechBossAll')));
+  assert.equal(shop.conditionalStage, 'All three mechanical bosses');
+  assert(shop.assumptions.includes('Archmage moved in'));
   const [set] = [...targets].find(([, row]) => row.name === 'Gold armor');
   const gold = explain(set);
   assert.equal(gold.candidate, 'Pre-boss');
-  for (const id of ['GoldGreaves', 'GoldChainmail', 'GoldHelmet']) assert(gold.path.some(step => step.id === id));
+  for (const id of ['GoldGreaves', 'GoldChainmail', 'AncientGoldHelmet', 'npc:Skeleton']) assert(gold.path.some(step => step.id === id));
 });
 
 test('Rogue boss drops and Jungle plague recipes follow the difficulty-specific route', () => {
@@ -122,9 +123,9 @@ test('every Rogue milestone has a guide path or a trace with explicit player req
     for (const { gameId, stage, approximate } of weapons) {
       const row = explain(gameId);
       assert.equal(approximate, false, gameId);
-      assert.equal(row.candidate ?? row.conditionalStage, stage, difficulty + ' ' + gameId);
+      assert.equal(row.candidate ?? row.fallbackStage ?? row.conditionalStage, stage, difficulty + ' ' + gameId);
       if (row.status === 'conditional') {
-        assert(!found.has(gameId));
+        assert.equal(found.get(gameId)?.stage, row.fallbackStage);
         assert(row.assumptions.length, gameId);
       } else assert.equal(row.status, 'matches', gameId);
     }
@@ -136,5 +137,72 @@ test('every Rogue milestone has a guide path or a trace with explicit player req
     assert.equal(system.conditionalStage, 'The Plaguebringer Goliath');
     assert(system.assumptions.some(gate => gate.includes('jungle')));
     assert(system.path.some(step => step.id === 'CalamityMod/InfectedArmorPlating'));
+  }
+});
+
+test('each weapon has a supported route, an independent encounter or an explicit profile restriction', () => {
+  for (const difficulty of ['Classic','Expert','Master']) {
+    const { targets, explain } = analyze(difficulty);
+    const restricted = [], independent = [];
+    for (const [id, target] of targets) {
+      if (!target.classes?.length) continue;
+      const row = explain(id);
+      if (row.status === 'restricted' || row.status === 'encounter') {
+        assert(row.limitation && row.alternatives.length, id);
+        (row.status === 'restricted' ? restricted : independent).push(id);
+        continue;
+      }
+      assert(['matches', 'conditional'].includes(row.status), difficulty + ' ' + id);
+      assert(row.path.length && row.path[0].id === id);
+      assert([row.candidate, row.conditionalStage, row.fallbackStage].includes(row.current), difficulty + ' ' + id);
+      if (row.status === 'conditional') assert(row.assumptions.length, id);
+      if (row.fallbackStage) assert.equal(row.fallbackPath[0].stage, row.fallbackStage);
+    }
+    assert.deepEqual(independent, ['CalamityMod/HalibutCannon']);
+    assert.deepEqual(restricted.sort(), difficulty === 'Classic' ?
+      ['Arkhalis','CalamityMod/GaelsGreatsword','RedsYoyo','ValkyrieYoyo','WaffleIron'] : ['WaffleIron']);
+  }
+});
+
+test('early discoveries and ordinary fallback routes keep separate evidence', () => {
+  const { explain } = analyze();
+  for (const [id, early, access, later] of [
+    ['SpaceGun','Pre-boss','Deep Gold Chest near the Underworld','Eater of Worlds or Brain of Cthulhu'],
+    ['CalamityMod/HellwingStaff','Pre-boss','Ashen Chest loot in the Brimstone Crag','Eater of Worlds or Brain of Cthulhu'],
+    ['Starfury','Pre-boss','Skyware Chest loot','Hive Mind or Perforators'],
+    ['MeteorStaff','Wall of Flesh','Underground Hallow enemies','Queen Slime']
+  ]) {
+    const row = explain(id);
+    assert.equal(row.conditionalStage, early, id);
+    assert.equal(row.fallbackStage, later, id);
+    assert(row.assumptions.includes(access), id);
+    assert(row.fallbackPath.every(step => !step.assumptions));
+  }
+  const blade = explain('CalamityMod/TrueBiomeBlade');
+  assert.equal(blade.candidate, 'All three mechanical bosses');
+  for (const id of ['SoulofFright','SoulofMight','SoulofSight']) assert(blade.path.some(s => s.id === id));
+  assert.equal(explain('CalamityMod/SanctifiedSpark').candidate, 'Moon Lord');
+  assert.equal(explain('CalamityMod/Swordsplosion').candidate, 'Moon Lord');
+  assert.equal(explain('CalamityMod/StormSurge').candidate, 'Desert Scourge');
+});
+
+test('armor milestones have a matching route or an explicit world restriction', () => {
+  for (const difficulty of ['Classic','Expert','Master']) {
+    const { targets, describe, explain } = analyze(difficulty);
+    const sets = [...targets.keys()].filter(id => id.startsWith('set:')).map(describe);
+    assert.equal(sets.length, 120);
+    for (const row of sets) {
+      if (row.id === 'set:MoonLordLegs') {
+        assert.equal(row.status, 'restricted');
+        assert.match(row.limitation, /Drunk world/);
+      } else {
+        assert([row.candidate, row.conditionalStage, row.fallbackStage].includes(row.current), row.name);
+      }
+    }
+    const pieces = [...targets.keys()].map(describe).filter(row => row.pieceOf);
+    assert.equal(pieces.length, 378);
+    assert.deepEqual(pieces.filter(row => !row.candidate && !row.conditionalStage).map(row => row.id), ['MoonLordLegs']);
+    assert(explain('SpookyWood').assumptions.includes('Pumpkin Moon'));
+    assert(explain('GreenCap').assumptions.includes('Guide named Andrew defeated'));
   }
 });

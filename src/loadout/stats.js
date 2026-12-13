@@ -33,6 +33,12 @@ const effectRank = key => {
   const [stat, scope = 'all'] = key.split('.');
   return effectOrder.indexOf(stat) * 10 + scopeOrder.indexOf(scope);
 };
+// AverageDamageClass.GetModifierInheritance in Calamity 2.2.4.
+const averageClasses = ['melee','ranged','magic','summon','rogue'];
+function classBonus(key, type, effects, allClasses = false) {
+  if (!allClasses && type !== 'average') return effects[key + '.' + type] || 0;
+  return averageClasses.reduce((total, name) => total + (effects[key + '.' + name] || 0), 0) / (allClasses ? 1 : 5);
+}
 // Effects that change the shown weapon's numbers.
 function affectsWeapon(key, result) {
   const [stat, scope] = key.split('.');
@@ -40,6 +46,7 @@ function affectsWeapon(key, result) {
   if (key === 'woodenArrowBonus') return !!result.ignited;
   if (key === 'damage.trueMelee') return !!result.stats.trueMelee;
   if (stat === 'speed' && result.stats.noSpeed) return false;
+  if ((result.type === 'average' || result.stats.allClasses) && averageClasses.includes(scope)) return ['damage','crit','speed'].includes(stat);
   if (stat === 'damage' || stat === 'crit') return (scope === 'all' || scope === result.type) && (stat === 'damage' || result.canCrit);
   if (stat === 'speed') return scope === 'all' || (scope === 'melee' && (result.type === 'melee' || result.whip)) || (scope === 'whip' && result.whip);
   if (stat === 'velocity') return result.velocity !== null && (scope === 'all' || scope === result.type);
@@ -85,7 +92,7 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const whip = weapon.kind === 'Whip';
     const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
     const arrowBonus = stats.arrow ? bonus('damage.arrow') : 0;
-    const damageBonus = arrowBonus + bonus('damage.all') + bonus('damage.' + type) + (stats.trueMelee ? bonus('damage.trueMelee') : 0);
+    const damageBonus = arrowBonus + bonus('damage.all') + classBonus('damage', type, effects, stats.allClasses) + (stats.trueMelee ? bonus('damage.trueMelee') : 0);
     const choice = loadout.ammunition[selectedAmmo()];
     const ammo = stats.usesAmmo && choice?.ammo === stats.usesAmmo ? choice : null;
     // Player.PickAmmo adds the separately scaled ammo after weapon damage has been rounded.
@@ -100,10 +107,11 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const damage = weaponDamage + ammoDamage;
     // Summon damage, whips included, cannot critically strike. The registry-derived total includes the player’s base 4%.
     const canCrit = type !== 'summon', baseCrit = stats.crit ?? 4;
-    const critBonus = bonus('crit.all') + bonus('crit.' + type);
+    const critBonus = bonus('crit.all') + classBonus('crit', type, effects, stats.allClasses);
     const crit = canCrit ? baseCrit + (mod.crit || 0) + critBonus : null;
     const itemUseTime = mod.speed ? scaled(stats.useTime, mod.speed) : stats.useTime;
-    const speedBonus = stats.noSpeed ? 0 : bonus('speed.all') + (type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
+    const speedBonus = stats.noSpeed ? 0 : bonus('speed.all') + (type === 'average' || stats.allClasses ? classBonus('speed', type, effects, stats.allClasses) :
+      type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
     const speed = (1 + speedBonus / 100) * (stats.primaryUseSpeed ?? 1);
     const useTime = Math.max(1, Math.floor(itemUseTime / speed + 1e-6));
     const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;

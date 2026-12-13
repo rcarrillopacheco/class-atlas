@@ -174,6 +174,8 @@ function loadLoadout(phases, classes) {
   for (const [name, gameId] of Object.entries(accessoryIds)) {
     assert(accessories.has(name) && items.get(gameId)?.accessory && !items.get(gameId).vanity, 'Invalid accessory ID for ' + name);
   }
+  const { gearCatalog, applyProgression } = require('./gear.cjs');
+  const milestones = readOptionalJson('data/progression/gear.json');
   const accessoryList = [...accessories.values()].map(item => {
     const id = 'Accessory ' + item.name;
     assert(origins.includes(item.origin), id + ' needs an origin');
@@ -186,11 +188,15 @@ function loadLoadout(phases, classes) {
       notes: item.notes || [], source: item.corrected ? 'override' : item.source };
     assert(accessoryIds[item.name], 'Review missing accessory ID for ' + item.name);
     out.gameId = accessoryIds[item.name];
+    applyProgression(out, phases, milestones);
     const sample = items.get(out.gameId);
     if (sample.conflicts) out.conflicts = sample.conflicts;
     if (sample.wingSlot > 0) out.wings = true;
     return out;
   }).sort((a, b) => phaseNames.indexOf(a.phase) - phaseNames.indexOf(b.phase) || a.name.localeCompare(b.name, 'en'));
+  const gear = gearCatalog();
+  accessoryList.push(...gear.accessories.sort((a,b) => a.name.localeCompare(b.name,'en')));
+  assert.equal(new Set(accessoryList.map(item => item.name)).size, accessoryList.length, 'Ambiguous accessory');
   const accessoryPrefixes = game.accessoryPrefixes.map(({ id, name, effects, eligible }) => {
     const allowed = new Set(eligible);
     const excludedIds = accessoryList.filter(item => !allowed.has(item.gameId)).map(item => item.gameId);
@@ -211,7 +217,7 @@ function loadLoadout(phases, classes) {
   for (const [name, stats] of Object.entries(weaponStats)) {
     assert(!stats.usesAmmo || categories.has(stats.usesAmmo), 'Missing ammunition for ' + name);
   }
-  return { accessoryPrefixes, ammunition, weapons: weaponStats,
+  return { accessoryPrefixes, ammunition, supplies: gear.supplies, weapons: weaponStats,
     armor: armorStats, modifiers, prefixPools, sets, accessories: accessoryList };
 }
 

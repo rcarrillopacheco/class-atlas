@@ -42,7 +42,9 @@ function openAtlas(configureCatalog, frames = {}) {
   class Option {
     constructor(label, value) { this.text = label; this.value = value; }
   }
-  vm.runInNewContext(script, { document, Option, Event, ...frames });
+  const context = { document, Option, Event, ...frames };
+  vm.runInNewContext(script.replace('atlas.world = createWorld(atlas);',
+    'atlas.world = globalThis.testWorld = createWorld(atlas);'), context);
 
   function select(id, value, type = 'change') {
     const control = get(id);
@@ -63,7 +65,7 @@ function openAtlas(configureCatalog, frames = {}) {
       .flatMap(group => group.children.at(-1).children.map(row => row.children[0].children[1].textContent));
   }
 
-  return { ...catalog, get, select, chooseEquipment, names };
+  return { ...catalog, worldState: context.testWorld, get, select, chooseEquipment, names };
 }
 
 const walk=(node,found=[])=>{if(node&&typeof node==='object'){found.push(node);for(const child of node.children||[])walk(child,found)}return found};

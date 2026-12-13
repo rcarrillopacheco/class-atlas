@@ -26,7 +26,9 @@ test('ammo follows the weapon category and contributes to estimates and comparis
   assert.equal(base.children.at(-1).children[0].textContent, dps());
   select('world-mode', 'My World');
   assert.equal(ammo.value, 'WoodenArrow');
-  assert(ammo.children[1].text.includes('route'));
+  assert.match(ammo.children.find(o => o.value === 'WoodenArrow').text, /Modeled route/);
+  assert.match(ammo.children.find(o => o.value === 'CalamityMod/BloodfireArrow').text, /Outside progress/);
+  assert.match(get('world-loadout').textContent, /Wooden Arrow — Modeled route/);
   const links = find(result, node => node.className === 'recipe-links');
   links[0].children[0].dispatchEvent(new Event('click'));
   assert.equal(get('crafting-view').hidden, false);

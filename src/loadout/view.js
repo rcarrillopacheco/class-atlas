@@ -4,6 +4,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     weapons: new Map(group.weapons.map(item => [item.name, item])),
     armor: new Map(group.armor.map(item => [item.name, item]))
   }]));
+  const ammoGear = new Map(loadout.supplies.filter(item => item.kind === 'Ammunition').map(item => [item.gameId, item]));
   const ammoByType = groupItems(Object.values(loadout.ammunition).sort(byName), item => item.ammo);
   const ammoSelect = document.querySelector('#loadout-ammo');
   const calculator = createStatCalculator(loadout, () => ammoSelect.value);
@@ -12,7 +13,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const previous = ammoSelect.value;
     const choices = ammoByType.get(category) || [];
     const options = choices.map(item => {
-      const route = !atlas.world.active() ? '' : atlas.world.route(item.id) ? ' · Modeled route' : ' · Unverified route';
+      const route = atlas.world.active() ? ' · ' + atlas.world.status(ammoGear.get(item.id)) : '';
       return new Option(item.name + (item.damage > 0 ? ' · +' + item.damage + ' damage' : '') + route, item.id);
     });
     ammoSelect.replaceChildren(new Option('Base weapon only', ''), ...options);
@@ -58,6 +59,12 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   // Brings an equipped item's milestone into range. A later milestone moves the cap, and one outside the phase shows
   // every phase, so nothing already equipped drops out. Returns the note for the status line.
   function reveal(stage) {
+    if (!stage) {
+      loadoutPhase.value = '';
+      stageChoices();
+      loadoutStage.value = '';
+      return '. Loadout now shows every phase because this unlock is unverified';
+    }
     const cap = progressCap(), reached = reachedStages(cap);
     const later = Boolean(reached && !reached.has(stage));
     const outside = Boolean(loadoutPhase.value && !phases[loadoutPhase.value].includes(stage));
@@ -123,7 +130,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }
   // Effects that belong to one damage class without naming it, such as mana for magic.
   const classExtras = { magic: ['manaMax', 'manaCost'], summon: ['minions', 'sentries', 'speed.whip', 'whipRange'], ranged: ['ammoSave'],
-    rogue: ['stealth', 'velocity.rogue'], melee: ['speed.melee'] };
+    rogue: ['stealth', 'velocity.rogue'], melee: ['speed.melee'], average: [] };
   const loadoutType = () => {
     const weapon = loadoutWeaponItem();
     return weapon ? loadout.weapons[weapon.name].damageType : registry[loadoutClass.value].damageType;
@@ -246,16 +253,18 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       return;
     }
     const firstVisit = prepareLoadout();
-    const moved = phaseAllowed(item) ? '' : reveal(phases[item.phase][0]);
+    const moved = phaseAllowed(item) ? '' : reveal(item.stage || phases[item.phase]?.[0] || '');
     slots[target] = item.name;
     equipped = slots;
     dockTarget.value = '';
     fillLoadout(!firstVisit);
     dockStatus.textContent = 'Equipped ' + item.name + ' in slot ' + (target + 1) + moved + '.';
   }
-  // Accessories have a game phase rather than a milestone, so a milestone allows its whole phase.
+  // Recordings depend on tracks and have no fixed milestone.
   function phaseAllowed(item) {
     if (!item) return false;
+    if (item.stage && progressCap()) return reachedStages(progressCap()).has(item.stage);
+    if (item.phase === 'Music tracks') return !progressCap();
     const phase = phaseOf(progressCap());
     return !phase || phaseNames.indexOf(item.phase) <= phaseNames.indexOf(phase);
   }
@@ -265,7 +274,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function suitsWeapon(item, probe, type) {
     const keys = Object.keys(item.effects);
     return keys.some(key => (probe && affectsWeapon(key, probe)) || key.endsWith('.' + type) || classExtras[type].includes(key)) ||
-      item.notes.some(note => classWords[type].test(note));
+      item.notes.some(note => classWords[type]?.test(note));
   }
   function renderSlots(focus = -1) {
     const count = accessoryCapacity();
@@ -284,7 +293,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       const select = element('select');
       select.id = 'accessory-slot-' + (i + 1);
       select.hidden = true;
-      loadoutOptions(select, options, phaseNames, 'phase', new Option('Empty', ''));
+      loadoutOptions(select, options, [...phaseNames, 'Music tracks'], 'phase', new Option('Empty', ''));
       select.value = name;
       select.addEventListener('change', () => {
         const next = accessoryByName.get(select.value);
@@ -524,7 +533,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       const selectedSet = set && (piece || required) ? { ...set, name: set.name + ' · ' + armor.variant.name,
         selectedPiece: piece || required[0], slotChoices: required ? required.map(id => [id]) :
           set.slotChoices.map(slot => slot.includes(piece) ? [piece] : slot) } : set;
-      const selected = [weapon, selectedSet, ...accessories].filter(Boolean);
+      const selected = [weapon, ammoGear.get(ammoSelect.value), selectedSet, ...accessories].filter(Boolean);
       notice.textContent = selected.map(item => item.name + ' — ' + atlas.world.status(item)).join(' · ');
     }
     const effects = gearEffects();

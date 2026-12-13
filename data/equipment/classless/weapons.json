@@ -1,0 +1,62 @@
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "entries": [
+    {
+      "gameId": "CalamityMod/Aestheticus",
+      "name": "Aestheticus",
+      "stage": "Hive Mind or Perforators",
+      "note": "Craft from Aerialite Bars, Sea Prisms and a Fallen Star at an anvil.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Aestheticus",
+      "sprite": "assets/sprites/classless/aestheticus.png"
+    },
+    {
+      "gameId": "CalamityMod/LunicEye",
+      "name": "Lunic Eye",
+      "stage": "Wall of Flesh",
+      "note": "Combine Cobalt or Palladium Bars and Starblight Soot at an anvil.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Lunic_Eye",
+      "sprite": "assets/sprites/classless/lunic-eye.png"
+    },
+    {
+      "gameId": "CalamityMod/EyeofMagnus",
+      "name": "Eye of Magnus",
+      "stage": "Lunatic Cultist",
+      "note": "Upgrade the Lunic Eye with Nebula Fragments at an Ancient Manipulator.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Eye_of_Magnus",
+      "sprite": "assets/sprites/classless/eye-of-magnus.png"
+    },
+    {
+      "gameId": "CalamityMod/RelicOfDeliverance",
+      "name": "Relic of Deliverance",
+      "stage": "Profaned Guardians",
+      "note": "Dropped by the Profaned Guardian Commander.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Relic_of_Deliverance",
+      "sprite": "assets/sprites/classless/relic-of-deliverance.png"
+    },
+    {
+      "gameId": "CalamityMod/ClaretCannon",
+      "name": "Claret Cannon",
+      "stage": "Providence",
+      "note": "Combine Bloodstone with Blood Orbs at a Mythril or Orichalcum Anvil.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Claret_Cannon",
+      "sprite": "assets/sprites/classless/claret-cannon.png"
+    },
+    {
+      "gameId": "CalamityMod/StratusSphere",
+      "name": "Stratus Sphere",
+      "stage": "Polterghast",
+      "note": "Combine the Nebula Arcanum, Lumenyl, Ruinous Souls and Exodium Clusters at a Hardmode anvil.",
+      "origin": "Calamity",
+      "url": "https://calamitymod.wiki.gg/wiki/Stratus_Sphere",
+      "sprite": "assets/sprites/classless/stratus-sphere.png"
+    }
+  ]
+}

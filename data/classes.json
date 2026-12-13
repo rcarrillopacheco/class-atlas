@@ -17,6 +17,7 @@
         "Gun": "Guns",
         "Launcher": "Launchers",
         "Flamethrower": "Flamethrowers",
+        "Consumable": "Consumable throws",
         "Other": "Other ranged"
       }
     },
@@ -41,6 +42,11 @@
         "Spiky Ball": "Spiky balls",
         "Other Rogue": "Other rogue"
       }
+    },
+    "classless": {
+      "label": "Classless",
+      "damageType": "average",
+      "kinds": {}
     },
     "melee": {
       "label": "Melee",

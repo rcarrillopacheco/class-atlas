@@ -1,8 +1,10 @@
 function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
-  const { classes, phases, registry, loadout, phaseNames, stageOrder, classOptions, stageOptions, isAtlasWeapon } = atlas;
+  const { classes, phases, registry, loadout, stageOrder, classOptions, stageOptions, isAtlasWeapon } = atlas;
   const classFilter=document.querySelector('#player-class');
   const includeWeapons = document.querySelector('#include-weapons'), includeArmor = document.querySelector('#include-armor');
   const includeAccessories = document.querySelector('#include-accessories');
+  const wings = document.querySelector('#include-wings'), tools = document.querySelector('#include-tools');
+  const ammo = document.querySelector('#include-ammo');
   const weaponKind = document.querySelector('#weapon-kind'), weaponKindField = document.querySelector('#weapon-kind-field');
   const dockTargetField = document.querySelector('#dock-target-field');
   const selectedClass = classFilter.value;
@@ -12,7 +14,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
 
   function resetEquipmentTypes() {
     includeWeapons.checked = includeArmor.checked = true;
-    includeAccessories.checked = false;
+    includeAccessories.checked = wings.checked = tools.checked = ammo.checked = false;
     weaponKind.value = '';
   }
   function updateWeaponKinds() {
@@ -99,22 +101,25 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     }
     return included;
   }
-  const phaseOf = name => phaseNames.find(phase => phases[phase].includes(name));
 
   function rowFor(item, sort, expanded) {
     const row = element('li','row'), identity = element('div','weapon');
     const tile = icon({ label: item.name, sprite: item.sprite }, 'tile');
-    const link=element('a',null,item.name);link.href=item.url;link.target='_blank';link.rel='noopener';
+    const link=element(item.url ? 'a' : 'strong',null,item.name);
+    if (item.url) { link.href=item.url;link.target='_blank';link.rel='noopener'; }
     identity.append(tile,link);
     const meta = [item.kind, sort !== 'progression' && (item.stage || item.phase)].filter(Boolean);
     if (atlas.world.active()) meta.push(atlas.world.status(item));
-    const metric = equipmentSorts[sort]?.metric?.(item);
+    const metric = item.supply ? undefined : equipmentSorts[sort]?.metric?.(item);
     if (metric !== undefined) meta.push(equipmentSorts[sort].format(metric));
     if (meta.length) identity.append(element('small','item-kind',meta.join(' · ')));
-    const note=element('div','route',item.phase ? accessorySummary(item) : item.note);
+    const note=element('div','route',item.supply || !item.phase ? item.note :
+      item.source === 'registry' ? [Object.keys(item.effects).length && accessorySummary(item), ...item.notes].filter(Boolean).join(' · ') : accessorySummary(item));
     if (item.reference && item.reference !== item.url) {
       const ref=element('a',null,'Source');ref.href=item.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
     }
+    if (item.requirement) note.append(element('p', 'item-kind', 'Requires · ' + item.requirement));
+    if (item.fallbackStage) note.append(element('p', 'item-kind', 'Also available after ' + item.fallbackStage));
     const recipes = recipeDropdown(item, expanded);
     if (recipes) note.append(recipes);
     const actions = element('div', 'equipment-actions');
@@ -123,12 +128,12 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     button.type = 'button';
     button.setAttribute('aria-label', 'Equip ' + item.name);
     button.addEventListener('click', () => equipItem(item));
-    actions.append(button);
+    if (!item.supply) actions.append(button);
     row.append(identity,note,actions);
     return row;
   }
   const weaponStats = item => isAtlasWeapon(item) ? loadout.weapons[item.name] : undefined;
-  const accessoryDamage = item => (item.effects['damage.all'] || 0) + (item.effects['damage.' + registry[classFilter.value].damageType] || 0);
+  const accessoryDamage = item => (item.effects['damage.all'] || 0) + classBonus('damage', registry[classFilter.value].damageType, item.effects);
   const equipmentSorts = {
     name: { label: 'Name A-Z' },
     damage: { label: 'Base damage (highest first)', metric: item => weaponStats(item)?.damage, format: value => value + ' base damage' },
@@ -149,8 +154,9 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   }
   const rows = createRowRenderer(list);
   function render() {
-    const weapons = includeWeapons.checked, armor = includeArmor.checked, accessories = includeAccessories.checked;
-    const hasMilestoneItems = weapons || armor;
+    const weapons = includeWeapons.checked, armor = includeArmor.checked, accessories = includeAccessories.checked || wings.checked;
+    const supplies = tools.checked || ammo.checked;
+    const hasMilestoneItems = weapons || armor || accessories || supplies;
     const from = hasMilestoneItems ? stage.value : '', to = hasMilestoneItems ? stageTo.value : '', term = normalize(query.value);
     const ranged = Boolean(from || to), single = Boolean(from) && from === to;
     weaponKindField.hidden = !weapons || !Object.keys(registry[classFilter.value].kinds).length;
@@ -162,23 +168,21 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const sort = equipmentSort.value;
     const included = milestonesBetween(from, to);
     const phaseStages = phases[phaseFilter.value];
-    // Accessories have a phase rather than a milestone, so a range shows the phases it spans.
-    const accessoryPhases = phaseFilter.value ? [phaseFilter.value] : ranged ?
-      phaseNames.slice(phaseNames.indexOf(from ? phaseOf(from) : phaseNames[0]), phaseNames.indexOf(to ? phaseOf(to) : phaseNames.at(-1)) + 1) : null;
     const items = classes[classFilter.value];
     const catalog = [
       ...(weapons ? items.weapons.filter(item => !weaponKind.value || item.kind === weaponKind.value) : []),
       ...(armor ? items.armor : []),
-      ...(accessories ? loadout.accessories : [])
+      ...loadout.accessories.filter(i => i.wings ? wings.checked : includeAccessories.checked),
+      ...loadout.supplies.filter(i => i.kind === 'Tool' ? tools.checked : ammo.checked)
     ];
     const matches = catalog.filter(item => {
-      const progressionMatches = item.phase ? !accessoryPhases || accessoryPhases.includes(item.phase) :
+      const progressionMatches = item.phase === 'Music tracks' ? !ranged && !phaseStages :
         (!phaseStages || phaseStages.includes(item.stage)) && (!included || included.has(item.stage));
       return atlas.world.allows(item) && progressionMatches && (!source.value || item.origin === source.value) && normalize(item.name).includes(term);
     });
     const span = single ? '' : from && to ? ' from ' + from + ' to ' + to : from ? ' from ' + from + ' on' : ' up to ' + to;
-    document.querySelector('#heading').textContent = ranged && !accessories ?
-      (classFilter.value === 'rogue' ? 'Rogue progression (some estimates)' : 'Newly obtainable' + span) : 'Equipment index';
+    document.querySelector('#heading').textContent = ranged && !accessories && !supplies ?
+      'Newly obtainable' + span : 'Equipment index';
     document.querySelector('#summary').textContent=matches.length+' of '+catalog.length+' entries';
     const pending = [], expanded = expandRecipe;
     const queue = (ul, item) => pending.push(() => ul.append(rowFor(item, sort, item.name === expanded)));
@@ -187,7 +191,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       const { metric } = equipmentSorts[sort];
       const direction = sort === 'speed' ? -1 : 1;
       const score = item => {
-        const value = metric?.(item);
+        const value = item.supply ? undefined : metric?.(item);
         return value === undefined ? -Infinity : direction * value;
       };
       matches.sort((a, b) => score(b) - score(a) || byName(a, b));
@@ -203,9 +207,8 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
         for (const name of stages) {
           appendEquipmentGroup(queue, byStage.get(name) || [], name, phase, single ? '' : name);
         }
-        appendEquipmentGroup(queue, byStage.get(phase) || [], hasMilestoneItems ? 'Accessories' : phase,
-          hasMilestoneItems ? phase : '', 'accessories:' + phase);
       }
+      appendEquipmentGroup(queue, byStage.get('Music tracks') || [], 'Music tracks', 'Recording conditions', 'tracks');
     }
     rows.render(pending);
     expandRecipe = '';
@@ -214,8 +217,11 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       const empty=element('div','empty');
       const stageOnly=ranged && !accessories && !source.value && !term;
       empty.append(element('strong',null,stageOnly?'No new equipment here':'No items found'),element('p',null,
-        !hasMilestoneItems && !accessories ? 'Select at least one equipment type.' :
+        !hasMilestoneItems && !accessories && !supplies ? 'Select at least one equipment type.' :
           stageOnly ? 'This catalog has no new equipment ' + (single ? 'at this milestone.' : 'in this range.') : 'No items in this catalog match your current filters.'));
+      if ((ranged || phaseStages) && term && catalog.some(i => i.phase === 'Music tracks' && normalize(i.name).includes(term))) {
+        empty.append(element('p', '', 'Clear the phase and milestone filters to include music recordings.'));
+      }
       const reset=element('button','reset','Clear filters');
       reset.addEventListener('click',()=>{resetEquipmentTypes();phaseFilter.value='';source.value='';query.value='';phaseChanged();phaseFilter.focus()});
       empty.append(reset);list.append(empty);
@@ -264,7 +270,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
 
   stage.addEventListener('change',fromChanged);
   stageTo.addEventListener('change',toChanged);
-  for (const filter of [includeWeapons, includeArmor, includeAccessories, weaponKind]) filter.addEventListener('change', render);
+  for (const filter of [includeWeapons, includeArmor, includeAccessories, wings, tools, ammo, weaponKind]) filter.addEventListener('change', render);
   equipmentSort.addEventListener('change',render);
   phaseFilter.addEventListener('change',phaseChanged);
   both.addEventListener('change',render);

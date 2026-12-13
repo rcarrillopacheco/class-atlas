@@ -52,6 +52,10 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const model = { reviewed: 'Reviewed estimate', basic: 'Basic estimate', perHit: 'Damage per hit' };
     details.append(element('summary', null, model[stats.classification] + ' · Calculation details'));
     estimate.append(details);
+    if (stats.allClasses) details.append(element('p', 'shots',
+      'This strike receives full bonuses from all five classes. Generic bonuses apply once.'));
+    if (result.type === 'average') details.append(element('p', 'shots',
+      'Classless weapons receive full generic bonuses and one fifth of each class’s damage, critical chance and attack speed bonuses.'));
     if (stats.channelTiming && stats.projectilePattern && stats.projectilePattern !== stats.channelTiming) {
       details.append(element('p', 'shots', stats.projectilePattern));
     }

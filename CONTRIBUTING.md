@@ -22,6 +22,10 @@ For individual research, start with `npm run wiki:gaps` and use `npm run wiki:re
 
 After refreshing wiki imports, compare the changed recipes, stats and effects with sources for the target releases. Add version-specific differences to the overrides. The build reports the new SHA-256 for each changed import. Record it under `wikiImports` in the version manifest after reviewing the diff. This pins the offline inputs across later wiki edits.
 
+### Review registry gear
+
+Use the [local gear workflow](reference/README.md#extract-local-gear) for sprites and English text. Review each proposed milestone with `npm run progression:analyze -- --item <id>`. Check alternative sources, ingredient groups, stations and any world assumptions. For verified entries in `data/progression/gear.json`, record the milestone, method and immediate prerequisites from the supporting path. Tests compare these against the pinned guide. For an earlier conditional route, verify `conditionalStage` and every assumption. Preserve the later `fallbackStage`, `fallbackMethod` and `fallbackNeeds` from `fallbackPath`. Use `--difficulty Expert` and repeat with Master for difficulty-limited gear. Check that restrictions also apply in My World. Use `tracks` for recordings without a fixed milestone and `referenceOnly` for special seeds. Leave uncertain unlocks out of this file and resolve missing records before release. Record exclusions with evidence and retain the original import. Put sampled local bonuses in `gearEffects` in `data/stats-overrides.json`. Include a reference, record descriptive-only fields and check scaled movement and life against the baseline. Do not apply a tooltip or conditional observation numerically without checking its activation and stacking rules.
+
 ### Review weapon stats
 
 1. For a progression pass, follow `data/phases.json` and list every weapon in the requested class or kind at the next applicable milestone. Compare the registered item sample and any existing override with the sources for each item.

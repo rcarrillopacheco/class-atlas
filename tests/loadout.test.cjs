@@ -129,7 +129,9 @@ for (const row of loadout.modifiers) {
 const {accessories}=loadout;
 assert(accessories.length>100,'Expected the combat accessory list');
 assert.equal(new Set(accessories.map(item=>item.name)).size,accessories.length);
-assert(accessories.every(item=>item.sprite.startsWith('data:image/')&&Object.keys(phases).includes(item.phase)&&/^https:\/\//.test(item.url)));
+assert(accessories.every(item=>item.sprite.startsWith('data:image/')&&
+  (item.source==='registry' ? (item.phase==='Music tracks' && item.requirement || phases[item.phase]?.includes(item.stage)) && item.gameId :
+    Object.keys(phases).includes(item.phase)&&/^https:\/\//.test(item.url))));
 const accessory=name=>accessories.find(item=>item.name===name);
 assert.deepEqual(accessory('Warrior Emblem').effects,{'damage.melee':15});
 assert.deepEqual(accessory('Destroyer Emblem').effects,{'damage.all':10,'crit.all':8});
@@ -353,19 +355,22 @@ checkEquipment('accessories',true);
 assert.equal(get('dock-target-field').hidden,false);
 assert.equal(get('weapon-kind-field').hidden,false);
 const meleeSwords=classes.melee.weapons.filter(item=>item.kind==='Sword');
-assert.deepEqual(rowNames().sort(),[...meleeSwords,...accessories].map(item=>item.name).sort());
+assert.deepEqual(rowNames().sort(),[...meleeSwords,...accessories.filter(item=>!item.wings)].map(item=>item.name).sort());
 select('stage','Skeletron');
 assert.deepEqual(rowNames().sort(),[...meleeSwords.filter(item=>item.stage==='Skeletron'),
- ...accessories.filter(item=>item.phase==='Pre-Hardmode')].map(item=>item.name).sort());
+ ...accessories.filter(item=>!item.wings && (item.stage ? item.stage==='Skeletron' : item.phase==='Pre-Hardmode'))].map(item=>item.name).sort());
 select('stage','');
 select('equipment-sort','speed');
 const sortedSwords=[...meleeSwords].sort((a,b)=>loadout.weapons[a.name].useTime-loadout.weapons[b.name].useTime||a.name.localeCompare(b.name,'en'));
 assert.deepEqual(rowNames().slice(0,meleeSwords.length),sortedSwords.map(item=>item.name));
-assert.equal(rowNames().length,meleeSwords.length+accessories.length);
+assert.equal(rowNames().length,meleeSwords.length+accessories.filter(item=>!item.wings).length);
 checkEquipment('weapons',false);
-assert.equal(get('equipment-stage-field').hidden,true);
+assert.equal(get('equipment-stage-field').hidden,false);
 assert.equal(get('weapon-kind-field').hidden,true);
+assert.deepEqual(rowNames().sort(),accessories.filter(item=>!item.wings).map(item=>item.name).sort());
+checkEquipment('wings',true);
 assert.deepEqual(rowNames().sort(),accessories.map(item=>item.name).sort());
+checkEquipment('wings',false);
 checkEquipment('accessories',false);
 assert.deepEqual(rowNames(),[]);
 find(get('list'),node=>node.className==='reset')[0].dispatchEvent(new Event('click'));
@@ -388,7 +393,7 @@ assert.equal(get('loadout-weapon').value,'Terrarian');
 assert.equal(get('dock-weapon').textContent,'Terrarian');
 
 select('query','','input');chooseEquipment('Accessories');
-assert.equal(get('equipment-stage-field').hidden,true);
+assert.equal(get('equipment-stage-field').hidden,false);
 assert.equal(get('dock-target-field').hidden,false);
 equipFromIndex('Feather Crown');
 equipFromIndex('Moonstone Crown');
@@ -398,10 +403,10 @@ equipFromIndex('Moonstone Crown');
 assert.equal(slots()[0].value,'Moonstone Crown');
 equip(0,'');
 select('phase','Hardmode');select('source','Terraria');
-assert.deepEqual(rowNames().sort(),accessories.filter(item=>item.phase==='Hardmode'&&item.origin==='Terraria').map(item=>item.name).sort());
+assert.deepEqual(rowNames().sort(),accessories.filter(item=>!item.wings&&item.phase==='Hardmode'&&item.origin==='Terraria').map(item=>item.name).sort());
 select('equipment-sort','bonus');
 const meleeBonus=item=>(item.effects['damage.all']||0)+(item.effects['damage.melee']||0);
-assert.deepEqual(rowNames(),accessories.filter(item=>item.phase==='Hardmode'&&item.origin==='Terraria')
+assert.deepEqual(rowNames(),accessories.filter(item=>!item.wings&&item.phase==='Hardmode'&&item.origin==='Terraria')
  .sort((a,b)=>meleeBonus(b)-meleeBonus(a)||alphabetical(a.name,b.name)).map(item=>item.name));
 select('loadout-stage','Skeletron');
 equipFromIndex('Warrior Emblem');
@@ -413,13 +418,14 @@ assert.match(get('dock-status').textContent,/already in slot 1/);
 assert.equal(get('dock-accessories').textContent,'1 of 5 accessories');
 select('dock-target','0');
 equipFromIndex('Destroyer Emblem');
+assert.equal(get('loadout-stage').value,'Golem');
 assert.equal(slots()[0].value,'Destroyer Emblem');
 assert.equal(get('dock-target').value,'');
 get('accessory-relevant').checked=false;
 get('accessory-relevant').dispatchEvent(new Event('change'));
 select('phase','');select('source','');
 select('equipment-sort','defense');
-assert.deepEqual(rowNames(),[...accessories].sort((a,b)=>(b.effects.defense||0)-(a.effects.defense||0)||alphabetical(a.name,b.name)).map(item=>item.name));
+assert.deepEqual(rowNames(),accessories.filter(item=>!item.wings).sort((a,b)=>(b.effects.defense||0)-(a.effects.defense||0)||alphabetical(a.name,b.name)).map(item=>item.name));
 for(const name of ['Aglet','Anklet of the Wind','Band of Starpower','Warrior Emblem']) equipFromIndex(name);
 assert.equal(get('dock-accessories').textContent,'5 of 5 accessories');
 equipFromIndex('Magic Quiver');
@@ -440,7 +446,7 @@ select('query','Hallowed armor','input');
 const previousWeapon=get('loadout-weapon').value;
 const previousModifier=get('loadout-modifier').value;
 equipFromIndex('Hallowed armor');
-assert.equal(get('loadout-stage').value,'All three mechanical bosses');
+assert.equal(get('loadout-stage').value,'Golem','Earlier armor preserves the Destroyer Emblem milestone');
 assert.equal(get('loadout-armor').value,'Hallowed armor');
 assert.equal(get('dock-armor').textContent,'Hallowed armor');
 assert.equal(options('loadout-head')[Number(get('loadout-head').value)].text,'Mask');
@@ -682,5 +688,5 @@ for(const playerClass of Object.keys(classes)){
   rendered++;
  }
 }
-assert.equal(rendered,1140);
+assert.equal(rendered,1166);
 console.log('Loadout checks passed.',{weapons:Object.keys(loadout.weapons).length,armor:Object.keys(loadout.armor).length,modifiers:loadout.modifiers.length,rendered});
