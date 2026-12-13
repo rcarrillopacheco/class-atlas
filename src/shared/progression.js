@@ -44,17 +44,16 @@ function indexRoutes(index, guide, difficulty = 'Classic') {
   const allowed = difficultyRules(difficulty);
   const routes = [];
 
-
   for (const [id, { biome, tools, reference }] of Object.entries(guide.mining)) {
     for (const tool of tools) {
       routes.push({ id, method: 'mining assumption', biome, reference, needs: [tool] });
     }
   }
   for (const [stage, ids] of Object.entries(guide.resources)) for (const id of ids) {
-    routes.push({ id, stage, method: 'resource assumption', needs: [] });
+    routes.push({ id, stage, biome: guide.resourceBiomes?.[id], method: 'resource assumption', needs: [] });
   }
   for (const [stage, ids] of Object.entries(guide.encounters)) for (const id of ids) {
-    routes.push({ id: 'npc:' + id, stage, method: 'encounter', needs: [] });
+    routes.push({ id: 'npc:' + id, stage, biome: guide.encounterBiomes?.[id], method: 'encounter', needs: [] });
   }
   for (const [id, alternatives] of Object.entries(index.members)) {
     for (const member of alternatives) routes.push({ id, method: 'alternative', needs: [member] });
@@ -67,17 +66,20 @@ function indexRoutes(index, guide, difficulty = 'Classic') {
   for (const [id, rows] of Object.entries(index.sources)) {
     for (const source of rows) {
       const { kind, from, conditions = [] } = source;
-      if (source.access) {
-        // Only an explicit player profile can establish access to a reviewed world source.
-        routes.push({ id, method: kind, source, needs: source.key ? [source.key] : [], blocked: [source.access] });
-        continue;
-      }
       const blocked = conditions.filter(c => !c.startsWith('Terraria.GameContent.ItemDropRules.Conditions+') ||
         !allowed.has(c.split('+').at(-1)));
+      if (source.access) {
+        // Only an explicit player profile can establish access to a reviewed world source.
+        const needs = [source.key, source.seed].filter(Boolean);
+        if (kind === 'item' || source.stage === 'Exo Mechs') needs.push(from);
+        routes.push({ id, method: kind, source, conditions, needs, blocked: [source.access, ...blocked] });
+        continue;
+      }
       if (kind === 'exhume') blocked.push('Access to Calamitas enchanting');
       if (kind === 'shimmer') blocked.push('Shimmer access and conversion requirements');
       if (kind === 'shop') blocked.push('Vendor access and inventory');
-      routes.push({ id, method: kind, needs: [from], blocked, conditions });
+      const needs = source.requiresBoss ? [from, source.requiresBoss] : [from];
+      routes.push({ id, method: kind, needs, blocked, conditions });
     }
   }
   return routes;

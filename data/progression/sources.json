@@ -2,6 +2,39 @@
   "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
   "entries": [
     {
+      "kind": "chest", "id": "laboratory", "label": "Draedon laboratory chest",
+      "reference": "Calamity 2.2.4 DraedonStructures.FillLaboratoryChest and FillSunkenSeaLaboratoryChest",
+      "items": { "CalamityMod/MysteriousCircuitry": {}, "CalamityMod/DubiousPlating": {} }
+    },
+    {
+      "kind": "chest", "id": "abyss", "label": "Abyss · Ancient Treasure Chest",
+      "reference": "Calamity 2.2.4 Abyss.AbyssChest and AbyssTreasureChest.UnlockChest",
+      "items": { "CalamityMod/Lionfish": { "stage": "Skeletron" } }
+    },
+    {
+      "kind": "fish", "id": "sulphur", "label": "Fishing for crates in the Sulphurous Sea",
+      "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish",
+      "items": { "CalamityMod/HydrothermalCrate": { "stage": "Wall of Flesh" } }
+    },
+    {
+      "kind": "fish", "id": "underground", "label": "Fishing in the Underground layer",
+      "reference": "Calamity 2.2.4 CalamityPlayer.CatchFish · heightLevel 2",
+      "items": { "CalamityMod/Spadefish": { "note": "A rare catch. Already carrying one changes the roll." } }
+    },
+    {
+      "kind": "chest", "id": "astral", "label": "Dungeon · Astral Chest",
+      "reference": "Calamity 2.2.4 AstralChestGeneration.PlaceAstralChest and AstralChestLocked.UnlockChest",
+      "items": { "CalamityMod/HeavenfallenStardisk": { "stage": "Astrum Aureus" } }
+    },
+    {
+      "kind": "fish", "id": "waterCrates", "label": "Fishing for crates in water",
+      "reference": "Terraria 1.4.4.9 Projectile.FishingCheck_RollItemDrop · 2334 and 3979",
+      "items": {
+        "WoodenCrate": { "beforeHardmode": true },
+        "WoodenCrateHard": { "stage": "Wall of Flesh" }
+      }
+    },
+    {
       "kind": "travel", "id": "TravellingMerchant", "label": "Traveling Merchant visits",
       "reference": "Terraria/Chest.cs · SetupTravelShop_GetItem",
       "items": {
@@ -64,7 +97,7 @@
       "kind": "fish", "id": "astral", "label": "Fishing in the Astral Infection",
       "reference": "CalamityMod.dll · CalamityPlayer.CatchFish",
       "items": {
-        "CalamityMod/GacruxianMollusk": {},
+        "CalamityMod/GacruxianMollusk": { "stage": "Wall of Flesh" },
         "CalamityMod/PolarisParrotfish": {},
         "CalamityMod/UrsaSergeant": {}
       }
@@ -106,8 +139,11 @@
     },
     {
       "kind": "chest", "id": "wooden", "label": "Wooden Chest loot",
-      "reference": "tModLoader.dll · WorldGen.AddBuriedChest",
-      "items": {"Spear": {}, "Blowpipe": {}}
+      "reference": "tModLoader.dll · WorldGen.AddBuriedChest and Calamity 2.2.4 WorldgenManagementSystem.PostWorldGen · first slot 4341",
+      "items": {
+        "Spear": {}, "Blowpipe": {},
+        "CalamityMod/Kylie": { "note": "Replaces the Step Stool in the first slot of a wooden chest." }
+      }
     },
     {
       "kind": "chest", "id": "hell-lab", "label": "Underworld laboratory · Security Chest",
@@ -118,6 +154,11 @@
       "kind": "chest", "id": "drunk", "label": "Drunk world chests",
       "reference": "tModLoader.dll · WorldGen.FinishDrunkGen",
       "items": {"MoonLordLegs": {"referenceOnly": true, "note": "Special seed · Drunk world generation"}}
+    },
+    {
+      "kind": "growth", "id": "pumpkin", "label": "Pumpkin patch on grass",
+      "reference": "Terraria 1.4.4.9 Item.SetDefaults (PumpkinSeed) and WorldGen.PlacePumpkin and GrowPumpkin",
+      "items": { "Pumpkin": { "seed": "PumpkinSeed", "note": "Plant Pumpkin Seeds on grass, let the pumpkins mature and harvest them." } }
     },
     {
       "kind": "growth", "id": "tombstone", "label": "Grass near a Tombstone",

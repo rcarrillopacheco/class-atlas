@@ -675,6 +675,8 @@ for(const playerClass of Object.keys(classes)){
   if (playerClass !== 'summoner' && stats.channel && !stats.projectiles && !stats.projectilePattern && !stats.reviewedFields) {
     held.add(option.value);
     assert(!hasDps && stats.channelTiming?.includes('damage per hit'), option.value);
+  }
+  if (held.has(option.value) || (playerClass === 'rogue' && stats.classification === 'perHit')) {
     assert(get('compare-note').textContent.includes('sorted by damage per hit.'), option.value);
     click('loadout-modifier-button');
     assert.equal(rowText(pickerRows()[0],'picker-score'),stat('Damage')+' damage per hit',option.value);
@@ -685,5 +687,5 @@ for(const playerClass of Object.keys(classes)){
   rendered++;
  }
 }
-assert.equal(held.size,162);
+assert.equal(held.size,156);
 console.log('Loadout checks passed.',{weapons:Object.keys(loadout.weapons).length,armor:Object.keys(loadout.armor).length,modifiers:loadout.modifiers.length,rendered});

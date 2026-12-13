@@ -29,13 +29,21 @@ function createWorld(atlas) {
   section('Character upgrades', [heart, onion]);
   const reviewed = Object.values(index.sources).flat().filter(row => row.access);
   const quests = reviewed.filter(row => row.quest).sort((a, b) => a.quest - b.quest);
-  section('Fishing access and merchant visits', [...new Set(reviewed.filter(row => ['fish', 'travel'].includes(row.kind)).map(row => row.access))]);
+  const exo = reviewed.filter(row => row.stage === 'Exo Mechs');
+  section('Exo Mechs victories', [...new Set(exo.map(row => row.access))]);
+  const accessFor = kinds => [...new Set(reviewed.filter(row =>
+    kinds.includes(row.kind) && !flags.has(row.access)).map(row => row.access))];
+  section('Fishing and travel', accessFor(['fish', 'travel']));
+  section('Vendor access', accessFor(['shop']));
+  section('Encounters and events', accessFor(['npc', 'global']));
+  section('Crafting environment', ['Near water']);
   section('Angler progress · select highest reward reached', quests.map(row => row.access));
   section('Plant growth sites', reviewed.filter(row => row.kind === 'growth').map(row => row.access));
   const chests = reviewed.filter(row => row.kind === 'chest' && !row.referenceOnly);
   const keys = new Map(chests.filter(row => row.key).map(row => [row.key, index.labels[row.key]]));
   section('Chest access · confirm island chest opened', [...new Set(chests.map(row => row.access))]);
   section('Biome keys obtained', [...keys.values()]);
+  const altarOres = new Set(['CobaltOre', 'PalladiumOre', 'MythrilOre', 'OrichalcumOre', 'AdamantiteOre', 'TitaniumOre']);
   const altars = ['First altar', 'Second altar', 'Third altar'];
   section('Hardmode altars', altars);
   const schematics = [...new Set(Object.values(index.recipes).flatMap(rows =>
@@ -85,7 +93,7 @@ function createWorld(atlas) {
     const routes = indexRoutes(index, guide, profile.difficulty).filter(route => {
       if (route.source?.access) {
         if (!meetsSource(route.source)) return false;
-        route.blocked = [];
+        route.blocked = route.blocked.filter(key => key !== route.source.access);
         route.stage = route.source.stage || 'Pre-boss';
       }
       if (route.conditions?.length && !compatible(route.conditions)) return false;
@@ -94,7 +102,7 @@ function createWorld(atlas) {
       }
       if (route.biome && profile.evil !== 'Either' && route.biome !== profile.evil) return false;
       if (route.stage) {
-        if (route.method === 'resource assumption' && profile.ore === 'Vanilla altars' && route.stage !== 'Pre-boss') {
+        if (route.method === 'resource assumption' && profile.ore === 'Vanilla altars' && altarOres.has(route.id)) {
           const tier = ['Wall of Flesh', ...tiers].indexOf(route.stage);
           return hardmode && tier >= 0 && altars.slice(tier).some(key => reached.has(key));
         }
@@ -136,7 +144,11 @@ function createWorld(atlas) {
       return item.selectedPiece ? 'Modeled set' : 'Modeled set · check variant';
     }
     const outside = id => !index.recipes[id] && index.sources[id]?.length &&
-      index.sources[id].every(row => row.access ? !meetsSource(row) || (row.key && !found.has(row.key)) : !compatible(row.conditions));
+      index.sources[id].every(row => {
+        if (row.access) return !meetsSource(row) || (row.key && !found.has(row.key));
+        const biome = row.kind === 'npc' && guide.encounterBiomes?.[row.from.slice(4)];
+        return (biome && profile.evil !== 'Either' && profile.evil !== biome) || !compatible(row.conditions);
+      });
     if (item.slotChoices?.some(slot => slot.every(outside))) return 'Outside progress';
     const recipes = index.recipes[item.gameId];
     const sources = index.sources[item.gameId] || [];

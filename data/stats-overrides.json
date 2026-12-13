@@ -11,6 +11,1627 @@
     }
   },
   "weapons": {
+    "Gilded Dagger": {
+      "note": "The dagger ricochets toward another enemy. Stealth strikes add homing and pierce more targets.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Ricochets and damage growth on later hits.",
+      "hitLimit": 6
+    },
+    "Gleaming Dagger": {
+      "note": "The dagger ricochets toward another enemy. Stealth strikes add homing and pierce more targets.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Ricochets and damage growth on later hits.",
+      "hitLimit": 6
+    },
+    "Urchin Stinger": {
+      "note": "Normal throws add two slower stingers at half damage, rounded down separately. A stealth stinger embeds in its target.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 full-damage stinger"
+        },
+        {
+          "count": 2,
+          "damage": 0.5,
+          "floorDamage": true,
+          "label": "2 half-damage stingers"
+        }
+      ],
+      "extraDamage": "Poison, repeated contact and embedded damage."
+    },
+    "Wulfrum Knife": {
+      "note": "The primary attack throws three knives in a burst. Stealth strikes tighten the spread. Alternate use recalls embedded knives.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Recall damage and subsequent contacts."
+    },
+    "Contaminated Bile": {
+      "note": "The flask breaks into a lingering cloud. Stealth strikes also release rising bubbles.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Cloud damage, irradiation and bubbles."
+    },
+    "Iron Francisca": {
+      "note": "The estimate uses a normal hit after the opening quarter-second of double damage. Stealth strikes pierce more enemies.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "The close-range bonus and later contacts."
+    },
+    "Lead Tomahawk": {
+      "note": "The estimate uses a normal hit after the opening quarter-second of double damage. Stealth strikes pierce more enemies.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "The close-range bonus and later contacts."
+    },
+    "Sludge Splotch": {
+      "note": "Hits inflict Slime. A stealth strike splits into three smaller blobs on impact.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 sludge ball"
+        }
+      ],
+      "extraDamage": "Split blobs and Slime effects."
+    },
+    "Ashen Stalactite": {
+      "note": "The normal projectile falls under gravity. A stealth strike throws a larger, slower stalagmite.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 stalactite"
+        }
+      ],
+      "extraDamage": "Alternate stalagmite effects."
+    },
+    "Meteor Fist": {
+      "note": "The fist accelerates toward the cursor after a delay. Stealth strikes accelerate immediately.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 rocket fist"
+        }
+      ],
+      "extraDamage": "Fire trails and falling meteorites."
+    },
+    "Hardened Honeycomb": {
+      "note": "The comb shatters on contact. Stealth strikes summon homing bees.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 honeycomb"
+        }
+      ],
+      "extraDamage": "Fragments, bees and their secondary hits."
+    },
+    "Feather Knife": {
+      "note": "The knife sheds explosive feathers in flight. Stealth strikes throw four knives.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Homing feathers and explosions."
+    },
+    "P-LSR: Aerial Tracker": {
+      "note": "The disk tracks enemies with lasers. Stealth strikes launch two disks.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "extraDamage": "Lasers, repeated contact and acceleration effects.",
+      "hitLimit": 6
+    },
+    "Rot Ball": {
+      "note": "The ball can pierce enemies. Stealth strikes summon rain clouds over struck targets.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 rot ball"
+        }
+      ],
+      "extraDamage": "Additional targets and cloud damage."
+    },
+    "Tooth Ball": {
+      "note": "The ball can pierce enemies. Stealth strikes summon crimson rain clouds on hits.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 tooth ball"
+        }
+      ],
+      "extraDamage": "Additional targets and cloud damage."
+    },
+    "Gel Dart": {
+      "note": "The dart bounces and inflicts Slime. Stealth strikes ignore gravity and rebound faster.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dart"
+        }
+      ],
+      "extraDamage": "Rebounds, additional contacts and slime trails."
+    },
+    "Lionfish": {
+      "note": "The fish embeds and later explodes. Stealth strikes also fire five homing spikes.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 lionfish"
+        }
+      ],
+      "extraDamage": "Delayed explosions, spikes and embedded damage.",
+      "hitLimit": 6
+    },
+    "Shinobi Blade": {
+      "note": "Kills can release healing orbs. Stealth strikes create copies that stab the enemy.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Copy attacks and healing."
+    },
+    "Glaive": {
+      "note": "The glaive ricochets and loses damage on hits. A stealth strike adds or refreshes an orbiting blade.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 glaive"
+        }
+      ],
+      "extraDamage": "Ricochets, shred and orbital hits."
+    },
+    "Cobalt Kunai": {
+      "note": "The normal dagger pierces. A stealth strike replaces it with homing energy bolts.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 kunai"
+        }
+      ],
+      "extraDamage": "Further targets and homing bolts."
+    },
+    "Palladium Javelin": {
+      "note": "The normal javelin pierces. Stealth strikes split in flight.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Additional targets and split javelins."
+    },
+    "Prismalline": {
+      "note": "The dagger splits in flight. Stealth strikes increase the split count and add shards.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 prism dagger"
+        }
+      ],
+      "extraDamage": "Copies, shards and later impacts."
+    },
+    "Equanimity": {
+      "note": "Hits alternate between dark and light shards. Stealth strikes add explosions.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 boomerang"
+        }
+      ],
+      "extraDamage": "Shard attacks, explosions and ricochets."
+    },
+    "Ice Star": {
+      "note": "The star homes slightly and pierces. Stealth strikes extend its piercing window.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 ice star"
+        }
+      ],
+      "extraDamage": "Repeated hits and secondary stars."
+    },
+    "Blazing Star": {
+      "note": "The glaive can strike again after a tile bounce. Stealth strikes add or refresh an orbiting blade.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 glaive"
+        }
+      ],
+      "extraDamage": "Bounces, repeated hits and orbital damage."
+    },
+    "Scourge of the Seas": {
+      "note": "The javelin accelerates before falling and leaves venom clouds. Stealth strikes empower the clouds with Acid Venom.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Clouds and damage over time."
+    },
+    "Skyfin Bombers": {
+      "note": "The bomb homes toward enemies below it. Stealth strikes allow homing from other angles and a larger blast.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 skyfin bomb"
+        }
+      ],
+      "extraDamage": "Sulphuric clouds and explosion damage."
+    },
+    "Adamantite Throwing Axe": {
+      "note": "Later hits lose damage. Stealth strikes increase speed and damage.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "Further hits after piercing."
+    },
+    "Consecrated Water": {
+      "note": "The flask breaks into flame pillars. Stealth strikes add two pillars.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Pillar hits and lingering flames."
+    },
+    "Crystal Piercer": {
+      "note": "The javelin pierces and inflicts Frostbite. Stealth strikes ignore terrain and gravity.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Frostbite, shards and additional targets.",
+      "hitLimit": 6
+    },
+    "Desecrated Water": {
+      "note": "The flask releases bubbles when it breaks. Stealth strikes increase their number.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Bubbles and lingering damage."
+    },
+    "Totality Breakers": {
+      "note": "The flask explodes and scatters tar. Stealth strikes shed extra tar in flight.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Explosions, tar and lingering flames."
+    },
+    "Crushsaw Crasher": {
+      "note": "A swing launches a homing axe. Stealth strikes throw six axes.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "Claw contact, rebounds and secondary hits."
+    },
+    "Deep Wounder": {
+      "note": "The hatchet inflicts Crush Depth and Heavy Bleeding. Stealth strikes travel faster and hit harder.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 hatchet"
+        }
+      ],
+      "extraDamage": "Later hits, water projectiles and debuffs."
+    },
+    "Fantasy Talisman": {
+      "note": "The normal spread contains three cards that attach to enemies. Stealth strikes release additional souls.",
+      "projectiles": [
+        {
+          "count": 3,
+          "label": "3 talisman cards"
+        }
+      ],
+      "extraDamage": "Homing souls and damage after attachment."
+    },
+    "Leviathan Teeth": {
+      "note": "Two teeth embed on contact. The first hit of each uses 20% damage. The stronger hit comes as the tooth exits. Stealth strikes form a large jaw.",
+      "projectiles": [
+        {
+          "count": 2,
+          "damage": 0.2,
+          "label": "2 teeth at 20% damage on entry"
+        }
+      ],
+      "extraDamage": "Exit hits and Heavy Bleeding."
+    },
+    "Phantasmal Ruin": {
+      "note": "The ghost lance travels through tiles. Stealth strikes pierce and summon additional spirits.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 lance"
+        }
+      ],
+      "extraDamage": "Homing spirits and additional targets."
+    },
+    "Samsara Slicer": {
+      "note": "Disks return after a hit or a short flight. Stealth strikes generate smaller disks while traveling.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "extraDamage": "Small disks and return hits.",
+      "channelTiming": "Only five disks can be active. Return time determines when another throw is possible."
+    },
+    "Epidemic Shredder": {
+      "note": "The disk pierces and bounces before returning. Stealth strikes release plague seekers.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 plague disk"
+        }
+      ],
+      "extraDamage": "Bounces, return hits, seekers and Plague."
+    },
+    "Stellar Knife": {
+      "note": "The knife decelerates before homing. Stealth strikes throw a fan of knives.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Damage changes after redirection and subsequent hits."
+    },
+    "Plaguenade": {
+      "note": "The grenade releases plague bees. Stealth strikes increase the blast area.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 grenade"
+        }
+      ],
+      "extraDamage": "Explosion, bee hits and Plague."
+    },
+    "Corpus Avertor": {
+      "note": "The estimate assumes full life. Missing life increases normal damage. Stealth strikes replace the smaller homing knives with a rainbow knife.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Missing-life bonus and homing knives."
+    },
+    "The Syringe": {
+      "note": "Uses launch damage. The projectile can gain damage in flight. Stealth strikes add plague bees when it breaks.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 syringe"
+        }
+      ],
+      "extraDamage": "Flight bonuses, glass, cinders, bees and Plague."
+    },
+    "Duke's Decapitator": {
+      "note": "The axe sticks to its target. Stealth strikes release bubbles in flight.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "Repeated contact and bubble damage."
+    },
+    "System Bane": {
+      "note": "The machine repeatedly damages enemies in contact. Stealth strikes add a pulsing electric field.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 machine"
+        }
+      ],
+      "extraDamage": "Repeated hits, lightning and field damage.",
+      "channelTiming": "Only five machines can be active. Their lifetime and contact duration determine the effective hit rate."
+    },
+    "Shard of Antumbra": {
+      "note": "The shard loses damage after piercing. Stealth strikes release homing stars.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Piercing hits and rotating stars."
+    },
+    "Star of Destruction": {
+      "note": "Five bolts converge into one bomb. The estimate counts the first full-strength bomb hit. Stealth strikes change the bolt formation and bomb damage.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 converging bomb formed from five bolts"
+        }
+      ],
+      "extraDamage": "Weak bolt contacts, repeated blast hits and secondary effects."
+    },
+    "Radiant Star": {
+      "note": "The dagger splits and creates a lingering explosion. Stealth strikes increase the number of copies.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 star dagger"
+        }
+      ],
+      "extraDamage": "Split daggers, piercing hits and explosions."
+    },
+    "Celestial Reaper": {
+      "note": "The scythe homes and rebounds toward enemies. Stealth strikes leave damaging afterimages.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Rebounds and afterimage hits."
+    },
+    "Profaned Partisan": {
+      "note": "The javelin splits into holy spears on contact. Stealth strikes impale enemies.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Holy spears, flares and lingering hits."
+    },
+    "Rebounding Rainbow": {
+      "note": "The disk can split near enemies. Stealth strikes alter its speed and range.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "extraDamage": "Chance-based split disks, rebounds and return hits."
+    },
+    "Utensil Poker": {
+      "note": "Each burst cycles through a fork, knife and carving fork. The first two deal 110% and 120% damage, rounded down separately. Stealth strikes use butcher knives.",
+      "projectiles": [
+        {
+          "count": 1,
+          "every": 3,
+          "damage": 1.1,
+          "floorDamage": true,
+          "label": "1 fork at 110% on the first throw of each burst"
+        },
+        {
+          "count": 1,
+          "every": 3,
+          "damage": 1.2,
+          "floorDamage": true,
+          "label": "1 knife at 120% on the second"
+        },
+        {
+          "count": 1,
+          "every": 3,
+          "label": "1 carving fork on the third"
+        }
+      ],
+      "extraDamage": "Extra contacts and secondary utensil effects."
+    },
+    "Cosmic Kunai": {
+      "note": "Four kunai fire in a burst. A stealth strike also releases nine cosmic scythes.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 kunai"
+        }
+      ],
+      "extraDamage": "Scythes and extra piercing hits."
+    },
+    "Molten Amputator": {
+      "note": "The estimate uses an ordinary throw without an empowered flurry. Spending stealth on the alternate action empowers a series of throws.",
+      "projectiles": [
+        {
+          "count": 1,
+          "damage": 0.65,
+          "floorDamage": true,
+          "label": "1 scythe at 65% damage"
+        }
+      ],
+      "extraDamage": "Recall damage, lingering contact, Holy Flames and the empowered flurry."
+    },
+    "Tarragon Throwing Dart": {
+      "note": "The dart pierces multiple targets. Stealth strikes surround hit enemies with thorns.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dart"
+        }
+      ],
+      "extraDamage": "Subsequent targets and thorns."
+    },
+    "Wave Pounder": {
+      "note": "The bomb sticks to tiles before detonating. Stealth strikes increase the blast radius.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bomb"
+        }
+      ],
+      "extraDamage": "Shockwaves, delayed blasts and repeated hits."
+    },
+    "Twisting Thunder": {
+      "note": "Rain increases projectile speed. Stealth strikes call down additional lightning.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 lightning bolt"
+        }
+      ],
+      "extraDamage": "Secondary lightning strikes and lingering effects."
+    },
+    "Deep Sea Dumbbell": {
+      "note": "The estimate assumes no flex bonus. Alternate use builds a damage multiplier for the next throw. Stealth strikes modify the throw’s damage.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dumbbell"
+        }
+      ],
+      "extraDamage": "Flex bonuses, rebounds and detached weights."
+    },
+    "Jaws of Oblivion": {
+      "note": "The normal spread fires six teeth that embed in enemies. Stealth strikes add shockwaves.",
+      "projectiles": [
+        {
+          "count": 6,
+          "label": "6 teeth"
+        }
+      ],
+      "extraDamage": "Embedded hits, debuffs and shockwaves."
+    },
+    "The Old Reaper": {
+      "note": "The scythe charges before it can hit. Stealth strikes redirect it from above and add acid rain.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Isotope explosions, acid rain and lingering hits."
+    },
+    "Reality Rupture": {
+      "note": "Normal throws alternate between three small spears and one lance at four times base damage. Stealth strikes use an explosive lance.",
+      "projectiles": [
+        {
+          "count": 3,
+          "every": 2,
+          "label": "3 small spears on alternate throws"
+        },
+        {
+          "count": 1,
+          "damage": 4,
+          "every": 2,
+          "label": "1 quadruple-damage lance on intervening throws"
+        }
+      ],
+      "extraDamage": "Later piercing hits and secondary explosions."
+    },
+    "Toxicant Twister": {
+      "note": "Four boomerangs converge near the cursor. Stealth strikes increase their speed and spread.",
+      "projectiles": [
+        {
+          "count": 4,
+          "label": "4 boomerangs"
+        }
+      ],
+      "extraDamage": "Repeated contact and lingering dust."
+    },
+    "Vega": {
+      "note": "Hits release stars. A stealth strike creates a damaging constellation.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 stratus spear"
+        }
+      ],
+      "extraDamage": "Stars, explosions, constellations and alternate fire."
+    },
+    "Executioner's Blade": {
+      "note": "The primary attack releases three blades per animation. A stealth strike calls down a row of blades.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 blade"
+        }
+      ],
+      "extraDamage": "Falling blades and follow-up hits."
+    },
+    "Plasma Grenade": {
+      "note": "The grenade explodes on impact. Stealth strikes create a larger blast that can hit twice.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 grenade"
+        }
+      ],
+      "extraDamage": "Blast damage and additional explosions."
+    },
+    "Wrathwing": {
+      "note": "The javelin homes while releasing fireballs. A stealth strike adds a burst of fireballs on contact.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Fireballs, cinders and lingering damage."
+    },
+    "Sacrifice": {
+      "note": "Daggers stick to enemies and can be recalled. Stealth strikes increase healing on return.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Embedded hits, recall effects and healing."
+    },
+    "Scarlet Devil": {
+      "note": "The spear pierces and emits bullets during flight. Stealth strikes also heal the player.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 spear"
+        }
+      ],
+      "extraDamage": "Later targets, side bullets, blasts and healing."
+    },
+    "Walking Cane": {
+      "note": "The cane sweeps toward the cursor. Stealth strikes mark targets so later hits can summon shadow hands.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 cane thrust"
+        }
+      ],
+      "extraDamage": "Shadow hands and follow-up hits.",
+      "channelTiming": "The cane cannot start a new thrust until its active projectile ends. Compare damage per hit."
+    },
+    "Duststorm in a Bottle": {
+      "note": "Holding the bottle shortens its remaining fuse. Stealth strikes leave additional dust clouds.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bottle on release"
+        }
+      ],
+      "extraDamage": "Cloud damage and early detonations.",
+      "channelTiming": "Charge duration changes release and detonation timing. Compare listed damage per hit."
+    },
+    "Sealed Singularity": {
+      "note": "The bomb forms a field of debris and dust. Stealth strikes enlarge the field and extend its duration.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bomb on release"
+        }
+      ],
+      "extraDamage": "Debris, dust clouds and repeated field hits.",
+      "channelTiming": "Holding the throw changes the release time. Field damage depends on how long the target remains inside."
+    },
+    "The Final Dawn": {
+      "note": "Holding up changes the swing into a throw. Stealth strikes create a spinning fire aura.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 charged scythe attack"
+        }
+      ],
+      "extraDamage": "Alternate throws, fire aura and Dragonfire.",
+      "channelTiming": "Charge time and active swings or throws limit the next use. Compare listed damage per hit."
+    },
+    "Supernova": {
+      "note": "The bomb seeks a target or returns. Stealth strikes form an energy field before the explosion.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bomb on release"
+        }
+      ],
+      "extraDamage": "Repeated blast hits and energy field damage.",
+      "channelTiming": "Release, target acquisition and detonation delays vary. Compare listed damage per hit."
+    },
+    "Spadefish": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes spin the fish before the throw.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 fish"
+        }
+      ],
+      "extraDamage": "Bounces and spin damage."
+    },
+    "Crystalline": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes let the copies split again.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 gem dagger"
+        }
+      ],
+      "extraDamage": "Split daggers and further contacts."
+    },
+    "Snap Clam": {
+      "modifiers": "rogue",
+      "note": "A stealth strike throws five clams.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 clam"
+        }
+      ],
+      "extraDamage": "Damage after attachment."
+    },
+    "Sand Dollar": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes release additional sand dollars and coral shards.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 sand dollar"
+        }
+      ],
+      "extraDamage": "Return hits and coral shards.",
+      "channelTiming": "Two normal sand dollars can be active. Return time limits further throws."
+    },
+    "Pumpkaboom": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes throw a larger pumpkin that pulls enemies inward.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 pumpkin bomb"
+        }
+      ],
+      "extraDamage": "Blast damage and suction.",
+      "channelTiming": "Attached pumpkins can delay further throws. Their active time depends on contact."
+    },
+    "Lemon 'nade": {
+      "modifiers": "rogue",
+      "note": "A stealth strike adds explosive seeds. Listed damage is the base value, not the weaker initial contact.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 lemon grenade"
+        }
+      ],
+      "extraDamage": "Seed blasts and variable impact damage.",
+      "channelTiming": "Holding the grenade changes its release and detonation timing. Compare listed damage only."
+    },
+    "Infernal Kris": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes explode on contact.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 fire dagger"
+        }
+      ],
+      "extraDamage": "Further contacts, explosions and burning.",
+      "hitLimit": 6
+    },
+    "Turbulance": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes leave homing wind slashes in flight.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Wind slashes after impact or in flight."
+    },
+    "Cinquedea": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes briefly embed the dagger before it moves again.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Piercing and follow-up hits.",
+      "hitLimit": 6
+    },
+    "Metal Monstrosity": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes scatter spikes during flight.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 metal ball"
+        }
+      ],
+      "extraDamage": "Breakup and extra spikes."
+    },
+    "Wave Skipper": {
+      "modifiers": "rogue",
+      "note": "A stealth strike throws three javelins.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Additional contacts after a bounce."
+    },
+    "Gacruxian Mollusk": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes leave more snails along the trail.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 snail"
+        }
+      ],
+      "extraDamage": "Sparks and trailing snails."
+    },
+    "Elephant Killer": {
+      "modifiers": "rogue",
+      "note": "The weapon suppresses normal stealth generation. Its stealth attack launches a spectral elephant.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 thrown gun"
+        }
+      ],
+      "extraDamage": "Alternate fire, recoil and spectral attacks.",
+      "channelTiming": "Only one thrown gun can be active. Recovery depends on its return."
+    },
+    "Kelvin Catalyst": {
+      "modifiers": "rogue",
+      "note": "A stealth strike can charge a nearby enemy instead of immediately returning.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 ice scythe"
+        }
+      ],
+      "extraDamage": "Repeat hits and ice effects."
+    },
+    "R-PLS: Pulse Grenade": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes release more pulse orbs.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 pulse grenade"
+        }
+      ],
+      "extraDamage": "Returning orbs and repeated contacts.",
+      "channelTiming": "A held throw must reform after the orbs return. Item use time cannot establish its rate."
+    },
+    "Brimblade": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes add darts and allow more splits.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 brimstone blade"
+        }
+      ],
+      "extraDamage": "Split blades, darts and return hits.",
+      "hitLimit": 6
+    },
+    "Stormfront Razor": {
+      "modifiers": "rogue",
+      "note": "A stealth strike calls additional lightning.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 dagger"
+        }
+      ],
+      "extraDamage": "Lightning and repeated contacts."
+    },
+    "Spear of Paleolith": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes produce extra fossil shards.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Shards released on impact."
+    },
+    "Titanium Shuriken": {
+      "modifiers": "rogue",
+      "note": "A stealth strike returns like a boomerang.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 shuriken"
+        }
+      ],
+      "extraDamage": "Piercing and bounces."
+    },
+    "Grave Grimreaver": {
+      "modifiers": "rogue",
+      "note": "Stealth hits release bats and falling skulls.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Debuffs, bats and skulls."
+    },
+    "Frosty Flare": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes replace falling icicles with homing flares.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flare"
+        }
+      ],
+      "extraDamage": "Icicle rain, lingering hits and phantom flares.",
+      "hitLimit": 6
+    },
+    "Exorcism": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes spin the cross before it seeks the cursor.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 holy cross"
+        }
+      ],
+      "extraDamage": "Area effects after the cross lands."
+    },
+    "Spear of Destiny": {
+      "modifiers": "rogue",
+      "note": "Normal throws alternate between a spread and a single heavy spear. Stealth strikes launch an explosive lance.",
+      "projectiles": [
+        {
+          "count": 3,
+          "every": 2,
+          "label": "3 small spears on alternate throws"
+        },
+        {
+          "count": 1,
+          "damage": 3,
+          "every": 2,
+          "label": "1 triple-damage spear on intervening throws"
+        }
+      ],
+      "extraDamage": "Piercing and explosions."
+    },
+    "Frostcrush Valari": {
+      "modifiers": "rogue",
+      "note": "A stealth strike throws three shorter-range boomerangs.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 boomerang"
+        }
+      ],
+      "extraDamage": "Return hits and secondary projectiles."
+    },
+    "Mangrove Chakram": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes leave a trail of flowers.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 chakram"
+        }
+      ],
+      "extraDamage": "Acid Venom, flowers and return hits.",
+      "hitLimit": 10
+    },
+    "Terror Talons": {
+      "modifiers": "rogue",
+      "note": "Normal claws alternate directions. Stealth strikes launch a larger claw.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 claw"
+        }
+      ],
+      "extraDamage": "Piercing hits."
+    },
+    "Apoctolith": {
+      "modifiers": "rogue",
+      "note": "A stealth strike can stun enemies with Eutrophication.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 abyssal brick"
+        }
+      ],
+      "extraDamage": "Debuffs and fragments."
+    },
+    "Ballistic Poison Bomb": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes create additional poison clouds.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 poison bomb"
+        }
+      ],
+      "extraDamage": "Poison clouds, explosions and Acid Venom.",
+      "hitLimit": 6
+    },
+    "Heavenfallen Stardisk": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes call down astral bolts.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "extraDamage": "Bolts and return hits."
+    },
+    "Subduction Slicer": {
+      "modifiers": "rogue",
+      "note": "Stealth hits create a pillar of fire.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Piercing, explosions and fire pillars.",
+      "hitLimit": 4
+    },
+    "Bloodsoaked Crasher": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes spawn blood orbs on contact.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 axe"
+        }
+      ],
+      "extraDamage": "Bounces, additional hits and blood orbs."
+    },
+    "Shattered Dawn": {
+      "modifiers": "rogue",
+      "note": "Stealth splits call additional homing daggers.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 profaned dagger"
+        }
+      ],
+      "extraDamage": "Split daggers and further hits."
+    },
+    "Valediction": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes can spawn typhoons on hit.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 reaper scythe"
+        }
+      ],
+      "extraDamage": "Piercing, return hits and typhoons."
+    },
+    "Gods' Paranoia": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes home faster and release kunai more often.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 spiky ball"
+        }
+      ],
+      "extraDamage": "Kunai and repeated attachment damage."
+    },
+    "Hypothermia": {
+      "modifiers": "rogue",
+      "note": "Normal attacks alternate between one and two shards. Stealth strikes throw four ice chunks.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 shard"
+        },
+        {
+          "count": 1,
+          "every": 2,
+          "label": "a second shard on alternate throws"
+        }
+      ],
+      "extraDamage": "Ricochets and splitting ice."
+    },
+    "Penumbra": {
+      "modifiers": "rogue",
+      "note": "A stealth strike places a bomb at the cursor.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 shadow bomb"
+        }
+      ],
+      "extraDamage": "Blast damage and additional contacts."
+    },
+    "Time Bolt": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes create more copies and a larger field.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Duplicate knives and field effects."
+    },
+    "Dynamic Pursuer": {
+      "modifiers": "rogue",
+      "note": "A stealth strike can ricochet toward another target.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 boomerang"
+        }
+      ],
+      "extraDamage": "Ricochets and return hits."
+    },
+    "Eclipse's Fall": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes combine light fragments into another spear.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Light fragments and follow-up spears."
+    },
+    "Seraphim": {
+      "modifiers": "rogue",
+      "note": "A stealth strike releases delayed laser beams.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 holy dagger"
+        }
+      ],
+      "extraDamage": "Additional daggers and beams."
+    },
+    "Refraction Rotor": {
+      "modifiers": "rogue",
+      "note": "A stealth strike throws three homing disks.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "extraDamage": "Repeated contacts and secondary projectiles."
+    },
+    "The Atom Splitter": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes release additional rainbow javelins.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ],
+      "extraDamage": "Follow-up javelins and lingering damage."
+    },
+    "Celestus": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes rebound and seek enemies.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Rebounds and repeat hits."
+    },
+    "Nanoblack Reaper": {
+      "modifiers": "rogue",
+      "note": "A stealth strike starts a faster flurry. The estimate assumes no active flurry.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Flurry speed, return hits and secondary attacks."
+    },
+    "Cranium Smasher": {
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "note": "Normal throws alternate between rolling and explosive disks. A stealth strike uses a separate disk.",
+      "extraDamage": "Repeat hits and explosions."
+    },
+    "Defective Sphere": {
+      "channelTiming": "Only five normal spheres can be active at once. Their lifetimes limit the next throw.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 sphere"
+        }
+      ],
+      "note": "Normal throws choose among four variants. A stealth strike launches all four.",
+      "extraDamage": "Further contacts and variant effects."
+    },
+    "Doomsday Device": {
+      "channelTiming": "The device is held and its contact time varies. Item use time cannot predict repeated hits.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 device"
+        }
+      ],
+      "note": "The held device changes behavior as it moves and makes contact. Stealth effects are excluded.",
+      "extraDamage": "Repeated and conditional hits."
+    },
+    "Regulus Riot": {
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "note": "The disk pursues nearby targets. Stealth strikes can release energy when the disk expires.",
+      "extraDamage": "Repeat contacts and additional energy projectiles."
+    },
+    "Whitewater": {
+      "channelTiming": "The flask changes damage during flight and on return. Compare listed damage per hit.",
+      "modifiers": "rogue",
+      "note": "The flask follows the cursor. Its damage depends on empowerment and whether it is returning. Stealth strikes use a separate damage rule.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Water spears and return contacts."
+    },
+    "Spent Fuel Container": {
+      "modifiers": "rogue",
+      "note": "The flask can trigger a nuclear explosion above solid terrain. Stealth strikes change the explosion.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 flask"
+        }
+      ],
+      "extraDamage": "Nuclear blast, lingering damage and Irradiated."
+    },
+    "Burning Strife": {
+      "modifiers": "rogue",
+      "note": "Stealth impacts also release shadowflame tendrils.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 spiky ball"
+        }
+      ],
+      "extraDamage": "The impact explosion, tendrils and Shadowflame."
+    },
+    "Cursed Dagger": {
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 central dagger"
+        },
+        {
+          "count": 2,
+          "label": "2 side daggers at half damage each, rounded down",
+          "damage": 0.5,
+          "floorDamage": true
+        }
+      ],
+      "note": "Stealth strikes replace the three-dagger spread with a single dagger.",
+      "extraDamage": "Further contacts, explosions and Cursed Inferno."
+    },
+    "Ichor Spear": {
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 spear"
+        }
+      ],
+      "note": "Stealth strikes can stick to enemies.",
+      "extraDamage": "Piercing hits, Ichor and damage after attachment."
+    },
+    "Lunar Kunai": {
+      "projectiles": [
+        {
+          "count": 3,
+          "label": "3 kunai"
+        }
+      ],
+      "note": "A stealth strike throws ten kunai.",
+      "extraDamage": "Delayed effects after impact."
+    },
+    "Dimension-Tearing Disk": {
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 disk"
+        }
+      ],
+      "note": "Nearby enemies can trigger a laser. Stealth strikes can grind against a target.",
+      "extraDamage": "Laser and stealth grinding damage."
+    },
+    "Ghoulish Gouger": {
+      "modifiers": "rogue",
+      "note": "Four throws share one animation, then recovery follows. Stealth hits can release souls.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 scythe"
+        }
+      ],
+      "extraDamage": "Return hits and additional souls."
+    },
+    "Malachite": {
+      "primaryUseSpeed": 2,
+      "modifiers": "rogue",
+      "note": "Normal primary fire runs at double use speed. Stealth strikes launch a different projectile.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 kunai"
+        }
+      ],
+      "extraDamage": "Delayed explosions, debuffs and alternate fire."
+    },
+    "Auroradical Throw": {
+      "modifiers": "rogue",
+      "note": "The star splits after traveling. The smaller stars inherit the stealth strike.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 astral star"
+        }
+      ],
+      "extraDamage": "Split stars, repeat hits and debuffs."
+    },
+    "Leonid Progenitor": {
+      "modifiers": "rogue",
+      "note": "Primary fire throws a bombshell. Stealth strikes add secondary projectiles.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bombshell"
+        }
+      ],
+      "extraDamage": "Explosions, falling comets, debuffs and alternate fire."
+    },
+    "Mythril Knife": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes inflict additional debuffs.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ],
+      "extraDamage": "Stealth debuff damage."
+    },
+    "Orichalcum Spiked Gemstone": {
+      "modifiers": "rogue",
+      "note": "The gemstone rolls after landing. Stealth strikes extend its lifetime.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 spiked gemstone"
+        }
+      ],
+      "extraDamage": "Further contacts while rolling and stealth effects."
+    },
+    "Icebreaker": {
+      "modifiers": "rogue",
+      "note": "The hammer returns after hitting an enemy or tile. Stealth hits can trigger ice bursts.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 ice hammer"
+        }
+      ],
+      "extraDamage": "Return hits, debuffs and ice bursts.",
+      "hitLimit": 6
+    },
+    "Blast Barrel": {
+      "modifiers": "rogue",
+      "note": "The barrel rolls along the ground. Stealth strikes change its bounce behavior.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 barrel"
+        }
+      ],
+      "extraDamage": "Repeat contacts, shrapnel and fire shards."
+    },
+    "Enchanted Axe": {
+      "modifiers": "rogue",
+      "note": "The axe can launch a secondary axe. Stealth strikes can trigger additional launches.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 enchanted axe"
+        }
+      ],
+      "extraDamage": "Secondary axes and return hits."
+    },
+    "Infested Clawmerang": {
+      "modifiers": "rogue",
+      "note": "Stealth strikes release homing spores.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 clawmerang"
+        }
+      ],
+      "extraDamage": "Return hits and stealth spores.",
+      "hitLimit": 6
+    },
+    "Mycoroot": {
+      "modifiers": "rogue",
+      "note": "A stealth strike also releases twelve spores.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 fungal root"
+        }
+      ],
+      "extraDamage": "Stealth-only spores."
+    },
+    "Antlion Skewer": {
+      "modifiers": "rogue",
+      "note": "The skewer spits sand after a delay. Stealth strikes add a spread of sand and clouds.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 skewer"
+        }
+      ],
+      "extraDamage": "Delayed sand shots and repeat contacts."
+    },
+    "Bouncing Eyeball": {
+      "modifiers": "rogue",
+      "note": "During a Blood Moon, knockback triples. Stealth strikes launch a faster bouncing eye.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 eyeball"
+        }
+      ],
+      "extraDamage": "Further hits after a bounce.",
+      "hitLimit": 6
+    },
+    "Kylie": {
+      "modifiers": "rogue",
+      "note": "A stealth strike steers toward the cursor.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 boomerang"
+        }
+      ],
+      "extraDamage": "Return hits."
+    },
+    "Fishbone Boomerang": {
+      "modifiers": "rogue",
+      "channelTiming": "Only three boomerangs can be active. Travel and return times determine when another throw is possible, so compare damage per hit.",
+      "note": "A stealth strike releases bone shards on enemy hits.",
+      "extraDamage": "Ricochets and return hits.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 boomerang"
+        }
+      ]
+    },
+    "Spore Knife": {
+      "note": "The knife poisons enemies for two seconds. Stealth strikes release spore buds.",
+      "extraDamage": "Poison and stealth-only spore buds.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 knife"
+        }
+      ]
+    },
+    "Seafoam Bomb": {
+      "note": "The bomb bursts on impact and releases one bubble. A stealth strike releases five.",
+      "extraDamage": "The area blast and bubble contacts. Only direct impact counts.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 bomb"
+        }
+      ]
+    },
+    "Scourge of the Desert": {
+      "note": "The javelin can burrow through terrain. A stealth strike throws three javelins at 65% damage each.",
+      "extraDamage": "Repeat contacts after the initial hit.",
+      "projectiles": [
+        {
+          "count": 1,
+          "label": "1 javelin"
+        }
+      ]
+    },
+    "Nasty Cholla": {
+      "modifiers": "rogue",
+      "projectiles": [{ "count": 1, "label": "1 cactus ball" }],
+      "note": "The ball sticks on impact. A stealth strike throws four balls.",
+      "extraDamage": "Needles released when the ball breaks."
+    },
+    "Throwing Brick": {
+      "modifiers": "none",
+      "projectiles": [{ "count": 1, "label": "1 brick" }],
+      "note": "Each throw consumes a brick. Only a stealth strike creates five fragments, each dealing half damage."
+    },
+    "Web Ball": {
+      "modifiers": "rogue",
+      "projectiles": [{ "count": 1, "label": "1 web ball" }],
+      "hitLimit": 6,
+      "note": "Reusable. Hits inflict Webbed for half a second. A stealth strike extends it to one second.",
+      "extraDamage": "Additional contacts after the first hit."
+    },
     "Eternal Blizzard": {
       "projectiles": [
         {
@@ -3762,6 +5383,3010 @@
     }
   },
   "weaponReviews": [
+    {
+      "items": [
+        "Gilded Dagger"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GildedDagger.SetDefaults and Shoot. Count the first direct hit of GildedDaggerProj at zero stealth. GildedDaggerProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Gilded_Dagger?oldid=253697"
+      ]
+    },
+    {
+      "items": [
+        "Gleaming Dagger"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GleamingDagger.SetDefaults and Shoot. Count the first direct hit of GleamingDaggerProj at zero stealth. GleamingDaggerProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Gleaming_Dagger?oldid=253696"
+      ]
+    },
+    {
+      "items": [
+        "Urchin Stinger"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll UrchinStinger.SetDefaults and Shoot. The normal branch adds two integer damage / 2 projectiles before returning true for the main shot.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Urchin_Stinger?oldid=293054"
+      ]
+    },
+    {
+      "items": [
+        "Wulfrum Knife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "useLimitPerAnimation",
+        "reuseDelay"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll WulfrumKnife.SetDefaults and Shoot. UseAnimation resets the burst. Three uses fit into 10 ticks, followed by 24 ticks of recovery. HoldItem recall is excluded.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Wulfrum_Knife?oldid=299429"
+      ]
+    },
+    {
+      "items": [
+        "Contaminated Bile"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ContaminatedBile.SetDefaults and Shoot. Count the first direct hit of ContaminatedBileFlask at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Contaminated_Bile?oldid=299748"
+      ]
+    },
+    {
+      "items": [
+        "Iron Francisca"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll IronFrancisca.SetDefaults and Shoot. IronFranciscaProj.AI doubles initial damage and restores it at ai[0] = 15. Use the later value.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Iron_Francisca?oldid=288597"
+      ]
+    },
+    {
+      "items": [
+        "Lead Tomahawk"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll LeadTomahawk.SetDefaults and Shoot. LeadTomahawkProj.AI doubles initial damage and restores it at ai[0] = 15. Use the later value.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Lead_Tomahawk?oldid=288596"
+      ]
+    },
+    {
+      "items": [
+        "Sludge Splotch"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SludgeSplotch.SetDefaults and Shoot. Count the first direct hit of SludgeSplotchProj1 at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Sludge_Splotch?oldid=283972"
+      ]
+    },
+    {
+      "items": [
+        "Ashen Stalactite"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll AshenStalactite.SetDefaults and Shoot. Count the first direct hit of AshenStalactiteProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Ashen_Stalactite?oldid=301583"
+      ]
+    },
+    {
+      "items": [
+        "Meteor Fist"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll MeteorFist.SetDefaults and Shoot. Count the first direct hit of MeteorFistProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Meteor_Fist?oldid=282806"
+      ]
+    },
+    {
+      "items": [
+        "Hardened Honeycomb"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll HardenedHoneycomb.SetDefaults and Shoot. Count the first direct hit of Honeycomb at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Hardened_Honeycomb?oldid=301831"
+      ]
+    },
+    {
+      "items": [
+        "Feather Knife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll FeatherKnife.SetDefaults and Shoot. Count the first direct hit of FeatherKnifeProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Feather_Knife?oldid=301823"
+      ]
+    },
+    {
+      "items": [
+        "P-LSR: Aerial Tracker"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll AerialTracker.SetDefaults and Shoot. Normal fire creates one disk. AttemptToFireLasers depends on target acquisition. AerialTrackerProjectile.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/P-LSR:_Aerial_Tracker?oldid=287387"
+      ]
+    },
+    {
+      "items": [
+        "Rot Ball"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll RotBall.SetDefaults and Shoot. Count the first direct hit of RotBallProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Rot_Ball?oldid=288586"
+      ]
+    },
+    {
+      "items": [
+        "Tooth Ball"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ToothBall.SetDefaults and Shoot. Count the first direct hit of ToothBallProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Tooth_Ball?oldid=278678"
+      ]
+    },
+    {
+      "items": [
+        "Gel Dart"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GelDart.SetDefaults and Shoot. Count the first direct hit of GelDartProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Gel_Dart?oldid=293018"
+      ]
+    },
+    {
+      "items": [
+        "Lionfish"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Lionfish.SetDefaults and Shoot. Count the first direct hit of LionfishProj at zero stealth. LionfishProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Lionfish?oldid=294564"
+      ]
+    },
+    {
+      "items": [
+        "Shinobi Blade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ShinobiBlade.SetDefaults and Shoot. Count the first direct hit of ShinobiBladeProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Shinobi_Blade?oldid=292605"
+      ]
+    },
+    {
+      "items": [
+        "Glaive"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Glaive.SetDefaults and Shoot. The orbital projectile is restricted to the stealth branch.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Glaive?oldid=301830"
+      ]
+    },
+    {
+      "items": [
+        "Cobalt Kunai"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CobaltKunai.SetDefaults and Shoot. Count the first direct hit of CobaltKunaiProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Cobalt_Kunai?oldid=294540"
+      ]
+    },
+    {
+      "items": [
+        "Palladium Javelin"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll PalladiumJavelin.SetDefaults and Shoot. Count the first direct hit of PalladiumJavelinProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Palladium_Javelin?oldid=294571"
+      ]
+    },
+    {
+      "items": [
+        "Prismalline"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Prismalline.SetDefaults and Shoot. Count the first direct hit of PrismallineProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Prismalline?oldid=281683"
+      ]
+    },
+    {
+      "items": [
+        "Equanimity"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Equanimity.SetDefaults and Shoot. Count the first direct hit of EquanimityProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Equanimity?oldid=301557"
+      ]
+    },
+    {
+      "items": [
+        "Ice Star"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll IceStar.SetDefaults and Shoot. Count the first direct hit of IceStarProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Ice_Star?oldid=294557"
+      ]
+    },
+    {
+      "items": [
+        "Blazing Star"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll BlazingStar.SetDefaults and Shoot. The orbital projectile is restricted to the stealth branch.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Blazing_Star?oldid=301556"
+      ]
+    },
+    {
+      "items": [
+        "Scourge of the Seas"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ScourgeoftheSeas.SetDefaults and Shoot. Count the first direct hit of ScourgeoftheSeasProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Seas?oldid=293037"
+      ]
+    },
+    {
+      "items": [
+        "Skyfin Bombers"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SkyfinBombers.SetDefaults and Shoot. Count the first direct hit of SkyfinNuke at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Skyfin_Bombers?oldid=284931"
+      ]
+    },
+    {
+      "items": [
+        "Adamantite Throwing Axe"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll AdamantiteThrowingAxe.SetDefaults and Shoot. Count the first direct hit of AdamantiteThrowingAxeProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Adamantite_Throwing_Axe?oldid=289207"
+      ]
+    },
+    {
+      "items": [
+        "Consecrated Water"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ConsecratedWater.SetDefaults and Shoot. Count the first direct hit of ConsecratedWaterProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Consecrated_Water?oldid=281633"
+      ]
+    },
+    {
+      "items": [
+        "Crystal Piercer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CrystalPiercer.SetDefaults and Shoot. Count the first direct hit of CrystalPiercerProjectile at zero stealth. CrystalPiercerProjectile.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Crystal_Piercer?oldid=283964"
+      ]
+    },
+    {
+      "items": [
+        "Desecrated Water"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DesecratedWater.SetDefaults and Shoot. Count the first direct hit of DesecratedWaterProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Desecrated_Water?oldid=293002"
+      ]
+    },
+    {
+      "items": [
+        "Totality Breakers"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TotalityBreakers.SetDefaults and Shoot. Count the first direct hit of TotalityFlask at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Totality_Breakers?oldid=293052"
+      ]
+    },
+    {
+      "items": [
+        "Crushsaw Crasher"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CrushsawCrasher.SetDefaults and Shoot. Count the first direct hit of Crushax at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Crushsaw_Crasher?oldid=279592"
+      ]
+    },
+    {
+      "items": [
+        "Deep Wounder"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DeepWounder.SetDefaults and Shoot. Count the first direct hit of DeepWounderProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Deep_Wounder?oldid=292997"
+      ]
+    },
+    {
+      "items": [
+        "Fantasy Talisman"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll FantasyTalisman.SetDefaults and Shoot. Shoot loops from -1 to +1 inclusive. Count the three initial hits, excluding attached souls.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Fantasy_Talisman?oldid=301553"
+      ]
+    },
+    {
+      "items": [
+        "Leviathan Teeth"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll LeviathanTeeth.SetDefaults and Shoot. Shoot creates two teeth. LeviathanTooth.ModifyHitNPC scales SourceDamage by 0.2 before OnHitNPC assigns chosenTarget. Exclude the exit hit.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Leviathan_Teeth?oldid=301833"
+      ]
+    },
+    {
+      "items": [
+        "Phantasmal Ruin"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll PhantasmalRuin.SetDefaults and Shoot. Count the first direct hit of PhantasmalRuinProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Phantasmal_Ruin?oldid=301555"
+      ]
+    },
+    {
+      "items": [
+        "Samsara Slicer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SamsaraSlicer.SetDefaults and Shoot. CanUseItem and Shoot check the owned disk count. A sixth disk must wait.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Samsara_Slicer?oldid=287795"
+      ]
+    },
+    {
+      "items": [
+        "Epidemic Shredder"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll EpidemicShredder.SetDefaults and Shoot. Count the first direct hit of EpidemicShredderProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Epidemic_Shredder?oldid=293015"
+      ]
+    },
+    {
+      "items": [
+        "Stellar Knife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll StellarKnife.SetDefaults and Shoot. Count the first direct hit of StellarKnifeProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Stellar_Knife?oldid=300859"
+      ]
+    },
+    {
+      "items": [
+        "Plaguenade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Plaguenade.SetDefaults and Shoot. Count the first direct hit of PlaguenadeProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Plaguenade?oldid=293033"
+      ]
+    },
+    {
+      "items": [
+        "Corpus Avertor"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CorpusAvertor.SetDefaults and Shoot. ModifyWeaponDamage adds 0.1 times missing life to Base. Model full health.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Corpus_Avertor?oldid=285618"
+      ]
+    },
+    {
+      "items": [
+        "The Syringe"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TheSyringe.SetDefaults and Shoot. TheSyringeProj.AI adds integer originalDamage / 200 during flight. Use launch damage.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/The_Syringe?oldid=293047"
+      ]
+    },
+    {
+      "items": [
+        "Duke's Decapitator"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DukesDecapitator.SetDefaults and Shoot. Count the first direct hit of DukesDecapitatorProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Duke's_Decapitator?oldid=284753"
+      ]
+    },
+    {
+      "items": [
+        "System Bane"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SystemBane.SetDefaults and Shoot. CanUseItem requires fewer than five active machines.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/System_Bane?oldid=297135"
+      ]
+    },
+    {
+      "items": [
+        "Shard of Antumbra"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ShardofAntumbra.SetDefaults and Shoot. Count the first direct hit of AntumbraShardProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Shard_of_Antumbra?oldid=290333"
+      ]
+    },
+    {
+      "items": [
+        "Star of Destruction"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll StarofDestruction.SetDefaults and Shoot. The normal loop fires five DestructionBolts. ModifyHitNPC scales bolt contact to 2%. OnKill creates DestructionStar for ai[1] = 4. Count one combined bomb hit only.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Star_of_Destruction?oldid=303088"
+      ]
+    },
+    {
+      "items": [
+        "Radiant Star"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll RadiantStar.SetDefaults and Shoot. Count the first direct hit of RadiantStarKnife at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Radiant_Star?oldid=293036"
+      ]
+    },
+    {
+      "items": [
+        "Celestial Reaper"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CelestialReaper.SetDefaults and Shoot. Count the first direct hit of CelestialReaperProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Celestial_Reaper?oldid=281201"
+      ]
+    },
+    {
+      "items": [
+        "Profaned Partisan"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ProfanedPartisan.SetDefaults and Shoot. Count the first direct hit of ProfanedPartisanProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Profaned_Partisan?oldid=294694"
+      ]
+    },
+    {
+      "items": [
+        "Rebounding Rainbow"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ReboundingRainbow.SetDefaults and Shoot. Count the first direct hit of ReboundingRainbowProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Rebounding_Rainbow?oldid=279076"
+      ]
+    },
+    {
+      "items": [
+        "Utensil Poker"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "useLimitPerAnimation",
+        "reuseDelay"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll UtensilPoker.SetDefaults and Shoot. ModifyStatsExtra indexes Fork, Knife and CarvingFork by counter, truncating damage after the 1.1, 1.2 and 1 multipliers. Shoot resets the counter at three.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Utensil_Poker?oldid=286518"
+      ]
+    },
+    {
+      "items": [
+        "Cosmic Kunai"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "useLimitPerAnimation",
+        "reuseDelay"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll CosmicKunai.SetDefaults and Shoot. Four throws in 12 ticks plus one tick of recovery. Exclude the stealth salvo.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Cosmic_Kunai?oldid=301829"
+      ]
+    },
+    {
+      "items": [
+        "Molten Amputator"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll MoltenAmputator.SetDefaults and Shoot. With focusFlurryAttackCount at zero, Shoot truncates damage times 0.65 and UseSpeedMultiplier returns 1.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Molten_Amputator?oldid=293030"
+      ]
+    },
+    {
+      "items": [
+        "Tarragon Throwing Dart"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TarragonThrowingDart.SetDefaults and Shoot. Count the first direct hit of TarragonThrowingDartProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Tarragon_Throwing_Dart?oldid=299764"
+      ]
+    },
+    {
+      "items": [
+        "Wave Pounder"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll WavePounder.SetDefaults and Shoot. Count the first direct hit of WavePounderProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Wave_Pounder?oldid=297896"
+      ]
+    },
+    {
+      "items": [
+        "Twisting Thunder"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TwistingThunder.SetDefaults and Shoot. ModifyStatsExtra increases velocity only in rain. Use dry conditions.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Twisting_Thunder?oldid=297037"
+      ]
+    },
+    {
+      "items": [
+        "Deep Sea Dumbbell"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DeepSeaDumbbell.SetDefaults and Shoot. The constructor initializes flexMult to 1. ModifyWeaponDamage and UseSpeedMultiplier are evaluated without alternate use.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Deep_Sea_Dumbbell?oldid=285620"
+      ]
+    },
+    {
+      "items": [
+        "Jaws of Oblivion"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll JawsOfOblivion.SetDefaults and Shoot. The normal loop creates six teeth with local immunity. Count the initial contacts only.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Jaws_of_Oblivion?oldid=293025"
+      ]
+    },
+    {
+      "items": [
+        "The Old Reaper"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TheOldReaper.SetDefaults and Shoot. Count the first direct hit of ReaperProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/The_Old_Reaper?oldid=299750"
+      ]
+    },
+    {
+      "items": [
+        "Reality Rupture"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll RealityRupture.SetDefaults and Shoot. BigSpear toggles between three RealityRuptureMini instances and one RealityRuptureLance with damage multiplied by four.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Reality_Rupture?oldid=297592"
+      ]
+    },
+    {
+      "items": [
+        "Toxicant Twister"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ToxicantTwister.SetDefaults and Shoot. Two passes each spawn an outer and inner boomerang. Count one hit from each.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Toxicant_Twister?oldid=293053"
+      ]
+    },
+    {
+      "items": [
+        "Vega"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Vega.SetDefaults and Shoot. Count the first direct hit of VegaProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Vega?oldid=302872"
+      ]
+    },
+    {
+      "items": [
+        "Executioner's Blade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "useLimitPerAnimation"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ExecutionersBlade.SetDefaults and Shoot. Three launches per nine-tick animation with no reuse delay.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Executioner's_Blade?oldid=281076"
+      ]
+    },
+    {
+      "items": [
+        "Plasma Grenade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll PlasmaGrenade.SetDefaults and Shoot. Count the first direct hit of PlasmaGrenadeProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Plasma_Grenade?oldid=299574"
+      ]
+    },
+    {
+      "items": [
+        "Wrathwing"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Wrathwing.SetDefaults and Shoot. Count the first direct hit of WrathwingSpear at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Wrathwing?oldid=293056"
+      ]
+    },
+    {
+      "items": [
+        "Sacrifice"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Sacrifice.SetDefaults and Shoot. Count the first direct hit of SacrificeProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Sacrifice?oldid=292593"
+      ]
+    },
+    {
+      "items": [
+        "Scarlet Devil"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ScarletDevil.SetDefaults and Shoot. Count the first direct hit of ScarletDevilProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Scarlet_Devil?oldid=301839"
+      ]
+    },
+    {
+      "items": [
+        "Walking Cane"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll WalkingCane.SetDefaults and Shoot. CanUseItem blocks another thrust while the cane projectile exists.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Walking_Cane?oldid=302871"
+      ]
+    },
+    {
+      "items": [
+        "Duststorm in a Bottle"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DuststormInABottle.SetDefaults. DuststormInABottleHoldout.AdditionalAI checks channel and can detonate before release.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Duststorm_in_a_Bottle?oldid=300238"
+      ]
+    },
+    {
+      "items": [
+        "Sealed Singularity"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SealedSingularity.SetDefaults. SealedSingularityHoldout.AdditionalAI checks channel before releasing the field projectile.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Sealed_Singularity?oldid=301792"
+      ]
+    },
+    {
+      "items": [
+        "The Final Dawn"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TheFinalDawn.SetDefaults. CanUseItem checks the active holdout, slashes and both throw variants. FinalDawnProjectile.AI selects the follow-up.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/The_Final_Dawn?oldid=304366"
+      ]
+    },
+    {
+      "items": [
+        "Supernova"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Supernova.SetDefaults. SupernovaHoldout.AdditionalAI checks channel and cooldown before spawning SupernovaBomb.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Supernova?oldid=297857"
+      ]
+    },
+    {
+      "items": [
+        "Spadefish"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Spadefish.SetDefaults and Shoot. CalamityPlayer.CatchFish checks heightLevel 2. The default throw returns true outside the stealth spin.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Spadefish?oldid=301795"
+      ]
+    },
+    {
+      "items": [
+        "Crystalline"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Crystalline.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of CrystallineProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Crystalline?oldid=298243"
+      ]
+    },
+    {
+      "items": [
+        "Snap Clam"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SnapClam.SetDefaults and Shoot. GiantClam.SpawnChance and OnKill unlock SeaKing. Normal Shoot returns true for one projectile.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Snap_Clam?oldid=293040"
+      ]
+    },
+    {
+      "items": [
+        "Sand Dollar"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SandDollar.SetDefaults and Shoot. GiantClam.SpawnChance and OnKill unlock SeaKing. CanUseItem limits ordinary throws to two active projectiles.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Sand_Dollar?oldid=253710"
+      ]
+    },
+    {
+      "items": [
+        "Pumpkaboom"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Pumpkaboom.SetDefaults and Shoot. CanUseItem checks active pumpkins and their localAI.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Pumpkaboom?oldid=298136"
+      ]
+    },
+    {
+      "items": [
+        "Lemon 'nade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll LemonNade.SetDefaults and LemonNadeHoldout.AdditionalAI. LemonNadeHoldout.AdditionalAI controls release.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Lemon_'nade?oldid=299756"
+      ]
+    },
+    {
+      "items": [
+        "Infernal Kris"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll InfernalKris.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of InfernalKrisProjectile at zero stealth. InfernalKrisProjectile.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Infernal_Kris?oldid=288886"
+      ]
+    },
+    {
+      "items": [
+        "Turbulance"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Turbulance.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of TurbulanceProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Turbulance?oldid=301837"
+      ]
+    },
+    {
+      "items": [
+        "Cinquedea"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Cinquedea.SetDefaults and Shoot. Bandit.CanTownNPCSpawn checks Skeletron and Platinum Coin. AddShops registers unconditional stock. CinquedeaProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Cinquedea?oldid=285617"
+      ]
+    },
+    {
+      "items": [
+        "Metal Monstrosity"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll MetalMonstrosity.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of MetalChunk at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Metal_Monstrosity?oldid=285642"
+      ]
+    },
+    {
+      "items": [
+        "Wave Skipper"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll WaveSkipper.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of WaveSkipperProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Wave_Skipper?oldid=281720"
+      ]
+    },
+    {
+      "items": [
+        "Gacruxian Mollusk"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GacruxianMollusk.SetDefaults and Shoot. CalamityPlayer.CatchFish checks ZoneAstral and legendary catch quality.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Gacruxian_Mollusk?oldid=278926"
+      ]
+    },
+    {
+      "items": [
+        "Elephant Killer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ElephantKiller.SetDefaults and Shoot. ShadySalesman.ModifyNPCLoot checks Hardmode. CanUseItem requires zero active throws.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Elephant_Killer?oldid=298533"
+      ]
+    },
+    {
+      "items": [
+        "Kelvin Catalyst"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll KelvinCatalyst.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of KelvinCatalystBoomerang at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Kelvin_Catalyst?oldid=301614"
+      ]
+    },
+    {
+      "items": [
+        "R-PLS: Pulse Grenade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll PulseGrenade.SetDefaults and Shoot. CanUseItem and PulseGrenadeProjectile control the grenade cycle.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/R-PLS:_Pulse_Grenade?oldid=300888"
+      ]
+    },
+    {
+      "items": [
+        "Brimblade"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Brimblade.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of BrimbladeProj at zero stealth. BrimbladeProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Brimblade?oldid=281621"
+      ]
+    },
+    {
+      "items": [
+        "Stormfront Razor"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll StormfrontRazor.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of StormfrontRazorProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Stormfront_Razor?oldid=281713"
+      ]
+    },
+    {
+      "items": [
+        "Spear of Paleolith"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SpearofPaleolith.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of SpearofPaleolithProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Spear_of_Paleolith?oldid=294687"
+      ]
+    },
+    {
+      "items": [
+        "Titanium Shuriken"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TitaniumShuriken.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of TitaniumShurikenProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Titanium_Shuriken?oldid=288591"
+      ]
+    },
+    {
+      "items": [
+        "Grave Grimreaver"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GraveGrimreaver.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of GraveGrimreaverProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Grave_Grimreaver?oldid=293019"
+      ]
+    },
+    {
+      "items": [
+        "Frosty Flare"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll FrostyFlare.SetDefaults and Shoot. Archmage.CanTownNPCSpawn checks Cryogen. AddShops requires all mechanical bosses. FrostyFlareProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Frosty_Flare?oldid=301312"
+      ]
+    },
+    {
+      "items": [
+        "Exorcism"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Exorcism.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of ExorcismProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Exorcism?oldid=295338"
+      ]
+    },
+    {
+      "items": [
+        "Spear of Destiny"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SpearofDestiny.SetDefaults and Shoot. BigSpear alternates three ordinary projectiles with one triple-damage spear.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Spear_of_Destiny?oldid=297779"
+      ]
+    },
+    {
+      "items": [
+        "Frostcrush Valari"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll FrostcrushValari.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of ValariBoomerang at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Frostcrush_Valari?oldid=301560"
+      ]
+    },
+    {
+      "items": [
+        "Mangrove Chakram"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll MangroveChakram.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of MangroveChakramProjectile at zero stealth. MangroveChakramProjectile.SetDefaults uses 6 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Mangrove_Chakram?oldid=281836"
+      ]
+    },
+    {
+      "items": [
+        "Terror Talons"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TerrorTalons.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of TalonSmallProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Terror_Talons?oldid=285658"
+      ]
+    },
+    {
+      "items": [
+        "Apoctolith"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Apoctolith.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of ApoctolithProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Apoctolith?oldid=288485"
+      ]
+    },
+    {
+      "items": [
+        "Ballistic Poison Bomb"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll BallisticPoisonBomb.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of BallisticPoisonBombProj at zero stealth. BallisticPoisonBombProj.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Ballistic_Poison_Bomb?oldid=292991"
+      ]
+    },
+    {
+      "items": [
+        "Heavenfallen Stardisk"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll HeavenfallenStardisk.SetDefaults and Shoot. AstralChestGeneration.PlaceAstralChest and AstralChestLocked.UnlockChest require Astrum Aureus.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Heavenfallen_Stardisk?oldid=293021"
+      ]
+    },
+    {
+      "items": [
+        "Subduction Slicer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll SubductionSlicer.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of SubductionSlicerProj at zero stealth. SubductionSlicerProj.SetDefaults uses 15 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Subduction_Slicer?oldid=248871"
+      ]
+    },
+    {
+      "items": [
+        "Bloodsoaked Crasher"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll BloodsoakedCrasher.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of BloodsoakedCrashax at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Bloodsoaked_Crasher?oldid=287334"
+      ]
+    },
+    {
+      "items": [
+        "Shattered Dawn"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll ShatteredDawn.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of ShatteredDawnKnife at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Shattered_Dawn?oldid=279292"
+      ]
+    },
+    {
+      "items": [
+        "Valediction"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Valediction.SetDefaults and Shoot. ReaperShark.ModifyNPCLoot requires PostPolter.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Valediction?oldid=294959"
+      ]
+    },
+    {
+      "items": [
+        "Gods' Paranoia"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll GodsParanoia.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of GodsParanoiaProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Gods'_Paranoia?oldid=285634"
+      ]
+    },
+    {
+      "items": [
+        "Hypothermia"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Hypothermia.SetDefaults and Shoot. throwTwo alternates one and two shards per use. Three uses per 12-tick animation plus one tick recovery.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Hypothermia?oldid=294553"
+      ]
+    },
+    {
+      "items": [
+        "Penumbra"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Penumbra.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of PenumbraBomb at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Penumbra?oldid=288482"
+      ]
+    },
+    {
+      "items": [
+        "Time Bolt"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TimeBolt.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of TimeBoltKnife at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Time_Bolt?oldid=301568"
+      ]
+    },
+    {
+      "items": [
+        "Dynamic Pursuer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll DynamicPursuer.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of DynamicPursuerProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Dynamic_Pursuer?oldid=301822"
+      ]
+    },
+    {
+      "items": [
+        "Eclipse's Fall"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll EclipsesFall.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of EclipsesFall_Javelin at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Eclipse's_Fall?oldid=299794"
+      ]
+    },
+    {
+      "items": [
+        "Seraphim"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Seraphim.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of SeraphimProjectile at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Seraphim?oldid=299781"
+      ]
+    },
+    {
+      "items": [
+        "Refraction Rotor"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll RefractionRotor.SetDefaults and Shoot. DraedonBag.ModifyItemLoot checks downedThanatos. Normal fire defaults to one disk.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Refraction_Rotor?oldid=295068"
+      ]
+    },
+    {
+      "items": [
+        "The Atom Splitter"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll TheAtomSplitter.SetDefaults and Shoot. DraedonBag.ModifyItemLoot checks downedArtemisAndApollo. One thrown javelin precedes secondary effects.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/The_Atom_Splitter?oldid=295055"
+      ]
+    },
+    {
+      "items": [
+        "Celestus"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll Celestus.SetDefaults and Shoot. Registered AddRecipes path. Count the first direct impact of CelestusProj at zero stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Celestus?oldid=295056"
+      ]
+    },
+    {
+      "items": [
+        "Nanoblack Reaper"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry, CalamityMod.dll NanoblackReaper.SetDefaults and Shoot. UseSpeedMultiplier returns one outside focusFlurryAttackCount and three during the excluded flurry.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Nanoblack_Reaper?oldid=303676"
+      ]
+    },
+    {
+      "items": [
+        "Cranium Smasher"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll CraniumSmasher.SetDefaults and Shoot. RavagerBody and RavagerBag registered drops. ModifyStatsExtra alternates the projectile type without changing base damage.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Cranium_Smasher?oldid=288487"
+      ]
+    },
+    {
+      "items": [
+        "Defective Sphere"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll DefectiveSphere.SetDefaults and Shoot. DeadlySphere registered drops. CanUseItem accepts up to four previously active spheres. ModifyStatsExtra picks a variant for a normal throw.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Defective_Sphere?oldid=286048"
+      ]
+    },
+    {
+      "items": [
+        "Doomsday Device"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll DoomsdayDevice.SetDefaults and Shoot. Registered Martian drops. CanUseItem checks active projectiles. DoomsdayDeviceProjectile.AI, CanDamage and CheckStealth govern the held attack.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Doomsday_Device?oldid=288488"
+      ]
+    },
+    {
+      "items": [
+        "Regulus Riot"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll RegulusRiot.SetDefaults and Shoot. AstrumDeusHead.ModifyNPCLoot checks ShouldNotDropThings before the normal reward or bag. RegulusRiotProj.OnKill gates RegulusEnergy on stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Regulus_Riot?oldid=285648"
+      ]
+    },
+    {
+      "items": [
+        "Whitewater"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll Whitewater.SetDefaults and Shoot. Leviathan.DefineAnahitaLeviathanLoot requires LastAnLStanding. WhitewaterProj.ModifyHitNPC applies a changing damageModifier. OnHitNPC spawns WhitewaterSpear.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Whitewater?oldid=301838"
+      ]
+    },
+    {
+      "items": [
+        "Spent Fuel Container"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll SpentFuelContainer.SetDefaults and Shoot. AcidRainEvent.OnModLoad registers CragmawMire in PossibleMinibossesAS and PossibleMinibossesPolter. SpentFuelContainerProjectile.OnKill creates SulphuricNukesplosion and copies stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Spent_Fuel_Container?oldid=293043"
+      ]
+    },
+    {
+      "items": [
+        "Burning Strife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll BurningStrife.SetDefaults and Shoot. GoblinSummoner registered drop. BurningStrifeProj.OnHitEffect creates an explosion and checks stealth before spawning BurningTentacle.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Burning_Strife?oldid=301852"
+      ]
+    },
+    {
+      "items": [
+        "Cursed Dagger"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll CursedDagger.SetDefaults and Shoot. Clinger registered drops. Normal Shoot adds two integer half-damage throws and returns true for the default shot. CursedDaggerProj uses local immunity and reduces damage only after the first hit.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Cursed_Dagger?oldid=296562"
+      ]
+    },
+    {
+      "items": [
+        "Ichor Spear"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll IchorSpear.SetDefaults and Shoot. Ichor Sticker registered drops. IchorSpearProj.ModifyHitNPC gates sticking on stealth. Count one initial contact.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Ichor_Spear?oldid=296947"
+      ]
+    },
+    {
+      "items": [
+        "Lunar Kunai"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll LunarKunai.SetDefaults and Shoot. AddRecipes consumes five LunarBar. Normal worlds require Moon Lord ore and the Cultist station. Shoot loops three times normally and ten with stealth. LunarKunaiProj has one penetration.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Lunar_Kunai?oldid=300858"
+      ]
+    },
+    {
+      "items": [
+        "Dimension-Tearing Disk"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll DimensionTearingDisk.SetDefaults and Shoot. DevourerofGodsHead and DevourerofGodsBag registered drops. One unrestricted disk per use. DimensionTearingDiskProjectile uses local immunity and separate StealthStrikeGrind and FriendlyLaserWallBeam behavior.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Dimension-Tearing_Disk?oldid=294543"
+      ]
+    },
+    {
+      "items": [
+        "Ghoulish Gouger"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll GhoulishGouger.SetDefaults and Shoot. Registered Polterghast and Treasure Bag drops. Shoot creates one projectile per use. Registry limits each 20-tick animation to four uses with 15 ticks of recovery. GhoulishGougerBoomerang uses local immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Ghoulish_Gouger?oldid=294546"
+      ]
+    },
+    {
+      "items": [
+        "Malachite"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "primaryUseSpeed"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll Malachite.SetDefaults and Shoot. Registered The Plaguebringer Goliath and Treasure Bag drops. CanUseItem selects MalachiteProj. UseSpeedMultiplier returns two for normal primary fire and one for stealth or alternate fire. MalachiteProj.SetDefaults uses local immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Malachite?oldid=295567"
+      ]
+    },
+    {
+      "items": [
+        "Auroradical Throw"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll AuroradicalThrow.SetDefaults and Shoot. Registered Astrum Aureus and Treasure Bag drops. AuroradicalSplitter.OnKill spawns AuroradicalStar projectiles. Count only direct hits before splitting.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Auroradical_Throw?oldid=292990"
+      ]
+    },
+    {
+      "items": [
+        "Leonid Progenitor"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll LeonidProgenitor.SetDefaults and Shoot. Registered Astrum Aureus and Treasure Bag drops. CanUseItem and Shoot distinguish primary fire from alternate fire. LeonidProgenitorBombshell.SpawnExtraProjectiles handles secondary hits.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Leonid_Progenitor?oldid=293027"
+      ]
+    },
+    {
+      "items": [
+        "Mythril Knife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll MythrilKnife.SetDefaults and Shoot. AddRecipes requires 10 Mythril Bars. MythrilKnifeProjectile.SetDefaults allows one hit. OnHitNPC gates debuffs on stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Mythril_Knife?oldid=301835"
+      ]
+    },
+    {
+      "items": [
+        "Orichalcum Spiked Gemstone"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll OrichalcumSpikedGemstone.SetDefaults and Shoot. AddRecipes requires 10 Orichalcum Bars. OrichalcumSpikedGemstoneProjectile.SetDefaults uses local immunity. Shoot sets a 600-tick stealth lifetime.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Orichalcum_Spiked_Gemstone?oldid=301834"
+      ]
+    },
+    {
+      "items": [
+        "Icebreaker"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll Icebreaker.SetDefaults and Shoot. Registered Cryogen and Treasure Bag drops. IcebreakerHammer.SetDefaults uses a 10-tick ID-static cooldown. OnHitNPC checks stealth for bursts.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Icebreaker?oldid=292373"
+      ]
+    },
+    {
+      "items": [
+        "Blast Barrel"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll BlastBarrel.SetDefaults and Shoot. Registered Wall of Flesh and Treasure Bag drops. BlastBarrelProjectile.AI and BounceEffects separate rolling contact from collision effects. ModifyStatsExtra scales vertical velocity by 0.85.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Blast_Barrel?oldid=283956"
+      ]
+    },
+    {
+      "items": [
+        "Enchanted Axe"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll EnchantedAxe.SetDefaults and Shoot. AddRecipes and the two registered anvil routes require Bones and Pearl Shards. EnchantedAxeProj.AI calls SummonAxe during flight. Count only the first impact of each unrestricted throw.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Enchanted_Axe?oldid=287786"
+      ]
+    },
+    {
+      "items": [
+        "Infested Clawmerang"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll InfestedClawmerang.SetDefaults and Shoot. Crabulon and CrabulonBag registered drops. InfestedClawmerangProj.AI gates spores on stealth. SetDefaults uses 10 ticks of ID-static immunity. No active throw limit.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Infested_Clawmerang?oldid=301832"
+      ]
+    },
+    {
+      "items": [
+        "Mycoroot"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll Mycoroot.SetDefaults and Shoot. Crabulon and CrabulonBag registered drops. Shoot creates one root before checking stealth for twelve ShroomerangSpore projectiles. MycorootProj.SetDefaults sets penetration to one.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Mycoroot?oldid=294566"
+      ]
+    },
+    {
+      "items": [
+        "Antlion Skewer"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll AntlionSkewer.SetDefaults and Shoot. Antlion registered drop. AntlionSkewerProj.AI releases sand after flight time. Count one initial hit because the skewer can land before it spits.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Antlion_Skewer?oldid=299749"
+      ]
+    },
+    {
+      "items": [
+        "Bouncing Eyeball"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll BouncingEyeball.SetDefaults and Shoot. Both enemy drops are registered. Projectile.FishingCheck_RollEnemySpawns selects IDs 586 and 587. ModifyStatsExtra multiplies knockback by three during a Blood Moon. BouncingEyeballProjectile.SetDefaults uses 10 ticks of ID-static immunity.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Bouncing_Eyeball?oldid=280620"
+      ]
+    },
+    {
+      "items": [
+        "Kylie"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll Kylie.SetDefaults and Shoot. WorldgenManagementSystem.PostWorldGen replaces Step Stool. CalamityGlobalItemLoot.ModifyItemLoot covers both crates. KylieBoomerang.AI checks stealth for steering. Local immunity and unrestricted throws allow one initial hit per use.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Kylie?oldid=299577"
+      ]
+    },
+    {
+      "items": [
+        "Fishbone Boomerang"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll. FishboneBoomerang.CanUseItem checks ownedProjectileCounts below three. Shoot creates one projectile. FishboneBoomerangProjectile.OnHitNPC gates fragments on stealth. AddRecipes uses two Sea Remains made with Desert Scourge Pearl Shards.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Fishbone_Boomerang?oldid=288346"
+      ]
+    },
+    {
+      "items": [
+        "Spore Knife"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll. SporeKnife.AddRecipes requires Jungle Spores and Stingers. WorldGen.KillTile_GetItemDrops gives item 331 from jungle plants and NPC.SpawnNPC permits Hornets before bosses. SporeKnife.Shoot uses the default projectile. SporeKnifeProj.OnHitNPC applies Poisoned for 120 ticks and OnKill gates buds on stealth.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Spore_Knife?oldid=297807"
+      ]
+    },
+    {
+      "items": [
+        "Seafoam Bomb"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll. SeafoamBomb.AddRecipes requires a Pearl Shard. PrismBack.ModifyNPCLoot gates Prism Shards on PostDS. SeafoamBomb.Shoot defaults to one bomb. SeafoamBombProj.OnKill applies area damage and emits one bubble or five with stealth. Additional contact depends on position.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Seafoam_Bomb?oldid=286846"
+      ]
+    },
+    {
+      "items": [
+        "Scourge of the Desert"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 and Calamity 2.2.4 initialized registry and CalamityMod.dll. DesertScourgeHead and DesertScourgeBag registered drops separate Classic from Expert and Master. ScourgeoftheDesert.Shoot uses one default projectile or three on stealth with StealthDamageMultiplier 0.65. ScourgeoftheDesertProj.SetDefaults uses local immunity and AI targets nearby enemies.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Scourge_of_the_Desert?oldid=256283"
+      ]
+    },
+    {
+      "items": [
+        "Nasty Cholla"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 with Calamity 2.2.4, initialized registry and CalamityMod.dll NastyCholla SetDefaults, AddRecipes and Shoot. Normal use fires one projectile at zero stealth. NastyChollaBol.CanDamage stops damage on attachment. OnKill releases needles. The stealth branch throws four balls.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Nasty_Cholla?oldid=301511"
+      ]
+    },
+    {
+      "items": [
+        "Throwing Brick"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles"
+      ],
+      "reason": "Terraria 1.4.4.9 with Calamity 2.2.4, initialized registry and CalamityMod.dll ThrowingBrick SetDefaults, AddRecipes and Shoot. Normal use fires one projectile at zero stealth. Brick.OnKill gates five half-damage fragments on stealth. CalamityPlayer.AddStartingItems and StarterBag.ModifyItemLoot give 150 bricks to new characters.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Throwing_Brick?oldid=299397"
+      ]
+    },
+    {
+      "items": [
+        "Web Ball"
+      ],
+      "fields": [
+        "damage",
+        "knockback",
+        "useTime",
+        "useAnimation",
+        "crit",
+        "velocity",
+        "projectiles",
+        "hitLimit"
+      ],
+      "reason": "Terraria 1.4.4.9 with Calamity 2.2.4, initialized registry and CalamityMod.dll WebBall SetDefaults, AddRecipes and Shoot. Normal use fires one projectile at zero stealth. The registry confirms a reusable item despite the wiki description. WebBallBol.SetDefaults sets ID-static immunity to 10 ticks, limiting one target to 60 / 10 hits per second. OnHitNPC applies buff 149 for 30 or 60 ticks. Terraria ID/BuffID.cs identifies Webbed.",
+      "sources": [
+        "https://terraria.wiki.gg/wiki/1.4.4.9",
+        "https://calamitymod.wiki.gg/wiki/2.2.4",
+        "https://calamitymod.wiki.gg/wiki/Web_Ball?oldid=299543"
+      ]
+    },
     {
       "items": [
         "Eternal Blizzard"

@@ -3,6 +3,46 @@ const assert = require('node:assert/strict');
 const { resolve } = require('../scripts/progression.cjs');
 const { analyze } = require('../scripts/analyze-progression.cjs');
 
+test('pre-boss Rogue crafts resolve from gathered materials and available stations', () => {
+  const { explain } = analyze('Classic');
+  for (const [name, needs] of [
+    ['ThrowingBrick', ['RedBrick', 'ClayBlock', 'tile:Furnaces', 'tile:WorkBenches']],
+    ['NastyCholla', ['Cactus', 'tile:WorkBenches']],
+    ['WebBall', ['Cobweb']],
+    ['Crystalline', ['CalamityMod/WulfrumKnife', 'Diamond', 'FallenStar']]
+  ]) {
+    const route = explain('CalamityMod/' + name);
+    assert.equal(route.current, 'Pre-boss');
+    assert.equal(route.status, 'matches');
+    for (const id of needs) assert(route.path.some(step => step.id === id), id);
+  }
+});
+
+test('Profaned Partisan uses Underworld drops before Providence', () => {
+  const route = analyze('Classic').explain('CalamityMod/ProfanedPartisan');
+  assert.equal(route.candidate, 'Moon Lord');
+  for (const id of ['CalamityMod/SpearofPaleolith', 'npc:CalamityMod/ImpiousImmolator']) {
+    assert(route.path.some(step => step.id === id));
+  }
+});
+
+test('Rogue victory rewards use the completed encounter and difficulty-specific source', () => {
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    const { explain } = analyze(difficulty);
+    for (const [id, stage, bag] of [
+      ['Whitewater', 'Leviathan and Anahita', 'LeviathanBag'],
+      ['RegulusRiot', 'Astrum Deus', 'AstrumDeusBag'],
+      ['CraniumSmasher', 'Ravager', 'RavagerBag'],
+      ['DimensionTearingDisk', 'The Devourer of Gods', 'DevourerofGodsBag']
+    ]) {
+      const route = explain('CalamityMod/' + id);
+      assert.equal(route.candidate, stage);
+      assert.equal(route.current, stage);
+      assert.equal(route.path.some(step => step.id === 'CalamityMod/' + bag), difficulty !== 'Classic');
+    }
+  }
+});
+
 test('cycles require an independent source and every dependency must be available', () => {
   const routes = [
     { id: 'a', needs: ['b'] }, { id: 'b', needs: ['a'] },
@@ -73,4 +113,28 @@ test('Rogue boss drops and Jungle plague recipes follow the difficulty-specific 
     assert.equal(grenade.path.some(step => step.id === 'QueenBeeBossBag'), difficulty !== 'Classic');
   }
   assert.throws(() => analyze('Unknown'), /Expected Classic/);
+});
+
+test('every Rogue milestone has a guide path or a trace with explicit player requirements', () => {
+  const weapons = require('../data/equipment/rogue/weapons.json').entries;
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    const { explain, found } = analyze(difficulty);
+    for (const { gameId, stage, approximate } of weapons) {
+      const row = explain(gameId);
+      assert.equal(approximate, false, gameId);
+      assert.equal(row.candidate ?? row.conditionalStage, stage, difficulty + ' ' + gameId);
+      if (row.status === 'conditional') {
+        assert(!found.has(gameId));
+        assert(row.assumptions.length, gameId);
+      } else assert.equal(row.status, 'matches', gameId);
+    }
+    const lemon = explain('CalamityMod/LemonNade');
+    assert.equal(lemon.candidate, null);
+    assert(lemon.assumptions.includes('Goblin Tinkerer rescued'));
+    assert(lemon.assumptions.includes('Demolitionist moved in'));
+    const system = explain('CalamityMod/SystemBane');
+    assert.equal(system.conditionalStage, 'The Plaguebringer Goliath');
+    assert(system.assumptions.some(gate => gate.includes('jungle')));
+    assert(system.path.some(step => step.id === 'CalamityMod/InfectedArmorPlating'));
+  }
 });

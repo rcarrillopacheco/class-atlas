@@ -73,6 +73,7 @@ function loadLoadout(phases, classes) {
       for (const shot of stats.projectiles) {
         assert(Number.isInteger(shot.count) && shot.count > 0, id + ' need a whole projectile count');
         assert(shot.damage === undefined || (Number.isFinite(shot.damage) && shot.damage > 0), id + ' need a positive damage share');
+        assert(shot.floorDamage === undefined || (shot.floorDamage === true && shot.damage !== undefined), id + ' need a damage share to round down');
         assert(shot.every === undefined || (Number.isInteger(shot.every) && shot.every > 1), id + ' need a whole number of uses per extra shot');
         assert(typeof shot.label === 'string' && shot.label.trim(), id + ' need a label for each projectile');
       }
@@ -103,6 +104,10 @@ function loadLoadout(phases, classes) {
     }
   }
   for (const [name, stats] of Object.entries(weaponStats)) {
+    if (stats.primaryUseSpeed !== undefined) {
+      assert(Number.isFinite(stats.primaryUseSpeed) && stats.primaryUseSpeed > 0 &&
+        stats.reviewedFields?.includes('primaryUseSpeed'), 'Review primary use speed for ' + name);
+    }
     assert(!stats.projectiles || stats.reviewedFields?.includes('projectiles'), 'Weapon stats for ' + name + ' need a review for their projectiles');
     assert(!stats.projectilePattern || stats.reviewedFields?.includes('projectilePattern'), 'Weapon stats for ' + name + ' need a review for their projectile pattern');
   }

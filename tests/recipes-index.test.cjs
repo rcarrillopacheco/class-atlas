@@ -65,7 +65,9 @@ test('game transformations reconcile the wiki snapshot without inferring access'
     assert(!crafting.recipes[row.result]?.some(recipe => recipe.stations.includes(row.station)));
   }
   const conversions = Object.values(crafting.recipes).flat().filter(r => r.stations.some(s => ['Exhume', 'Shimmer'].includes(s)));
-  assert.equal(conversions.length, 27);
+  assert.equal(conversions.length, 28);
+  assert(crafting.recipes['Gacruxian Mollusk'].some(r => r.stations.includes('Shimmer') &&
+    r.ingredients[0].name === 'Polaris Parrotfish'));
   assert(conversions.every(r => r.source === 'Terraria 1.4.4.9 with Calamity 2.2.4'));
   const { indexRoutes } = require('../src/shared/progression.js');
   const upgrades = indexRoutes(crafting.index, guide).filter(route => route.method === 'exhume');

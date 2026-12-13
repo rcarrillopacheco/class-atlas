@@ -96,15 +96,18 @@ function createRecipeExplorer(index, openGuide, world) {
       for (const source of sources[id]) {
         const { from, kind, quantity, conditions = [], specialCurrency } = source;
         const notes = conditions.map(conditionText);
+        if (source.victory) notes.push('Complete the entire boss encounter');
+        if (source.requiresBoss) notes.push('After ' + labels[source.requiresBoss].split(' · ')[0]);
         if (kind === 'global') notes.push('Eligible enemies only');
         if (source.access) {
+          if (['npc', 'item', 'shop', 'global'].includes(kind)) notes.push(source.access);
           if (source.evil) notes.push(source.evil + ' world');
           if (source.useStage) notes.push('Usable after ' + source.useStage);
           if (source.key && world.active() && !world.route(source.key)) notes.push('Key still needed');
           if (source.quest) notes.push('Quest ' + source.quest);
           if (source.stage) notes.push('After ' + source.stage);
           if (source.beforeHardmode) notes.push('Pre-Hardmode only');
-          if (source.any) notes.push('Defeat one of ' + source.any.join(', '));
+          if (source.any) notes.push((source.any.length === 1 ? 'Requires ' : 'Defeat one of ') + source.any.join(', '));
           if (source.note) notes.push(source.note);
           if (!source.referenceOnly && world.active() && !world.meetsSource(source)) notes.unshift('Access or progress still needed');
         }
@@ -117,6 +120,7 @@ function createRecipeExplorer(index, openGuide, world) {
         shown.add(key);
         const row = element('div', 'source-row');
         row.append(element('span', null, verbs[kind]), link(from), element('small', null, text));
+        if (source.seed) row.append(element('span', null, 'Plant'), link(source.seed));
         if (source.key) row.append(element('span', null, 'Requires'), link(source.key));
         detail.append(row);
       }

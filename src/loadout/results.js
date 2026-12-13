@@ -27,7 +27,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const grid = element('dl', 'stat-grid');
     grid.append(statBox('Damage', String(result.damage), result.damage !== stats.damage ? stats.damage + ' base' : 'Base'));
     if (result.canCrit) grid.append(statBox('Critical chance', round(result.crit) + '%', result.crit !== result.baseCrit ? result.baseCrit + '% base' : 'Base'));
-    const rate = result.usesPerSecond === null ? 'Channeled attack' : round(result.usesPerSecond) + ' uses per second';
+    const rate = result.usesPerSecond === null ? 'Variable attack rate' : round(result.usesPerSecond) + ' uses per second';
     grid.append(statBox('Use time', result.useTime + ' frames', rate + (result.useTime !== stats.useTime ? ' · ' + stats.useTime + ' base' : '')));
     grid.append(statBox('Knockback', round(result.knockback), result.knockback !== stats.knockback ? round(stats.knockback) + ' base' : 'Base'));
     if (result.mana !== null) grid.append(statBox('Mana cost', String(result.mana), result.mana !== stats.mana ? stats.mana + ' base' : 'Base'));
@@ -98,9 +98,11 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       step('Critical chance: ' + result.baseCrit + '% base' + (modifier?.crit ? ' ' + signed(modifier.crit, '%') + ' ' + modifier.name : '') +
         (result.critBonus ? ' ' + signed(result.critBonus, '%') + ' equipment' : '') + ' = ' + round(result.crit) + '%');
     }
-    if (modifier?.speed || result.speedBonus) {
+    if (modifier?.speed || result.speedBonus || stats.primaryUseSpeed) {
       step('Use time: ' + stats.useTime + (modifier?.speed ? ' × ' + modifier.speed + ' (' + modifier.name + ') = ' + result.itemUseTime : '') +
-        (result.speedBonus ? ', then ÷ ' + round(1 + result.speedBonus / 100) + ' for ' + signed(result.speedBonus, '%') + ' speed = ' + result.useTime : '') + ' frames');
+        (stats.primaryUseSpeed ? ' ÷ ' + stats.primaryUseSpeed + ' for primary fire' : '') +
+        (result.speedBonus ? ' ÷ ' + round(1 + result.speedBonus / 100) + ' for ' + signed(result.speedBonus, '%') + ' speed' : '') +
+        (result.speedBonus || stats.primaryUseSpeed ? ' = ' + result.useTime : '') + ' frames');
     }
     if (result.mana !== null && result.mana !== stats.mana) {
       step('Mana cost: ' + stats.mana + (modifier?.mana ? ' × ' + modifier.mana + ' (' + modifier.name + ') = ' + result.itemMana : '') +

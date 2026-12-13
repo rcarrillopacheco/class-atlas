@@ -104,14 +104,14 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const crit = canCrit ? baseCrit + (mod.crit || 0) + critBonus : null;
     const itemUseTime = mod.speed ? scaled(stats.useTime, mod.speed) : stats.useTime;
     const speedBonus = stats.noSpeed ? 0 : bonus('speed.all') + (type === 'melee' || whip ? bonus('speed.melee') : 0) + (whip ? bonus('speed.whip') : 0);
-    const useTime = Math.max(1, Math.floor(itemUseTime / (1 + speedBonus / 100) + 1e-6));
+    const speed = (1 + speedBonus / 100) * (stats.primaryUseSpeed ?? 1);
+    const useTime = Math.max(1, Math.floor(itemUseTime / speed + 1e-6));
     const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;
     const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
     const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
     const velocity = stats.velocity === undefined ? null : (stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0)) * (ammo ? quiver : 1);
     const itemAnimation = stats.useAnimation ?? stats.useTime;
     const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
-    const speed = 1 + speedBonus / 100;
     // tModLoader scales the animation in proportion to the rounded use time.
     const animationFrames = Math.max(1, Math.floor(useTime * animation / itemUseTime));
     const uses = Math.min(stats.useLimitPerAnimation ?? Infinity, Math.ceil(animationFrames / useTime));
@@ -126,7 +126,12 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     // shown damage, up to the hits per second one target can take. Other weapons count one hit per use.
     const shots = stats.projectiles || [{ count: 1 }];
     const hitsPerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1), 0);
-    const damagePerUse = shots.reduce((sum, shot) => sum + shot.count / (shot.every || 1) * (shot.damage ?? 1), 0);
+    const damagePerUse = shots.reduce((sum, shot) => {
+      const share = shot.damage ?? 1;
+      // Some attacks truncate each projectile's damage before applying critical hits.
+      const weight = shot.floorDamage && damage ? Math.floor(damage * share) / damage : share;
+      return sum + shot.count / (shot.every || 1) * weight;
+    }, 0);
     const hitsPerSecond = stats.classification === 'perHit' ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
     const critMultiplier = 1 + Math.min(crit || 0, 100) / 100;
     const meanHit = damage * (damagePerUse / hitsPerUse) * critMultiplier;

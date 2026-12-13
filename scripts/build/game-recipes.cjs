@@ -3,6 +3,7 @@ const { game, items, origin } = require('./game-items.cjs');
 
 // Tile IDs identify station types. The material catalog supplies labels for equivalent stations.
 const stations = {
+  TinkerersWorkbench: "Tinkerer's Workshop",
   WorkBenches: 'Work Bench', Anvils: 'Iron Anvil', MythrilAnvil: 'Mythril Anvil',
   DemonAltar: 'Demon Altar', LunarCraftingStation: 'Ancient Manipulator', Bookcases: 'Bookcase',
   Furnaces: 'Furnace', Loom: 'Loom', AlchemyTable: 'Alchemy Table', Solidifier: 'Solidifier',

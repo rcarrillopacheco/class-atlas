@@ -53,7 +53,7 @@ Compute uses per second as 60 times uses per animation divided by the complete c
 
 ### M4 — Complete the Rogue pilot
 
-Reconcile all 149 registered candidates, including the 84 existing entries. Classify the 65 remaining candidates and review the 46 approximate milestones. Recount before starting. Record eligibility or exclusion reasons, exact IDs, local sprites, acquisition chains, modifiers and normal attack behavior. Explain stealth effects separately. Exercise a full Rogue route through Equipment, Crafting and Loadout.
+Reconcile all 149 registered candidates. Recount displayed weapons, pending candidates and approximate milestones before each group. Record eligibility or exclusion reasons, exact IDs, local sprites, acquisition chains, modifiers and normal attack behavior. Explain stealth effects separately. Exercise a full Rogue route through Equipment, Crafting and Loadout.
 
 ### M5 — Complete equipment and acquisition coverage
 

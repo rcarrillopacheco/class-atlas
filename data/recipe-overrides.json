@@ -5,5 +5,16 @@
   },
   "about": "Manual corrections applied after registered recipes, transformations and material metadata. See README.md for the recipe format.",
   "recipes": {},
-  "materials": {}
+  "materials": {
+    "Tinkerer's Workshop": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Tinkerer%27s_Workshop",
+      "sprite": "assets/sprites/materials/tinkerers-workshop.png"
+    },
+    "Red Brick": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Red_Brick",
+      "sprite": "assets/sprites/materials/red-brick.png"
+    }
+  }
 }

@@ -22,6 +22,55 @@ function world() {
   return { ...atlas, check, inspect };
 }
 
+test('Rogue jungle crafting is open before Desert Scourge and Prism-Back drops wait for the boss', () => {
+  const { check, inspect, select } = world();
+  const gated = ['PrismShard', 'SeafoamBomb', 'FishboneBoomerang', 'ScourgeoftheDesert'];
+  assert(inspect('CalamityMod/SporeKnife'));
+  for (const name of gated) assert(!inspect('CalamityMod/' + name), name);
+  check('Desert Scourge');
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    select('world-difficulty', difficulty);
+    for (const name of gated) assert(inspect('CalamityMod/' + name), name);
+  }
+});
+
+test('early Rogue drops distinguish fishing conditions, chest access and boss requirements', () => {
+  const { inspect, check } = world();
+  const possible = name => inspect('CalamityMod/' + name);
+  assert(possible('AntlionSkewer'));
+  assert(!possible('BouncingEyeball'));
+  check('Fishing in water during a Blood Moon');
+  assert(possible('BouncingEyeball'));
+  assert(!possible('Kylie'));
+  check('Wooden Chest loot');
+  assert(possible('Kylie'));
+  check('Wooden Chest loot');
+  check('Fishing for crates in water');
+  assert(inspect('WoodenCrate') && !inspect('WoodenCrateHard') && possible('Kylie'));
+  check('Wall of Flesh');
+  assert(!inspect('WoodenCrate') && inspect('WoodenCrateHard') && possible('Kylie'));
+  assert(!possible('Mycoroot') && !possible('InfestedClawmerang'));
+  check('Crabulon');
+  assert(possible('Mycoroot') && possible('InfestedClawmerang'));
+  check('Skeletron');
+  assert(!possible('EnchantedAxe'));
+  check('Desert Scourge');
+  assert(possible('EnchantedAxe'));
+});
+
+test('Hardmode Rogue drops follow the selected underground evil', () => {
+  const { inspect, check, select } = world();
+  const dagger = () => inspect('CalamityMod/CursedDagger');
+  const spear = () => inspect('CalamityMod/IchorSpear');
+  assert(!dagger() && !spear());
+  check('Wall of Flesh');
+  assert(dagger() && spear());
+  select('world-evil', 'Corruption');
+  assert(dagger() && !spear());
+  select('world-evil', 'Crimson');
+  assert(!dagger() && spear());
+});
+
 test('Equipment dock follows character slots before opening Loadout', () => {
   const { get, select, check } = world();
   select('world-difficulty', 'Master');
@@ -207,4 +256,117 @@ test('plant growth and developer bag routes require their own unlocks', () => {
   select('world-difficulty', 'Expert');
   assert(inspect('Arkhalis'));
   assert(!inspect('Yelets'));
+});
+
+test('Rogue catches, vendors and chests require access and the corresponding milestones', () => {
+  const { check, inspect } = world();
+  const available = id => inspect('CalamityMod/' + id);
+  assert(available('Crystalline'));
+  assert(!available('Spadefish'));
+  check('Fishing in the Underground layer');
+  assert(available('Spadefish'));
+  for (const [access, boss, id] of [
+    ['Dungeon · Astral Chest', 'Astrum Aureus', 'HeavenfallenStardisk'],
+    ['Giant Clam defeated', 'Desert Scourge', 'SandDollar'],
+    ['Bandit moved in', 'Skeletron', 'Cinquedea'],
+    ['Archmage moved in', 'Cryogen', 'IceStar'],
+    ['Shady Salesman visits', 'Wall of Flesh', 'ElephantKiller']
+  ]) {
+    check(access);
+    assert(!available(id), id);
+    check(boss);
+    assert(available(id), id);
+    check(access);
+    assert(!available(id), id);
+    check(access);
+  }
+  assert(available('SnapClam') && available('Glaive'));
+  check('The Twins');
+  check('The Destroyer');
+  assert(!available('FrostyFlare'));
+  check('Skeletron Prime');
+  assert(available('FrostyFlare'));
+  assert(!available('Valediction'));
+  check('Polterghast');
+  assert(available('Valediction'));
+});
+
+test('Exo rewards depend on the last mech in both direct and bag drops', () => {
+  const { check, inspect, select } = world();
+  const rotor = () => inspect('CalamityMod/RefractionRotor');
+  const splitter = () => inspect('CalamityMod/TheAtomSplitter');
+  check('Exo Mechs');
+  assert(!rotor() && !splitter());
+  check('Thanatos defeated last');
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    select('world-difficulty', difficulty);
+    assert(rotor() && !splitter(), difficulty);
+  }
+  check('Artemis and Apollo defeated last');
+  assert(splitter());
+});
+
+test('early Rogue crafting separates rescues, shops, planting and evil-boss materials', () => {
+  const { check, inspect, select } = world();
+  const available = id => inspect('CalamityMod/' + id);
+  check('Demolitionist moved in');
+  assert(!available('LemonNade'));
+  check('Goblin Tinkerer rescued');
+  assert(available('LemonNade'));
+  check('Dryad moved in');
+  check('Pumpkin patch on grass');
+  assert(!available('Pumpkaboom'));
+  check('Eye of Cthulhu');
+  assert(available('Pumpkaboom'));
+  check('Pumpkin patch on grass');
+  assert(!available('Pumpkaboom'));
+  assert(!available('SludgeSplotch'));
+  check('Eater of Worlds or Brain of Cthulhu');
+  for (const evil of ['Crimson', 'Corruption']) {
+    select('world-evil', evil);
+    assert(available('SludgeSplotch') && available('InfernalKris'));
+  }
+  check('Abyss · Ancient Treasure Chest');
+  assert(!available('Lionfish'));
+  check('Skeletron');
+  assert(available('Lionfish') && available('MetalMonstrosity'));
+});
+
+test('mechanical tier, specific Twins drops and lab access are independent', () => {
+  const { check, inspect, select } = world();
+  const pulse = () => inspect('CalamityMod/PulseGrenade');
+  check('Wall of Flesh');
+  check('The Destroyer');
+  check('Draedon laboratory chest');
+  assert(!pulse());
+  check('Decrypt a schematic from the lab in the large planetoid in the sky');
+  assert(!pulse());
+  check('The Twins');
+  assert(pulse());
+  select('world-ore', 'Vanilla altars');
+  assert(!pulse());
+  check('Second altar');
+  assert(pulse());
+  check('Draedon laboratory chest');
+  assert(!pulse());
+});
+
+test('all Rogue recipes and sources resolve in a fully progressed profile across difficulties', () => {
+  const { check, inspect, select, get, classes } = world();
+  const boxes = find(get('world-checks'), el => el.type === 'checkbox');
+  assert.equal(new Set(boxes.map(box => box.value)).size, boxes.length);
+  for (const box of boxes) box.checked = true;
+  boxes[0].dispatchEvent(new Event('change'));
+  for (const difficulty of ['Classic', 'Expert', 'Master']) {
+    select('world-difficulty', difficulty);
+    for (const weapon of classes.rogue.weapons) assert(inspect(weapon.gameId), difficulty + ' ' + weapon.name);
+  }
+  check('Exo Mechs');
+  assert(!inspect('CalamityMod/ScarletDevil'));
+  check('Exo Mechs');
+  check('Supreme Calamitas');
+  assert(!inspect('CalamityMod/ScarletDevil'));
+  assert(inspect('CalamityMod/Supernova'));
+  check('Solar Eclipse');
+  assert(!inspect('CalamityMod/Supernova'));
 });

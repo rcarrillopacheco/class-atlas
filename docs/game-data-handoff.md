@@ -4,19 +4,31 @@ Follow the [fixed-snapshot plan](game-data-plan.md). The working branch is `code
 
 ## M7B — Estimate classification and comparisons
 
-Run `npm run estimates:audit` for the report included under `estimates` in the full audit. The 1,074 unique IDs across 1,075 class entries have 179 reviewed estimates, 511 basic estimates and 384 per-hit results. The latter include 140 autonomous summons, 82 variable attacks and 162 channel attacks without a supported interval (109 Melee, 47 Mage, 6 Rogue).
+Run `npm run estimates:audit` for the report included under `estimates` in the full audit. The 1,139 unique IDs across 1,140 class entries have 312 reviewed estimates, 433 basic estimates and 394 per-hit results. These include 140 autonomous summons and 232 attacks with unknown timing.
 
 The six Ranged channel cases were checked against the shipped assembly. Chicken Cannon, Mineral Mortar and Surge Driver have explicit intervals. Barracuda Gun depends on release and contact. Contagion and Riftburst ramp up over time. Preserve per-hit comparisons for these three until a supported model covers those conditions. Use the saved timing sources in the overrides.
 
-### Next chunk — M4 Rogue pilot
+### M4 — Pre-boss Rogue crafts
 
-Recount registered candidates, displayed items and approximate stages before editing. Start with a bounded group at the earliest applicable milestone. Follow the plan for sources, eligibility, sprites, crafting, progression and zero-stealth behavior. Keep the remaining groups in the handoff.
+Nasty Cholla, Throwing Brick and Web Ball have verified pre-boss crafting routes, local sprites, modifier eligibility and normal attack reviews. The registry and WebBallBol.OnHitNPC take precedence over the wiki for Web Ball’s reuse and one-second stealth debuff. Throwing Brick also comes from a new character’s Starter Bag. See the review reasons in `data/stats-overrides.json`.
+
+### M4 — Jungle and Desert Scourge
+
+Spore Knife is available pre-boss. Fishbone Boomerang and Seafoam Bomb require Desert Scourge materials. Scourge of the Desert comes from the boss or its bag. The four reviewed routes resolve in Classic, Expert and Master. Fishbone Boomerang compares damage per hit because return time limits throws.
+
+### M4 — Reviewed throws and encounter rewards
+
+The Rogue catalog covers all 149 registered candidates. Spadefish counts as a Rogue weapon even though it can mine. Heavenfallen Stardisk comes from the Astral Chest. All 149 weapons have normal-attack reviews. The estimate audit reports 133 reviewed DPS estimates and 16 per-hit comparisons. Preserve the timing limits recorded in the overrides and the alternate throws on Spear of Destiny, Hypothermia and Reality Rupture. For Urchin Stinger and Utensil Poker the game truncates individual projectile damage before critical strikes. Use the initialized registry and the pinned CalamityMod.dll when the published description differs.
+
+### M7C — Remaining estimate coverage
+
+The remaining 433 basic estimates span Mage (174), Melee (250) and Summoner (9). Follow the weapon review workflow in CONTRIBUTING.md, starting with Mage. Its pre-boss tier contains 24 basic estimates and one per-hit comparison. Check existing per-hit behavior alongside the basic models. Preserve per-hit comparisons wherever release, return or active-projectile limits prevent a sustained estimate.
 
 ## Current snapshot and open work
 
 - **M1–M3** — Static export, persistent ID mapping, recipe and source exploration, cached evidence, progression analysis and shared world profiles work. The registry contains 8,247 items and 4,967 recipes. Continue localization, sprites, identity migration, environmental sources and verified milestones with each group.
-- **M4** — 84 Rogue weapons and 22 shared armor entries are linked. Review the remaining 65 candidates and 46 approximate milestones.
-- **M5** — The catalog includes 120 armor entries and 202 displayed accessories. Audit candidates include 489 functional accessories, including 74 potential wings, and 149 tools. Verify eligibility. The 113 ammo candidates are already represented in the Loadout selector. Count selector and catalog coverage separately. Of the displayed items, 32 lack a registered source but have supplementary information. Two supplementary transformations still require review.
+- **M4** — All 149 registered Rogue weapons and 22 shared armor entries are linked. No pending candidates or approximate milestones remain. The default guide resolves 97 weapons directly. The other 52 require explicit access or discoveries. Check the item trace for the specific player requirements on conditional routes.
+- **M5** — The catalog includes 120 armor entries and 202 displayed accessories. Audit candidates include 489 functional accessories, including 74 potential wings, and 148 tools. Verify eligibility. The 113 ammo candidates are already represented in the Loadout selector. Count selector and catalog coverage separately. Of the displayed items, 34 lack a registered source but have supplementary information. Two supplementary transformations still require review.
 - **M6** — Complete for current Loadout coverage. The 1,244 protocol 2 equipment cases include 691 accessories, 378 pieces, 163 combinations, one baseline, four stacks, two empty controls and five conditional comparisons. Zero unstable samples. Reuse [saved observations](../data/game/equipment-effects.json). Both prior normalized captures matched SHA-256 `ea2539a1949ccd13a402a9cbb917c165f26ff21a708545904c2d06bf4c99e5fc`. Preserve equipment lab files and controls.
 - **M6 integration** — 81 selectable weapon modifiers, 23 accessory prefixes and 4,391 ammo combinations for 223 displayed weapons. The additional 24 sampled ammo pairs belong to the Clentaminators and Flare Gun. No wings are currently displayed. The exclusivity test injects registry wings. Retest with actual additions.
 - **M7A** — Complete. Loadout uses one calculated result. The fixed game snapshot, offline build and manual same-patch verification tools remain.
@@ -24,4 +36,4 @@ Recount registered candidates, displayed items and approximate stages before edi
 
 ## Last checks
 
-All 43 Node tests passed. Both audit commands agreed on the classification totals with no missing reasons or orphaned weapon overrides. Offline Edge checks covered 12 weapons in both themes at 390 and 1,256 CSS pixels, expanded details, ammo, armor, modifiers and view switching. Repeat the full cross-feature matrix before final delivery.
+All 61 Node tests passed. The data and estimate audits agree, with no missing explanations, stale overrides, orphaned weapon overrides or missing sprites. All 149 Rogue milestones match their direct or conditional traces in Classic, Expert and Master. The built HTML tests exercise the whole catalog and check Rogue per-hit modifier rankings. Offline Edge checks covered the 73 most recently reviewed attacks at 390 and 1,256 CSS pixels in both themes, including base values, timing, projectile assumptions, exclusions, comparison results and review links. The final cross-feature matrix remains open under M8.

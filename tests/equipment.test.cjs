@@ -72,7 +72,9 @@ console.log('Class checks passed.',{ranged:classes.ranged.weapons.length+' weapo
 // Rogue: check the real selector option, catalog metadata, all filters and embedded PNG sprites.
 assert(get('player-class').children.some(option=>option.value==='rogue'&&option.text==='Rogue'));
 const rogue=classes.rogue;
-assert.equal(rogue.weapons.length,84);
+const registeredRogue = require('../data/game/registry.json').items.filter(i => i.damageClass === 'CalamityMod/RogueDamageClass');
+assert.equal(registeredRogue.length,149);
+assert.deepEqual(rogue.weapons.map(w=>w.gameId).sort(),registeredRogue.map(i=>i.id).sort());
 assert.equal(rogue.armor.length,22);
 for(const name of ['Forbidden Circlet','Gem Tech armor']) assert(rogue.armor.some(item=>item.name===name));
 assert(rogue.weapons.every(i=>typeof i.approximate==='boolean' && (!i.approximate || i.note.includes('Earliest unlock not verified.'))));
