@@ -4,6 +4,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     weapons: new Map(group.weapons.map(item => [item.name, item])),
     armor: new Map(group.armor.map(item => [item.name, item]))
   }]));
+  byClass[''] = { weapons:new Map(classes[''].weapons.map(i=>[i.name,i])), armor:new Map(classes[''].armor.map(i=>[i.name,i])) };
   const ammoGear = new Map(loadout.supplies.filter(item => item.kind === 'Ammunition').map(item => [item.gameId, item]));
   const ammoByType = groupItems(Object.values(loadout.ammunition).sort(byName), item => item.ammo);
   const ammoSelect = document.querySelector('#loadout-ammo');
@@ -29,21 +30,37 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   const loadoutSort = document.querySelector('#loadout-sort');
   const weaponButton = document.querySelector('#loadout-weapon-button'), modifierButton = document.querySelector('#loadout-modifier-button');
   const armorButton = document.querySelector('#loadout-armor-button');
-  loadoutClass.replaceChildren(...classOptions());
+  loadoutClass.replaceChildren(new Option('All classes',''), ...classOptions());
   loadoutPhase.replaceChildren(new Option('All phases', ''), ...phaseNames.map(name => new Option(name, name)));
   const modifierById = new Map(loadout.modifiers.map(modifier => [modifier.id, modifier]));
-  const picker = createPicker();
+  let visible = false, matchedVariants;
+  let category = 'Weapons', target = -1, ready = false, previous, latest;
+  const filter = gearFilter(atlas,ui('build-filter'),ui('build-chips'),() => picker.refresh());
+  const picker = createPicker(() => {
+    const accepts = filter.prepare(loadoutClass.value, category === 'Weapons', ['Accessories','Armor','Wings'].includes(category));
+    matchedVariants = accepts.variants;
+    return name => {
+      if (!name) return true;
+      if (category === 'Weapons') return accepts(byClass[loadoutClass.value].weapons.get(name));
+      if (category === 'Armor') return accepts(byClass[''].armor.get(name));
+      if (category === 'Accessories' || category === 'Wings') {
+        const item = accessoryByName.get(name);
+        return !!item.wings === (category === 'Wings') && accepts(item);
+      }
+      return true;
+    };
+  }, () => {
+    if (target >= 0) {
+      target = -1;
+      renderLoadout();
+    }
+  });
+
   const { renderResult, renderBonuses, renderCompare } = createLoadoutResults(atlas, calculator, id => {
     loadoutModifier.value = id;
     renderLoadout();
   });
 
-  function prepareLoadout() {
-    if (loadoutClass.dataset.ready) return false;
-    loadoutClass.dataset.ready = 'true';
-    loadoutClass.value = equipmentClass();
-    return true;
-  }
 
   // Progress. The phase narrows weapons and armor to that part of the game, and the milestone caps the range. Without
   // a milestone the cap is the end of the phase. Accessories carry over between phases, so only the cap limits them.
@@ -65,7 +82,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       loadoutStage.value = '';
       return '. Loadout now shows every phase because this unlock is unverified';
     }
-    const cap = progressCap(), reached = reachedStages(cap);
+    const cap = progressCap(), reached = atlas.browse.reached(cap);
     const later = Boolean(reached && !reached.has(stage));
     const outside = Boolean(loadoutPhase.value && !phases[loadoutPhase.value].includes(stage));
     if (outside) {
@@ -78,7 +95,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }
 
   function loadoutItems(kind, table) {
-    const reached = reachedStages(progressCap()), phase = loadoutPhase.value;
+    const reached = atlas.browse.reached(progressCap()), phase = loadoutPhase.value;
     const selected = kind === 'weapons' ? loadoutWeapon.value : loadoutArmor.value;
     return classes[loadoutClass.value][kind].filter(item => table[item.name] && (!reached || reached.has(item.stage)) &&
       (item.name === selected || atlas.world.allows(item)) &&
@@ -87,6 +104,12 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function loadoutOptions(select, items, groups, groupKey, first) {
     select.replaceChildren(...(first ? [first] : []));
     const option = item => new Option(item.name, item.name);
+    const previous = select === loadoutWeapon || select === loadoutArmor ? select.dataset.preferred : '';
+    if (previous && !items.some(item => item.name === previous)) {
+      const held = new Option(previous, previous);
+      held.hidden = true;
+      select.append(held);
+    }
     if (loadoutSort.value === 'name') {
       select.append(...[...items].sort(byName).map(option));
       return;
@@ -101,20 +124,21 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       select.append(group);
     }
   }
-  const loadoutWeaponItem = () => byClass[loadoutClass.value].weapons.get(loadoutWeapon.value);
+  const loadoutWeaponItem = () => byClass[''].weapons.get(loadoutWeapon.value);
   // keepHead keeps the chosen headpiece when the armor set stays the same.
   function fillLoadout(keepHead = true, { weapon: preferredWeapon = loadoutWeapon.value, armor: preferredArmor = loadoutArmor.value } = {}) {
     const weapons = loadoutItems('weapons', loadout.weapons), armor = loadoutItems('armor', loadout.armor);
     const previousArmor = loadoutArmor.value;
+    loadoutWeapon.dataset.preferred = preferredWeapon;
+    loadoutArmor.dataset.preferred = preferredArmor;
     loadoutOptions(loadoutWeapon, weapons, stageOrder, 'stage');
-    loadoutWeapon.value = weapons.some(item => item.name === preferredWeapon) ? preferredWeapon : weapons[0]?.name || '';
+    loadoutWeapon.value = preferredWeapon;
     loadoutOptions(loadoutArmor, armor, stageOrder, 'stage', new Option('No armor', ''));
-    loadoutArmor.value = armor.some(item => item.name === preferredArmor) ? preferredArmor : '';
+    loadoutArmor.value = preferredArmor;
     document.querySelector('#loadout-summary').textContent = weapons.length + ' weapons and ' + armor.length + ' armor choices' +
       (loadoutPhase.value ? ' in ' + loadoutPhase.value : '');
     fillModifiers();
     fillHeads(keepHead && loadoutArmor.value === previousArmor);
-    equipped = equipped.map(name => name && phaseAllowed(accessoryByName.get(name)) ? name : '');
     renderSlots();
     renderLoadout();
   }
@@ -195,7 +219,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         inactive.delete(i);
         continue;
       }
-      const blocked = i >= count ? 'locked' : equipped[i] ? 'occupied' : !phaseAllowed(item) ? 'outside phase' :
+      const blocked = i >= count ? 'locked' : equipped[i] ? 'occupied' :
         conflict(item) ? 'incompatible' : '';
       if (!blocked) {
         equipped[i] = name;
@@ -218,13 +242,13 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       ...Array.from({ length: count }, (_, i) => new Option('Slot ' + (i + 1) + ' · ' + (equipped[i] || 'Empty'), String(i))));
     dockTarget.value = previousTarget && Number(previousTarget) < count ? previousTarget : '';
   }
-  function equipItem(item) {
+  function equipItem(item,variant) {
     if (item.phase) return equipAccessory(item);
-    prepareLoadout();
     const classChanged = loadoutClass.value !== equipmentClass();
     loadoutClass.value = equipmentClass();
     const moved = reveal(item.stage);
     fillLoadout(!classChanged, atlas.isAtlasWeapon(item) ? { weapon: item.name } : { armor: item.name });
+    if (variant) pick(loadoutHead, String(loadout.armor[item.name].variants.indexOf(variant)));
     dockStatus.textContent = 'Equipped ' + item.name + moved + '.';
   }
   function conflict(item, replacing = -1) {
@@ -252,18 +276,17 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         '. Choose slot ' + (equipped.indexOf(blockedBy) + 1) + ' to replace it.';
       return;
     }
-    const firstVisit = prepareLoadout();
     const moved = phaseAllowed(item) ? '' : reveal(item.stage || phases[item.phase]?.[0] || '');
     slots[target] = item.name;
     equipped = slots;
     dockTarget.value = '';
-    fillLoadout(!firstVisit);
+    fillLoadout();
     dockStatus.textContent = 'Equipped ' + item.name + ' in slot ' + (target + 1) + moved + '.';
   }
   // Recordings depend on tracks and have no fixed milestone.
   function phaseAllowed(item) {
     if (!item) return false;
-    if (item.stage && progressCap()) return reachedStages(progressCap()).has(item.stage);
+    if (item.stage && progressCap()) return atlas.browse.reached(progressCap()).has(item.stage);
     if (item.phase === 'Music tracks') return !progressCap();
     const phase = phaseOf(progressCap());
     return !phase || phaseNames.indexOf(item.phase) <= phaseNames.indexOf(phase);
@@ -289,7 +312,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       const chosen = accessoryByName.get(name);
 
       const options = loadout.accessories.filter(item => item.name === name || (phaseAllowed(item) && atlas.world.allows(item) &&
-        !conflict(item, i) && (!relevantOnly.checked || suitsWeapon(item, probe, type))));
+        !conflict(item, i) && (item.wings || !relevantOnly.checked || suitsWeapon(item, probe, type))));
       const select = element('select');
       select.id = 'accessory-slot-' + (i + 1);
       select.hidden = true;
@@ -304,7 +327,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       });
       const button = element('button', 'slot-button');
       button.type = 'button';
-      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', 'picker-list');
       button.setAttribute('aria-label', 'Slot ' + (i + 1) + ', ' + (chosen ? chosen.name : 'empty') + '. Choose an accessory');
       const body = element('span', 'slot-body');
       body.append(element('span', 'slot-label', 'Slot ' + (i + 1)), element('span', 'slot-name', chosen ? chosen.name : 'Choose an accessory'));
@@ -411,14 +434,20 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function estimate({ weapon = loadoutWeaponItem(), modifier = modifierById.get(loadoutModifier.value), effects = gearEffects() } = {}) {
     return weapon ? finalStats(weapon, modifier, effects) : null;
   }
-  const scoreFor = choices => { const result = estimate(choices); return result ? scoreText(result) : ''; };
+  function compareScore(next) {
+    const current = estimate();
+    if (!current || (next.estimate === null) !== (current.estimate === null)) return scoreText(next);
+    const diff = Math.round(scoreOf(next))-Math.round(scoreOf(current));
+    return scoreText(next) + (diff ? ' (' + signed(diff,'') + ')' : '');
+  }
+  const scoreFor = choices => { const result = estimate(choices); return result ? compareScore(result) : ''; };
 
   function weaponInfo(name, withScore) {
-    const item = byClass[loadoutClass.value].weapons.get(name);
-    if (!item) return { label: 'No weapons obtainable yet', meta: 'Choose a later milestone', empty: true, disabled: true };
+    const item = byClass[loadoutClass.value].weapons.get(name) || byClass[''].weapons.get(name);
+    if (!item) return { label:'Choose a weapon', meta:'Browse weapons', empty:true };
     const stats = loadout.weapons[name];
     return { label: name, sprite: item.sprite, meta: [item.kind, stats.damage + ' damage', withScore ? '' : item.stage].filter(Boolean).join(' · '),
-      score: withScore ? scoreFor({ weapon: item, modifier: null }) : '' };
+      score: withScore ? scoreFor({ weapon: item, modifier: modifiersFor(stats).find(m=>m.id === loadoutModifier.value) || null }) : '' };
   }
   function modifierInfo(id, withScore) {
     const modifier = modifierById.get(id);
@@ -429,9 +458,10 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function armorInfo(name, withScore) {
     const entry = loadout.armor[name];
     if (!entry) return { label: 'No armor', meta: 'No set bonus', empty: true, score: withScore ? scoreFor({ effects: gearEffects({ armor: null }) }) : '' };
-    const item = byClass[loadoutClass.value].armor.get(name);
-    const variant = name === loadoutArmor.value ? currentArmor().variant : entry.variants[suitedVariant(entry.variants)];
-    return { label: name, sprite: item?.sprite, meta: accessorySummary(variant) || 'Set bonus listed as text',
+    const item = byClass[''].armor.get(name);
+    const variant = name === loadoutArmor.value ? currentArmor().variant :
+      matchedVariants?.get(item) || entry.variants[suitedVariant(entry.variants)];
+    return { label: name, sprite: item?.sprite, meta: [variant.name,accessorySummary(variant) || 'Set bonus listed as text'].filter(Boolean).join(' · '),
       score: withScore ? scoreFor({ effects: gearEffects({ armor: variant }) }) : '' };
   }
   function accessoryInfo(name, slot) {
@@ -441,19 +471,108 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     if (!item) return { label: 'Empty', meta: 'No accessory in this slot', empty: true, score };
     return { label: name, sprite: item.sprite, meta: accessorySummary(item), score };
   }
-  const estimateNote = 'Estimates use the rest of your current loadout.';
-  weaponButton.addEventListener('click', () => picker.open({ title: 'Choose a weapon', noun: 'weapon', nouns: 'weapons', sortable: true,
-    select: () => loadoutWeapon, describe: option => weaponInfo(option.value, true), note: 'Estimates use your armor and accessories, without a modifier. Selected ammo applies to compatible weapons.' }));
-  modifierButton.addEventListener('click', () => picker.open({ title: 'Choose a modifier', noun: 'modifier', nouns: 'modifiers',
-    select: () => loadoutModifier, describe: option => modifierInfo(option.value, true), note: estimateNote }));
-  armorButton.addEventListener('click', () => picker.open({ title: 'Choose armor', noun: 'armor set', nouns: 'armor sets', sortable: true,
-    select: () => loadoutArmor, describe: option => armorInfo(option.value, true), note: estimateNote + ' Multi-class sets use the headpiece that suits the weapon.' }));
-  function openSlot(i) {
-    picker.open({ title: 'Choose an accessory for slot ' + (i + 1), noun: 'accessory', nouns: 'accessories', sortable: true,
-      select: () => slotSelects[i], describe: option => accessoryInfo(option.value, i),
-      note: estimateNote + (relevantOnly.checked ? ' Only accessories for this weapon’s class are listed.' : '') });
+  function snapshot() {
+    const id = name => accessoryByName.get(name)?.gameId;
+    return { weapon: loadoutWeaponItem()?.gameId, armor: byClass[''].armor.get(loadoutArmor.value)?.gameIds,
+      variant: currentArmor()?.variant.name, modifier: loadoutModifier.value, ammo: ammoSelect.value,
+      slots: slotCount.value, equipped: equipped.map(id), inactive: [...inactive].map(([i,n]) => [i,id(n)]),
+      prefixes: [...prefixes].map(([key,p]) => [key,p.id]) };
   }
-
+  function restore(data) {
+    const byId = new Map(loadout.accessories.map(a=>[a.gameId,a]));
+    prefixes.clear(); inactive.clear(); equipped = [];
+    slotCount.value = ['5','6','7'].includes(data.slots) ? data.slots : '5';
+    const entries = Array.isArray(data.equipped) ? data.equipped.slice(0,7).map((v,i)=>[i,v]) : [];
+    for (const entry of entries.concat(Array.isArray(data.inactive) ? data.inactive : [])) {
+      if (!Array.isArray(entry)) continue;
+      const [i,id] = entry, item = byId.get(id);
+      if (Number.isInteger(i) && i >= 0 && i < 7 && item && !conflict(item,i)) equipped[i] = item.name;
+    }
+    for (const pair of Array.isArray(data.prefixes) ? data.prefixes : []) {
+      if (!Array.isArray(pair)) continue;
+      const p = loadout.accessoryPrefixes.find(p=>p.id === pair[1] && !p.excludedIds.includes(pair[0]));
+      if (p) prefixes.set(pair[0],p);
+    }
+    const weapon = classes[''].weapons.find(w=>w.gameId === data.weapon);
+    const armor = classes[''].armor.find(a=>Array.isArray(data.armor) && a.gameIds.join() === data.armor.join());
+    ready = false;
+    target = -1;
+    fillLoadout(false,{weapon:weapon?.name || '',armor:armor?.name || ''});
+    const index = loadout.armor[armor?.name]?.variants.findIndex(v=>v.name === data.variant);
+    if (index >= 0) loadoutHead.value = String(index);
+    loadoutModifier.value = [...loadoutModifier.children].some(o=>o.value === data.modifier) ? data.modifier : '';
+    ammoSelect.value = [...ammoSelect.children].some(o=>o.value === data.ammo) ? data.ammo : '';
+    ready = true;
+    renderSlots();
+    renderLoadout();
+  }
+  function saveBuild() {
+    const next = snapshot();
+    if (JSON.stringify(latest) !== JSON.stringify(next)) {
+      previous = latest;
+      latest = next;
+      saveLocal('build-v1',next);
+    }
+    ui('undo').disabled = !previous;
+  }
+  ui('undo').addEventListener('click', () => {
+    if (!previous) return;
+    const old = previous;
+    latest = previous = null;
+    restore(old);
+  });
+  ui('clear-build').addEventListener('click', () => {
+    if (confirm('Remove all equipped items and modifiers?')) restore({slots:slotCount.value});
+  });
+  function isEquipped(item) {
+    return equipped.includes(item.name) || item.name === loadoutWeapon.value || item.name === loadoutArmor.value;
+  }
+  function browse(kind, slot = -1, keep = false) {
+    category = kind;
+    target = slot;
+    ui('loadout-picker').dataset.category = kind;
+    const index = slot >= 0 ? slot : equipped.indexOf('');
+    slotButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index && ['Accessories','Wings'].includes(kind))));
+    const tabs = ui('browse-tabs');
+    tabs.replaceChildren();
+    for (const name of ['Weapons','Armor','Accessories','Wings','Ammo']) {
+      if (name === 'Ammo' && ui('loadout-ammo-field').hidden) continue;
+      tabs.append(action(name,()=>browse(name),name === kind));
+    }
+    if (!keep) renderSuggestions(loadoutWeaponItem(),estimate());
+    const configs = {
+      Weapons: ['Choose a weapon','weapon','weapons',loadoutWeapon, name=>weaponInfo(name,true)],
+      Armor: ['Choose armor','armor set','armor sets',loadoutArmor, name=>armorInfo(name,true)],
+      Modifier: ['Choose a modifier','modifier','modifiers',loadoutModifier, id=>modifierInfo(id,true)],
+      Ammo: ['Choose ammunition','ammo','ammo',ammoSelect, id => {
+        const item = ammoGear.get(id);
+        const weapon = loadoutWeaponItem();
+        return {label:loadout.ammunition[id]?.name || 'Base weapon only',sprite:item?.sprite,
+          meta:atlas.world.status(item),score:weapon ? compareScore(finalStats(weapon,modifierById.get(loadoutModifier.value),gearEffects(),id)) : ''};
+      }]
+    };
+    const accessory = !configs[kind];
+    if (accessory && index < 0) {
+      for (const [i,name] of equipped.entries()) tabs.append(action('Replace '+name,()=>browse(kind,i,true)));
+    }
+    if (accessory && slot < 0 && index >= 0) {
+      const wings = equipped.findIndex(name=>accessoryByName.get(name)?.wings);
+      if (kind === 'Wings' && wings >= 0) tabs.append(action('Replace '+equipped[wings],()=>browse(kind,wings,true)));
+    }
+    if (slot >= 0) tabs.append(action('Cancel replacement',()=>browse(kind,-1,true)));
+    const config = configs[kind] || [index < 0 ? 'Full · choose a slot to replace' :
+      (equipped[index] ? 'Replace '+equipped[index] : 'Add to slot '+(index+1)), 'accessory','accessories',
+      slotSelects[index] || element('select'), name=>accessoryInfo(name,index)];
+    const [title,noun,nouns,select,describe] = config;
+    ui('build-refine').hidden = kind === 'Ammo' || kind === 'Modifier';
+    picker.open({ title,noun,nouns,select:()=>select,sortable:kind !== 'Modifier' && kind !== 'Ammo',
+      describe:option=>describe(option.value),verb:accessory ? equipped[index] ? 'Replace' : 'Add' : 'Equip',
+      note:accessory ? 'Select an occupied slot to replace conflicting gear.' : '' },keep);
+  }
+  weaponButton.addEventListener('click',()=>browse('Weapons'));
+  modifierButton.addEventListener('click',()=>browse('Modifier'));
+  armorButton.addEventListener('click',()=>browse('Armor'));
+  function openSlot(i) { browse(accessoryByName.get(equipped[i])?.wings ? 'Wings' : 'Accessories',i); }
   // Suggestions rank the accessories available at this point by how much each raises the weapon's estimate with the
   // current gear. Bonuses that are only text cannot be ranked, so they are left to the slot lists.
   function renderSuggestions(weapon, result) {
@@ -461,17 +580,17 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     suggestionButtons = [];
     suggestionBox.hidden = !weapon;
     if (!weapon) return;
-    const base = scoreOf(result), free = equipped.indexOf(''), perSecond = result.estimate !== null;
+    const base = scoreOf(result), free = target >= 0 ? target : equipped.indexOf(''), perSecond = result.estimate !== null;
 
     const ranked = loadout.accessories
-      .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !conflict(item) && Object.keys(item.effects).length)
-      .map(item => ({ item, gain: base ? scoreOf(estimate({ effects: gearEffects({ accessories: [...equipped, item.name] }) })) / base - 1 : 0 }))
+      .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !conflict(item,free) && !equipped.includes(item.name) && Object.keys(item.effects).length)
+      .map(item => ({ item, gain: base ? scoreOf(estimate({ effects: gearEffects({ accessories: equipped.map((n,i)=>i===free ? item.name : n) }) })) / base - 1 : 0 }))
       .filter(entry => entry.gain >= 0.0005)
       .sort((a, b) => b.gain - a.gain || byName(a.item, b.item))
       .slice(0, 4);
     const head = element('div', 'suggestions-head');
     head.append(element('h4', null, 'Suggested for ' + weapon.name),
-      element('p', null, (free < 0 ? 'All slots are full. Empty one to add a suggestion. ' : '') + 'Ranked by how much each raises ' +
+      element('p', null, (free < 0 ? 'Select a slot to compare replacements. ' : '') + 'Ranked by how much each raises ' +
         (perSecond ? 'the damage per second estimate' : 'damage per hit') + ' with your current gear. Bonuses shown only as text are not ranked.'));
     suggestionBox.append(head);
     if (!ranked.length) {
@@ -486,7 +605,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       const name = element('span', 'suggestion-name', item.name);
       name.title = accessorySummary(item);
       text.append(name, element('span', 'change up', signed(Math.round(gain * 1000) / 10, '%') + (perSecond ? ' DPS' : ' damage')));
-      const add = element('button', 'suggestion-add', 'Add');
+      const add = element('button', 'suggestion-add', equipped[free] ? 'Replace' : 'Add');
       add.type = 'button';
       add.disabled = free < 0;
       add.setAttribute('aria-label', 'Add ' + item.name + (free < 0 ? '' : ' to slot ' + (free + 1)));
@@ -498,9 +617,10 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     suggestionBox.append(list);
   }
   function addSuggestion(name) {
-    const slot = equipped.indexOf('');
-    if (slot < 0 || conflict(accessoryByName.get(name))) return;
+    const slot = target >= 0 ? target : equipped.indexOf('');
+    if (slot < 0 || conflict(accessoryByName.get(name),slot)) return;
     equipped[slot] = name;
+    target = -1;
     renderSlots();
     renderLoadout();
     (suggestionButtons.find(button => !button.disabled) || slotButtons[slot]).focus();
@@ -527,7 +647,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const notice = document.querySelector('#world-loadout');
     notice.hidden = !atlas.world.active();
     if (!notice.hidden) {
-      const set = byClass[loadoutClass.value].armor.get(loadoutArmor.value);
+      const set = byClass[''].armor.get(loadoutArmor.value);
       const piece = armor?.variant.pieceId;
       const required = armor?.variant.requires;
       const selectedSet = set && (piece || required) ? { ...set, name: set.name + ' · ' + armor.variant.name,
@@ -546,12 +666,24 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     }
     renderBonuses(armor, accessories, effects, result, prefixes);
     renderCompare(weapon, modifier, effects);
+    if (target >= equipped.length) target = -1;
+    if (category === 'Ammo' && ui('loadout-ammo-field').hidden) category = 'Weapons';
+    ui('estimate').textContent = (result ? scoreText(result) : 'Choose a weapon') + ' · ' + (effects.defense || 0) + ' defense';
+    const outside = [weapon, byClass[''].armor.get(loadoutArmor.value), ammoGear.get(ammoSelect.value), ...accessories].filter(i => i &&
+      (!phaseAllowed(i) || !atlas.world.allows(i) || (i.stage && !i.phase && !i.supply && loadoutClass.value &&
+      !atlas.browse.owners(i).some(o=>o.id===loadoutClass.value))));
+    ui('outside').textContent = outside.length ? 'Outside filters · ' + outside.map(i=>i.name).join(', ') : '';
     renderSuggestions(weapon, result);
+    if (ready) {
+      saveBuild();
+      if (visible) browse(category,target,true);
+    }
     syncControls();
   }
 
   function viewChanged(name) {
-    if (name === 'loadout' && prepareLoadout()) fillLoadout(false);
+    visible = name === 'loadout';
+    if (visible) browse(category,target,true);
     if (name !== 'equipment') dockStatus.textContent = '';
     if (name !== 'loadout' && !dockReturn.hidden) {
       dockReturn.hidden = true;
@@ -562,17 +694,23 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     }
   }
 
-  loadoutClass.addEventListener('change', () => fillLoadout(false));
+  loadoutClass.addEventListener('change', () => fillLoadout(true));
   loadoutPhase.addEventListener('change', () => { stageChoices(); fillLoadout(); });
   loadoutStage.addEventListener('change', () => fillLoadout());
   loadoutSort.addEventListener('change', () => { fillLoadout(); picker.refresh(); });
   loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderSlots(); renderLoadout(); });
   ammoSelect.addEventListener('change', renderLoadout);
   loadoutModifier.addEventListener('change', renderLoadout);
-  loadoutArmor.addEventListener('change', () => { fillHeads(false); renderLoadout(); });
+  loadoutArmor.addEventListener('change', () => {
+    fillHeads(false);
+    const item = byClass[''].armor.get(loadoutArmor.value);
+    const match = matchedVariants?.get(item);
+    if (match) loadoutHead.value = String(loadout.armor[item.name].variants.indexOf(match));
+    renderLoadout();
+  });
   loadoutHead.addEventListener('change', renderLoadout);
   slotCount.addEventListener('change', () => { renderSlots(); renderLoadout(); });
-  relevantOnly.addEventListener('change', () => renderSlots());
+  relevantOnly.addEventListener('change', () => { renderSlots(); renderLoadout(); });
   dockEditor.addEventListener('click', () => {
     equipmentScroll = document.scrollingElement?.scrollTop || 0;
     dockReturn.hidden = false;
@@ -583,5 +721,12 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   dockReturn.hidden = true;
   updateDock();
 
-  return { equipItem, viewChanged, worldChanged() { if (loadoutClass.dataset.ready) fillLoadout(); else updateDock(); } };
+  loadoutClass.value = '';
+  restore(readLocal('build-v1'));
+  function relevantAccessory(item,player) {
+    if (!player || item.wings || item.supply || !item.phase) return true;
+    const type = registry[player].damageType;
+    return suitsWeapon(item,null,type) || Object.keys(item.effects).some(k=>k.endsWith('.all'));
+  }
+  return { isEquipped, relevantAccessory, equipItem, viewChanged, worldChanged() { fillLoadout(); } };
 }

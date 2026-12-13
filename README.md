@@ -17,7 +17,17 @@ Loadout estimates single-target damage against zero defense using the gear and a
 
 ## Browse equipment
 
-Use the independent Weapons, Armor, Accessories, Wings, Tools and Ammo filters. The Classless list covers six weapons that inherit a fifth of each class bonus. Evil Smasher appears under Melee and inherits the full class bonuses. Tools and ammunition open crafting and source details. Choose compatible ammunition in Loadout. Clear the class relevance checkbox to browse utility accessories and wings.
+The catalog opens with all classes, all milestones, weapons and armor. Pick a class and select a milestone to see everything available through it, newest unlocks first. Use **New here** to focus on one milestone or **Range** to select two endpoints in either order. The arrows step between milestones. Phase headings select a whole phase in Equipment.
+
+Use the category buttons to include accessories, wings, tools or ammo. Search by name, type or effect. **More filters** includes weapon subtypes, numeric thresholds, equipment effects and origin. Equipment effects must occur together on one variant. Text-only effects remain searchable. Click a row’s details for acquisition requirements and recipes.
+
+## Build a loadout
+
+Select a slot to browse replacements or choose a category and add items directly. Accessories fill the next empty slot. To replace a conflicting item, select its slot. Turn off class relevance for utility accessories. Wings have their own category. Ammo choices follow the equipped weapon. The number in parentheses beside an estimate is the change from your current build in the same units.
+
+Browsing earlier milestones or another class keeps equipped items for comparison. **Undo** reverses the last build change. The current build, class and latest milestone stay in this browser when local storage is available. Searches, custom ranges and fine filters are temporary. Exporting a world profile does not export gear.
+
+Crafting offers **Find recipes & sources** across the full snapshot and **Browse materials** for the selected class and progression.
 
 Guide groups gear by the earliest modeled milestone under the conditions shown. Check the listed discoveries, difficulty and alternatives. Music recordings have their own group when you clear phase and milestone filters. Tools include grappling hooks, buckets, sponges, laboratory finders, wiring, painting and golf equipment.
 
@@ -25,7 +35,7 @@ Local sprites include work by Re-Logic, Calamity and Calamity Mod Music artists 
 
 ## My World
 
-Guide mode follows the ordered milestones. Switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.
+Guide mode follows the ordered milestones. Open **Guide** in the header and switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.
 
 A modeled route uses the selected conditions and registered dependencies. A guide-only entry relies on its catalog milestone. Search the objectives by boss, vendor, event, discovery or track. Filtering preserves your selections. Mark the highest Angler and golf thresholds reached. A recording requires a blank Music Box and access to the matching track. The explorer keeps reference routes visible and flags incompatible conditions. Confirm discoveries, events and vendor access separately. Locked containers also require a route to the key. Calamity mode checks reviewed Revengeance and Death requirements. Special seed rewards remain visible for reference. Unverified dynamic conditions may still leave a route incomplete.
 

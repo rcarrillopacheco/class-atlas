@@ -1,6 +1,9 @@
 <div id="loadout-view" hidden>
   <p id="world-loadout" role="status" hidden></p>
   <button class="equip-button" id="dock-return" type="button" hidden>Back to equipment</button>
+  <div class="builder"><div id="build">
+  <div class="strip"><strong>Your build</strong><button id="undo">Undo</button><button id="clear-build">Clear build</button></div>
+  <div id="estimate" role="status"></div><p id="outside"></p>
   <section aria-label="Choose a loadout" class="controls loadout-controls">
     <div class="field pick-class">
       <span class="field-label" id="loadout-class-label">Class</span>
@@ -22,12 +25,12 @@
     </div>
     <div class="field pick-weapon">
       <span class="field-label" id="loadout-weapon-label">Weapon</span>
-      <button class="picker-button" id="loadout-weapon-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-weapon-label loadout-weapon-button"></button>
+      <button class="picker-button" id="loadout-weapon-button" type="button" aria-controls="picker-list" aria-labelledby="loadout-weapon-label loadout-weapon-button"></button>
       <select id="loadout-weapon" hidden></select>
     </div>
     <div class="field pick-modifier">
       <span class="field-label" id="loadout-modifier-label">Modifier</span>
-      <button class="picker-button" id="loadout-modifier-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-modifier-label loadout-modifier-button"></button>
+      <button class="picker-button" id="loadout-modifier-button" type="button" aria-controls="picker-list" aria-labelledby="loadout-modifier-label loadout-modifier-button"></button>
       <select id="loadout-modifier" hidden></select>
     </div>
     <div class="field pick-ammo" id="loadout-ammo-field" hidden>
@@ -36,7 +39,7 @@
     </div>
     <div class="field pick-armor">
       <span class="field-label" id="loadout-armor-label">Armor</span>
-      <button class="picker-button" id="loadout-armor-button" type="button" aria-haspopup="dialog" aria-labelledby="loadout-armor-label loadout-armor-button"></button>
+      <button class="picker-button" id="loadout-armor-button" type="button" aria-controls="picker-list" aria-labelledby="loadout-armor-label loadout-armor-button"></button>
       <select id="loadout-armor" hidden></select>
     </div>
     <div class="field pick-head" id="loadout-head-field" hidden>
@@ -59,30 +62,15 @@
     </div>
     <p class="slot-hint" id="accessory-slots-hint">Choose a slot count for comparison. Equip an accessory to choose its modifier.</p>
     <div id="inactive-accessories"></div>
-    <div class="suggestions" id="accessory-suggestions"></div>
+
     <div class="accessory-slots" id="accessory-list"></div>
   </section>
-  <div class="results-head">
-    <h2>Loadout</h2><span class="summary" id="loadout-summary" role="status"></span>
-  </div>
-  <p class="crafting-intro">Pick a weapon, a modifier, an armor set and accessories to see the weapon’s final stats.</p>
-  <div class="loadout-layout">
-    <section class="loadout-card" id="loadout-result" aria-label="Weapon stats"></section>
-    <section class="loadout-card" id="loadout-bonuses" aria-label="Equipment bonuses"></section>
-  </div>
-  <section class="loadout-card compare" aria-labelledby="compare-heading">
-    <div class="compare-head">
-      <h3 id="compare-heading">Compare modifiers</h3>
-      <p id="compare-note">
-      </p>
-    </div>
-    <div class="compare-scroll" id="loadout-compare"></div>
-  </section>
-  <dialog class="picker" id="loadout-picker" aria-labelledby="picker-title">
+</div>  <section class="picker" id="loadout-picker" aria-labelledby="picker-title">
     <div class="picker-top">
       <h2 id="picker-title">Choose</h2>
-      <button class="close" id="picker-close" type="button" aria-label="Close">×</button>
+      <button class="close" id="picker-close" type="button" >Back to build</button>
     </div>
+    <div class="strip" id="browse-tabs"></div>
     <div class="picker-tools">
       <div class="control search">
         <input id="picker-search" type="search" autocomplete="off" aria-label="Search the list" aria-controls="picker-list">
@@ -94,7 +82,26 @@
         </select>
       </div>
     </div>
+    <details class="refine" id="build-refine"><summary>More filters</summary><div id="build-filter"></div></details>
+    <div class="strip" id="build-chips"></div>
+    <div class="suggestions" id="accessory-suggestions"></div>
     <p class="picker-count" id="picker-count" role="status"></p>
     <div class="picker-list" id="picker-list"></div>
-  </dialog>
-</div>
+  </section>
+</div>  <div class="results-head">
+    <h2>Loadout</h2><span class="summary" id="loadout-summary" role="status"></span>
+  </div>
+
+  <details><summary>Detailed stats &amp; equipment bonuses</summary><div class="loadout-layout">
+    <section class="loadout-card" id="loadout-result" aria-label="Weapon stats"></section>
+    <section class="loadout-card" id="loadout-bonuses" aria-label="Equipment bonuses"></section>
+  </div>
+  </details><details><summary>Compare modifiers</summary><section class="loadout-card compare" aria-labelledby="compare-heading">
+    <div class="compare-head">
+      <h3 id="compare-heading">Compare modifiers</h3>
+      <p id="compare-note">
+      </p>
+    </div>
+    <div class="compare-scroll" id="loadout-compare"></div>
+  </section>
+</details></div>

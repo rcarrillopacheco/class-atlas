@@ -3,7 +3,7 @@ const { read } = require('../catalog.cjs');
 
 const views = ['equipment', 'crafting', 'loadout'];
 const appScripts = [
-  'shared/unpack', 'shared/dom', 'shared/catalog', 'shared/progression', 'shared/world',
+  'shared/unpack', 'shared/dom', 'shared/catalog', 'shared/browse', 'shared/progression', 'shared/world',
   'loadout/stats', 'loadout/results', 'loadout/picker',
   'crafting/explorer', 'crafting/view', 'loadout/view', 'equipment/view',
   'app',
@@ -44,7 +44,7 @@ function packCatalog(catalog) {
 }
 
 function renderPage(catalog) {
-  const styles = ['styles', ...views.map(view => view + '/styles')].map(name => read('src/' + name + '.css'));
+  const styles = ['styles', ...views.map(view => view + '/styles'), 'guide'].map(name => read('src/' + name + '.css'));
   const app = appScripts.map(name => read('src/' + name + '.js')).join('\n');
   const blocks = {
     VERSIONS: 'Terraria ' + catalog.versions.targetVersions.terraria + ' and Calamity ' + catalog.versions.targetVersions.calamity,

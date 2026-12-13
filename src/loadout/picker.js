@@ -44,9 +44,9 @@ function segmented(container, select, label = option => option.text) {
   };
 }
 
-// One dialog serves every chooser. open() takes the select to fill, a describe(option) callback that returns
+// One inline list serves every chooser. open() takes the select to fill, a describe(option) callback that returns
 // { label, meta, sprite, empty, score }, and the nouns for the count line.
-function createPicker() {
+function createPicker(prepare, afterPick) {
   const dialog = document.querySelector('#loadout-picker'), heading = document.querySelector('#picker-title');
   const search = document.querySelector('#picker-search'), list = document.querySelector('#picker-list');
   const count = document.querySelector('#picker-count'), sortField = document.querySelector('#picker-sort-field');
@@ -74,6 +74,7 @@ function createPicker() {
     button.dataset.value = option.value;
     button.setAttribute('aria-pressed', String(selected));
     button.append(...choiceContent(info));
+    if (!selected && option.value) button.append(element('span','pick-action',current.verb || 'Equip'));
     if (info.score) button.append(element('span', 'picker-score', info.score));
     button.addEventListener('click', () => choose(option.value));
     if (selected) chosen = button;
@@ -82,6 +83,7 @@ function createPicker() {
   }
   function render() {
     if (!current) return;
+    const accept = prepare(current);
     const select = current.select(), query = normalize(search.value);
     list.replaceChildren();
     buttons = [];
@@ -91,6 +93,7 @@ function createPicker() {
     for (const group of groupsOf(select)) {
       const rows = [];
       for (const option of group.options) {
+        if (option.hidden || !accept(option.value)) continue;
         if (option.value) total++;
         if (query && !option.value) continue;
         const info = current.describe(option);
@@ -108,21 +111,26 @@ function createPicker() {
     }
     renderer.render(pending, first);
     count.textContent = (query ? shown + ' of ' : '') + total + ' ' + (total === 1 ? current.noun : current.nouns) + '. ' + (current.note || '');
-    if (!buttons.length) list.append(element('p', 'picker-empty', 'Nothing matches “' + search.value.trim() + '”.'));
+    if (!buttons.length && total) list.append(element('p', 'picker-empty', 'Nothing matches “' + search.value.trim() + '”.'));
   }
   function choose(value) {
     const select = current.select();
-    dialog.close();
+    const top = list.scrollTop, index = buttons.findIndex(b=>b.dataset.value === value);
     pick(select, value);
+    afterPick(current);
+    if (top || index >= buttons.length) renderer.finish();
+    list.scrollTop = top;
+    (buttons.find(b => b.dataset.value === value) || buttons[Math.min(index,buttons.length-1)] || search).focus({preventScroll:true});
   }
-  function open(config) {
+  function open(config, keep = false) {
     current = config;
     heading.textContent = config.title;
-    search.value = '';
+    if (!keep) search.value = '';
     search.placeholder = 'Search ' + config.nouns + '…';
     sortField.hidden = !config.sortable;
     render();
-    if (!dialog.open) dialog.showModal();
+    if (keep) return;
+    dialog.scrollIntoView?.({block:'start'});
     chosen?.scrollIntoView?.({ block: 'center' });
     // On touch screens, focusing the search box would cover the list with the keyboard.
     if (globalThis.matchMedia?.('(pointer: coarse)').matches) (chosen || buttons[0])?.focus();
@@ -146,10 +154,6 @@ function createPicker() {
     if (next < 0) search.focus();
     else buttons[Math.min(next, buttons.length - 1)].focus();
   });
-  dialog.addEventListener('close', () => { if (!dialog.open) renderer.render([]); });
-  document.querySelector('#picker-close').addEventListener('click', () => dialog.close());
-  // A click on the backdrop lands on the dialog itself.
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-
+  document.querySelector('#picker-close').addEventListener('click', () => ui('undo').scrollIntoView?.({block:'start'}));
   return { open, refresh: render };
 }

@@ -1,4 +1,4 @@
-function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
+function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, relevantAccessory }) {
   const { classes, phases, registry, loadout, stageOrder, classOptions, stageOptions, isAtlasWeapon } = atlas;
   const classFilter=document.querySelector('#player-class');
   const includeWeapons = document.querySelector('#include-weapons'), includeArmor = document.querySelector('#include-armor');
@@ -8,14 +8,28 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   const weaponKind = document.querySelector('#weapon-kind'), weaponKindField = document.querySelector('#weapon-kind-field');
   const dockTargetField = document.querySelector('#dock-target-field');
   const selectedClass = classFilter.value;
-  classFilter.replaceChildren(...classOptions());
+  classFilter.replaceChildren(new Option('All classes',''), ...classOptions());
   classFilter.value = Object.hasOwn(classes, selectedClass) ? selectedClass : Object.keys(classes)[0];
+  const relevance = ui('gear-relevant');
+  relevance.addEventListener('change',render);
+  const filters = gearFilter(atlas,ui('gear-filter'),ui('active-filters'),render);
+  const types = [includeWeapons,includeArmor,includeAccessories,wings,tools,ammo];
+  let solo = false;
+  ui('solo').addEventListener('click', () => { solo = !solo; ui('solo').textContent = solo ? 'Choose one type…' : 'Only…'; });
+  ui('everything').addEventListener('click', () => { types.forEach(t => t.checked = true); render(); });
+  ui('core').addEventListener('click', () => { resetEquipmentTypes(); render(); });
+  for (const t of types) t.addEventListener('change', () => {
+    if (!solo) return;
+    types.forEach(other => other.checked = other === t);
+    solo = false; ui('solo').textContent = 'Only…';
+  });
   let expandRecipe = '';
 
   function resetEquipmentTypes() {
     includeWeapons.checked = includeArmor.checked = true;
     includeAccessories.checked = wings.checked = tools.checked = ammo.checked = false;
     weaponKind.value = '';
+    relevance.checked = false;
   }
   function updateWeaponKinds() {
     const labels = registry[classFilter.value].kinds;
@@ -102,13 +116,23 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     return included;
   }
 
-  function rowFor(item, sort, expanded) {
+  const badges = new Map();
+  function refreshBadges() {
+    for (const [item,b] of badges) {
+      b.disabled = isEquipped(item);
+      b.textContent = b.disabled ? 'Equipped' : 'Equip';
+    }
+  }
+  function rowFor(item, sort, expanded, variant) {
     const row = element('li','row'), identity = element('div','weapon');
     const tile = icon({ label: item.name, sprite: item.sprite }, 'tile');
     const link=element(item.url ? 'a' : 'strong',null,item.name);
     if (item.url) { link.href=item.url;link.target='_blank';link.rel='noopener'; }
     identity.append(tile,link);
-    const meta = [item.kind, sort !== 'progression' && (item.stage || item.phase)].filter(Boolean);
+    const owners = atlas.browse.owners(item);
+    const stats = weaponStats(item);
+    const meta = [variant?.name, !classFilter.value && owners.length && owners.map(o=>registry[o.id].label).join(' / '),
+      stats && stats.damage + ' damage', item.kind, (sort !== 'progression' || query.value) && (item.stage || item.phase)].filter(Boolean);
     if (atlas.world.active()) meta.push(atlas.world.status(item));
     const metric = item.supply ? undefined : equipmentSorts[sort]?.metric?.(item);
     if (metric !== undefined) meta.push(equipmentSorts[sort].format(metric));
@@ -120,6 +144,8 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     }
     if (item.requirement) note.append(element('p', 'item-kind', 'Requires · ' + item.requirement));
     if (item.fallbackStage) note.append(element('p', 'item-kind', 'Also available after ' + item.fallbackStage));
+    if (!classFilter.value && owners.length > 1) for (const owner of owners.slice(1))
+      note.append(element('p','',registry[owner.id].label+' · '+owner.item.note));
     const recipes = recipeDropdown(item, expanded);
     if (recipes) note.append(recipes);
     const actions = element('div', 'equipment-actions');
@@ -127,14 +153,21 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const button = element('button', 'equip-button', 'Equip');
     button.type = 'button';
     button.setAttribute('aria-label', 'Equip ' + item.name);
-    button.addEventListener('click', () => equipItem(item));
+    button.addEventListener('click', () => { equipItem(item,variant); refreshBadges(); });
+    if (!item.supply) badges.set(item,button);
     if (!item.supply) actions.append(button);
-    row.append(identity,note,actions);
+    const detail = element('details','item-detail');
+    detail.open = expanded;
+    detail.append(element('summary','',stats ? stats.useTime + ' frames · Acquisition & recipes' :
+      item.effects && accessorySummary(item) || 'Details & sources'),note);
+    if (isEquipped(item)) { button.textContent = 'Equipped'; button.disabled = true; }
+    row.append(identity,detail,actions);
     return row;
   }
   const weaponStats = item => isAtlasWeapon(item) ? loadout.weapons[item.name] : undefined;
   const accessoryDamage = item => (item.effects['damage.all'] || 0) + classBonus('damage', registry[classFilter.value].damageType, item.effects);
   const equipmentSorts = {
+    newest: { label: 'Newest first' },
     name: { label: 'Name A-Z' },
     damage: { label: 'Base damage (highest first)', metric: item => weaponStats(item)?.damage, format: value => value + ' base damage' },
     speed: { label: 'Use time (fastest first)', metric: item => weaponStats(item)?.useTime, format: value => value + ' frames' },
@@ -144,7 +177,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       format: value => value + ' defense' }
   };
   function updateEquipmentSort(weapons, accessories) {
-    const keys = ['name', ...(weapons ? ['damage', 'speed'] : []), ...(accessories ? ['bonus', 'defense'] : [])];
+    const keys = ['newest','name', ...(weapons ? ['damage', 'speed'] : []), ...(accessories ? ['bonus', 'defense'] : [])];
     const kinds = keys.join(',');
     if (equipmentSort.dataset.kinds === kinds) return;
     const previous = equipmentSort.value;
@@ -166,6 +199,17 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     endgame.hidden = !['Supreme Calamitas','Exo Mechs'].includes(to);
     updateEquipmentSort(weapons, accessories);
     const sort = equipmentSort.value;
+    const accept = filters.prepare(classFilter.value,weapons,armor || accessories);
+    const chips = ui('active-filters');
+    const relevant = classFilter.value && includeAccessories.checked;
+    ui('relevant-field').hidden = !relevant;
+    if (relevant && relevance.checked) chips.append(action('For my class ×',()=>{ relevance.checked=false; render(); }));
+    for (const input of [source,phaseFilter]) if (input.value) chips.append(action(input.value+' ×',()=>pick(input,'')));
+    if (chips.children.length || source.value || phaseFilter.value || ranged || term || !weapons || !armor || accessories || supplies || sort !== 'progression')
+      chips.append(action('Clear filters', () => {
+        resetEquipmentTypes(); filters.reset(); query.value = source.value = phaseFilter.value = '';
+        equipmentSort.value = 'progression'; atlas.browse.apply('');
+      }));
     const included = milestonesBetween(from, to);
     const phaseStages = phases[phaseFilter.value];
     const items = classes[classFilter.value];
@@ -178,33 +222,38 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const matches = catalog.filter(item => {
       const progressionMatches = item.phase === 'Music tracks' ? !ranged && !phaseStages :
         (!phaseStages || phaseStages.includes(item.stage)) && (!included || included.has(item.stage));
-      return atlas.world.allows(item) && progressionMatches && (!source.value || item.origin === source.value) && normalize(item.name).includes(term);
+      return atlas.world.allows(item) && progressionMatches && (!source.value || item.origin === source.value) &&
+        (!relevant || !relevance.checked || relevantAccessory(item,classFilter.value)) && accept(item) && searchGear(atlas,item,term);
     });
     const span = single ? '' : from && to ? ' from ' + from + ' to ' + to : from ? ' from ' + from + ' on' : ' up to ' + to;
     document.querySelector('#heading').textContent = ranged && !accessories && !supplies ?
       'Newly obtainable' + span : 'Equipment index';
     document.querySelector('#summary').textContent=matches.length+' of '+catalog.length+' entries';
+    badges.clear();
     const pending = [], expanded = expandRecipe;
-    const queue = (ul, item) => pending.push(() => ul.append(rowFor(item, sort, item.name === expanded)));
+    const queue = (ul, item) => pending.push(() => ul.append(rowFor(item, sort, item.name === expanded,accept.variants.get(item))));
     list.replaceChildren();
-    if (sort !== 'progression' && matches.length) {
-      const { metric } = equipmentSorts[sort];
+    const grouped = ['progression','newest'].includes(sort) && !term;
+    if (!grouped && matches.length) {
+      const { metric } = equipmentSorts[sort] || {};
       const direction = sort === 'speed' ? -1 : 1;
       const score = item => {
         const value = item.supply ? undefined : metric?.(item);
         return value === undefined ? -Infinity : direction * value;
       };
-      matches.sort((a, b) => score(b) - score(a) || byName(a, b));
+      const rank = item => !term ? 0 : normalize(item.name) === term ? 3 : normalize(item.name).startsWith(term) ? 2 : normalize(item.name).includes(term) ? 1 : 0;
+      matches.sort((a, b) => rank(b)-rank(a) || score(b) - score(a) || byName(a, b));
       const group = element('section', 'group');
       const ul = element('ul', 'weapons');
       for (const item of matches) queue(ul, item);
       group.append(ul);
       list.append(group);
     }
-    if (sort === 'progression') {
+    if (grouped) {
+      const reverse = sort === 'newest' || !!to;
       const byStage = groupItems(matches.sort(byName), item => item.stage || item.phase);
-      for (const [phase, stages] of Object.entries(phases)) {
-        for (const name of stages) {
+      for (const [phase, stages] of (reverse ? Object.entries(phases).reverse() : Object.entries(phases))) {
+        for (const name of reverse ? [...stages].reverse() : stages) {
           appendEquipmentGroup(queue, byStage.get(name) || [], name, phase, single ? '' : name);
         }
       }
@@ -222,8 +271,15 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
       if ((ranged || phaseStages) && term && catalog.some(i => i.phase === 'Music tracks' && normalize(i.name).includes(term))) {
         empty.append(element('p', '', 'Clear the phase and milestone filters to include music recordings.'));
       }
+      if (term && !ranged && !phaseStages) {
+        empty.append(action('Search every category and class', () => {
+          types.forEach(t => t.checked = true);
+          filters.reset(); relevance.checked = false; source.value = '';
+          atlas.browse.reset();
+        }));
+      }
       const reset=element('button','reset','Clear filters');
-      reset.addEventListener('click',()=>{resetEquipmentTypes();phaseFilter.value='';source.value='';query.value='';phaseChanged();phaseFilter.focus()});
+      reset.addEventListener('click',()=>{filters.reset();resetEquipmentTypes();source.value=query.value='';atlas.browse.apply('');query.focus()});
       empty.append(reset);list.append(empty);
     }
   }
@@ -233,7 +289,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     const head = element(foldKey ? 'summary' : 'div', 'group-head'), left = element('div');
     if (foldKey) {
       group.dataset.milestone = foldKey;
-      group.open = !collapsed.has(foldKey);
+      group.open = !collapsed.has(foldKey) && (!list.children.length || !!stage.value);
       group.addEventListener('toggle', () => {
         if (!group.isConnected) return;
         rememberFold(group);
@@ -242,7 +298,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
     }
     left.append(element('span', foldKey ? 'chevron' : 'gem'), element('h3', null, title));
     head.append(left);
-    if (phase) head.append(element('span', 'phase', phase));
+    if (phase) head.append(element('span', 'phase', phase + ' · ' + rows.length));
     const ul = element('ul', 'weapons');
     for (const item of rows) queue(ul, item);
     group.append(head, ul);
@@ -260,19 +316,21 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   }
 
   function showInAtlas(owner) {
-    classFilter.value = owner.playerClass;
+    pick(classFilter,owner.playerClass);
     resetEquipmentTypes();
     updateWeaponKinds();
     phaseFilter.value = ''; source.value = ''; query.value = owner.item.name;
+    filters.reset();
+    atlas.browse.apply('');
     expandRecipe = owner.item.name;
-    phaseChanged();
+    render();
   }
 
   stage.addEventListener('change',fromChanged);
   stageTo.addEventListener('change',toChanged);
   for (const filter of [includeWeapons, includeArmor, includeAccessories, wings, tools, ammo, weaponKind]) filter.addEventListener('change', render);
   equipmentSort.addEventListener('change',render);
-  phaseFilter.addEventListener('change',phaseChanged);
+  phaseFilter.addEventListener('change',render);
   both.addEventListener('change',render);
   source.addEventListener('change',render);order.addEventListener('change',render);query.addEventListener('input',render);
   classFilter.addEventListener('change', () => {
@@ -282,5 +340,5 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem }) {
   updateWeaponKinds();
   phaseChanged();
 
-  return { selectedClass: () => classFilter.value, showInAtlas, render };
+  return { refreshBadges, selectedClass: () => classFilter.value, showInAtlas, render };
 }

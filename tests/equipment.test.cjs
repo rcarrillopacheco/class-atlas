@@ -1,6 +1,9 @@
 const assert = require('node:assert/strict');
 const { openAtlas } = require('./support/atlas.cjs');
 const { classes, phases, registry, get, select, chooseEquipment, names } = openAtlas();
+assert.equal(get('player-class').value,'');
+assert.equal(names().length,1285);
+select('player-class','mage');
 const { weapons, armor } = classes.mage;
 
 assert.deepEqual(get('phase').children.map(option=>option.value),['',...Object.keys(phases)]);
@@ -53,7 +56,7 @@ select('stage-to','');assert.equal(names().length,mage.length);
 console.log('Milestone range checks passed.');
 
 select('phase','');select('query','','input');select('source','');
-assert.deepEqual(get('player-class').children.map(option=>option.value),Object.keys(registry));
+assert.deepEqual(get('player-class').children.map(option=>option.value),['',...Object.keys(registry)]);
 for(const [playerClass,definition] of Object.entries(registry)){
  const kinds=Object.keys(definition.kinds);
  select('player-class',playerClass);
@@ -92,7 +95,7 @@ for(const phase of ['',...Object.keys(phases)]){
 select('source','');select('phase','');chooseEquipment('Weapons');
 select('stage','Queen Bee');assert(names().includes('Hardened Honeycomb'));
 select('stage','');select('query','wulfrum knife','input');assert.deepEqual(names(),['Wulfrum Knife']);
-const group=get('list').children[0];const tile=group.children[1].children[0].children[0].children[0];
+const group=get('list').children[0];const tile=group.children.at(-1).children[0].children[0].children[0];
 assert.equal(tile.children[0].src,rogue.weapons.find(i=>i.name==='Wulfrum Knife').sprite);
 select('query','','input');
 if(get('list').children.some(g=>g.open)) get('fold-all').dispatchEvent(new Event('click'));

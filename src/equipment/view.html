@@ -1,11 +1,6 @@
 <div id="equipment-view">
-  <section aria-label="Filter equipment" class="controls">
-    <div class="field">
-      <label for="player-class">Class</label>
-      <div class="control select">
-        <select id="player-class"></select>
-      </div>
-    </div>
+  <section aria-label="Filter equipment" class="controls catalog-controls">
+    <select hidden id="player-class"></select>
     <fieldset class="equipment-types">
       <legend>Equipment</legend>
       <div class="equipment-choices">
@@ -16,8 +11,9 @@
         <label><input id="include-tools" type="checkbox"> Tools</label>
         <label><input id="include-ammo" type="checkbox"> Ammo</label>
       </div>
-    </fieldset>
-    <div class="field" id="weapon-kind-field" hidden>
+    <div class="strip"><button id="core">Weapons + armor</button><button id="everything">All types</button><button id="solo">Only…</button></div></fieldset>
+    <details class="refine"><summary>More filters</summary><div id="gear-filter"></div>
+      <label id="relevant-field"><input type="checkbox" id="gear-relevant"> Class-specific and universal damage accessories</label><div class="internal" id="weapon-kind-field" hidden>
       <label for="weapon-kind">Weapon type</label>
       <div class="control select">
         <select id="weapon-kind">
@@ -44,22 +40,22 @@
         </select>
       </div>
     </div>
-    <div class="field" id="equipment-stage-field">
+    <div class="internal" id="equipment-stage-field">
       <label for="stage">From milestone</label>
       <div class="control select">
         <select id="stage"></select>
       </div>
     </div>
-    <div class="field" id="equipment-stage-to-field">
+    <div class="internal" id="equipment-stage-to-field">
       <label for="stage-to">To milestone</label>
       <div class="control select">
         <select id="stage-to"></select>
       </div>
     </div>
-    <div class="field">
+    </details><div class="field">
       <label for="query">Find an item</label>
       <div class="control search">
-        <input id="query" type="search" autocomplete="off" placeholder="Search by name…">
+        <input id="query" type="search" autocomplete="off" placeholder="Search names, types or effects…">
       </div>
     </div>
     <div class="field" id="order-field" hidden>
@@ -85,6 +81,7 @@
       </div>
     </div>
   </section>
+  <div class="strip" id="active-filters"></div>
   <section class="loadout-dock" aria-label="Quick loadout">
     <div class="dock-current"><strong id="dock-weapon">No weapon selected</strong><span id="dock-armor">No armor</span><span id="dock-accessories">0 of 5 accessories</span>
     </div>

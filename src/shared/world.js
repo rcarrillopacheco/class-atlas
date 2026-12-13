@@ -166,6 +166,11 @@ function createWorld(atlas) {
     for (const name of altars) flags.get(name).disabled = !altarsEnabled;
     profile = { version: 1, completed: [...flags].filter(([, input]) => input.checked).map(([key]) => key) };
     for (const id of Object.keys(fields)) profile[id] = control(id).value;
+    for (const { group, choices } of groups) {
+      const legend = group.children[0];
+      legend.dataset.label ||= legend.textContent;
+      legend.textContent = legend.dataset.label + ' · ' + choices.filter(([field])=>field.children[0].checked).length + '/' + choices.length;
+    }
     control('settings').hidden = !active();
     if (active()) evaluate();
     control('summary').textContent = active() ? [profile.evil === 'Either' ? 'Either evil' : profile.evil,

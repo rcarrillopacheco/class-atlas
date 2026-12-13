@@ -14,7 +14,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const expanded = loadoutResult.querySelector('details')?.open;
     loadoutResult.replaceChildren();
     if (!weapon) {
-      loadoutResult.append(element('p', 'uses-empty', 'No weapons with stats are obtainable by this milestone. Choose a later milestone.'));
+      loadoutResult.append(element('p', 'uses-empty', 'Choose a weapon to see your estimates.'));
       return;
     }
     const head = element('div', 'loadout-weapon'), title = element('div');

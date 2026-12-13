@@ -31,13 +31,15 @@ assert.equal(modifier('Serrated').speed, 0.9);
 assert(rollable(loadout.weapons['Imp Staff']).some(m=>m.name==='Mythical'));
 assert.equal(loadout.weapons['Ballista Cane'].mana,10);
 
-const options=id=>get(id).children.flatMap(child=>child.tag==='optgroup'?child.children:[child]);
+const options=id=>get(id).children.flatMap(child=>child.tag==='optgroup'?child.children:[child]).filter(o=>!o.hidden);
 const stat=label=>find(get('loadout-result'),node=>node.className==='stat').find(node=>node.children[0].textContent===label)?.children[1].children[0].textContent;
 const tableRows=()=>walk(get('loadout-compare')).filter(node=>node.tag==='tr'&&node.dataset.modifier!==undefined);
 select('player-class','mage');
 get('view-loadout').dispatchEvent(new Event('click'));
 assert.equal(get('loadout-view').hidden,false);assert.equal(get('equipment-view').hidden,true);assert.equal(get('crafting-view').hidden,true);
-assert.equal(get('loadout-class').value,'mage');
+assert.equal(get('loadout-class').value,'');
+assert.equal(get('loadout-weapon').value,'');
+select('loadout-class','mage');
 assert.deepEqual(options('loadout-weapon').map(o=>o.value).sort(),classes.mage.weapons.map(i=>i.name).sort());
 select('loadout-weapon','Spectre Staff');
 const staff=loadout.weapons['Spectre Staff'];
@@ -79,11 +81,12 @@ assert(find(get('loadout-bonuses'),node=>node.className==='loadout-empty').lengt
 const picked=loadout.modifiers.find(m=>m.id===get('loadout-modifier').value);
 assert.equal(stat('Damage'),String(picked.damage?scaled(72,picked.damage):72),'Without armor only the modifier changes damage');
 
-// A shared set stays equipped across classes and switches to that class's headpiece.
+// A shared set stays equipped across classes and retains its headpiece.
 select('loadout-armor','Hallowed armor');
+const headBefore=get('loadout-head').value;
 select('loadout-class','melee');
 assert.equal(get('loadout-armor').value,'Hallowed armor');
-assert.equal(options('loadout-head')[Number(get('loadout-head').value)].text,'Mask');
+assert.equal(get('loadout-head').value,headBefore);
 select('loadout-armor', 'Ancient Hallowed armor');
 assert.deepEqual(options('loadout-head').map(o=>o.text), ['Mask', 'Helmet', 'Headgear', 'Hood']);
 assert.equal(loadout.armor['Ancient Hallowed armor'].variants[3].pieceId, 'AncientHallowedHood');
@@ -269,6 +272,7 @@ select('loadout-weapon', "Night's Edge");
 // The class filter hides other classes' accessories unless it is turned off.
 const relevant=get('accessory-relevant');
 select('loadout-class','mage');
+select('loadout-weapon','Spectre Staff');
 assert.deepEqual(slots().slice(0,2).map(node=>node.value),['Warrior Emblem','Destroyer Emblem'],'Equipped accessories stay across classes');
 assert(slotOptions(slots()[2]).includes('Sorcerer Emblem')&&!slotOptions(slots()[2]).includes('Ranger Emblem'));
 relevant.checked=false;relevant.dispatchEvent(new Event('change'));
@@ -292,9 +296,11 @@ if(wings.length>1){
  equip(2,'');
 }
 relevant.checked=true;relevant.dispatchEvent(new Event('change'));
-// A Pre-Hardmode milestone removes Hardmode accessories and offers Pre-Hardmode ones only.
+// Earlier milestones retain equipped items, but narrow replacement choices.
+const kept=slots().map(s=>s.value);
 select('loadout-stage','Skeletron');
-assert(slots().every(node=>node.value===''),'Hardmode emblems are unequipped before Hardmode');
+assert.deepEqual(slots().map(s=>s.value),kept);
+kept.forEach((name,i)=>{if(name)equip(i,'')});
 assert(slots().every(node=>slotOptions(node).slice(1).every(name=>accessory(name).phase==='Pre-Hardmode')));
 select('loadout-stage','');
 // More slots, then fewer: accessories in removed slots come off.
@@ -506,12 +512,12 @@ select('loadout-modifier','');select('loadout-armor','');
 // Start from a weapon with a per-second estimate.
 select('loadout-weapon',options('loadout-weapon').find(o=>loadout.weapons[o.value].classification==='reviewed').value);
 click('loadout-weapon-button');
-assert.equal(picker.open,true);
+assert(!picker.hidden);
 assert.equal(get('picker-title').textContent,'Choose a weapon');
 assert.equal(get('picker-sort-field').hidden,false);
 assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-weapon').map(o=>o.value));
 assert.deepEqual(find(get('picker-list'),node=>node.className==='picker-group').map(group=>group.children[0].textContent),
- get('loadout-weapon').children.map(group=>group.label));
+ get('loadout-weapon').children.filter(o=>!o.hidden).map(group=>group.label));
 const current=pickerRows().find(row=>row.className==='picker-option selected');
 assert.equal(current.dataset.value,get('loadout-weapon').value);
 assert.equal(rowText(current,'picker-score'),estimateNumber()+' DPS','Without a modifier the row shows the same estimate as the result');
@@ -529,7 +535,7 @@ searchFor(target.toUpperCase());
 assert(pickerRows().some(row=>row.dataset.value===target)&&pickerRows().every(row=>plain(rowText(row,'picker-name')+' '+rowText(row,'picker-meta')).includes(plain(target))));
 assert.match(get('picker-count').textContent,/^\d+ of \d+ weapons/);
 pickerRows().find(row=>row.dataset.value===target).dispatchEvent(new Event('click'));
-assert.equal(picker.open,false);
+assert.equal(search.value,target.toUpperCase());
 assert.equal(get('loadout-weapon').value,target);
 assert.equal(rowText(get('loadout-weapon-button'),'picker-name'),target);
 // Modifiers have no sort, and the blank option stays first.
@@ -539,7 +545,7 @@ assert.deepEqual(pickerRows().map(row=>row.dataset.value),options('loadout-modif
 const strongest=pickerRows().slice(1).sort((a,b)=>parseInt(rowText(b,'picker-score'))-parseInt(rowText(a,'picker-score')))[0];
 strongest.dispatchEvent(new Event('click'));
 assert.equal(get('loadout-modifier').value,strongest.dataset.value);
-assert.equal(rowText(strongest,'picker-score'),estimateNumber()+' DPS');
+assert.equal(parseInt(rowText(strongest,'picker-score')),Number(estimateNumber()));
 assert.equal(rowText(get('loadout-modifier-button'),'picker-name'),loadout.modifiers.find(m=>m.id===strongest.dataset.value).name);
 // Armor: choosing a multi-class set shows its headpiece buttons.
 click('loadout-armor-button');
@@ -556,8 +562,8 @@ select('loadout-armor','');select('loadout-modifier','');
 // Accessory slots open the same chooser, and a filled slot has a remove button.
 const slotButtons=()=>find(get('accessory-list'),node=>node.className==='slot-button');
 slotButtons()[1].dispatchEvent(new Event('click'));
-assert.equal(get('picker-title').textContent,'Choose an accessory for slot 2');
-assert.deepEqual(pickerRows().map(row=>row.dataset.value),slotOptions(slots()[1]));
+assert.equal(get('picker-title').textContent,'Add to slot 2');
+assert.deepEqual(pickerRows().map(row=>row.dataset.value),slotOptions(slots()[1]).filter(n=>!accessory(n)?.wings));
 const firstAccessory=pickerRows()[1];
 firstAccessory.dispatchEvent(new Event('click'));
 assert.equal(slots()[1].value,firstAccessory.dataset.value);
@@ -680,7 +686,7 @@ for(const playerClass of Object.keys(classes)){
   if (stats.classification === 'perHit' && loadout.prefixPools[stats.prefixPool].length) {
     assert(get('compare-note').textContent.includes('sorted by damage per hit.'), option.value);
     click('loadout-modifier-button');
-    assert.equal(rowText(pickerRows()[0],'picker-score'),stat('Damage')+' damage per hit',option.value);
+    assert.equal(rowText(pickerRows()[0],'picker-score').split(' (')[0],stat('Damage')+' damage per hit',option.value);
     pickerRows()[0].dispatchEvent(new Event('click'));
   }
   const text=walk(get('loadout-result')).map(node=>node.textContent||'').join(' ')+walk(get('loadout-compare')).map(node=>typeof node==='string'?node:node.textContent||'').join(' ');

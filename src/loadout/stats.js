@@ -87,13 +87,13 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     return sum;
   }
   // Final stats for a weapon with an optional modifier and the summed equipment effects.
-  function finalStats(weapon, modifier, effects) {
+  function finalStats(weapon, modifier, effects, ammoId = selectedAmmo()) {
     const stats = loadout.weapons[weapon.name], type = stats.damageType, bonus = key => effects[key] || 0, mod = modifier || {};
     const whip = weapon.kind === 'Whip';
     const itemDamage = mod.damage ? scaled(stats.damage, mod.damage) : stats.damage;
     const arrowBonus = stats.arrow ? bonus('damage.arrow') : 0;
     const damageBonus = arrowBonus + bonus('damage.all') + classBonus('damage', type, effects, stats.allClasses) + (stats.trueMelee ? bonus('damage.trueMelee') : 0);
-    const choice = loadout.ammunition[selectedAmmo()];
+    const choice = loadout.ammunition[ammoId];
     const ammo = stats.usesAmmo && choice?.ammo === stats.usesAmmo ? choice : null;
     // Player.PickAmmo adds the separately scaled ammo after weapon damage has been rounded.
     const ammoBonus = arrowBonus + bonus('damage.all') + (ammo?.ranged ? bonus('damage.ranged') : 0);

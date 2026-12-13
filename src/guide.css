@@ -1,0 +1,108 @@
+[hidden],.internal,.pick-class,.pick-stage,.pick-phase,#weapon-kind-field,#crafting-view .controls .field:not(:first-child){display:none!important}
+.wrap{width:min(1320px,94%)}
+header{background:#211d46!important;color:white;position:relative;overflow:hidden}
+header .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;pointer-events:none}
+header .brand,header .header-actions{position:relative;z-index:1}
+.header-actions button,header .notes{background:#251f49!important;color:white!important;border:1px solid #ffffff40;border-radius:7px;padding:6px 10px}
+.views{position:sticky;top:0;z-index:6;background:var(--paper);margin:0;padding:8px 0}
+.context,.strip,.equipment-types,.builder .picker-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.context{justify-content:space-between;margin:10px 0 14px}
+.strip button,#timeline button,.picker-top button,.refine summary{background:var(--surface);border:1px solid var(--rule);padding:7px 11px;border-radius:8px;color:var(--ink);font-size:.88rem;font-weight:600}
+.strip button[aria-pressed=true],#timeline button[aria-pressed=true],#progress-button{color:white;background:#5944a2}
+.strip button:hover,#timeline button:hover{border-color:var(--violet)}
+.strip strong{margin-right:auto}
+button:disabled{opacity:.6}
+summary{cursor:pointer;font-weight:600;color:var(--violet)}
+#progress-panel,#profile{width:min(900px,96vw);max-width:96vw;max-height:90dvh;color:var(--ink);padding:20px}
+#stage-query{width:100%;margin:14px 0;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:12px;border-radius:8px}
+#timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-height:54vh;overflow:auto}
+#timeline button{width:100%;text-align:left;margin:2px 0}
+#timeline button:first-child{position:sticky;top:0;background:var(--tint);color:var(--violet)}
+#conditions{margin-top:12px}
+.controls.catalog-controls{display:grid;grid-template-columns:1fr minmax(180px,25%) auto;padding:14px;gap:12px;align-items:end}
+.catalog-controls>.field>label,.equipment-types legend{position:absolute;clip-path:inset(100%)}
+.equipment-types{grid-column:1/-1;grid-row:2;justify-content:space-between}
+.catalog-controls .refine{grid-column:3;grid-row:1}
+.refine[open]{grid-column:1/-1!important;grid-row:3!important}
+.refine .strip,#active-filters{margin:8px 0}
+.refine label{font-size:.88rem}
+.refine input[type=number]{width:5em;border-radius:6px;padding:4px;border:1px solid var(--rule);color:inherit;background:var(--paper)}
+#active-filters button:last-child{margin-left:auto}
+.loadout-dock{position:sticky;top:64px;z-index:4;background:var(--surface);margin:8px 0}
+.results-head{margin:18px 0 12px}
+.item-detail{min-width:0;overflow-wrap:anywhere}
+.item-detail summary{font-weight:500;font-size:.9rem}
+.tile img{image-rendering:pixelated}
+.builder{display:grid;grid-template-columns:minmax(340px,36%) minmax(0,1fr);gap:18px;align-items:start;margin:14px 0}
+.builder>div,.builder>.picker,#loadout-view>details{border:1px solid var(--rule);padding:16px;background:var(--surface);border-radius:14px;min-width:0}
+.builder>.picker{position:sticky;top:70px;max-height:calc(100dvh - 82px);display:flex;flex-direction:column;gap:8px;overflow:auto}
+.builder .picker-list{min-height:180px;overflow:auto;flex:1 1 480px}
+.builder .picker-option{display:flex;align-items:center;gap:10px}
+.builder .picker-text{flex:1}
+.pick-action{order:5;color:var(--violet);font-weight:650}
+.builder .picker-top{justify-content:space-between;padding:0}
+.builder .picker-top h2{margin:0;font-size:1.1rem}
+.builder .picker-tools,.builder .picker-list,.builder .picker-count{padding:0;margin:0}
+.builder .picker-count,#outside{font-size:.85rem;color:var(--muted)}
+.builder .loadout-controls,.builder .accessory-panel{padding:0;margin:12px 0;border:0;display:block}
+.builder .field{margin-bottom:8px}
+.builder .accessory-slots{grid-template-columns:1fr;gap:6px}
+.builder .slot-effects{display:none}
+.builder .slot-button{min-height:44px;padding:6px}
+.builder .suggestions{margin:0;max-height:150px;overflow:auto;flex-shrink:0}
+#estimate{background:var(--tint);padding:12px;border-radius:9px;margin-top:10px;font-weight:700;color:var(--violet)}
+#loadout-view>details{margin-bottom:10px}
+#crafting-view .controls{grid-template-columns:1fr}
+#recipe-explorer{margin:10px 0}
+@media(max-width:899px){
+.builder{display:block}
+.builder>.picker{position:static;max-height:none}
+.builder .picker-list{max-height:60dvh}
+#estimate{position:sticky;top:60px;z-index:3}
+.builder .accessory-slots{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.controls.catalog-controls{grid-template-columns:1fr auto}
+.catalog-controls>.field:has(#query){grid-column:1/-1;grid-row:1}
+.catalog-controls .refine{grid-row:2;grid-column:2}
+.catalog-controls>.field:has(#equipment-sort){grid-row:2;grid-column:1}
+.equipment-types{grid-row:4}
+#timeline{display:block}
+#classes{flex-wrap:wrap}
+}
+@media(max-width:600px){
+header .wrap{height:auto;flex-wrap:wrap;padding:8px 0;gap:6px}
+.header-actions button{font-size:.8rem}
+.views button{font-size:.83rem;padding:8px}
+.builder>.picker,.builder>div{padding:10px}
+.builder .picker-option{flex-wrap:wrap}
+.builder .picker-score{white-space:normal}
+.loadout-dock{position:static}
+#progress-button{max-width:65vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header .hero-art{z-index:0}
+main.wrap{padding-top:4px}
+#picker-close{width:auto;height:auto;white-space:nowrap}
+@media(min-width:900px){#picker-close{display:none}}
+@media(max-width:600px){
+#classes{overflow:auto;flex-wrap:nowrap;width:100%}
+#classes button{flex:none}
+.context{margin-top:4px}
+.catalog-controls .equipment-types .strip{display:none}
+.catalog-controls .equipment-types{margin:0}
+.equipment-choices label{min-height:34px;padding:0 7px;font-size:.8rem}
+.controls.catalog-controls{padding:9px;gap:8px}
+.builder .slot-label{font-size:.7rem}
+}
+#loadout-picker:not([data-category="Accessories"]) .suggestions,#recipe-explorer>summary{display:none}
+.slot-button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--violet)}
+#build,#loadout-picker{scroll-margin-top:76px}
+#crafting-view>.strip{margin:12px 0}
+.builder .picker-top .close{width:auto;height:auto}
+.builder .picker-tools{flex-wrap:wrap}
+#active-filters:not(:has(button:nth-child(2))){margin:0}
+@media(max-width:899px){
+.builder #estimate{position:sticky;top:64px}
+.builder>#build{display:contents}
+.builder #estimate{z-index:5}
+.builder .picker{margin-top:12px}
+}

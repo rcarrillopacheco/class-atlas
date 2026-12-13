@@ -77,7 +77,17 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     }
     return block;
   }
-  const { equipmentRecipes, refresh } = createRecipeExplorer(crafting.index, openGuide, atlas.world);
+  function mode(recipes) {
+    ui('recipe-explorer').hidden = !recipes;
+    ui('recipe-explorer').open = recipes;
+    ui('materials-mode').hidden = recipes;
+    ui('find-recipes').setAttribute('aria-pressed',String(recipes));
+    ui('browse-materials').setAttribute('aria-pressed',String(!recipes));
+  }
+  ui('find-recipes').addEventListener('click',()=>mode(true));
+  ui('browse-materials').addEventListener('click',()=>mode(false));
+  mode(false);
+  const { equipmentRecipes, refresh } = createRecipeExplorer(crafting.index, () => { openGuide(); mode(true); }, atlas.world);
   function recipeDropdown(weapon, expanded) {
     if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
@@ -97,7 +107,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     return details;
   }
 
-  function visibleUses(name, reached = reachedStages(craftingStage.value)) {
+  function visibleUses(name, reached = atlas.browse.reached(craftingStage.value)) {
     return (uses.get(name) || []).flatMap(({ owners, recipe }) => {
       const owner = owners.find(entry => (!craftingClass.value || entry.playerClass === craftingClass.value) &&
         atlas.world.allows(entry.item) && (!reached || reached.has(entry.item.stage)));
@@ -109,7 +119,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     return normalize(material(name).label).includes(term) || normalize(name).includes(term);
   };
   function renderCrafting() {
-    const reached = reachedStages(craftingStage.value);
+    const reached = atlas.browse.reached(craftingStage.value);
     const entries = [...uses.keys()].filter(matchesSearch)
       .map(name => ({ name, info: material(name), count: new Set(visibleUses(name, reached).map(use => use.owner.item.name)).size }))
       .filter(entry => entry.count)
@@ -176,7 +186,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       const empty = element('div', 'uses-empty');
       empty.append(element('p', null, 'No atlas weapons in these filters use ' + info.label + '.'));
       const reset = element('button', 'reset', 'Show every class and milestone'); reset.type = 'button';
-      reset.addEventListener('click', () => { craftingClass.value = ''; craftingStage.value = ''; renderCrafting(); });
+      reset.addEventListener('click', () => { atlas.browse.reset(); });
       empty.append(reset); usesPanel.append(empty);
       return;
     }
@@ -212,6 +222,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   }
   function openCrafting(name) {
     openGuide();
+    mode(false);
     selectMaterial(name);
   }
 
