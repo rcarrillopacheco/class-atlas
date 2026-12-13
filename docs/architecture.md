@@ -9,6 +9,7 @@ Class Atlas ships as one HTML file and is maintained as three features. Equipmen
 | An item, class, milestone, or sprite | [Catalog ownership and relationships](catalog-and-build.md) |
 | A recipe, stat correction, wiki import, or build validation | [Catalog and build](catalog-and-build.md) |
 | A control, calculation, layout, or action between views | [Browser views](browser-views.md) |
+| Fixed DPS measurements, trial validation or test conditions | [Gameplay benchmarks](benchmarks.md) |
 | Local checks, catalog editing steps, or pull request scope | [Contributing](../CONTRIBUTING.md) |
 
 ## How the pieces fit

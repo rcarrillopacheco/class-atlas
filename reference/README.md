@@ -87,3 +87,7 @@ The [export mod](../tools/AtlasExport/AtlasExport.cs) writes after recipe setup 
 For Terraria 1.4.4.9 with Calamity 2.2.4, the registered Classic drops on `CalamityMod/AquaticScourgeHead` and `CalamityMod/OldDuke` include Scourge of the Seas and Toxicant Twister respectively. In Expert and Master, follow the corresponding `AquaticScourgeBag` and `OldDukeBag` item drop rules in the registry. Use `npm run progression:analyze -- --item CalamityMod/ToxicantTwister --difficulty Expert` to inspect the bag path.
 
 For Plaguenade, check the registered `CalamityMod/Plaguenade` recipe, Queen Bee and her bag for Beenades, and the `CalamityMod/PlagueCellCanister` drops. In the same release's `calamity/CalamityMod.dll`, inspect `CalamityMod.NPCs.PlagueEnemies` and the `SpawnChance` methods of Melter, PestilentSlime, PlaguebringerMiniboss, PlagueCharger, PlagueChargerLarge, Plagueshell and Viruling. These Jungle spawns require `NPC.downedGolemBoss`, making canisters available before the Plaguebringer Goliath fight.
+
+## Single-player gameplay measurements
+
+Use [the contact pilot](../docs/benchmarks.md) for in-game damage. The launcher creates separate profiles in export-work. It compiles the local exporter for the prepared character and world and checks the supported versions. The interactive client needs matching Terraria content. The equipment lab and static export remain dedicated-server operations.

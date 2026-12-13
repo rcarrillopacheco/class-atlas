@@ -51,3 +51,7 @@ For a progression review, run `npm run progression:analyze -- --class rogue` (su
 Record reviewed generic and class bonuses in `armorClassSplits.entries` in `data/stats-overrides.json`. Check the individual pieces, combination and supported game implementation before approving a split. Use variant `requires` IDs when a standalone piece and full set have different requirements. Run `npm run data:audit` and inspect `worldEffects` for discrepancies and unstable samples.
 
 Compare two independent equipment captures using the [protocol 2 controls](reference/README.md). Review differences by sample kind, IDs and state. Inspect `worldEffects.controlledChanges` before applying a new numeric effect. A conditional reading alone cannot establish a passive bonus.
+
+## Review gameplay benchmarks
+
+Follow the [benchmark protocol](docs/benchmarks.md). Keep trial files, client logs and saves in the ignored local environment. Add only reviewed records to the versioned benchmark catalog. Verify the fixed comparison, disclosure and unavailable state in the built HTML.

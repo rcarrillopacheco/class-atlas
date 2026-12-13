@@ -51,3 +51,7 @@ Planebreaker's Pouch shares one arrow saving roll with the other quivers. Its ge
 Loadout separates flat life, bonuses per complete 100 base HP and the multiplier applied by The Pact during equipment reset. For example, 450 base HP gives four increments of the Affliction bonus, or 40 HP. Flight time uses 60 ticks per second. Effects that depend on time, health, mana or submersion remain in the notes unless the relevant state is modeled.
 
 Rogue estimates use zero accumulated stealth. Maximum stealth is capacity, not an active damage bonus. God Slayer Mask and Auric Tesla Plumed Helm show the additional full-life bonuses as notes. Gem Tech totals use the armor with inactive gems and describe each active gem separately. Forbidden Circlet and Gem Tech share the same item identities across class filters.
+
+## Fixed benchmarks
+
+Loadout uses the selected weapon ID to display the [reviewed benchmark](benchmarks.md) alongside the dynamic estimate. A missing measurement shows the applicable testing limitation. The comparison table and suggestions use the calculated estimate only. The benchmark details disclose the target, test gear, resource use, duration, repetitions and game versions.

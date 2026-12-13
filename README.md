@@ -10,6 +10,8 @@ See the [complete game data pipeline and catalog expansion plan](docs/game-data-
 
 Use `npm run effects:measure` in the prepared [game environment](reference/README.md) to measure equipment hooks on a disposable world. Compare its candidate with [saved equipment observations](data/game/equipment-effects.json). The offline app only uses reviewed bonuses. Conditional and unstable results require review.
 
+Loadout separates the changing DPS estimate from fixed, reviewed in-game measurements. Expand **View test conditions** to see the setup. An unavailable result explains the remaining test gap. See [gameplay benchmarks](docs/benchmarks.md) for the local pilot and review process.
+
 ## My World
 
 Guide mode follows the ordered milestones. Switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.

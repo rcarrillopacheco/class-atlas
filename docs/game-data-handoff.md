@@ -1,10 +1,14 @@
-# Class Atlas handoff — 12 December 2026
+# Class Atlas handoff — 13 December 2026
 
 M6 is complete for the current Loadout catalog on `codex/game-pipeline`. See the [agreed plan](game-data-plan.md). Preserve the working tree, including `scripts/build/armor-effects.cjs` and `tests/loadout-registry.test.cjs`. No merge or release has been made.
 
-## Next milestone
+## M7 gameplay benchmarks
 
-Start M7 with a controlled, resumable gameplay benchmark prototype. Validate timing, hit attribution and repeatability before scaling. The M6 equipment lab does not measure DPS. Track the M5 catalog omissions separately.
+The [contact pilot](benchmarks.md) is verified. Five trials per weapon yielded 21.42 DPS for Wooden Sword and 37.00 for Iron Broadsword. Resuming from the local `benchmark-hfpCV6` directory reproduced both summaries. Run `npm run benchmark` to see coverage without launching the client.
+
+All 41 tests passed. The audit and release comparison ran successfully. Edge checks at 492 and 1,256 CSS pixels covered both themes, fixed measurements across gear changes, test details and the unavailable state. The offline HTML contains summaries only.
+
+Next, pilot a simple projectile attack with documented basic ammunition and fixed distance. Verify projectile ownership, target damage, timing and cleanup between trials before scaling. Check the contact fingerprint before changing exporter code and remeasure affected results.
 
 ## M6 verification
 
@@ -26,5 +30,5 @@ All 38 Node tests passed. The registry checks cover 1,074 weapons, 81 selectable
 ## Remaining roadmap
 
 - Close earlier coverage gaps. Complete sprites and localization, acquisition and exact progression review, Rogue candidates and approximate milestones, other class omissions, utility gear, wings, tools and supporting chains. The original pilot had 65 Rogue candidates outside the catalog. Regenerate current counts before starting the next data pass.
-- M7 remains open. Build and validate the actual gameplay DPS harness. Keep the fixed benchmark separate from the changing estimate. No measured DPS was collected by the equipment lab.
+- M7 remains open. The other 1,072 weapons have documented measurement gaps. Keep the M5 catalog omissions separate.
 - M8 remains open. Complete release staging, dependency invalidation, rollback, performance measurements and the full browser matrix. Follow the roadmap checklist before any release.

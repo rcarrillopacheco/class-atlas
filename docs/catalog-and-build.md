@@ -63,3 +63,7 @@ The `scaledLife` audit compares equipment reset effects against baseline HP. Eac
 The raw equipment snapshot keeps Throwing and Rogue fields separate. `catalogDeltas` adds the inherited Throwing contribution once for Rogue comparisons, leaving generic effects separate. It combines vanilla conservation flags with Calamity ammo cost, keeping the arrow roll independent. Missing fields on stable compared records require review. Unstable samples remain in `worldEffects.limitations` and never count as matches.
 
 Protocol 2 separates each sample by kind, ordered item IDs and state. Matching IDs alone can confuse a full-life reading with its passive control. Armor imports use only combination records. The audit reports separate conditional deltas for Fish Stocks, full life and active Gem Tech gems. Require zero control deltas and rerun the paired-state tests when eligibility, armor effects or version targets change.
+
+## Gameplay records
+
+The [benchmark validator](../scripts/benchmark-results.cjs) checks release metadata, input hash fields, protocol fingerprint, trial sequence and timing, review status and sampling thresholds. It derives browser summaries at build time. See [gameplay benchmarks](benchmarks.md) for capture and review. The audit assigns each displayed weapon ID to a measured series or one outstanding test category.

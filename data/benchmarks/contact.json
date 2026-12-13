@@ -1,0 +1,236 @@
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "entries": {
+    "WoodenSword": {
+      "fingerprint": "aef85af76749b277970ceec4eda7adde95f62138b0ef072b757f25404c221bf5",
+      "hashes": {
+        "tModLoader.dll": "a77d5c150323acb3cf12dd13c5ce2b928eeced9b99768cd59f71a81a68027141",
+        "AtlasExport.tmod": "4bcbff99a1f720b00f00630024060709182c90af69741b75ec7770f5864f69b2",
+        "CalamityMod.tmod": "d50fea9025f88ee2073c00e3482976ca1e6ea54d0b8770eb7810bb7b280397d6",
+        "CalamityModMusic.tmod": "ca202bc18ae690d5ea7267b42c9ec8162241a19aafc9efdf40eff0a59eada9e5",
+        "Worlds/AtlasLab.wld": "c5e2e6d908b57f40911926a7f923206ff1ee2fda24b7ebafc67365b54b3dbe62",
+        "Worlds/AtlasLab.twld": "70d0110a355734bdb764db0ddde4f1ea4c4956a4304f27d934556131a65fe09a"
+      },
+      "trials": [
+        {
+          "protocol": "contact-v1",
+          "id": "WoodenSword",
+          "trial": 1,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 651,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "WoodenSword",
+          "trial": 2,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 644,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "WoodenSword",
+          "trial": 3,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 651,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "WoodenSword",
+          "trial": 4,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 637,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "WoodenSword",
+          "trial": 5,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 630,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        }
+      ],
+      "reviewed": "2026-12-13. Five isolated character reloads with 15 warm-up hits and 90 attributed hits each. Target life loss matched contact damage every tick. Cadence agrees with the 20-tick animation."
+    },
+    "IronBroadsword": {
+      "fingerprint": "aef85af76749b277970ceec4eda7adde95f62138b0ef072b757f25404c221bf5",
+      "hashes": {
+        "tModLoader.dll": "a77d5c150323acb3cf12dd13c5ce2b928eeced9b99768cd59f71a81a68027141",
+        "AtlasExport.tmod": "4bcbff99a1f720b00f00630024060709182c90af69741b75ec7770f5864f69b2",
+        "CalamityMod.tmod": "d50fea9025f88ee2073c00e3482976ca1e6ea54d0b8770eb7810bb7b280397d6",
+        "CalamityModMusic.tmod": "ca202bc18ae690d5ea7267b42c9ec8162241a19aafc9efdf40eff0a59eada9e5",
+        "Worlds/AtlasLab.wld": "c5e2e6d908b57f40911926a7f923206ff1ee2fda24b7ebafc67365b54b3dbe62",
+        "Worlds/AtlasLab.twld": "70d0110a355734bdb764db0ddde4f1ea4c4956a4304f27d934556131a65fe09a"
+      },
+      "trials": [
+        {
+          "protocol": "contact-v1",
+          "id": "IronBroadsword",
+          "trial": 1,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 1088,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "IronBroadsword",
+          "trial": 2,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 1108,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "IronBroadsword",
+          "trial": 3,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 1116,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "IronBroadsword",
+          "trial": 4,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 1108,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        },
+        {
+          "protocol": "contact-v1",
+          "id": "IronBroadsword",
+          "trial": 5,
+          "terraria": "v1.4.4.9",
+          "mods": {
+            "ModLoader": "2026.10.3.1",
+            "CalamityModMusic": "2.1",
+            "CalamityMod": "2.2.4",
+            "AtlasExport": "0.1"
+          },
+          "warmupTicks": 300,
+          "ticks": 1800,
+          "distance": 24,
+          "warmupHits": 15,
+          "hits": 90,
+          "damage": 1130,
+          "lastTick": 2099,
+          "target": "BlueSlime"
+        }
+      ],
+      "reviewed": "2026-12-13. Five isolated character reloads with 15 warm-up hits and 90 attributed hits each. Target life loss matched contact damage every tick. Cadence agrees with the 20-tick animation."
+    }
+  }
+}

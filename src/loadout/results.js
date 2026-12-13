@@ -10,6 +10,26 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     box.append(element('dt', null, label), dd);
     return box;
   }
+  function fixedBenchmark(weapon) {
+    const record = loadout.benchmarks[weapon.gameId];
+    const box = element('div', 'benchmark');
+    box.append(element('span', 'benchmark-label', 'Measured weapon DPS'));
+    if (!record) {
+      box.append(element('strong', null, 'Unavailable'),
+        element('p', null, loadout.benchmarkReasons[loadout.weapons[weapon.name].benchmarkGap] ||
+          'No reviewed in-game trial series for this weapon in this release.'));
+      return box;
+    }
+    box.append(element('strong', null, round(record.mean) + ' DPS'),
+      element('p', null, 'Observed range ' + round(record.min) + '–' + round(record.max) + ' DPS. Fixed test gear.'));
+    const details = element('details');
+    details.append(element('summary', null, 'View test conditions'),
+      element('p', null, weapon.name + ' • Primary contact attack, 24 pixels from one stationary Blue Slime with no defense or knockback.'),
+      element('p', null, 'Classic, standard Calamity. No armor, accessories, prefix, buffs or ammo. Five 30-second trials after 5 seconds of warm-up each.'),
+      element('p', null, 'Terraria ' + versions.targetVersions.terraria + ' • Calamity ' + versions.targetVersions.calamity + ' • ' + record.protocol));
+    box.append(details);
+    return box;
+  }
   function renderResult(weapon, modifier, result, gearSave = 0) {
     loadoutResult.replaceChildren();
     if (!weapon) {
@@ -107,7 +127,9 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     }
     loadoutResult.append(head);
     if (stats.note) loadoutResult.append(element('p', 'loadout-note', stats.note));
-    loadoutResult.append(grid, estimate);
+    const performance = element('div', 'performance');
+    performance.append(estimate, fixedBenchmark(weapon));
+    loadoutResult.append(grid, performance);
     if (steps.children.length) loadoutResult.append(steps);
     loadoutResult.append(source);
   }
