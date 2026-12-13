@@ -1,0 +1,12 @@
+{
+  "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
+  "entries": {
+    "CalamityMod/SulphurousSeaWorldSideChanger": "Calamity 2.2.4 · SulphurousSeaWorldSideChanger.UseItem changes world-side state. No registered acquisition path in the snapshot.",
+    "CalamityMod/DialogueDisplayDebugItem": "Calamity 2.2.4 · DialogueDisplayDebugItem is a developer display control.",
+    "Cannonball": "Terraria 1.4.4.9 · Player.cs checks item 929 against nearby cannons. Placed cannon ammunition has no handheld ammo category.",
+    "ExplosiveBunny": "Terraria 1.4.4.9 · Player.cs checks item 1338 against nearby cannons. Placed cannon ammunition has no handheld ammo category.",
+    "CalamityMod/BabyCannonballJellyfishItem": "Calamity 2.2.4 · Items.Misc.hjson identifies this as placed cannon ammunition. No handheld ammo category is registered.",
+    "CalamityMod/WulfrumFusionCannon": "Calamity 2.2.4 · WulfrumHat.UpdateArmorSet, CalamityPlayer.ArmorSetBonusActivated and WulfrumFusionCannon.CanUseItem restrict this temporary weapon to the armor ability.",
+    "CalamityModMusic/BossRushTier5MusicBox": "Calamity Mod Music 2.1 · BossRushTier5MusicBox.Obtainable is false and MusicFilePath is empty. MusicBox.SetStaticDefaults skips registration."
+  }
+}

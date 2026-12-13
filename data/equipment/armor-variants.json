@@ -1,0 +1,138 @@
+{
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
+  },
+  "entries": {
+    "Victide armor": {
+      "Shellmet": "CalamityMod/VictideHeadMelee",
+      "Coral Turban": "CalamityMod/VictideHeadRanged",
+      "Hermit Helmet": "CalamityMod/VictideHeadMagic",
+      "Mask": "CalamityMod/VictideHeadSummon",
+      "Headcrab": "CalamityMod/VictideHeadRogue"
+    },
+    "Aerospec armor": {
+      "Helm": "CalamityMod/AerospecHeadMelee",
+      "Hood": "CalamityMod/AerospecHeadRanged",
+      "Hat": "CalamityMod/AerospecHeadMagic",
+      "Helmet": "CalamityMod/AerospecHeadSummon",
+      "Headgear": "CalamityMod/AerospecHeadRogue"
+    },
+    "Statigel armor": {
+      "Helm": "CalamityMod/StatigelHeadMelee",
+      "Headgear": "CalamityMod/StatigelHeadRanged",
+      "Cap": "CalamityMod/StatigelHeadMagic",
+      "Hood": "CalamityMod/StatigelHeadSummon",
+      "Mask": "CalamityMod/StatigelHeadRogue"
+    },
+    "Cobalt armor": {
+      "Helmet": "CobaltHelmet",
+      "Mask": "CobaltMask",
+      "Hat": "CobaltHat"
+    },
+    "Palladium armor": {
+      "Mask": "PalladiumMask",
+      "Helmet": "PalladiumHelmet",
+      "Headgear": "PalladiumHeadgear"
+    },
+    "Mythril armor": {
+      "Helmet": "MythrilHelmet",
+      "Hat": "MythrilHat",
+      "Hood": "MythrilHood"
+    },
+    "Orichalcum armor": {
+      "Mask": "OrichalcumMask",
+      "Helmet": "OrichalcumHelmet",
+      "Headgear": "OrichalcumHeadgear"
+    },
+    "Adamantite armor": {
+      "Helmet": "AdamantiteHelmet",
+      "Mask": "AdamantiteMask",
+      "Headgear": "AdamantiteHeadgear"
+    },
+    "Daedalus armor": {
+      "Helm": "CalamityMod/DaedalusHeadMelee",
+      "Headgear": "CalamityMod/DaedalusHeadRanged",
+      "Hood": "CalamityMod/DaedalusHeadMagic",
+      "Mask": "CalamityMod/DaedalusHeadSummon",
+      "Facemask": "CalamityMod/DaedalusHeadRogue"
+    },
+    "Titanium armor": {
+      "Mask": "TitaniumMask",
+      "Helmet": "TitaniumHelmet",
+      "Headgear": "TitaniumHeadgear"
+    },
+    "Ancient Hallowed armor": {
+      "Mask": "AncientHallowedMask",
+      "Helmet": "AncientHallowedHelmet",
+      "Headgear": "AncientHallowedHeadgear",
+      "Hood": "AncientHallowedHood"
+    },
+    "Chlorophyte armor": {
+      "Mask": "ChlorophyteMask",
+      "Helmet": "ChlorophyteHelmet",
+      "Headgear": "ChlorophyteHeadgear"
+    },
+    "Hallowed armor": {
+      "Mask": "HallowedMask",
+      "Helmet": "HallowedHelmet",
+      "Headgear": "HallowedHeadgear",
+      "Hood": "HallowedHood"
+    },
+    "Reaver armor": {
+      "Helm": "CalamityMod/ReaverHeadTank",
+      "Visage": "CalamityMod/ReaverHeadMobility",
+      "Headgear": "CalamityMod/ReaverHeadExplore"
+    },
+    "Shroomite armor": {
+      "Headgear": "ShroomiteHeadgear",
+      "Mask": "ShroomiteMask",
+      "Helmet": "ShroomiteHelmet"
+    },
+    "Spectre armor": {
+      "Mask": "SpectreMask",
+      "Hood": "SpectreHood"
+    },
+    "Beetle armor": {
+      "Scale Mail": "BeetleScaleMail",
+      "Shell": "BeetleShell"
+    },
+    "Hydrothermic armor": {
+      "Helm": "CalamityMod/HydrothermicHeadMelee",
+      "Headgear": "CalamityMod/HydrothermicHeadRanged",
+      "Mask": "CalamityMod/HydrothermicHeadMagic",
+      "Helmet": "CalamityMod/HydrothermicHeadSummon",
+      "Hood": "CalamityMod/HydrothermicHeadRogue"
+    },
+    "Tarragon armor": {
+      "Helm": "CalamityMod/TarragonHeadMelee",
+      "Visage": "CalamityMod/TarragonHeadRanged",
+      "Mask": "CalamityMod/TarragonHeadMagic",
+      "Horned Helm": "CalamityMod/TarragonHeadSummon",
+      "Helmet": "CalamityMod/TarragonHeadRogue"
+    },
+    "Bloodflare armor": {
+      "Ram Mask": "CalamityMod/BloodflareHeadMelee",
+      "Demon Helm": "CalamityMod/BloodflareHeadRanged",
+      "Hydra Hood": "CalamityMod/BloodflareHeadMagic",
+      "Wyvern Helm": "CalamityMod/BloodflareHeadSummon",
+      "Imp Mask": "CalamityMod/BloodflareHeadRogue"
+    },
+    "God Slayer armor": {
+      "Horned Greathelm": "CalamityMod/GodSlayerHeadMelee",
+      "Helmet": "CalamityMod/GodSlayerHeadRanged",
+      "Mask": "CalamityMod/GodSlayerHeadRogue"
+    },
+    "Silva armor": {
+      "Masked Cap": "CalamityMod/SilvaHeadMagic",
+      "Horned Hood": "CalamityMod/SilvaHeadSummon"
+    },
+    "Auric Tesla armor": {
+      "Royal Helm": "CalamityMod/AuricTeslaHeadMelee",
+      "Hooded Facemask": "CalamityMod/AuricTeslaHeadRanged",
+      "Wire-Hemmed Visage": "CalamityMod/AuricTeslaHeadMagic",
+      "Space Helmet": "CalamityMod/AuricTeslaHeadSummon",
+      "Plumed Helm": "CalamityMod/AuricTeslaHeadRogue"
+    }
+  }
+}

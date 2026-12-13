@@ -5,6 +5,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   const materialList = document.querySelector('#material-list'), usesPanel = document.querySelector('#uses');
   craftingClass.replaceChildren(new Option('All classes', ''), ...classOptions());
   stageOptions(craftingStage, 'Any milestone');
+  const materialRows = createRowRenderer(materialList), resultRows = createRowRenderer(usesPanel);
   let selectedMaterial = '';
 
   function material(name) {
@@ -28,18 +29,20 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       for (const entry of recipe.ingredients) {
         for (const name of entry.any || [entry.name]) for (const member of material(name).members || [name]) add(member);
       }
-      for (const station of recipe.stations) if (station !== 'By Hand') { add(station); stations.add(station); }
+      for (const place of [...recipe.stations, ...Object.values(recipe.locations)]) {
+        if (place !== 'By Hand') { add(place); stations.add(place); }
+      }
     }
   }
   const accepts = (name, target) => name === target || (material(name).members || []).includes(target);
-  function chip(name, amount, current) {
+  function chip(name, amount, current, label) {
     const info = material(name);
     const target = info.members ? info.members[0] : name;
     const button = element('button', 'chip' + (current && accepts(name, current) ? ' current' : ''));
     button.type = 'button';
     button.dataset.material = target;
     button.title = 'Show ' + info.label + ' in the crafting guide';
-    button.append(icon(info, 'chip-icon'), element('span', 'chip-name', info.label));
+    button.append(icon(info, 'chip-icon'), element('span', 'chip-name', label || info.label));
     if (amount !== undefined) button.append(element('span', 'amount', '×' + amount));
     button.addEventListener('click', () => openCrafting(target));
     return button;
@@ -68,11 +71,17 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     }
     if (recipe.amount > 1) station.append(element('span', 'yield', 'Makes ' + recipe.amount));
     block.append(parts, station);
+    for (const condition of recipe.conditions) {
+      const location = recipe.locations[condition];
+      block.append(location ? chip(location, undefined, current, condition) : element('p', 'recipe-label', condition));
+    }
     return block;
   }
+  const { equipmentRecipes, refresh } = createRecipeExplorer(crafting.index, openGuide, atlas.world);
   function recipeDropdown(weapon, expanded) {
+    if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
-    if (!recipes || !isAtlasWeapon(weapon)) return null;
+    if (!recipes) return equipmentRecipes(weapon);
     const details = element('details', 'recipes');
     details.append(element('summary', null, recipes.length > 1 ? recipes.length + ' recipes' : 'Recipe'));
     const fill = () => {
@@ -80,6 +89,8 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       details.append(...recipes.map((recipe, i) => recipeBlock(recipe, recipes.length > 1 ? 'Recipe ' + (i + 1) : '')));
       const sources = [...new Set(recipes.map(recipe => sourceLabels[recipe.source] || recipe.source))];
       details.append(element('p', 'recipe-source', 'Recipe data from ' + sources.join(' and ') + '.'));
+      const chain = equipmentRecipes(weapon);
+      if (chain) details.append(chain);
     };
     details.addEventListener('toggle', () => { if (details.open) fill(); });
     if (expanded) { fill(); details.open = true; }
@@ -89,7 +100,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   function visibleUses(name, reached = reachedStages(craftingStage.value)) {
     return (uses.get(name) || []).flatMap(({ owners, recipe }) => {
       const owner = owners.find(entry => (!craftingClass.value || entry.playerClass === craftingClass.value) &&
-        (!reached || reached.has(entry.item.stage)));
+        atlas.world.allows(entry.item) && (!reached || reached.has(entry.item.stage)));
       return owner ? [{ owner, recipe }] : [];
     });
   }
@@ -103,6 +114,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       .map(name => ({ name, info: material(name), count: new Set(visibleUses(name, reached).map(use => use.owner.item.name)).size }))
       .filter(entry => entry.count)
       .sort((a, b) => a.info.label.localeCompare(b.info.label, 'en'));
+    const pending = [];
     materialList.replaceChildren();
     const sections = [
       ['Crafting stations', entries.filter(e => stations.has(e.name))],
@@ -113,7 +125,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       if (!rows.length) continue;
       const section = element('section', 'material-group'), ul = element('ul', 'materials');
       section.append(element('h3', null, title + ' · ' + rows.length));
-      for (const entry of rows) {
+      for (const entry of rows) pending.push(() => {
         const li = element('li'), button = element('button', 'material');
         button.type = 'button';
         button.dataset.material = entry.name;
@@ -123,14 +135,16 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
         button.title = entry.count + ' atlas weapon' + (entry.count === 1 ? '' : 's');
         button.addEventListener('click', () => selectMaterial(entry.name));
         li.append(button); ul.append(li);
-      }
+      });
       section.append(ul); materialList.append(section);
     }
+    materialRows.render(pending);
     if (!entries.length) materialList.append(element('p', 'empty-note', 'No materials or stations match these filters.'));
     document.querySelector('#material-summary').textContent = entries.length + ' of ' + uses.size + ' ingredients and stations';
     renderUses();
   }
   function renderUses() {
+    resultRows.render([]);
     usesPanel.replaceChildren();
     if (!selectedMaterial) {
       usesPanel.append(element('p', 'uses-empty', 'Select an ingredient or station to see the atlas weapons that use it.'));
@@ -144,7 +158,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     if (info.url) {
       const link = element('a', null, 'Wiki page'); link.href = info.url; link.target = '_blank'; link.rel = 'noopener'; meta.append(link);
     }
-    if (info.owner) {
+    if (info.owner && atlas.world.allows(info.owner.item)) {
       const show = element('button', 'show-in-atlas', 'Show in atlas'); show.type = 'button';
       show.addEventListener('click', () => showInAtlas(info.owner)); meta.append(show);
     }
@@ -169,7 +183,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
     usesPanel.append(element('p', 'uses-count', items.length + ' atlas weapon' + (items.length === 1 ? (station ? ' is' : ' uses this') : (station ? 's are' : 's use this')) +
       (station ? ' crafted here.' : '.')));
     const ul = element('ul', 'weapons uses-list');
-    for (const { owner, recipes } of items) {
+    resultRows.render(items.map(({ owner, recipes }) => () => {
       const li = element('li', 'use'), top = element('div', 'weapon');
       li.dataset.result = owner.item.name;
       const tile = element('span', 'tile'); tile.setAttribute('aria-hidden', 'true');
@@ -181,7 +195,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       top.append(show);
       li.append(top, ...recipes.map(recipe => recipeBlock(recipe, '', selectedMaterial)));
       ul.append(li);
-    }
+    }));
     usesPanel.append(ul);
   }
   // Keep the selected material's heading in view without moving the page when it is already visible.
@@ -205,5 +219,5 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   craftingClass.addEventListener('change', renderCrafting);
   craftingStage.addEventListener('change', renderCrafting);
 
-  return { render: renderCrafting, recipeDropdown };
+  return { render: renderCrafting, recipeDropdown, equipmentRecipes, worldChanged() { refresh(); renderCrafting(); } };
 }

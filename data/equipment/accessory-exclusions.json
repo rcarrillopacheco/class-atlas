@@ -1,0 +1,10 @@
+{
+  "targetVersions": { "terraria": "1.4.4.9", "calamity": "2.2.4" },
+  "entries": {
+    "Critter Shampoo": "CritterShampoo is marked vanity in the initialized registry.",
+    "Fungal Carapace": "No registered accessory or matching Calamity legacy item name for FungalCarapace.",
+    "Sea Shell": "No registered accessory or matching Calamity legacy item name for SeaShell. Terraria Seashell is not an accessory.",
+    "Frigid Bulwark": "No registered accessory or matching Calamity legacy item name for FrigidBulwark.",
+    "Psychotic Amulet": "No registered accessory or matching Calamity legacy item name for PsychoticAmulet."
+  }
+}

@@ -10,13 +10,19 @@ class Element extends EventTarget {
   // The app only asks the list for its milestone groups, optionally the open ones.
   querySelectorAll(selector){return this.children.filter(e=>e.tag==='details'&&e.className==='group'&&(!selector.includes('[open]')||e.open))}
   querySelector(selector){return selector==='.close'?new Element('button'):this.querySelectorAll(selector)[0]}
-  focus(){} setAttribute(){}
+  focus(){}
+  setAttribute(name,value){(this.attributes||={})[name]=String(value)}
+  getAttribute(name){return this.attributes?.[name]??null}
+  // The loadout chooser is a modal dialog.
+  showModal(){this.open=true} close(){this.open=false}
 }
 
-function openAtlas() {
+function openAtlas(configureCatalog, frames = {}) {
   const html = fs.readFileSync('dist/Class Atlas.html', 'utf8');
   const encoded = html.match(/<script id="catalog"[^>]*>(.*?)<\/script>/s)[1];
-  const catalog = JSON.parse(encoded);
+  const { unpackCatalog } = require('../../src/shared/unpack.js');
+  const catalog = unpackCatalog(JSON.parse(encoded));
+  if (configureCatalog) configureCatalog(catalog);
   const ids = [...html.matchAll(/<[^<>]+?\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'Each control in the packaged HTML needs a unique ID');
   const nodes = new Map(ids.map(id => ['#' + id, new Element('#' + id)]));
@@ -25,7 +31,7 @@ function openAtlas() {
     querySelector: selector => nodes.get(selector) || null,
   };
   const get = id => document.querySelector('#' + id);
-  get('catalog').textContent = encoded;
+  get('catalog').textContent = configureCatalog ? JSON.stringify(require('../../scripts/build/page.cjs').packCatalog(catalog)) : encoded;
   get('include-weapons').checked = get('include-armor').checked = true;
   get('include-accessories').checked = false;
   get('accessory-slots').value = '5';
@@ -36,7 +42,9 @@ function openAtlas() {
   class Option {
     constructor(label, value) { this.text = label; this.value = value; }
   }
-  vm.runInNewContext(script, { document, Option });
+  const context = { document, Option, Event, ...frames };
+  vm.runInNewContext(script.replace('atlas.world = createWorld(atlas);',
+    'atlas.world = globalThis.testWorld = createWorld(atlas);'), context);
 
   function select(id, value, type = 'change') {
     const control = get(id);
@@ -57,7 +65,7 @@ function openAtlas() {
       .flatMap(group => group.children.at(-1).children.map(row => row.children[0].children[1].textContent));
   }
 
-  return { ...catalog, get, select, chooseEquipment, names };
+  return { ...catalog, worldState: context.testWorld, get, select, chooseEquipment, names };
 }
 
 const walk=(node,found=[])=>{if(node&&typeof node==='object'){found.push(node);for(const child of node.children||[])walk(child,found)}return found};

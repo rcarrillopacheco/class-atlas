@@ -12,6 +12,9 @@
         <label><input id="include-weapons" type="checkbox" checked> Weapons</label>
         <label><input id="include-armor" type="checkbox" checked> Armor</label>
         <label><input id="include-accessories" type="checkbox"> Accessories</label>
+        <label><input id="include-wings" type="checkbox"> Wings</label>
+        <label><input id="include-tools" type="checkbox"> Tools</label>
+        <label><input id="include-ammo" type="checkbox"> Ammo</label>
       </div>
     </fieldset>
     <div class="field" id="weapon-kind-field" hidden>
@@ -30,20 +33,27 @@
         </select>
       </div>
     </div>
-    <div class="field" id="equipment-stage-field">
-      <label for="stage">Progression milestone</label>
-      <div class="control select">
-        <select id="stage"></select>
-      </div>
-    </div>
     <div class="field">
       <label for="source">Item source</label>
       <div class="control select">
         <select id="source">
-          <option value="">Terraria + Calamity</option>
+            <option value="">All sources</option>
+            <option>tModLoader</option>
           <option>Terraria</option>
           <option>Calamity</option>
         </select>
+      </div>
+    </div>
+    <div class="field" id="equipment-stage-field">
+      <label for="stage">From milestone</label>
+      <div class="control select">
+        <select id="stage"></select>
+      </div>
+    </div>
+    <div class="field" id="equipment-stage-to-field">
+      <label for="stage-to">To milestone</label>
+      <div class="control select">
+        <select id="stage-to"></select>
       </div>
     </div>
     <div class="field">
@@ -76,7 +86,7 @@
     </div>
   </section>
   <section class="loadout-dock" aria-label="Quick loadout">
-    <div class="dock-current"><strong id="dock-weapon">No weapon selected</strong><span id="dock-accessories">0 of 5 accessories</span>
+    <div class="dock-current"><strong id="dock-weapon">No weapon selected</strong><span id="dock-armor">No armor</span><span id="dock-accessories">0 of 5 accessories</span>
     </div>
     <div class="dock-target" id="dock-target-field" hidden>
       <label class="visually-hidden" for="dock-target">Accessory slot to equip</label>

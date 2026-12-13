@@ -1,2 +1,4 @@
 node_modules/
 dist/
+/reference/game-files/
+/tools/AtlasExport/Localization/en-US_Mods.AtlasExport.hjson

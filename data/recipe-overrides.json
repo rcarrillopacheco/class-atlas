@@ -1,33 +1,25 @@
 {
-  "about": "Manual recipe fixes, applied over recipes.json and materials.json at build time. Under recipes, map an item name to a list of recipes to replace every fetched recipe for that item, or to null to show none. Under materials, map a material or station name to the fields to set, such as label, verb, url, origin, members or sprite. See the README for the recipe format.",
-  "recipes": {
-    "Artery": [
-      {
-        "station": "Iron Anvil",
-        "ingredients": [{ "name": "Crimtane Bar", "amount": 12 }],
-        "source": "terraria.wiki.gg"
-      }
-    ],
-    "Format:C": null,
-    "Ice Boomerang": null,
-    "Light Disc": [
-      {
-        "station": "Mythril Anvil",
-        "ingredients": [
-          { "name": "Hallowed Bar", "amount": 20 },
-          { "name": "Soul of Light", "amount": 15 },
-          { "name": "Soul of Might", "amount": 25 }
-        ],
-        "source": "terraria.wiki.gg"
-      }
-    ],
-    "Malaise": [
-      {
-        "station": "Iron Anvil",
-        "ingredients": [{ "name": "Demonite Bar", "amount": 12 }],
-        "source": "terraria.wiki.gg"
-      }
-    ]
+  "targetVersions": {
+    "terraria": "1.4.4.9",
+    "calamity": "2.2.4"
   },
-  "materials": {}
+  "about": "Manual corrections applied after registered recipes, transformations and material metadata. See README.md for the recipe format.",
+  "recipes": {},
+  "withheldTransformations": [
+    { "station": "Shimmer", "input": "Ice Boomerang", "result": "Snowball Cannon", "reason": "IceBoomerang has no registered Shimmer output in the pinned registry. No custom conversion has been verified." },
+    { "station": "Shimmer", "input": "Glacier Fang", "result": "Ice Blade", "reason": "The loaded releases contain no Glacier Fang item. The input cannot be linked to a registered item." }
+  ],
+  "materials": {
+    "Bone Welder": { "origin": "Terraria", "url": "https://terraria.wiki.gg/wiki/Bone_Welder" },
+    "Tinkerer's Workshop": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Tinkerer%27s_Workshop",
+      "sprite": "assets/sprites/materials/tinkerers-workshop.png"
+    },
+    "Red Brick": {
+      "origin": "Terraria",
+      "url": "https://terraria.wiki.gg/wiki/Red_Brick",
+      "sprite": "assets/sprites/materials/red-brick.png"
+    }
+  }
 }

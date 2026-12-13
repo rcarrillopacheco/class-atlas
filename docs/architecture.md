@@ -1,5 +1,7 @@
 # Class Atlas architecture
 
+For ongoing work, follow the [fixed-snapshot project plan](game-data-plan.md) and [current handoff](game-data-handoff.md).
+
 Class Atlas ships as one HTML file and is maintained as three features. Equipment answers *when can I get this item?* Crafting answers *what can I make with this ingredient or station?* Loadout answers *what changes if I equip this?* Use the feature that answers the question as the starting point for an edit.
 
 ## Where a change belongs
@@ -9,12 +11,13 @@ Class Atlas ships as one HTML file and is maintained as three features. Equipmen
 | An item, class, milestone, or sprite | [Catalog ownership and relationships](catalog-and-build.md) |
 | A recipe, stat correction, wiki import, or build validation | [Catalog and build](catalog-and-build.md) |
 | A control, calculation, layout, or action between views | [Browser views](browser-views.md) |
+| Attack timing, damage estimates or comparison rules | [Loadout calculations](browser-views.md#loadout-estimates) |
 | Local checks, catalog editing steps, or pull request scope | [Contributing](../CONTRIBUTING.md) |
 
 ## How the pieces fit
 
-1. The build reads the local JSON and sprites. Equipment establishes which items each class owns. Crafting and Loadout use those items to resolve recipes and stats.
-2. The packager inserts the resulting catalog, view templates, styles, and scripts into the page shell. The deliverable is `dist/Class Atlas.html` and opens directly from disk.
+1. The build reads the local JSON and sprites. Equipment links weapons and armor pieces to persistent IDs in the game registry and establishes which items each class owns. Crafting and Loadout use those items to resolve recipes and stats.
+2. The packager stores repeated fields and sprites once, then inserts the compact catalog, view templates, styles, and scripts into the page shell. The [browser reader](../src/shared/unpack.js) restores the display records before the views start. The deliverable is `dist/Class Atlas.html` and opens directly from disk.
 3. In the browser, each view owns its controls and state. The app connects the views so a reader can follow an ingredient into Crafting or equip a weapon from Equipment. Regression tests exercise those paths through the built HTML.
 
-Keep each rule with its owner. For example, a change to a weapon’s base damage belongs in the catalog, a change to how a modifier affects damage belongs in the loadout calculator, and a change to how the final number is displayed belongs in the loadout results renderer. Those edits can affect the same number on screen while requiring changes in different files.
+Keep each rule with its owner. For example, a weapon’s base damage comes from its versioned game registry sample, a change to how a modifier affects damage belongs in the loadout calculator, and a change to how the final number is displayed belongs in the loadout results renderer. Those edits can affect the same number on screen while requiring changes in different files.

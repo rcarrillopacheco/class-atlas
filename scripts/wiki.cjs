@@ -8,14 +8,22 @@ const WIKIS = {
 
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 let lastRequest = 0;
+const check = require('./robots.cjs').guard(USER_AGENT, async url => {
+  const response = await download(url, DELAY_MS);
+  if (!response) throw Error('Missing robots.txt for ' + url);
+  return response.text();
+});
 async function request(url) {
+  return download(url, Math.max(DELAY_MS, await check(url)));
+}
+async function download(url, delay) {
   for (let attempt = 0; attempt < 7; attempt++) {
-    const wait = lastRequest + DELAY_MS - Date.now();
+    const wait = lastRequest + delay - Date.now();
     if (wait > 0) await sleep(wait);
     lastRequest = Date.now();
     let response;
     try {
-      response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+      response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(30000), headers: { 'User-Agent': USER_AGENT } });
     } catch (error) {
       await sleep(5000 * (attempt + 1));
       continue;
@@ -52,7 +60,7 @@ const cargoString = text => "'" + text.replaceAll('\\', '\\\\').replaceAll("'", 
 async function wikitexts(host, titles) {
   const found = new Map();
   for (const chunk of chunks([...new Set(titles)], 50)) {
-    const data = await api(host, { action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: chunk.join('|'), redirects: 1 });
+    const data = await api(host, { action: 'query', prop: 'revisions', rvprop: 'ids|timestamp|content', rvslots: 'main', titles: chunk.join('|'), redirects: 1 });
     const normalized = new Map((data.query.normalized || []).map(entry => [entry.from, entry.to]));
     const redirects = new Map((data.query.redirects || []).map(entry => [entry.from, entry]));
     const pages = Object.values(data.query.pages || {});
@@ -63,7 +71,7 @@ async function wikitexts(host, titles) {
       const title = target ? target.to : asked;
       const page = pages.find(entry => entry.title === title);
       const text = page && page.revisions && page.revisions[0].slots.main['*'];
-      if (text) found.set(name, { text, title });
+      if (text) found.set(name, { text, title, revision: page.revisions[0].revid, timestamp: page.revisions[0].timestamp });
     }
   }
   return found;

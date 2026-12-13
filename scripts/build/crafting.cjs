@@ -1,9 +1,10 @@
 const assert = require('node:assert/strict');
 const { readOptionalJson, origins } = require('../catalog.cjs');
 const { inlineSprite } = require('./sprites.cjs');
+const { gameRecipes } = require('./game-recipes.cjs');
 
-// Crafting data: fetched recipes and materials, with recipe-overrides.json applied on top.
-// Only recipes for atlas weapons are embedded; others can stay in the data for later use.
+// Combine game recipes and transformations before applying corrections.
+// The filtered guide covers weapons. The separate ID index includes every registered recipe.
 function loadCrafting(classes) {
   const atlas = new Map();
   for (const data of Object.values(classes)) {
@@ -14,9 +15,10 @@ function loadCrafting(classes) {
   }
   const overrides = readOptionalJson('data/recipe-overrides.json');
   const materials = { ...readOptionalJson('data/crafting/materials.json').materials };
+  const registered = gameRecipes(atlas, materials);
   for (const [name, fields] of Object.entries(overrides.materials || {})) materials[name] = { ...materials[name], ...fields };
   const byResult = {};
-  for (const recipe of readOptionalJson('data/crafting/recipes.json').recipes || []) (byResult[recipe.result] ??= []).push(recipe);
+  for (const recipe of registered) (byResult[recipe.result] ??= []).push(recipe);
   for (const [result, list] of Object.entries(overrides.recipes || {})) {
     if (list === null) delete byResult[result];
     else byResult[result] = list.map(recipe => ({ source: 'override', ...recipe, result }));
@@ -24,7 +26,7 @@ function loadCrafting(classes) {
   const recipes = {};
   const used = [];
   for (const [result, list] of Object.entries(byResult)) {
-    const shown = list.map(({ amount = 1, station, ingredients, source }) => {
+    const shown = list.map(({ amount = 1, station, ingredients, conditions = [], locations = {}, source }) => {
       const id = 'Recipe for ' + result;
       assert(Number.isInteger(amount) && amount > 0, id + ' needs a positive whole amount');
       // A station is one name, or a list when the recipe needs several, such as an anvil inside Ecto Mist.
@@ -36,11 +38,12 @@ function loadCrafting(classes) {
         assert(Array.isArray(names) && names.length && names.every(name => typeof name === 'string' && name), id + ' has an unnamed ingredient');
         assert(Number.isInteger(entry.amount) && entry.amount > 0, id + ' needs whole ingredient amounts');
       }
-      return { amount, stations, ingredients, source: source || 'unknown' };
+      assert(Array.isArray(conditions) && conditions.every(text => typeof text === 'string' && text), id + ' has an empty condition');
+      return { amount, stations, ingredients, conditions, locations, source: source || 'unknown' };
     });
     if (!atlas.has(result)) continue;
     recipes[result] = shown;
-    for (const recipe of shown) used.push(...recipe.stations, ...recipe.ingredients.flatMap(entry => entry.any || [entry.name]));
+    for (const recipe of shown) used.push(...recipe.stations, ...Object.values(recipe.locations), ...recipe.ingredients.flatMap(entry => entry.any || [entry.name]));
   }
   const embedded = {};
   for (const name of used) {
@@ -60,7 +63,7 @@ function loadCrafting(classes) {
     if (entry.sprite) out.sprite = inlineSprite(entry.sprite, name);
     embedded[name] = out;
   }
-  return { recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
+  return { index: require('./recipe-index.cjs').recipeIndex(), recipes, materials: Object.fromEntries(Object.entries(embedded).sort(([a], [b]) => a.localeCompare(b, 'en'))) };
 }
 
 module.exports = { loadCrafting };
