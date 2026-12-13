@@ -102,7 +102,6 @@ for (const row of observations.samples) {
   if (keys.length) worldEffects.unobserved.push({ ids: row.ids, keys });
 }
 const report = {
-  benchmarks: require('./benchmark-results.cjs').coverage(weapons),
   worldEffects,
   accessoryReview,
   versions: game.targetVersions,

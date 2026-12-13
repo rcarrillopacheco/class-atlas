@@ -2,15 +2,18 @@
 
 Class Atlas is a Terraria and Calamity equipment guide. [Open Class Atlas on GitHub Pages](https://rcarrillopacheco.github.io/class-atlas/).
 
-The catalog targets Terraria **1.4.4.9** and Calamity **2.2.4**. Guide notes in the offline app show the supported pair. Each catalog file records both numbers in `targetVersions`. The build checks them against the [release manifest](data/versions.json). Equipment, class and phase files keep their records under `entries`.
+> [!WARNING]
+> The game data was collected on **Terraria 1.4.4.9** with **Calamity Mod 2.2.4** (tModLoader 2026.10.3.1, Calamity Mod Music 2.1). Class Atlas uses a fixed snapshot and does not update automatically. Stats, recipes, drops and progression may differ on other patches.
+
+The offline guide shows the supported versions. The build checks catalog versions against the [snapshot manifest](data/versions.json).
 
 The [game-file reference](reference/README.md) identifies the exact-version files available locally for item descriptions, stats, recipes, and behavior. The [weapon reviews](data/stats-overrides.json) identify which fields have been checked and link their supporting sources. Earlier reviews use the public Calamity 2.2.2 source snapshot and the two subsequent hotfix notes. Other imported records retain their wiki sources and may still reflect newer Terraria values.
 
-See the [complete game data pipeline and catalog expansion plan](docs/game-data-plan.md) for the delivery milestones, evidence rules, benchmark protocol and release checklist.
+See the [project plan](docs/game-data-plan.md) for priorities and acceptance criteria and the [handoff](docs/game-data-handoff.md) for the next task.
 
 Use `npm run effects:measure` in the prepared [game environment](reference/README.md) to measure equipment hooks on a disposable world. Compare its candidate with [saved equipment observations](data/game/equipment-effects.json). The offline app only uses reviewed bonuses. Conditional and unstable results require review.
 
-Loadout separates the changing DPS estimate from fixed, reviewed in-game measurements. Expand **View test conditions** to see the setup. An unavailable result explains the remaining test gap. See [gameplay benchmarks](docs/benchmarks.md) for the local pilot and review process.
+Loadout estimates single-target damage against zero defense using the gear and ammunition you choose. Check the assumptions shown with each result. For attacks without a supported rate, compare damage per hit.
 
 ## My World
 
@@ -24,7 +27,7 @@ Settings stay in the browser when storage is available. Export and import a JSON
 
 Run `npm run progression:analyze -- --class rogue` to compare candidate unlocks with the equipment guide. Add `--difficulty Expert` or `--difficulty Master` to follow difficulty-specific drops and treasure bags. Classic is the default. For a dependency trace, run `npm run progression:analyze -- --item CalamityMod/GildedDagger`. The [progression review guide](docs/catalog-and-build.md#review-progression-candidates) explains the assumptions and gaps.
 
-Use `npm run data:audit` for a JSON inventory of catalog coverage and unresolved records. The [local export workflow](reference/README.md#refresh-the-game-registry) describes how to stage and compare game data without network access. The offline build uses the checked-in registry. The audit's `accessoryReview` compares immediate equip samples with Loadout after overrides. It reports matching fields, differences, unobserved catalog fields and accessories awaiting functional tests. The separate `worldEffects` report compares disposable-world observations by piece ID and lists conflicts, scaled movement, unobserved effects and unstable cases. These samples do not change Loadout automatically.
+Use `npm run data:audit` for a JSON inventory of catalog coverage and unresolved records. The [local export workflow](reference/README.md#verify-the-game-registry) describes how to stage and compare game data without network access. The offline build uses the checked-in registry. The audit's `accessoryReview` compares immediate equip samples with Loadout after overrides. It reports matching fields, differences, unobserved catalog fields and accessories awaiting functional tests. The separate `worldEffects` report compares disposable-world observations by piece ID and lists conflicts, scaled movement, unobserved effects and unstable cases. These samples do not change Loadout automatically.
 
 Start with the [architecture guide](docs/architecture.md) to decide where a change belongs. See the [contributing guide](CONTRIBUTING.md) for catalog edits and pull requests. Coding agents should also read the [repository instructions](AGENTS.md).
 
@@ -93,7 +96,7 @@ Crafted weapons get a Recipe dropdown. The Crafting guide lists their ingredient
 
 Run `npm run wiki:gaps` offline to list catalog IDs with missing indexed acquisition sources, approximate milestones, missing weapon reviews or stale evidence. The index includes reviewed fishing, Angler, rotating merchant, chest, plant growth and developer reward sources. A source records a possible acquisition method. Its presence does not establish full access, item availability in every world or a confirmed progression milestone. The audit separates `noRegisteredSource` from `noKnownSource`, which also accounts for these reviewed routes. Use `npm run wiki:refresh -- --item CalamityMod/GildedDagger` to request a specific linked page. Use `npm run wiki:refresh -- --changed` to refresh previously cached records whose local game facts or links changed. Neither command starts a site crawl. Review the returned evidence file against both target releases before editing the catalog.
 
-Follow the [game export instructions](reference/README.md#refresh-the-game-registry) when changing game versions. An ordinary build reads the saved registry with Node alone. Use `npm run fetch-recipes` for an intentional wiki refresh of transformations and material metadata.
+Use the [game export instructions](reference/README.md#verify-the-game-registry) to verify a discrepancy on the pinned patch. An ordinary build reads the saved registry with Node alone. Use `npm run fetch-recipes` for an intentional wiki refresh of transformations and material metadata.
 
 ## Loadout data
 

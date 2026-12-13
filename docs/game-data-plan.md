@@ -1,207 +1,95 @@
-# Class Atlas — Complete Game Data Pipeline and Catalog Expansion
+# Class Atlas — Fixed snapshot, complete catalog and estimated DPS
 
-This is the implementation roadmap agreed in the planning conversation. It describes the target system. Check [the README](../README.md), [architecture](architecture.md), [contributing guide](../CONTRIBUTING.md), [local game reference](../reference/README.md) and [package scripts](../package.json) for current capabilities. The checklist at the end is for release review.
+This is the project plan for future agents. Read the [current handoff](game-data-handoff.md), [architecture guide](architecture.md) and [contributing instructions](../CONTRIBUTING.md) before editing. Keep task status in the handoff and durable decisions here.
 
-## Objective and scope
+## Product decisions
 
-Build a repeatable, version-aware pipeline for an offline progression guide. Extract the complete loaded game registry. Cover every obtainable weapon, functional armor piece, accessory (including utility), wing, tool and usable ammunition type across the existing Equipment, Crafting and Loadout views. Follow every acquisition chain through materials and stations. Support player profiles, verified bonuses and modifiers, selectable ammunition, estimated DPS, fixed measured benchmarks and automatic change detection. Distribute one self-contained HTML file.
+Build one self-contained offline HTML guide that answers three questions. When can I obtain an item? How do I get it? What changes if I equip it?
 
-### Planning baseline
+- **Fixed patch.** Use Terraria 1.4.4.9, Calamity 2.2.4, tModLoader 2026.10.3.1 and Calamity Mod Music 2.1. Keep the README warning, in-app versions, manifest and validation aligned. Complete and correct this snapshot. Do not plan automatic updates, release tracking, migrations or a release management system.
+- **Estimates only.** Use calculated performance for the player's actual equipment. Do not collect, store or display gameplay DPS measurements. A credible damage-per-hit result is a complete outcome when timing is uncertain.
+- **Offline first.** Build and test with Node.js alone. Keep scripts, styles, data and credited sprites local. Keep raw files, research caches, disposable worlds and generated HTML out of commits.
+- **Review before inference.** Import validated direct facts. Preserve verified data when evidence conflicts. Require review for inferred unlocks, classifications, unsupported mechanics, special acquisition paths and conditional bonuses.
 
-Target Terraria 1.4.4.9, Calamity 2.2.4, tModLoader 2026.10.3.1 and Calamity Mod Music 2.1. The original build and three regression suites passed. Use [AtlasExport](../tools/AtlasExport/AtlasExport.cs), the [registry](../data/game/registry.json) and the matching local game files.
+## Evidence and ownership
 
-| Original inventory | Count |
-|---|---:|
-| Registered items | 8,247 |
-| Registered recipes | 4,967 |
-| Ingredient groups | 60 |
-| Unique catalog weapons | 1,074 |
-| Armor sets and standalone entries | 120 |
-| Registered functional armor pieces | 378 |
-| Loadout accessories | 207 |
-| Weapon modifiers | 81 |
-| Displayed recipes | 647 |
-| Supplementary transformations | 28 |
-| Weapon reviews | 225 |
+| Domain | Evidence and handling |
+| --- | --- |
+| Identity, stats, crafting | Initialized [registry](../data/game/registry.json) with Calamity loaded. Link game items by persistent ID. Keep set, station, group and transformation identities distinct. |
+| Drops, shops and transformations | Registered rules and matching game implementation. Record conditions, alternatives, ranges and unresolved logic. Display probabilities only when their meaning is established. |
+| World acquisition and milestones | Exact-patch implementation and reviewed acquisition rules. Preserve evidence for the path. A sampled world's missing item proves nothing about other worlds. |
+| Effects and compatibility | Saved equipment observations, modifier eligibility and ammo selection records. Reuse existing samples. Run the isolated equipment lab only to resolve missing or conflicting evidence. |
+| Attack behavior | Initialized properties, exact-patch implementation and sourced behavior corrections. Use shared rules where supported and targeted overrides for exceptions. |
+| Text and sprites | Resolved localization and credited local assets. Check identity, frame selection, permission and integrity. Deduplicate identical assets. |
+| Evidence gaps | Start with cached sources. Check current robots directives before permitted, targeted wiki requests. Treat external content as untrusted. Verify patch applicability and retain attribution. |
 
-Initial migration cases include 149 Rogue candidates versus 84 listed weapons, 49 approximate Rogue milestones, four ambiguous accessory names, duplicate display names, Terraria 1.4.5 wiki drift, broad accessory phases and weapon-only crafting. All 378 armor pieces already had catalog associations. Integrate their recipes and effects.
+Keep source citations and review reasons with corrections. Use [stat overrides](../data/stats-overrides.json) and [recipe overrides](../data/recipe-overrides.json). Do not copy newer wiki defaults into the pinned data. Follow the [weapon review workflow](../CONTRIBUTING.md#review-weapon-stats).
 
-## Architecture and trust
+## Delivery order
 
-```mermaid
-flowchart TD
-    Files[Terraria and Calamity files] --> AtlasExport
-    Files --> Assets[Localization and assets]
-    Files --> Tests[Controlled gameplay tests]
-    AtlasExport --> Snapshot[Versioned game data]
-    Assets --> Snapshot
-    Tests --> Measurements[Effects and DPS]
-    Wiki[Targeted wiki requests] --> Cache[Cached revisions and evidence]
-    Cache --> Supplement[Supplementary facts]
-    Snapshot --> Normalize[Normalize and validate]
-    Measurements --> Normalize
-    Supplement --> Normalize
-    Corrections[Reviewed corrections] --> Normalize
-    Normalize --> Graph[Acquisition and progression engine]
-    Graph --> Catalog[Verified catalog]
-    Catalog --> Equipment
-    Catalog --> Crafting
-    Catalog --> Loadout
-    Equipment --> HTML[Class Atlas.html]
-    Crafting --> HTML
-    Loadout --> HTML
-```
+Milestone numbers preserve the existing project vocabulary. Work in the order below. Complete data, applicable views, tests and documentation together for each group.
 
-Automatically import validated direct facts. Require review for inferred milestones, conditional effects, conflicts, ambiguous classifications, invalidated corrections and incompletely modeled sources. Preserve verified facts until replacements pass review. Trace every generated fact to a versioned export, measurement, wiki revision or reviewed correction.
+### M7A — Single estimate and project cleanup
 
-| Domain | Primary evidence | Supplement |
-|---|---|---|
-| IDs and stats | Registry and initialized items | Reviewed aliases and exact-release implementation |
-| Recipes, drops, shops and transformations | Registered rules | Conditional code and reviewed exceptions |
-| Text and images | Localization and local assets | Runtime tooltips and credited assets |
-| Equipment and modifiers | Controlled tests and game eligibility | Implementation and reviewed exceptions |
-| Weapon behavior | Game implementation and tests | Wiki explanations |
-| DPS benchmarks | Controlled gameplay measurements only | None |
-| Progression | Dependency analysis | Reviewed rules |
-| Player explanations | Curated descriptions | Official wiki references |
+Use a single Loadout result with assumptions, calculated stats and comparison controls. Preserve the equipment lab, registry, existing reviews and deterministic regression tests. The app must build without installed game files, live gameplay or network access.
 
-## Delivery milestones
+### M7B — Classify estimates and protect comparisons
 
-| Milestone | Deliverable | Priority |
-|---|---|---|
-| M1 | Audit, expanded exporter, persistent IDs | Critical |
-| M2 | Localization, sprites, complete recipe and acquisition extraction | Critical |
-| M3 | Targeted evidence and progression engine | Critical |
-| M4 | Player profiles and Rogue pilot | Critical |
-| M5 | Remaining equipment categories and full crafting integration | High |
-| M6 | Runtime effects, modifiers, compatibility and ammunition | High |
-| M7 | Measured DPS system and Loadout integration | High |
-| M8 | Release comparisons, performance and final verification | High |
+1. Assign each displayed weapon ID one classification from the table below. Shared weapons receive one model. Include the reason, supported timing and excluded effects. Pass relevant registry flags through the build.
+2. Inspect the unreviewed channel-flagged weapons first. A channel flag prompts review. Item use time alone does not establish a sustained hit rate. Withhold DPS unless supported timing exists. Preserve reviewed fixed cooldowns.
+3. Use the same calculation in the result, searchable pickers, modifier comparisons and accessory suggestions. Label the comparison metric. Never mix DPS and per-hit values in a ranking. Exclude text-only and inactive bonuses.
+4. Show a concise result with expandable calculation details, attack assumptions, selected ammo and omissions. Preserve equipment and profile selections when switching views.
+5. Add a shared estimate report to `npm run data:audit` and expose it through a new `npm run estimates:audit`. Group by class and milestone, deduplicate IDs in totals and identify unknown timing, unsupported contributions, missing reasons and orphaned overrides. Reject missing classifications and inconsistent inputs.
 
-Start with M1. Prototype the benchmark harness during M2 so validated measurements can run early. Keep incomplete work on focused feature branches. Each milestone needs supporting data, assets, tests, documentation and applicable browser integrations. No automatic publishing, merging or pushing.
+| Classification | Player outcome |
+| --- | --- |
+| Reviewed estimate | Show estimated DPS with supported attack frequency and contributions. |
+| Basic estimate | Show estimated DPS for a defensible simple model. State the assumed hits per use and omissions. |
+| Damage per hit | Show listed damage and explain why a rate cannot be calculated. Use a null DPS value internally. |
 
-## Implementation phases
+Use expected critical damage against one zero-defense target, primary attacks, sufficient resources, current equipment and compatible selected ammo. The base-only option explicitly excludes ammo. Assume modeled direct hits connect. Use zero Rogue stealth. Apply conditional effects numerically only when both activation and calculation are established.
 
-### 0. Baseline and migration safeguards
+Compute uses per second as 60 times uses per animation divided by the complete cycle in game ticks. Include use limits, animation scaling, reuse delay and game rounding. Multiply adjusted damage by the expected critical multiplier and supported hit rate. Weight projectiles by damage share and frequency. Apply single-target hit caps to the appropriate components. Calculate independently timed damage separately when supported. Never invent accuracy, overlap, uptime or class-average firing rates.
 
-Capture representative results by class and phase, inventory overrides and wiki imports, find name-based joins, and record offline HTML size and initial rendering time. Add regression fixtures for progression, recipes and Loadout. Make `npm run data:audit` report coverage, missing relationships, duplicate IDs, unclassified equipment, missing sprites, recipes and acquisition, unverified effects, approximate milestones, unsupported versions and stale overrides. Regenerate and compare the original catalog with all existing checks passing.
+### M4 — Complete the Rogue pilot
 
-### 1. Expand AtlasExport
+Reconcile all 149 registered candidates, including the 84 existing entries. Classify the 65 remaining candidates and review the 46 approximate milestones. Recount before starting. Record eligibility or exclusion reasons, exact IDs, local sprites, acquisition chains, modifiers and normal attack behavior. Explain stealth effects separately. Exercise a full Rogue route through Equipment, Crafting and Loadout.
 
-Use an isolated dedicated server with only the intended mods. Capture initialized items after Calamity changes vanilla defaults. Include persistent and internal IDs, origin and names, damage class, flags, slots, rarity, value, stack and research counts, consumption, damage, knockback, crit, mana, penetration, use and animation timings, reuse delay, channeling, auto reuse, projectile and ammo IDs, launch speed, defense, vanity, wings, equipment restrictions, pick, axe, hammer and fishing power, tile, wall, style, placement, material and recipe links.
+### M5 — Complete equipment and acquisition coverage
 
-Export NPCs, projectile defaults, buffs and debuffs, tiles, stations, ammo categories, damage classes, rarities, prefixes, conditions and ingredient groups with stable IDs. Record game, mod, exporter and schema versions, mod list, configuration, input hashes and language. Reject mismatched versions, unexpected mods, invalid references and incomplete exports. Keep raw files, assemblies, servers and temporary output outside tracked catalog data. Require identical normalized results from two successive exports.
+Work through remaining class weapons and hybrids, armor and variants, combat and defensive accessories, wings and movement equipment, utility accessories, mining and fishing tools, other tools, ammunition, materials and stations. Correct audit accounting for ammo already selectable in Loadout. Review candidates before counting them as missing items. Explicitly exclude vanity-only, internal, deprecated and inaccessible entries.
 
-### 2. Normalize and migrate identities
+Close earlier asset, identity, evidence and progression gaps as each group is added.
 
-Keep the registry readable during migration. Split supporting domains under `data/game/` as exporters become available. Use `data/equipment/` for canonical classes, armor, accessories, tools and ammunition. Keep crafting, loadout, progression, benchmarks and evidence separate. Preserve version, class and phase manifests and targeted stat and recipe overrides.
+- **Equipment** — Add applicable filters, exact unlocks, local sprites, source details, alternatives and links to recipes. Keep individual pieces and alternate headpieces distinct.
+- **Crafting** — Include every registered route for covered craftables, quantities, groups, conditions, intermediate ingredients, station construction and transformations. Keep reverse lookups, recursion detection and back navigation. Resolve the outstanding supplementary transformations.
+- **Progression** — Require all ingredients, stations and conditions for one route, any valid group member and the earliest supported alternative. Cycles need an external source. Unknowns stay unresolved. Preserve reviewed milestones until differences are resolved.
+- **Profiles** — Keep Guide as default. Share My World settings across views, including world evil, difficulty, Calamity modes, ore rework, bosses, events and discoveries. Count distinct mechanical bosses for reworked ore unlocks and actual boss IDs for drops. Preserve local save, import, export and reset. Explain unavailable selections without discarding them.
 
-Resolve by game ID first, then unique name and origin during migration only. Manually review unmatched or ambiguous entries. Preserve aliases, reviews, overrides and shared class membership. Use IDs for all item relationships, measurements and browser lookups. Give armor sets independent IDs and distinguish non-item groups, stations, conditions and transformations. Retire name fallback once every displayed identity and special type validates.
+### M6 extension and M7C — Integrate effects and refine estimates alongside M5
 
-### 3. Localization and sprites
+Reuse verified piece, set, accessory, prefix and ammo evidence. Maintain slot restrictions, conflicting accessories, wing limits, non-stacking effects, projectile conversions and resource conservation. Clear incompatible ammunition on weapon changes. Separate passive bonuses from conditional descriptions. Follow the [equipment protocol](../reference/README.md) if observations are missing or disagree.
 
-Resolve English names, tooltips, NPCs, projectiles, buffs, shop requirements, recipe conditions and shared references. Use runtime values for substitutions and flag unresolved dynamic text. Resolve texture paths, extract Calamity assets and read matching installed vanilla content to fill the partial snapshot. Convert to browser images, select animation frames, deduplicate by hash and retain attribution. Review redistribution rights before including new assets. Report missing, corrupt, oversized, mismatched or duplicate images. Require local equipment sprites and allow labeled material fallbacks. No external image requests.
+Preserve Ranged reviews. Work by milestone through Rogue, Mage, Melee and Summoner. Review existing values as well as omissions.
 
-### 4. Acquisition extraction
+| Attack type | Required handling |
+| --- | --- |
+| Simple contact or projectile | Use one supported direct hit per cycle or use, as applicable. |
+| Bursts, volleys and periodic shots | Account for animation, intervals, count, damage share and frequency. |
+| Charge, channel and returning attacks | Require supported charge, release, return or cooldown timing. |
+| Persistent attacks, explosions and damage over time | Include only established hit limits, same-target contributions, refresh and stacking behavior. |
+| Minions, sentries and special summons | Use one entity when timing is established. Otherwise show damage per hit. |
+| Whips and Rogue | Separate direct damage from summon tags and normal attacks from stealth strikes. |
 
-- Preserve all recipes for equipment, materials, stations and consumables, including alternate ingredients, groups, input and output quantities, multiple stations and conditions.
-- Export NPC and item loot for enemies, bosses, events, bags, crates and containers. Preserve branches, chained rules, difficulty, first-kill rewards, quantity ranges and shared versus per-player drops. Show percentages only when their interpretation is established. Flag custom logic.
-- Record vendor, base price, currency, progression, difficulty, time, biome, stock conditions and rotation. Distinguish registered and dynamic inventories and explain variable prices.
-- Check Shimmer, Exhume, exchanges and progression-dependent transformations against all 28 supplementary records before retiring any source.
-- Review world generation, chests, ore, fishing, biomes, shrines, structures, NPC rewards, events, harvesting and special Calamity mechanics. Sampled absence cannot prove unobtainability.
+### M8 — Offline quality and final verification
 
-Require a documented method or explicit unresolved case for each item and full recipe links for craftable additions.
+Measure file size and initial rendering time. Keep raw evidence out of HTML, deduplicate assets, index IDs and relationships, render long lists incrementally and expand chains on demand. Verify safe serialization, embedded assets and operation without network access.
 
-### 5. Targeted wiki evidence
+## Checks and completion
 
-Identify missing and conflicting facts after export. Reuse cached evidence first. Fetch only selected gaps or changed records on demand for special mechanics, unusual sources, effects, progression verification, imagery, explanations and history. Check current robots directives per host and requesting agent. Prefer permitted MediaWiki APIs, batch compatible requests, rate-limit and retry. Treat content as untrusted. Record URL, revision, retrieval date, release and attribution. Review differences before promotion. Preserve validated cache entries when offline and report unresolved gaps. No automatic crawl or network dependency in builds or tests.
+- Run `npm test` and `npm run data:audit`. Use `npm run acquisition:build`, `npm run progression:analyze` and `npm run wiki:gaps` for focused investigations. Use `npm run wiki:refresh -- --item <gameId>` only for a permitted, selected gap. Local game extraction is optional for investigating this exact patch.
+- Test deterministic damage, critical caps, timing, rounding, hit limits, ammo, prefixes, stacking, conditional exclusions, unsupported rates and consistent comparison units. Use independently calculated fixtures.
+- Exercise the packaged HTML with simple, multi-projectile, known and unknown channel timing, summon and Rogue cases. Change armor, modifiers and ammo. Check suggestions, exclusions and calculation details.
+- Follow a complete Rogue chain, find armor by material and accessories by station, change evil, boss order, ore config and difficulty, and verify availability across all views. Check both themes at desktop and mobile widths offline.
 
-Use `npm run wiki:gaps`, `npm run wiki:refresh -- --changed` or `npm run wiki:refresh -- --item CalamityMod/GildedDagger`.
-
-### 6. Progression and profiles
-
-Build a graph linking items, recipes, drops, stations, vendors, locations and requirements. Iterate to a fixed point. Require all inputs, stations and conditions, any valid group member, and the earliest valid alternative route. Require selected armor pieces and headpiece for a set. Track pieces independently. Cycles need an external seed. Unknowns remain unresolved. Probability alone does not delay unlocks. Store supporting paths. Compare current and proposed milestones, conditions, alternatives, missing evidence and reasons. Preserve reviewed values pending approval.
-
-Share one profile across all views. Default Guide mode follows ordered milestones. My World evaluates Corruption, Crimson or unrestricted reference, Classic/Expert/Master, Standard/Revengeance/Death, ore rework or vanilla progression, individual bosses, events, schematics, discoveries and other unlocks. Validate combinations against the game. Count distinct mechanical victories for reworked ore tiers and retain specific boss gates for drops. Show temporary requirements such as rain, night, biome and rotating stock. Label special seeds and Journey-only conditions outside initial controls. Support local storage, reset, import and export. Preserve equipped choices for comparison and explain unavailable items.
-
-### 7. Equipment classification
-
-Evaluate every registered item. Pilot Rogue by reconciling 149 candidates, 84 original weapons, 65 omissions and 49 approximate milestones. Verify sprites, recipes, acquisition, modifiers and Loadout in the built app. Continue in registry order through melee, ranged including consumables, magic, summoner including minions, sentries, whips and special summons, and hybrids. Include sets, variants, standalone armor, combat, movement, defensive and utility accessories, wings, mining and fishing tools, multitools, other usable tools, ammunition and all supporting materials and stations. Share canonical records across categories. Retain explicit research exclusions for vanity, inaccessible, internal and deprecated records.
-
-### 8. Effects, compatibility and modifiers
-
-Use isolated players and a disposable world. Reset state between tests and allow initialization. Compare an empty baseline with each piece, complete set, headpiece variant, accessory and relevant combination. Capture defense, class damage, crit, speed, projectile velocity, mana, life, regeneration, damage reduction, minion and sentry capacity, movement, flight, stealth and other supported stats. Separate low-health, environmental, time, hit, buff, stealth and set abilities. Require verified activation and calculation before applying conditional values. Otherwise show explanations.
-
-Check mutual exclusions, non-stacking upgrades, wings, duplicates, dependent effects and difficulty slots across selection, comparison and suggestions. Compare all 81 original weapon modifiers and accessory prefixes with game definitions, eligibility, multipliers, flat bonuses, rounding, minimum changes, Rogue rules and rejection cases. Require traceable numeric effects.
-
-### 9. Ammunition and attack behavior
-
-Offer compatible ammo, profile availability and a base-weapon comparison. Clear invalid choices on weapon changes. Account for damage, velocity, knockback, substitutions, conversions and conservation. Review each class by milestone. Verify projectile counts and contributions, bursts, reuse, charging, channeling, hit cooldowns, piercing, splitting, explosions, bounces, damage over time, secondary attacks, ammo changes, Rogue stealth and summon behavior. Record verified base properties and distinguish modeled attacks from situational limitations.
-
-### 10. Measured DPS
-
-Use real gameplay in an isolated test environment. Prototype on predictable simple attacks before scaling. Run resumable batches. At five 35-second trials the original 1,074 weapons require about 52 hours before setup and special cases.
-
-| Protocol parameter | Standard value |
-|---|---|
-| Target | One stationary targetable NPC, zero defense, no knockback |
-| Gear | No armor, accessories, prefix or buffs |
-| World | Classic, Standard Calamity |
-| Attack | Normal primary attack, fixed documented distance per behavior |
-| Resources | Documented compatible basic ammo and replenished mana and ammo |
-| Timing | Five seconds of warm-up, 30 seconds measured, five repetitions |
-| Result | Mean DPS and observed range |
-
-Measure game ticks and actual attributed target damage including attributable projectiles, secondary hits, explosions and damage over time. Clear targets, pending projectiles, summons, buffs and player state between trials. Define separate procedures for contact, charge/release, channel, returning attacks, summons, sentries, whips, consumables, stealth and unusual resources. Standard summons use one entity. Label alternate attacks and positioning exceptions independently.
-
-Store weapon ID, release, protocol, loadout, ammo, distance, target, durations, trials, mean, range and limitations. Flag failed attacks, inconsistent targeting, incomplete attribution and unusual variability. Display a fixed measured result beside the changing estimate with test gear and conditions visible. Keep measurements outside dynamic gear rankings. Show unavailable with a reason when unverified. Every eligible weapon needs a valid result or documented limitation.
-
-### 11. Offline browser integration
-
-Equipment needs appropriate class and category filters, exact milestones, acquisition and world availability, expandable methods, conditions, alternatives, rates and recipe links. Crafting needs every covered recipe, intermediate material, station construction, transformations, ingredient and station reverse lookups, expandable chains, recursion detection and back navigation. Loadout needs ammo, accessory modifiers, wings and utility, compatibility, reviewed conditional bonuses, estimates and benchmark methodology. Keep experimental bonuses identifiable.
-
-Make shared controls accessible from each view. Recalculate routes and filters without losing selected equipment. Embed normalized browser records only, deduplicate sprites and records, index IDs and relationships, render incrementally and expand chains on demand. Exclude raw exports, evidence snapshots and trial logs from the HTML.
-
-### 12. Release automation
-
-Target maintenance commands are listed below. Check package scripts before use. Keep ordinary builds and tests Node-only. Run extraction and gameplay testing separately.
-
-| npm script | Purpose |
-|---|---|
-| data:audit | Coverage, inconsistencies and unresolved evidence |
-| game:export / game:import | Capture, normalize and validate local snapshots |
-| assets:extract | Gather local sprites |
-| acquisition:build / progression:analyze | Build links and suggest unlock milestones |
-| effects:measure / benchmark | Collect equipment deltas and resumable DPS measurements |
-| wiki:gaps / wiki:refresh | Identify gaps and selectively refresh evidence |
-| data:diff / data:validate | Compare releases and check the candidate |
-| data:refresh | Coordinate extraction and review reporting |
-| test | Build and run offline regression tests |
-
-Stage an isolated candidate separately. Compare additions, removals, renames, stats, timing, gear effects, recipes and quantities, drop probabilities, requirements, sprites, stale reviews, benchmark invalidation and dependent changes. Import validated direct facts, refresh only impacted evidence, retest affected gear, review conflicts and inferences, validate the complete candidate, then build and test offline. Invalidate measurements when implementation, dependencies, environment or protocol changes. Retest more broadly when impact is uncertain. Require reproducible unchanged refreshes. Promote a validated snapshot as a unit and retain the previous compatible snapshot for rollback.
-
-### 13. Verification and documentation
-
-Cover export versions, missing mods, completeness and repeatability, duplicate identities, renames, shared classes, invalid links, alternate recipes, groups, stations, conditions, transformations, drops, bags, shops, world sources, cycles, unknowns, boss order, profiles, categories, exclusions, milestones, stat math, compatibility, stacking, ammunition, invalid and stale trials, fixed benchmarks, wiki cache and restrictions, version conflicts, safe serialization, embedded assets and offline operation.
-
-Exercise the built HTML after UI changes. Verify a complete Rogue chain, armor by component, accessories by station, evil alternatives, different mechanical boss orders, disabled ore rework, difficulty changes, ammo damage, incompatible accessories, a fixed benchmark while changing gear, shared state across all three views and offline desktop and mobile layouts in both themes.
-
-Maintain README, architecture and feature guides, contributing instructions, local game reference and in-app help. Document snapshot capture, source trust, conflict and progression review, benchmarks, responsible evidence refresh, release comparison and recovery. Keep generated HTML, raw game files and temporary environments out of commits.
-
-## Release checklist
-
-- [ ] Every registered item is classified or explicitly excluded.
-- [ ] Every eligible item appears in its applicable views.
-- [ ] All displayed equipment has a persistent identity and local sprite.
-- [ ] Every covered craftable item has complete registered recipes.
-- [ ] Acquisition methods have traceable evidence or documented limitations.
-- [ ] All views agree on progression and availability.
-- [ ] Players can configure world settings and individual progression.
-- [ ] Armor and accessory calculations reflect verified game behavior.
-- [ ] Ammo and modifiers respect compatibility.
-- [ ] Every eligible weapon has a measured benchmark or documented exception.
-- [ ] Dynamic estimates and fixed measurements are clearly distinguishable.
-- [ ] Wiki access is targeted, cached and optional during builds.
-- [ ] Version changes produce actionable reports.
-- [ ] Automated and browser checks pass.
-- [ ] One self-contained offline HTML file remains the deliverable.
+Finish when every registered item is classified or explicitly excluded, eligible equipment has a persistent ID and local sprite, covered recipes and supporting chains are connected, and every source is evidenced or has a documented limitation. All views must agree on profiles. Each weapon must have a defensible estimate or an explained per-hit fallback. All applicable checks must pass in the single offline HTML file. No automatic publishing, merging or pushing.

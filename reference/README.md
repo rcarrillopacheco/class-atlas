@@ -25,9 +25,9 @@ For example, search the snapshot with `rg -n AerialTracker calamity/Localization
 
 Workshop directory labels identify tModLoader release lines. Read the package headers to confirm the mod versions when collecting another snapshot. For historical copies, compare hashes with the inventory even if the directory names match.
 
-## Refresh the game registry
+## Verify the game registry
 
-After the isolated environment below is prepared, run `npm run data:refresh` to rebuild the exporter, write an ignored candidate and compare its records against the current registry. Use `npm run data:diff` to repeat the comparison. Both commands require the supported releases. Review the changes before running `npm run game:import`, which replaces the registry. Run `npm run data:validate` afterward. Keep a copy of the previous registry for rollback.
+The checked-in registry is sufficient for ordinary work. To investigate a discrepancy on the pinned patch, run `npm run game:export` in the isolated environment below, then `npm run data:diff` to compare the local candidate with the saved registry. Both require the same supported versions. Use `npm run game:import` only after reviewing a necessary correction. It replaces the registry. Verify with `npm run data:validate`.
 
 The exporter checks every distinct pair of functional accessories using `ItemLoader.CanAccessoryBeEquippedWith` on a fresh player. The game hook checks both directions. The registry stores rejected pairs on both item records. A permitted combination may still have effects that do not stack.
 
@@ -87,7 +87,3 @@ The [export mod](../tools/AtlasExport/AtlasExport.cs) writes after recipe setup 
 For Terraria 1.4.4.9 with Calamity 2.2.4, the registered Classic drops on `CalamityMod/AquaticScourgeHead` and `CalamityMod/OldDuke` include Scourge of the Seas and Toxicant Twister respectively. In Expert and Master, follow the corresponding `AquaticScourgeBag` and `OldDukeBag` item drop rules in the registry. Use `npm run progression:analyze -- --item CalamityMod/ToxicantTwister --difficulty Expert` to inspect the bag path.
 
 For Plaguenade, check the registered `CalamityMod/Plaguenade` recipe, Queen Bee and her bag for Beenades, and the `CalamityMod/PlagueCellCanister` drops. In the same release's `calamity/CalamityMod.dll`, inspect `CalamityMod.NPCs.PlagueEnemies` and the `SpawnChance` methods of Melter, PestilentSlime, PlaguebringerMiniboss, PlagueCharger, PlagueChargerLarge, Plagueshell and Viruling. These Jungle spawns require `NPC.downedGolemBoss`, making canisters available before the Plaguebringer Goliath fight.
-
-## Single-player gameplay measurements
-
-Use [the contact pilot](../docs/benchmarks.md) for in-game damage. The launcher creates separate profiles in export-work. It compiles the local exporter for the prepared character and world and checks the supported versions. The interactive client needs matching Terraria content. The equipment lab and static export remain dedicated-server operations.

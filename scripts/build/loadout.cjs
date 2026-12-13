@@ -198,16 +198,7 @@ function loadLoadout(phases, classes) {
   for (const [name, stats] of Object.entries(weaponStats)) {
     assert(!stats.usesAmmo || categories.has(stats.usesAmmo), 'Missing ammunition for ' + name);
   }
-  const { published, coverage } = require('../benchmark-results.cjs');
-  const benchmarks = published();
-  const entries = Object.values(classes).flatMap(data => data.weapons);
-  const { gaps, reasons } = coverage(entries, benchmarks);
-  const names = new Map(entries.map(item => [item.gameId, item.name]));
-  for (const [reason, ids] of Object.entries(gaps)) for (const id of ids) {
-    const stats = weaponStats[names.get(id)];
-    if (stats) stats.benchmarkGap = reason;
-  }
-  return { benchmarks, benchmarkReasons: reasons, accessoryPrefixes, ammunition, weapons: weaponStats,
+  return { accessoryPrefixes, ammunition, weapons: weaponStats,
     armor: armorStats, modifiers, prefixPools, sets, accessories: accessoryList };
 }
 

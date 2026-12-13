@@ -52,6 +52,6 @@ Loadout separates flat life, bonuses per complete 100 base HP and the multiplier
 
 Rogue estimates use zero accumulated stealth. Maximum stealth is capacity, not an active damage bonus. God Slayer Mask and Auric Tesla Plumed Helm show the additional full-life bonuses as notes. Gem Tech totals use the armor with inactive gems and describe each active gem separately. Forbidden Circlet and Gem Tech share the same item identities across class filters.
 
-## Fixed benchmarks
+## Loadout estimates
 
-Loadout uses the selected weapon ID to display the [reviewed benchmark](benchmarks.md) alongside the dynamic estimate. A missing measurement shows the applicable testing limitation. The comparison table and suggestions use the calculated estimate only. The benchmark details disclose the target, test gear, resource use, duration, repetitions and game versions.
+Use the same calculation in the result card, modifier table and accessory suggestions. Compare expected DPS for a fixed attack rate. When the calculator returns a null estimate, explain the limitation and compare damage per hit. Never treat a missing rate as zero. The result card describes projectile assumptions and exclusions. Check both cases in the packaged app after changing the calculation.
