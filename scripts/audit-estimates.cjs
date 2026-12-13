@@ -27,7 +27,7 @@ function estimateReport() {
         buckets.push(totals);
         const reason = channelTiming || projectilePattern || stats.timingSource || (timing === 'autonomous'
           ? 'Independent attack interval unknown' : classification === 'basic'
-            ? 'Assumes one direct hit per use' : 'Reviewed timing and projectile counts');
+            ? 'Assumes one direct hit per use' : stats.contact ? 'One direct hit per animation' : 'Reviewed timing and projectile counts');
         const excluded = extraDamage || (classification === 'basic' ? 'Extra hits and lingering damage' : undefined);
         byId[gameId] = { name, classification, timing, channel, reason, excluded };
         if (timing === 'unknown' || timing === 'autonomous') unknownTiming.push(gameId);

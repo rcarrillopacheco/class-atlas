@@ -498,7 +498,7 @@ const searchFor=text=>{search.value=text;search.dispatchEvent(new Event('input')
 const estimateNumber=()=>find(get('loadout-result'),node=>node.className==='estimate')[0].children[1].textContent;
 select('loadout-modifier','');select('loadout-armor','');
 // Start from a weapon with a per-second estimate.
-select('loadout-weapon',options('loadout-weapon').find(o=>!loadout.weapons[o.value].channelTiming).value);
+select('loadout-weapon',options('loadout-weapon').find(o=>loadout.weapons[o.value].classification==='reviewed').value);
 click('loadout-weapon-button');
 assert.equal(picker.open,true);
 assert.equal(get('picker-title').textContent,'Choose a weapon');
@@ -653,8 +653,8 @@ assert(estimateLines().includes('Each use fires 4 flames (12 hits per second).')
 assert(estimateLines().includes('One enemy can take at most 12 hits per second from it, so the estimate stops there.'));
 select('loadout-class','mage');
 select('loadout-weapon','Spectre Staff');
-assert(estimateLines().some(line=>line.endsWith('Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.')));
-assert(!estimateLines().some(line=>line.startsWith('Each use fires')));
+assert(estimateLines().includes('Each use fires 1 homing spirit.'));
+assert(estimateLines().includes('Not counted: repeat hits as the spirit homes back in.'));
 select('loadout-class','ranged');
 for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
  select('loadout-weapon',name);
@@ -664,7 +664,6 @@ for (const name of ['Piranha Gun', 'Arc Nova Diffuser']) {
 }
 
 let rendered=0;
-const held = new Set();
 for(const playerClass of Object.keys(classes)){
  select('loadout-class',playerClass);
  for(const option of options('loadout-weapon')){
@@ -672,11 +671,7 @@ for(const playerClass of Object.keys(classes)){
   const stats = loadout.weapons[option.value];
   const hasDps = walk(get('loadout-result')).some(node=>node.textContent==='Estimated damage per second');
   assert.equal(hasDps, stats.classification !== 'perHit', option.value);
-  if (playerClass !== 'summoner' && stats.channel && !stats.projectiles && !stats.projectilePattern && !stats.reviewedFields) {
-    held.add(option.value);
-    assert(!hasDps && stats.channelTiming?.includes('damage per hit'), option.value);
-  }
-  if (held.has(option.value) || (playerClass === 'rogue' && stats.classification === 'perHit')) {
+  if (stats.classification === 'perHit' && loadout.prefixPools[stats.prefixPool].length) {
     assert(get('compare-note').textContent.includes('sorted by damage per hit.'), option.value);
     click('loadout-modifier-button');
     assert.equal(rowText(pickerRows()[0],'picker-score'),stat('Damage')+' damage per hit',option.value);
@@ -687,5 +682,5 @@ for(const playerClass of Object.keys(classes)){
   rendered++;
  }
 }
-assert.equal(held.size,156);
+assert.equal(rendered,1140);
 console.log('Loadout checks passed.',{weapons:Object.keys(loadout.weapons).length,armor:Object.keys(loadout.armor).length,modifiers:loadout.modifiers.length,rendered});

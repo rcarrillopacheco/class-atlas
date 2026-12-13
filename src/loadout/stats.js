@@ -114,7 +114,8 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
     // tModLoader scales the animation in proportion to the rounded use time.
     const animationFrames = Math.max(1, Math.floor(useTime * animation / itemUseTime));
-    const uses = Math.min(stats.useLimitPerAnimation ?? Infinity, Math.ceil(animationFrames / useTime));
+    // A direct attack can connect once even if the animation spans multiple item timers.
+    const uses = stats.contact ? 1 : Math.min(stats.useLimitPerAnimation ?? Infinity, Math.ceil(animationFrames / useTime));
     const held = stats.timing === 'holdout';
     const cycleUses = held ? 1 : uses;
     const cycleFrames = !held ? animationFrames + Math.floor((stats.reuseDelay || 0) / speed + 1e-6)

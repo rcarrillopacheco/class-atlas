@@ -4,7 +4,7 @@ Follow the [fixed-snapshot plan](game-data-plan.md). The working branch is `code
 
 ## M7B — Estimate classification and comparisons
 
-Run `npm run estimates:audit` for the report included under `estimates` in the full audit. The 1,139 unique IDs across 1,140 class entries have 312 reviewed estimates, 433 basic estimates and 394 per-hit results. These include 140 autonomous summons and 232 attacks with unknown timing.
+Run `npm run estimates:audit` for the report included under `estimates` in the full audit. The 1,139 unique IDs across 1,140 class entries have 657 reviewed DPS estimates, zero basic estimates and 482 per-hit results. Of the per-hit results, 140 are autonomous summons, 271 have unknown timing and 71 have a use cycle with variable hits.
 
 The six Ranged channel cases were checked against the shipped assembly. Chicken Cannon, Mineral Mortar and Surge Driver have explicit intervals. Barracuda Gun depends on release and contact. Contagion and Riftburst ramp up over time. Preserve per-hit comparisons for these three until a supported model covers those conditions. Use the saved timing sources in the overrides.
 
@@ -20,9 +20,9 @@ Spore Knife is available pre-boss. Fishbone Boomerang and Seafoam Bomb require D
 
 The Rogue catalog covers all 149 registered candidates. Spadefish counts as a Rogue weapon even though it can mine. Heavenfallen Stardisk comes from the Astral Chest. All 149 weapons have normal-attack reviews. The estimate audit reports 133 reviewed DPS estimates and 16 per-hit comparisons. Preserve the timing limits recorded in the overrides and the alternate throws on Spear of Destiny, Hypothermia and Reality Rupture. For Urchin Stinger and Utensil Poker the game truncates individual projectile damage before critical strikes. Use the initialized registry and the pinned CalamityMod.dll when the published description differs.
 
-### M7C — Remaining estimate coverage
+### M7C — Estimate coverage
 
-The remaining 433 basic estimates span Mage (174), Melee (250) and Summoner (9). Follow the weapon review workflow in CONTRIBUTING.md, starting with Mage. Its pre-boss tier contains 24 basic estimates and one per-hit comparison. Check existing per-hit behavior alongside the basic models. Preserve per-hit comparisons wherever release, return or active-projectile limits prevent a sustained estimate.
+All milestones have attack reviews. Mage has 137 DPS estimates and 84 per-hit results. Melee has 199 and 161, including the shared Prismatic Breaker. Summoner has nine direct whip estimates and 140 per-hit results. Keep autonomous attacks independent of cast speed. Use one contact per animation for direct swings, thrusts and whips. The pinned item and projectile definitions govern burst limits, damage shares and shared hit cooldowns. Preserve per-hit comparisons for variable timing or hit counts unless a supported model covers those conditions.
 
 ## Current snapshot and open work
 
@@ -36,4 +36,4 @@ The remaining 433 basic estimates span Mage (174), Melee (250) and Summoner (9).
 
 ## Last checks
 
-All 61 Node tests passed. The data and estimate audits agree, with no missing explanations, stale overrides, orphaned weapon overrides or missing sprites. All 149 Rogue milestones match their direct or conditional traces in Classic, Expert and Master. The built HTML tests exercise the whole catalog and check Rogue per-hit modifier rankings. Offline Edge checks covered the 73 most recently reviewed attacks at 390 and 1,256 CSS pixels in both themes, including base values, timing, projectile assumptions, exclusions, comparison results and review links. The final cross-feature matrix remains open under M8.
+All 63 Node tests passed. The data and estimate audits agree, with no missing explanations, orphaned weapon overrides or missing sprites. The built HTML tests cover per-hit modifier rankings for all eligible weapons. Offline Edge checks covered all 730 Mage, Melee and Summoner entries at 390 and 1,256 CSS pixels in both themes, including unmodified values, timing, attack assumptions, exclusions and review links. All 345 displayed DPS values for these classes match a separate calculation from the reviewed attack data. The final cross-feature matrix remains open under M8.

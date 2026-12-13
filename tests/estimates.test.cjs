@@ -138,10 +138,12 @@ test('held primary attacks use their own intervals and combined ammo damage', ()
 
 test('estimate totals count shared weapons once and preserve reviewed cooldowns', () => {
   const report = estimateReport();
-  assert.deepEqual(report.totals, { total: 1139, reviewed: 312, basic: 433, perHit: 394 });
+  assert.deepEqual(report.totals, { total: 1139, reviewed: 657, basic: 0, perHit: 482 });
   assert.deepEqual(report.missingReasons, []);
   assert.deepEqual(report.orphanedOverrides, []);
-  assert.equal(report.byId.MagicMissile.timing, 'unknown');
+  for (const id of ['MagicMissile', 'WoodenBoomerang', 'CalamityMod/MantisClaws', 'CalamityMod/Terratomere', 'CalamityMod/MawOfInfinity']) {
+    assert.equal(report.byId[id].timing, 'unknown', id);
+  }
   assert.equal(report.byId['CalamityMod/WildfireBloom'].timing, 'holdout');
   assert.equal(Object.values(report.byClass).reduce((n, group) => n + group.totals.total, 0), 1140);
 });
@@ -220,5 +222,49 @@ test('Rogue normal shots account for split damage, bursts, first contact and alt
     select('loadout-weapon', name);
     assert.equal(loadout.weapons[name].classification, 'perHit', name);
     assert.match(get('compare-note').textContent, /damage per hit/, name);
+  }
+});
+
+test('Mage, Melee and Summoner reviews cover every milestone and retain registered defaults', () => {
+  const { classes, loadout } = openAtlas();
+  const registry = new Map(require('../data/game/registry.json').items.map(item => [item.id, item]));
+  for (const group of ['mage', 'melee', 'summoner']) {
+    for (const { name, gameId } of classes[group].weapons) {
+      const item = registry.get(gameId), stats = loadout.weapons[name];
+      assert(stats.reviewSources.length >= 2, name);
+      const defaults = { damage: item.damage, useTime: item.useTime, useAnimation: item.useAnimation,
+        knockback: item.knockBack, crit: item.crit + 4, reuseDelay: item.reuseDelay,
+        velocity: item.shootSpeed, mana: item.mana, useLimitPerAnimation: item.useLimitPerAnimation };
+      for (const [field, value] of Object.entries(defaults)) {
+        if (!value && !['knockback', 'crit'].includes(field)) continue;
+        assert.equal(stats[field], value, name + ' ' + field);
+        assert(stats.reviewedFields.includes(field), name + ' ' + field);
+      }
+      const attack = stats.classification === 'perHit' ? 'projectilePattern' : stats.contact ? 'contact' : 'projectiles';
+      assert(stats[attack] && stats.reviewedFields.includes(attack), name);
+      if (stats.channel && stats.timing !== 'holdout') assert.equal(stats.classification, 'perHit', name);
+    }
+  }
+});
+
+test('primary attacks distinguish shared caps, mixed volleys, recovery, held fire and direct strikes', () => {
+  const { classes, get, select } = openAtlas();
+  get('view-loadout').dispatchEvent(new Event('click'));
+  for (const [group, name, expected] of [
+    ['mage', 'Acid Gun', 18 * 1.04 * 6],
+    ['mage', 'Black Anurian', (24 + 2 * 18) * 1.04 * 60 / 18],
+    ['mage', 'Sky Fracture', 46 * 1.24 * 3 * 60 / (12 + 18)],
+    ['mage', 'Infernal Rift', 50 * 1.29 * 15 * 60 / (30 + 36)],
+    ['mage', 'Viscera', (229 + 274 + 320 + 366) * 1.04 * 60 / (22 + 40)],
+    ['mage', 'Rainbow Party Cannon', 170 * 1.08 * 60 / 24],
+    ['melee', 'Feller of Evergreens', 18 * 1.04 * 60 / 25],
+    ['melee', 'Grax', 472 * 1.04 * 60 / 16],
+    ['summoner', 'Leather Whip', 14 * 60 / 30]
+  ]) {
+    select('loadout-class', group);
+    select('loadout-stage', classes[group].weapons.find(w => w.name === name).stage);
+    select('loadout-weapon', name);
+    const estimate = find(get('loadout-result'), n => n.className === 'estimate')[0];
+    assert.equal(Number(estimate.children[1].textContent), Math.round(expected), name);
   }
 });

@@ -34,7 +34,7 @@ function classifyWeapons(classes, weapons) {
       stats.timing = fixed ? 'holdout' : 'cycle';
     }
     stats.classification = independent || stats.timing === 'unknown' || stats.projectilePattern
-      ? 'perHit' : reviewed ? 'reviewed' : 'basic';
+      ? 'perHit' : (reviewed || stats.contact) ? 'reviewed' : 'basic';
   }
 }
 

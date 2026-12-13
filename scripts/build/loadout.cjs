@@ -65,6 +65,10 @@ function loadLoadout(phases, classes) {
     }
     // What one use releases, for the damage-per-second estimate: each entry is a projectile count, an optional
     // share of the shown damage, how often it comes (once every N uses), and the phrase the page shows.
+    if (stats.contact !== undefined) {
+      assert(['swing', 'thrust', 'whip'].includes(stats.contact) && !stats.channel && !stats.projectiles &&
+        !stats.projectilePattern && !stats.channelTiming, id + ' need a single direct attack per animation');
+    }
     if (stats.projectilePattern !== undefined) {
       assert(!stats.projectiles && typeof stats.projectilePattern === 'string' && stats.projectilePattern.trim(), id + ' need one description of their variable projectile pattern');
     }
@@ -91,7 +95,7 @@ function loadLoadout(phases, classes) {
   const hasReviewedValue = (name, field) => {
     const value = weaponStats[name]?.[field];
     if (field === 'projectiles') return Array.isArray(value);
-    if (field === 'projectilePattern') return typeof value === 'string' && value.trim();
+    if (field === 'contact' || field === 'projectilePattern') return typeof value === 'string' && value.trim();
     return Number.isFinite(value);
   };
   for (const review of overrides.weaponReviews || []) {
@@ -108,6 +112,8 @@ function loadLoadout(phases, classes) {
       assert(Number.isFinite(stats.primaryUseSpeed) && stats.primaryUseSpeed > 0 &&
         stats.reviewedFields?.includes('primaryUseSpeed'), 'Review primary use speed for ' + name);
     }
+    assert(!stats.hitLimit || stats.reviewedFields?.includes('hitLimit'), 'Missing hit limit review for ' + name);
+    assert(!stats.contact || stats.reviewedFields?.includes('contact'), 'Missing direct attack review for ' + name);
     assert(!stats.projectiles || stats.reviewedFields?.includes('projectiles'), 'Weapon stats for ' + name + ' need a review for their projectiles');
     assert(!stats.projectilePattern || stats.reviewedFields?.includes('projectilePattern'), 'Weapon stats for ' + name + ' need a review for their projectile pattern');
   }

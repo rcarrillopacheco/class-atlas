@@ -40,7 +40,9 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || stats.projectilePattern || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
-      estimate.append(element('p', null, stats.projectiles ?
+      estimate.append(element('p', null, stats.contact ?
+        'Assumes one direct hit per ' + (stats.contact === 'whip' ? 'whip strike' : stats.contact) + ' against an enemy with no defense' + after :
+        stats.projectiles ?
         'Counts expected critical strikes and assumes every projectile hits one enemy with no defense' + after :
         'Counts expected critical strikes. Assumes one hit per use against an enemy with no defense' + after +
           ' Extra projectiles and lingering damage have not been checked for this weapon, so it may deal more.'));
@@ -111,7 +113,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const source = element('p', 'recipe-source', 'Base stats from the game registry' + (stats.corrected ? ', with reviewed weapon details' : '') + '.');
     if (stats.reviewSources) {
       const { terraria, calamity } = versions.targetVersions;
-      const labels = { damage: 'damage', knockback: 'knockback', useTime: 'item use time', projectiles: 'projectiles per use', projectilePattern: 'projectile behavior' };
+      const labels = { damage: 'damage', knockback: 'knockback', useTime: 'item use time', contact: 'direct hits per animation', projectiles: 'projectiles per use', projectilePattern: 'projectile behavior' };
       const fields = Object.entries(labels).filter(([key]) => stats.reviewedFields.includes(key)).map(([, label]) => label);
       const checked = fields.length ? capitalize(listed(fields)) : 'Weapon details';
       source.append(' ' + checked + ' checked for Terraria ' + terraria + ' and Calamity ' + calamity + '.');
