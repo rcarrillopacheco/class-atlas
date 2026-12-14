@@ -215,7 +215,10 @@ function createWorld(atlas) {
     for (const id of Object.keys(fields)) control(id).addEventListener('change', changed);
     control('mode').addEventListener('change', () => { control('settings').open = active(); });
     for (const input of flags.values()) input.addEventListener('change', changed);
-    control('reset').addEventListener('click', () => { restore(defaults); changed(); });
+    control('reset').addEventListener('click', () => {
+      if (globalThis.confirm && !confirm('Reset world settings and completed objectives? Save a named world first to keep a copy.')) return;
+      restore(defaults); changed();
+    });
     control('export').addEventListener('click', () => {
       const link = document.createElement('a');
       link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(profile, null, 2));
@@ -245,6 +248,6 @@ function createWorld(atlas) {
     const masterSlot = profile.difficulty === 'Master' || reached.has(onion);
     return 5 + Number(expertSlot) + Number(masterSlot);
   }
-  return { accessorySlots, status, allows, active, compatible, meetsSource, listen, route: id => active() && found.has(id),
+  return { snapshot: () => profile, completed: stage => reached?.has(stage), load(value) { restore(value); control("mode").dispatchEvent(new Event("change")); }, accessorySlots, status, allows, active, compatible, meetsSource, listen, route: id => active() && found.has(id),
     missingDiscovery: key => active() && flags.has(key) && !reached.has(key) };
 }

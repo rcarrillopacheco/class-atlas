@@ -87,7 +87,7 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   ui('find-recipes').addEventListener('click',()=>mode(true));
   ui('browse-materials').addEventListener('click',()=>mode(false));
   mode(false);
-  const { equipmentRecipes, refresh } = createRecipeExplorer(crafting.index, () => { openGuide(); mode(true); }, atlas.world);
+  const { equipmentRecipes, refresh, open } = createRecipeExplorer(crafting.index, () => { openGuide(); mode(true); }, atlas.world, id => atlas.planner.tools(id));
   function recipeDropdown(weapon, expanded) {
     if (!isAtlasWeapon(weapon)) return equipmentRecipes(weapon);
     const recipes = crafting.recipes[weapon.name];
@@ -172,6 +172,14 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
       const show = element('button', 'show-in-atlas', 'Show in atlas'); show.type = 'button';
       show.addEventListener('click', () => showInAtlas(info.owner)); meta.append(show);
     }
+    const id = info.owner?.item.gameId || atlas.planner?.idFor(info.label);
+    if (id && crafting.index.labels[id]) {
+      meta.append(action('How to obtain', () => open(id)));
+      for (const recipe of crafting.index.recipes[id] || []) {
+        title.append(element('p','uses-meta','Makes '+recipe.amount+' · '+recipe.inputs.map(([k,n])=>
+          crafting.index.labels[k]+' × '+n).join(', ')+' · '+(recipe.stations.map(k=>crafting.index.labels[k]).join(', ') || 'By hand')));
+      }
+    }
     title.append(meta);
     head.append(icon(info, 'tile'), title);
     usesPanel.append(head);
@@ -230,5 +238,5 @@ function createCraftingView(atlas, { openGuide, showInAtlas }) {
   craftingClass.addEventListener('change', renderCrafting);
   craftingStage.addEventListener('change', renderCrafting);
 
-  return { render: renderCrafting, recipeDropdown, equipmentRecipes, worldChanged() { refresh(); renderCrafting(); } };
+  return { open, render: renderCrafting, recipeDropdown, equipmentRecipes, worldChanged() { refresh(); renderCrafting(); } };
 }

@@ -106,3 +106,60 @@ main.wrap{padding-top:4px}
 .builder #estimate{z-index:5}
 .builder .picker{margin-top:12px}
 }
+
+.shortcuts { margin:8px 0; gap:6px }
+.shortcuts small { margin-left:auto; color:var(--muted) }
+.shortcuts #lookup { color:var(--violet); background:var(--tint) }
+#planner { width:min(860px,96vw); max-width:96vw; padding:0 18px 18px; background:var(--paper); max-height:90dvh }
+.plan-head { position:sticky; top:0; z-index:1; padding:14px 0; border-bottom:1px solid var(--rule); background:var(--paper); font-size:1.15rem }
+#plan-body { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding-top:14px; overflow-wrap:anywhere }
+#plan-body :is(h3,p) { margin:4px 0 }
+#plan-body h3 { margin-top:14px; color:var(--violet) }
+#plan-body :is(input:not([type=checkbox]),select,button),#density,#uses .uses-meta button {
+  background:var(--surface); color:var(--ink); border:1px solid var(--rule); border-radius:8px;
+  font:inherit; font-size:.9rem; padding:8px 10px; max-width:100%; min-width:0
+}
+#plan-body :is(button:hover,button[aria-pressed=true]),#density:hover { color:var(--violet); background:var(--tint); border-color:var(--violet) }
+#plan-body input[type=number] { width:6em }
+#plan-body input[type=search] { width:100%; padding:12px; margin-bottom:10px }
+#plan-body small { color:var(--violet); font-weight:650 }
+.plan-card,.plan-line { background:var(--surface); padding:12px; border-radius:12px; border:1px solid var(--rule); margin-bottom:6px }
+.plan-card>.strip:last-child,.plan-line select,.route>.strip { margin-top:8px }
+.plan-line { border-left:3px solid var(--violet) }
+.plan-line strong { margin-right:auto }
+.compare-grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)) }
+.plan-table { overflow:auto }
+.plan-table table { width:100%; border-collapse:collapse }
+.plan-table th,.plan-table td { padding:8px; text-align:left; border-bottom:1px solid var(--rule); min-width:110px }
+.plan-table th { position:sticky; left:0; background:var(--surface) }
+#list[data-compact=true] .row { padding:5px 10px }
+#list[data-compact=true] .tile,#list[data-compact=true] .origin { display:none }
+#list[data-compact=true] .weapon { display:block }
+#list[data-compact=true] .item-kind { display:block }
+@media(max-width:600px) {
+  #classes { flex-wrap:wrap; overflow:visible }
+  #classes button { flex:1 0 auto; font-size:.8rem; padding:6px 8px }
+  .shortcuts { justify-content:space-between; gap:3px }
+  .shortcuts button { padding:7px 5px; font-size:.78rem }
+  .shortcuts small { display:none }
+  .builder .picker-name { white-space:normal; overflow-wrap:anywhere }
+  .builder .picker-option { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px }
+  .builder .picker-score { grid-column:2; text-align:left }
+  .builder .pick-action { grid-column:3; grid-row:1/3 }
+  .builder .picker-list { max-height:none; flex:auto; overflow:visible }
+  .builder .picker-top { padding:6px 0 }
+  #planner { padding:0 10px 12px }
+  .results-head { flex-wrap:wrap; gap:6px }
+  .index-tools { flex-wrap:wrap }
+  .loadout-dock { padding:6px }
+}
+#filter-toggle { display:none }
+#scenario,#filter-toggle { border:1px solid var(--rule); border-radius:8px; background:var(--surface); color:var(--violet); padding:8px; font-weight:600 }
+#scenario { margin-top:8px }
+#progress-panel>label { display:block; margin:8px 0; font-size:.88rem }
+@media(max-width:600px) {
+  #filter-toggle { display:block; grid-row:2; grid-column:1 }
+  .catalog-controls:has(#filter-toggle[aria-expanded=false]) :is(.equipment-types,.field:has(#equipment-sort)) { display:none }
+  .controls.catalog-controls>.field:has(#equipment-sort) { grid-column:1/-1; grid-row:5 }
+  #loadout-picker { scroll-margin-top:125px }
+}

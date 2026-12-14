@@ -16,6 +16,14 @@ Shell markup and navigation buttons live in [index.html](../src/index.html). Use
 
 The Equipment view lists accessories and wings separately. Tools and ammunition use source links without an Equip action. Loadout groups accessories by phase and checks their individual milestones. Recordings appear under Music tracks with progression limits cleared. Ammunition options and the current selection use the same availability status as Equipment. A profile change keeps an unavailable choice visible for comparison. My World checks the original ingredient, altar or Shimmer access and any boss gate for special conversions.
 
+## Playthrough planner
+
+[The planner](../src/planner.js) connects the three views through a shared dialog. Equipment and the recipe explorer expose actions by persistent game ID. Armor sets use a set key and link to their individual pieces. Search combines the source index with the deduplicated equipment catalog. The progression panel can suppress future stages and limit planner search to gear under the cap. Explicit source navigation still covers the full index.
+
+The planner stores named snapshots, recent plans, tracked targets, recipe choices, inventory and preparation checklists in atlas-planner-v1. World settings and gear restoration remain owned by their original factories. Saved comparisons show recorded stats. Loadout computes upgrade previews and hypothetical combat results. Share links encode a target, class and milestone, or gear snapshot in the URL fragment. Confirm before loading gear or applying a shared progression selection.
+
+For a recipe plan, allocate owned quantities once, carry surplus from completed batches, and treat unexpanded branches and cycles as external requirements. Choices apply to every occurrence of an ingredient in that plan. Verify changes with the planner tests, including multi-output recipes, shared inputs and cyclic conversions.
+
 ## Offline verification
 
 The [row renderer](../src/shared/dom.js) fills Equipment, material and recipe lists, related items and the Loadout picker in batches. Build and filter the full result set before queuing rows. Submit a fresh queue, including an empty one, on each change to cancel old work. The first 40 rows render immediately, followed by up to 80 per animation frame. The picker also renders through the selected option and finishes pending rows for keyboard navigation to the end. Wait until the relevant container clears `aria-busy` before checking all its rows.

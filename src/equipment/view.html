@@ -1,6 +1,7 @@
 <div id="equipment-view">
   <section aria-label="Filter equipment" class="controls catalog-controls">
     <select hidden id="player-class"></select>
+    <button id="filter-toggle" aria-expanded="false">Types & sort</button>
     <fieldset class="equipment-types">
       <legend>Equipment</legend>
       <div class="equipment-choices">
@@ -98,6 +99,7 @@
   <div class="results-head">
     <h2 id="heading">Equipment index</h2>
     <div class="index-tools"><span class="summary" id="summary" role="status"></span>
+      <button type="button" id="density">Compact</button>
       <button type="button" id="fold-all" hidden>Collapse all</button>
     </div>
   </div>

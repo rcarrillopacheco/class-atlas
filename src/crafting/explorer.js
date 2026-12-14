@@ -1,5 +1,5 @@
 // Follow one edge per click. Cyclic conversions never expand recursively.
-function createRecipeExplorer(index, openGuide, world) {
+function createRecipeExplorer(index, openGuide, world, planningTools) {
   const { labels, members, recipes, sources } = index;
   const yields = new Map();
   const panel = document.querySelector('#recipe-explorer');
@@ -151,6 +151,7 @@ function createRecipeExplorer(index, openGuide, world) {
       visit(history.pop());
     }));
     detail.append(element('h3', null, labels[id]));
+    detail.append(planningTools(id));
     if (world.active()) detail.append(element('p', null, world.route(id) ?
       'My World · Modeled route found' : 'My World · No confirmed route. Showing reference information.'));
     if (members[id]?.length) {
@@ -193,5 +194,13 @@ function createRecipeExplorer(index, openGuide, world) {
     }));
     return box;
   }
-  return { equipmentRecipes, refresh() { if (history.length) visit(history.pop(), false); } };
+  function open(id) {
+    openGuide();
+    history.length = 0;
+    query.value = '';
+    results.replaceChildren();
+    visit(id);
+    panel.scrollIntoView?.({block:'start'});
+  }
+  return { open, equipmentRecipes, refresh() { if (history.length) visit(history.pop(), false); } };
 }

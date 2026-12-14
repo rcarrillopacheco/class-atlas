@@ -2,7 +2,7 @@
 
 For ongoing work, follow the [fixed-snapshot project plan](game-data-plan.md) and [current handoff](game-data-handoff.md).
 
-Class Atlas ships as one HTML file and is maintained as three features. Equipment answers *when can I get this item?* Crafting answers *what can I make with this ingredient or station?* Loadout answers *what changes if I equip this?* Use the feature that answers the question as the starting point for an edit.
+Class Atlas ships as one HTML file and is organized around three views and a shared playthrough planner. Equipment answers *when can I get this item?* Crafting answers *what can I make with this ingredient or station?* Loadout answers *what changes if I equip this?* Use the feature that answers the question as the starting point for an edit.
 
 ## Where a change belongs
 
@@ -10,6 +10,7 @@ Class Atlas ships as one HTML file and is maintained as three features. Equipmen
 | --- | --- |
 | An item, class, milestone, or sprite | [Catalog ownership and relationships](catalog-and-build.md) |
 | A recipe, stat correction, wiki import, or build validation | [Catalog and build](catalog-and-build.md) |
+| Search across views, goals, inventory or saved builds | [Playthrough planner](browser-views.md#playthrough-planner) |
 | A control, calculation, layout, or action between views | [Browser views](browser-views.md) |
 | Attack timing, damage estimates or comparison rules | [Loadout calculations](browser-views.md#loadout-estimates) |
 | Local checks, catalog editing steps, or pull request scope | [Contributing](../CONTRIBUTING.md) |

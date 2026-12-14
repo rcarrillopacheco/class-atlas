@@ -44,6 +44,7 @@ function startAtlas() {
     relevantAccessory: loadout.relevantAccessory,
   });
 
+  atlas.planner = createPlanner(atlas,loadout,crafting,setView);
   atlas.browse.connect();
   atlas.world.listen(() => {
     atlas.browse.profile();
@@ -56,6 +57,7 @@ function startAtlas() {
   document.querySelector('#notes').addEventListener('click', () => guide.showModal());
   guide.querySelector('.close').addEventListener('click', () => guide.close());
   setView('equipment');
+  atlas.planner.start();
 }
 
 startAtlas();

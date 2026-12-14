@@ -15,11 +15,21 @@ Use `npm run effects:measure` in the prepared [game environment](reference/READM
 
 Loadout estimates single-target damage against zero defense using the gear and ammunition you choose. Check the assumptions shown with each result. For attacks without a supported rate, compare damage per hit.
 
+## Plan a playthrough
+
+Select your class and latest milestone in Equipment, then open **Overview**. Check your build, compare individual upgrades and review the first unchecked encounter in guide order. The checklist is a general preparation aid. Optional encounters may be skipped. Upgrade ideas rank one change at a time by damage, defense or movement speed. An accessory suggestion needs an empty slot. Check the item’s requirements and conditional effects before committing to a change.
+
+Press **/** or choose **Search everything** to look across classes, milestones, sources and ingredients. Search accepts partial names, initials and small spelling errors. Enable **Hide later milestones** in the progression panel to limit planner search to eligible gear and advance with the arrows. The source explorer, saved targets and world settings remain full references.
+
+Open equipment details to **Track**, **Plan** or **Compare** an item. Comparison keeps the most recent three choices. **Tracked items** shows goals and single-batch recipes that may fit recorded stock. Verify the station, recipe conditions and alternatives before crafting. Use **Plan** to set a quantity, choose a recipe or accepted group member, and expand ingredients down to the materials you intend to gather. Each plan totals remaining quantities separately. Owned quantities, tracked items and encounter checklists are shared across saved worlds in the same browser.
+
+**Saved builds** in Loadout compares stats at save time. Save named copies, duplicate or rename them, and load a copy to recalculate under current world conditions. Export and import a single build as JSON. Item, progression and build links use URL fragments. Progression links carry the class and milestone. Links from offline copies point to the published site and require a deployment with planner support. **Combat scenario** applies hypothetical damage and critical bonuses and subtracts half the entered effective defense from the average hit before critical strikes. It is an approximation separate from the standard estimate.
+
 ## Browse equipment
 
 The catalog opens with all classes, all milestones, weapons and armor. Pick a class and select a milestone to see everything available through it, newest unlocks first. Use **New here** to focus on one milestone or **Range** to select two endpoints in either order. The arrows step between milestones. Phase headings select a whole phase in Equipment.
 
-Use the category buttons to include accessories, wings, tools or ammo. Search by name, type or effect. **More filters** includes weapon subtypes, numeric thresholds, equipment effects and origin. Equipment effects must occur together on one variant. Text-only effects remain searchable. Click a row’s details for acquisition requirements and recipes.
+On phones, expand **Types & sort** to change categories or ordering. Use **Compact** to reduce row spacing. Use the category buttons to include accessories, wings, tools or ammo. Search by name, type or effect. **More filters** includes weapon subtypes, numeric thresholds, equipment effects and origin. Equipment effects must occur together on one variant. Text-only effects remain searchable. Click a row’s details for acquisition requirements and recipes.
 
 ## Build a loadout
 
@@ -35,11 +45,11 @@ Local sprites include work by Re-Logic, Calamity and Calamity Mod Music artists 
 
 ## My World
 
-Guide mode follows the ordered milestones. Open **Guide** in the header and switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.
+Guide mode follows the ordered milestones. Open **My World** in the header and switch Progress to **My World** to choose world evil, difficulty, Calamity mode, ore progression, completed encounters and schematic discoveries. Check earlier bosses individually. In vanilla ore progression mark the highest altar broken. Existing view filters narrow this list further.
 
 A modeled route uses the selected conditions and registered dependencies. A guide-only entry relies on its catalog milestone. Search the objectives by boss, vendor, event, discovery or track. Filtering preserves your selections. Mark the highest Angler and golf thresholds reached. A recording requires a blank Music Box and access to the matching track. The explorer keeps reference routes visible and flags incompatible conditions. Confirm discoveries, events and vendor access separately. Locked containers also require a route to the key. Calamity mode checks reviewed Revengeance and Death requirements. Special seed rewards remain visible for reference. Unverified dynamic conditions may still leave a route incomplete.
 
-Settings stay in the browser when storage is available. Export and import a JSON profile to move between copies of the offline file. Reset restores Guide defaults. Loadout keeps equipped choices when a profile changes and labels those outside progress.
+Settings stay in the browser when storage is available. Export and import a JSON profile to move between copies of the offline file. Use **Saved worlds** to name and restore progress snapshots. Reset asks for confirmation before restoring Guide defaults. Loadout keeps equipped choices when a profile changes and labels those outside progress.
 
 ## Development
 
@@ -66,6 +76,7 @@ On pushes to `main`, GitHub Actions builds and tests the app, then publishes the
 | src/app.js, src/styles.css | View navigation, page layout, shared controls and themes |
 | src/equipment/, src/crafting/, src/loadout/ | Each view’s markup, styles and behavior. Loadout also separates stat calculations from result rendering |
 | src/shared/ | Catalog lookups, progression helpers and shared DOM elements |
+| src/planner.js | Overview, catalog search, inventory and recipe planning, saved snapshots and sharing |
 | src/theme.js, src/art.js | Theme preference and decorative artwork |
 | data/classes.json | Class order, display names, damage types and weapon filter labels |
 | data/equipment/ | One folder per class with weapons and armor. Shared milestones, wiki links and sprites for armor live in data/equipment/armor.json |

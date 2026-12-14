@@ -475,7 +475,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const id = name => accessoryByName.get(name)?.gameId;
     return { weapon: loadoutWeaponItem()?.gameId, armor: byClass[''].armor.get(loadoutArmor.value)?.gameIds,
       variant: currentArmor()?.variant.name, modifier: loadoutModifier.value, ammo: ammoSelect.value,
-      slots: slotCount.value, equipped: equipped.map(id), inactive: [...inactive].map(([i,n]) => [i,id(n)]),
+      slots: String(slotCount.value), equipped: equipped.map(id), inactive: [...inactive].map(([i,n]) => [i,id(n)]),
       prefixes: [...prefixes].map(([key,p]) => [key,p.id]) };
   }
   function restore(data) {
@@ -728,5 +728,55 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const type = registry[player].damageType;
     return suitsWeapon(item,null,type) || Object.keys(item.effects).some(k=>k.endsWith('.all'));
   }
-  return { isEquipped, relevantAccessory, equipItem, viewChanged, worldChanged() { fillLoadout(); } };
+  function scenario(damage,crit) {
+    const effects = gearEffects();
+    for (const [key,value] of [['damage.all',damage],['crit.all',crit]]) effects[key]=(effects[key] || 0)+value;
+    return estimate({effects});
+  }
+  function report() {
+    const result = estimate(), effects = gearEffects();
+    const gear = [loadoutWeapon.value, modifierById.get(loadoutModifier.value)?.name,
+      loadout.ammunition[ammoSelect.value]?.name, loadoutArmor.value, currentArmor()?.variant.name,
+      ...equipped.map(name => [prefixes.get(accessoryByName.get(name)?.gameId)?.name,name].filter(Boolean).join(' '))];
+    return { gear: gear.filter(Boolean), stats: {
+      DPS: result?.estimate == null ? null : Math.round(result.estimate),
+      'Damage per hit': result?.damage, 'Critical %': result?.crit,
+      Defense: effects.defense || 0, 'Movement bonus %': effects.moveSpeed || 0,
+      'Flat life bonus': effects.lifeMax || 0, 'Minion slots added': effects.minions || 0
+    }};
+  }
+
+  function upgrades() {
+    const rows = [], base = estimate(), effects = gearEffects();
+    const compare = (title, candidates, metric, current, unit) => {
+      const best = candidates.filter(row => metric(row) > current).sort((a,b) => metric(b)-metric(a))[0];
+      if (best) rows.push({ item: best.item, reason: title + ' · ' + signed(metric(best)-current,unit) });
+    };
+    if (base) {
+      const weapons = loadoutItems('weapons',loadout.weapons)
+        .filter(item => item.name !== loadoutWeapon.value && atlas.world.allows(item))
+        .map(item => ({ item, result: estimate({ weapon:item,
+          modifier: modifiersFor(loadout.weapons[item.name]).find(m => m.id === loadoutModifier.value) || null }) }))
+        .filter(row => (row.result.estimate === null) === (base.estimate === null));
+      compare('Weapon', weapons, row => scoreOf(row.result), scoreOf(base), base.estimate === null ? ' per hit' : ' DPS');
+    }
+    const armor = loadoutItems('armor',loadout.armor).filter(item => atlas.world.allows(item)).map(item => {
+      const variants = loadout.armor[item.name].variants;
+      const variant = variants[suitedVariant(variants)];
+      return {item, effects:gearEffects({armor:variant})};
+    });
+    compare('Armor',armor,row => row.effects.defense || 0,effects.defense || 0,' defense');
+    const slot = equipped.indexOf('');
+    if (slot >= 0) {
+      const options = loadout.accessories.filter(item => phaseAllowed(item) && atlas.world.allows(item) &&
+        !conflict(item,slot) && !equipped.includes(item.name)).map(item => {
+        const next = gearEffects({accessories:equipped.map((name,i) => i === slot ? item.name : name)});
+        return {item, effects:next, result:estimate({effects:next})};
+      });
+      compare('Mobility',options,row => row.effects.moveSpeed || 0,effects.moveSpeed || 0,'% movement');
+      if (base) compare('Accessory',options,row => scoreOf(row.result),scoreOf(base),base.estimate === null ? ' per hit' : ' DPS');
+    }
+    return rows;
+  }
+  return { snapshot, restore, report, upgrades, scenario, isEquipped, relevantAccessory, equipItem, viewChanged, worldChanged() { fillLoadout(); } };
 }

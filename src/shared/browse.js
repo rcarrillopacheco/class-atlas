@@ -33,12 +33,19 @@ function createBrowse(atlas) {
   const saved = readLocal('context-v1');
   let player = Object.hasOwn(classes, saved.player) ? saved.player : '';
   let cap = stageOrder.includes(saved.cap) ? saved.cap : '';
+  let spoilers = !!saved.spoilers;
+  ui('spoilers').checked = spoilers;
+  if (spoilers && !cap) cap = stageOrder[0];
+  ui('spoilers').addEventListener('change',()=>{
+    spoilers = ui('spoilers').checked;
+    apply(cap || (spoilers ? stageOrder[0] : ''));
+  });
   let view = 'equipment', first = '', mode = 'Through', start = '', waiting = false;
   let order = Object.values(mechOrder).includes(saved.order) ? saved.order : mechOrder[cap];
   let both = !!saved.both;
   const panel = ui('progress-panel'), buttons = new Map();
   function profile() {
-    ui('profile-button').textContent = atlas.world.active() ? 'My World ▾' : 'Guide ▾';
+    ui('profile-button').textContent = atlas.world.active() ? 'My World ▾' : 'My World · Guide ▾';
   }
   function range() {
     return view === 'equipment' ? first : '';
@@ -54,8 +61,9 @@ function createBrowse(atlas) {
     ui('next-stage').disabled = cap === stageOrder.at(-1);
     for (const b of ui('classes').children) b.setAttribute('aria-pressed', String(b.dataset.value === player));
     const query = normalize(ui('stage-query').value);
+    ui('all-stages').hidden = spoilers;
     for (const [name,b] of buttons) {
-      b.hidden = !normalize(name).includes(query);
+      b.hidden = !normalize(name).includes(query) || (spoilers && stageOrder.indexOf(name)>stageOrder.indexOf(cap));
       b.setAttribute('aria-pressed', String(waiting ? name === start :
         !!(cap || range()) && stageOrder.indexOf(name) >= stageOrder.indexOf(range()) &&
         (!cap || stageOrder.indexOf(name) <= stageOrder.indexOf(cap))));
@@ -71,6 +79,7 @@ function createBrowse(atlas) {
     if (waiting) ui('scope').append(action('From here', () => apply('',start)));
   }
   function apply(end, from = '') {
+    if (spoilers && !end) end = cap || stageOrder[0];
     if (cap !== end) { order = mechOrder[end]; both = false; }
     cap = end;
     first = from;
@@ -85,7 +94,7 @@ function createBrowse(atlas) {
     sync();
   }
   function sync() {
-    saveLocal('context-v1', {player, cap, order, both});
+    saveLocal('context-v1', {player, cap, order, both, spoilers});
     ui('player-class').value = player;
     ui('player-class').dispatchEvent(new Event('change'));
     ui('loadout-class').value = ui('crafting-class').value = player;
@@ -113,7 +122,10 @@ function createBrowse(atlas) {
     }
     for (const [phase, stages] of Object.entries(phases)) {
       const col = element('div');
-      col.append(action(phase, () => { apply(stages.at(-1), view === 'equipment' ? stages[0] : ''); panel.close(); }));
+      col.append(action(phase, () => {
+        const end = spoilers ? stages.filter(s=>stageOrder.indexOf(s)<=stageOrder.indexOf(cap)).at(-1) : stages.at(-1);
+        if (end) { apply(end, view === 'equipment' ? stages[0] : ''); panel.close(); }
+      }));
       for (const name of stages) {
         const b = action(name, () => choose(name));
         buttons.set(name,b);
@@ -144,7 +156,7 @@ function createBrowse(atlas) {
     ui('player-class').value = player;
     apply(cap);
   }
-  return { connect, profile, apply, reset() { player = ''; apply(''); }, owners: i => owners.get(i.gameId || i.origin + ':' + i.name) || [],
+  return { select(id,end) { player=id; apply(end); }, context: () => ({player,cap,spoilers}), connect, profile, apply, reset() { player = ''; apply(''); }, owners: i => owners.get(i.gameId || i.origin + ':' + i.name) || [],
     enter(name) { view = name; paint(); },
     reached(selected) {
       const reached = atlas.reachedStages(selected);

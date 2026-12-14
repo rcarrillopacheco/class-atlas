@@ -15,7 +15,7 @@
           <canvas id="brand" width="20" height="20" aria-hidden="true"></canvas>
           Class Atlas
         </div>
-        <canvas class="hero-art" id="landscape" width="560" height="116" aria-hidden="true"></canvas><div class="header-actions"><button id="profile-button">Guide</button>
+        <canvas class="hero-art" id="landscape" width="560" height="116" aria-hidden="true"></canvas><div class="header-actions"><button id="profile-button">My World</button>
           <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
           <button class="notes" id="notes" type="button">Guide notes</button>
         </div>
@@ -27,6 +27,15 @@
         <button type="button" id="view-crafting" aria-pressed="false">Crafting guide</button>
         <button type="button" id="view-loadout" aria-pressed="false">Loadout</button>
       </nav>
+      <section class="strip shortcuts" aria-label="Planning tools">
+        <button id="overview">Overview</button><button id="tracked">Tracked items</button>
+        <button id="lookup">Search everything /</button>
+        <small><!-- SNAPSHOT --></small>
+      </section>
+      <dialog id="planner" aria-labelledby="plan-title">
+        <div class="strip plan-head"><strong id="plan-title"></strong><button id="plan-close">Done</button></div>
+        <p id="save-warning" hidden role="status">Storage unavailable. Changes last only this session.</p><div id="plan-body"></div>
+      </dialog>
       <section class="context">
         <div class="segmented" id="classes" aria-label="Class"></div>
         <div class="strip"><button id="prev-stage" aria-label="Previous milestone">‹</button>
@@ -36,13 +45,14 @@
         <div class="strip"><strong>Progression</strong><button id="all-stages">All milestones</button><button id="progress-close">Done</button></div>
         <input id="stage-query" type="search" placeholder="Find a boss or milestone…" aria-label="Find a milestone">
         <div class="strip" id="scope"></div><p id="stage-help"></p>
-        <div id="timeline"></div><div id="conditions"></div>
+        <label><input type="checkbox" id="spoilers"> Hide later milestones and gear in browsing and planner search</label><div id="timeline"></div><div id="conditions"></div>
       </dialog>
       <dialog id="profile"><div class="strip"><strong>Progress &amp; objectives</strong><button id="profile-close">Done</button></div>
       <section class="world" aria-label="World profile">
         <div class="world-bar">
           <label>Progress <select id="world-mode"></select></label>
           <span id="world-summary"></span>
+          <button id="profiles">Saved worlds</button>
           <label class="world-action">Import profile<input id="world-import" type="file" accept=".json"></label>
           <button id="world-export" type="button">Export</button>
           <button id="world-reset" type="button">Reset</button>
@@ -74,6 +84,8 @@
         <h2>Guide notes</h2>
         <button class="close" type="button" aria-label="Close guide notes">×</button>
       </div>
+      <h3>Planning a playthrough</h3>
+      <p>Choose your class and latest milestone, then open Overview for upgrades. Press / to search across the catalog. Track a goal, open its plan and expand ingredients you want to craft. Owned quantities are shared across plans, each of which is calculated separately. Save named builds in Loadout. Saved worlds contain progress only. Plans and builds stay in this browser when storage is available.</p>
       <h3>Reading the progression</h3>
       <p>Guide uses the ordered milestones. My World uses your checked objectives and settings across all views. Check earlier encounters individually. Mark accessible fishing spots, growth sites, merchant visits and your highest Angler reward. Dungeon chests require Plantera and their matching keys. Check the opposite-evil island chest only after opening it. A possible catch or rotating sale is not guaranteed. A modeled route is a possible path under these assumptions. Guide-only and unverified choices may need additional conditions. The explorer retains reference routes and Loadout keeps equipped choices for comparison. Export your profile to carry it between browsers or offline copies.</p>
       <p>This catalog targets <!-- VERSIONS -->. All base weapon stats use those releases. Other entries include saved wiki imports, which may describe a later game update.</p>

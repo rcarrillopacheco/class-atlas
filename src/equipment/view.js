@@ -14,6 +14,10 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
   relevance.addEventListener('change',render);
   const filters = gearFilter(atlas,ui('gear-filter'),ui('active-filters'),render);
   const types = [includeWeapons,includeArmor,includeAccessories,wings,tools,ammo];
+  ui('filter-toggle').addEventListener('click',()=>{
+    const b = ui('filter-toggle');
+    b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded') !== 'true'));
+  });
   let solo = false;
   ui('solo').addEventListener('click', () => { solo = !solo; ui('solo').textContent = solo ? 'Choose one type…' : 'Only…'; });
   ui('everything').addEventListener('click', () => { types.forEach(t => t.checked = true); render(); });
@@ -44,6 +48,13 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
   const equipmentSort = document.querySelector('#equipment-sort');
   const equipmentStageField = document.querySelector('#equipment-stage-field'), stageToField = document.querySelector('#equipment-stage-to-field');
   const foldAll = document.querySelector('#fold-all');
+  function density(compact) {
+    list.dataset.compact = String(compact);
+    ui('density').textContent = compact ? 'Detailed' : 'Compact';
+    saveLocal('density',{compact});
+  }
+  density(!!readLocal('density').compact);
+  ui('density').addEventListener('click',()=>density(list.dataset.compact !== 'true'));
   const collapsed = new Set();
   function updateFoldAll() {
     foldAll.hidden = !list.querySelector('details.group');
@@ -156,6 +167,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     button.addEventListener('click', () => { equipItem(item,variant); refreshBadges(); });
     if (!item.supply) badges.set(item,button);
     if (!item.supply) actions.append(button);
+    if (atlas.planner) note.append(atlas.planner.tools(atlas.planner.key(item)));
     const detail = element('details','item-detail');
     detail.open = expanded;
     detail.append(element('summary','',stats ? stats.useTime + ' frames · Acquisition & recipes' :
@@ -268,6 +280,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
       empty.append(element('strong',null,stageOnly?'No new equipment here':'No items found'),element('p',null,
         !hasMilestoneItems && !accessories && !supplies ? 'Select at least one equipment type.' :
           stageOnly ? 'This catalog has no new equipment ' + (single ? 'at this milestone.' : 'in this range.') : 'No items in this catalog match your current filters.'));
+      if (term && atlas.planner) atlas.planner.suggest(empty,term);
       if ((ranged || phaseStages) && term && catalog.some(i => i.phase === 'Music tracks' && normalize(i.name).includes(term))) {
         empty.append(element('p', '', 'Clear the phase and milestone filters to include music recordings.'));
       }
