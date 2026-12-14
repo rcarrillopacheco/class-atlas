@@ -4,6 +4,36 @@ const { openAtlas, find, walk } = require('./support/atlas.cjs');
 const estimateReport = require('../scripts/audit-estimates.cjs');
 const { classifyWeapons } = require('../scripts/build/estimates.cjs');
 
+test('Equipment displays and sorts base DPS across weapons, mixed results and searches', () => {
+  const { get, select, chooseEquipment, names } = openAtlas();
+  const rows = () => walk(get('list')).filter(n => n.className === 'row');
+  const meta = row => row.children[0].children[2].textContent;
+  const scores = () => rows().map(row => Number(meta(row).match(/≈(\d+) DPS/)?.[1]));
+  select('player-class','');
+  chooseEquipment('Weapons');
+  assert.match(meta(rows()[names().indexOf('Snowstorm Staff')]),/≈249 DPS/);
+  select('equipment-sort','dps');
+  assert.equal(get('equipment-dps-note').hidden,false);
+  const all = scores();
+  assert.equal(all.length,1165);
+  assert(all.every(Number.isFinite));
+  assert.deepEqual(all,[...all].sort((a,b) => b-a));
+  assert.match(meta(rows()[names().indexOf('Magic Missile')]),/≈143 DPS \(lab\)/);
+  const horn = rows()[names().indexOf('Pew-matic Horn')];
+  assert(walk(horn).some(n => n.textContent?.includes('Musket Ball')));
+  chooseEquipment('Combined');
+  const mixed = scores();
+  assert.deepEqual(mixed.slice(0,all.length),all);
+  assert(mixed.length > all.length && mixed.slice(all.length).every(Number.isNaN));
+  select('query','staff','input');
+  const filtered = scores().filter(Number.isFinite);
+  assert(filtered.length > 1);
+  assert.deepEqual(filtered,[...filtered].sort((a,b) => b-a));
+  chooseEquipment('Armor');
+  assert.equal(get('equipment-sort').value,'progression');
+  assert.equal(get('equipment-dps-note').hidden,true);
+});
+
 test('pre-boss Rogue recipes and normal throws use the pinned item defaults', () => {
   const { get, select, loadout, crafting } = openAtlas();
   get('view-loadout').dispatchEvent(new Event('click'));

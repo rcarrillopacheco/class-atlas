@@ -14,6 +14,8 @@ Each feature folder has a `view.html` template, a `styles.css` stylesheet, and a
 
 Shell markup and navigation buttons live in [index.html](../src/index.html). Use the [shared stylesheet](../src/styles.css) for theme tokens and common controls. The [field guide layout](../src/guide.css) follows the feature styles in the package. Reuse the [DOM helpers](../src/shared/dom.js) for common elements and the [browser catalog helpers](../src/shared/catalog.js) for class options, weapon ownership, and progression lookups.
 
+Equipment caches the unmodified Loadout estimate for each weapon. Use the trial ammo or the default item for the ammo category, a 32 px target and lab comparisons enabled. Show rounded DPS and label lab results. Sort by the unrounded estimate even when searching, then by name. Items without a score follow the weapons. Keep this baseline independent of saved builds.
+
 The Equipment view lists accessories and wings separately. Tools and ammunition use source links without an Equip action. Loadout groups accessories by phase and checks their individual milestones. Recordings appear under Music tracks with progression limits cleared. Ammunition options and the current selection use the same availability status as Equipment. A profile change keeps an unavailable choice visible for comparison. My World checks the original ingredient, altar or Shimmer access and any boss gate for special conversions.
 
 ## Playthrough planner

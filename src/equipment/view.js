@@ -142,10 +142,12 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     identity.append(tile,link);
     const owners = atlas.browse.owners(item);
     const stats = weaponStats(item);
+    const dps = baseDps(item);
     const meta = [variant?.name, !classFilter.value && owners.length && owners.map(o=>registry[o.id].label).join(' / '),
-      stats && stats.damage + ' damage', item.kind, (sort !== 'progression' || query.value) && (item.stage || item.phase)].filter(Boolean);
+      stats && stats.damage + ' damage', dps !== undefined && '≈' + Math.round(dps) + ' DPS' + (stats.trial ? ' (lab)' : ''),
+      item.kind, (sort !== 'progression' || query.value) && (item.stage || item.phase)].filter(Boolean);
     if (atlas.world.active()) meta.push(atlas.world.status(item));
-    const metric = item.supply ? undefined : equipmentSorts[sort]?.metric?.(item);
+    const metric = item.supply || sort === 'dps' ? undefined : equipmentSorts[sort]?.metric?.(item);
     if (metric !== undefined) meta.push(equipmentSorts[sort].format(metric));
     if (meta.length) identity.append(element('small','item-kind',meta.join(' · ')));
     const note=element('div','route',item.supply || !item.phase ? item.note :
@@ -154,6 +156,14 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
       const ref=element('a',null,'Source');ref.href=item.reference;ref.target='_blank';ref.rel='noopener';note.append(' ',ref);
     }
     if (item.requirement) note.append(element('p', 'item-kind', 'Requires · ' + item.requirement));
+    if (dps !== undefined) {
+      const ammo = loadout.ammunition[stats.trial?.ammo || stats.usesAmmo];
+      const assumptions = ['Estimated DPS without gear bonuses against zero defense',
+        ammo ? ammo.name : stats.usesAmmo && 'base weapon only',
+        (stats.simulation || stats.trial) && '32 px target',
+        stats.trial && '10-second lab trial · ' + stats.trial.input];
+      note.append(element('p','item-kind',assumptions.filter(Boolean).join(' · ')));
+    }
     if (item.fallbackStage) note.append(element('p', 'item-kind', 'Also available after ' + item.fallbackStage));
     if (!classFilter.value && owners.length > 1) for (const owner of owners.slice(1))
       note.append(element('p','',registry[owner.id].label+' · '+owner.item.note));
@@ -177,10 +187,24 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     return row;
   }
   const weaponStats = item => isAtlasWeapon(item) ? loadout.weapons[item.name] : undefined;
+  // Equipment compares unmodified weapons independently of the saved build.
+  const baseline = createStatCalculator(loadout, undefined, () => 32, () => true);
+  const estimates = new Map();
+  function baseDps(item) {
+    const stats = weaponStats(item);
+    if (!stats) return undefined;
+    if (!estimates.has(stats)) {
+      const ammoId = stats.trial?.ammo || stats.usesAmmo;
+      const { estimate } = baseline.finalStats(item, null, {}, ammoId);
+      estimates.set(stats, Number.isFinite(estimate) ? estimate : undefined);
+    }
+    return estimates.get(stats);
+  }
   const accessoryDamage = item => (item.effects['damage.all'] || 0) + classBonus('damage', registry[classFilter.value].damageType, item.effects);
   const equipmentSorts = {
     newest: { label: 'Newest first' },
     name: { label: 'Name A-Z' },
+    dps: { label: 'Estimated DPS (highest first)', metric: baseDps },
     damage: { label: 'Base damage (highest first)', metric: item => weaponStats(item)?.damage, format: value => value + ' base damage' },
     speed: { label: 'Use time (fastest first)', metric: item => weaponStats(item)?.useTime, format: value => value + ' frames' },
     bonus: { label: 'Class damage bonus (highest first)', metric: item => item.phase ? accessoryDamage(item) : undefined,
@@ -189,7 +213,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
       format: value => value + ' defense' }
   };
   function updateEquipmentSort(weapons, accessories) {
-    const keys = ['newest','name', ...(weapons ? ['damage', 'speed'] : []), ...(accessories ? ['bonus', 'defense'] : [])];
+    const keys = ['newest','name', ...(weapons ? ['damage', 'dps', 'speed'] : []), ...(accessories ? ['bonus', 'defense'] : [])];
     const kinds = keys.join(',');
     if (equipmentSort.dataset.kinds === kinds) return;
     const previous = equipmentSort.value;
@@ -211,6 +235,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     endgame.hidden = !['Supreme Calamitas','Exo Mechs'].includes(to);
     updateEquipmentSort(weapons, accessories);
     const sort = equipmentSort.value;
+    ui('equipment-dps-note').hidden = sort !== 'dps';
     const accept = filters.prepare(classFilter.value,weapons,armor || accessories);
     const chips = ui('active-filters');
     const relevant = classFilter.value && includeAccessories.checked;
@@ -253,7 +278,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
         const value = item.supply ? undefined : metric?.(item);
         return value === undefined ? -Infinity : direction * value;
       };
-      const rank = item => !term ? 0 : normalize(item.name) === term ? 3 : normalize(item.name).startsWith(term) ? 2 : normalize(item.name).includes(term) ? 1 : 0;
+      const rank = item => !term || sort === 'dps' ? 0 : normalize(item.name) === term ? 3 : normalize(item.name).startsWith(term) ? 2 : normalize(item.name).includes(term) ? 1 : 0;
       matches.sort((a, b) => rank(b)-rank(a) || score(b) - score(a) || byName(a, b));
       const group = element('section', 'group');
       const ul = element('ul', 'weapons');
