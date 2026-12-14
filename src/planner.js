@@ -84,26 +84,28 @@ function createPlanner(atlas, build, crafting, setView) {
     else list.splice(i,1);
     save();
   }
+  function toggleTracking(id) {
+    toggle(id,state.tracked);
+    const selected = state.tracked.includes(id);
+    for (const button of document.querySelectorAll?.('[data-track]') || []) {
+      if (button.dataset.track !== id) continue;
+      button.textContent = selected ? 'Untrack' : 'Track';
+      button.setAttribute('aria-pressed',String(selected));
+    }
+  }
+  function trackingButton(id) {
+    const selected = state.tracked.includes(id);
+    const track = action(selected ? 'Untrack' : 'Track',()=>{
+      toggleTracking(id);
+      if (modal.open && ui('plan-title').textContent==='Tracked items') tracked();
+    },selected);
+    track.dataset.track = id;
+    return track;
+  }
   function tools(id) {
     const bar = strip();
     if (!labels.has(id)) return bar;
-    const track = action('',()=>{
-      toggle(id,state.tracked);
-      sync();
-      if (modal.open && ui('plan-title').textContent==='Tracked items') tracked();
-    },state.tracked.includes(id));
-    track.dataset.track = id;
-    function sync() {
-      const selected = state.tracked.includes(id);
-      track.textContent = selected ? 'Untrack' : 'Track';
-      track.setAttribute('aria-pressed',String(selected));
-      for (const b of document.querySelectorAll?.('[data-track]') || []) if (b.dataset.track === id) {
-        b.textContent = track.textContent;
-        b.setAttribute('aria-pressed',String(selected));
-      }
-    }
-    track.textContent = state.tracked.includes(id) ? 'Untrack' : 'Track';
-    bar.append(track,action('Plan',()=>plan(id)));
+    bar.append(trackingButton(id),action('Plan',()=>plan(id)));
     if (gear.has(id)) bar.append(action('Compare',()=>{
       if (!state.compare.includes(id)) {
         state.compare.push(id);
@@ -124,11 +126,13 @@ function createPlanner(atlas, build, crafting, setView) {
     const buttons = tools(id);
     if (upgrade && item && !item.supply && !build.isEquipped(item) && world.allows(item) &&
         (!browse.context().cap || browse.reached(browse.context().cap).has(item.stage))) {
-      buttons.append(action('Try in loadout',()=>{
+      const tryItem = action('Try in loadout',()=>{
         build.equipItem(item);
         modal.close();
         setView('loadout');
-      }));
+      });
+      tryItem.className = 'primary-action';
+      buttons.append(tryItem);
     }
     if (index.labels[id]) buttons.append(action('Sources & uses',()=>open(id)));
     row.append(buttons);
@@ -167,7 +171,7 @@ function createPlanner(atlas, build, crafting, setView) {
     const item = gear.get(id);
     const redraw = () => { const y = modal.scrollTop; save(); plan(id); modal.scrollTop = y; };
     const top = strip();
-    top.append(action(state.tracked.includes(id)?'Untrack':'Track',()=>{toggle(id,state.tracked);redraw();}),
+    top.append(trackingButton(id),
       action('Tracked items',tracked),action('Copy link',()=>copyLink('item',id)));
     if (index.labels[id]) top.append(action('Sources & uses',()=>open(id)));
     body.append(top,note(status(id)));
@@ -204,14 +208,20 @@ function createPlanner(atlas, build, crafting, setView) {
         const select = element('select');
         select.setAttribute('aria-label','Source for '+name);
         select.add(new Option('Obtain separately','-1'));
-        row.recipes.forEach((r,i)=>select.add(new Option('Recipe '+(i+1)+' · '+r.inputs.map(([k])=>labels.get(k)).join(' + '),String(i))));
+        row.recipes.forEach((r,i)=>{
+          const station = r.stations.map(k=>index.labels[k].replace(/ · station$/,'')).join(', ') || 'By hand';
+          const summary = row.recipes.length > 1 ? ' · '+r.inputs.map(([k])=>labels.get(k)).join(' + ') : '';
+          select.add(new Option('Recipe '+(i+1)+' · '+station+summary,String(i)));
+        });
         row.options.forEach((k,i)=>select.add(new Option(labels.get(k),String(i))));
         select.value = String(row.choice);
         select.addEventListener('change',()=>{settings.choices[row.id]=+select.value;redraw();});
         line.append(select);
         if (row.batches) {
           const r = row.recipes[row.choice];
-          line.append(note([row.batches+' craft(s)',r.stations.map(k=>labels.get(k)).join(', ') || 'By hand',...r.conditions].join(' · ')));
+          const inputs = r.inputs.map(([part,n])=>labels.get(part)+' × '+n*row.batches).join(', ');
+          const batches = row.batches===1 ? '1 craft' : row.batches+' crafts';
+          line.append(element('p','recipe-inputs',[batches+' · '+inputs,...r.conditions].join(' · ')));
         }
       }
       body.append(line);
@@ -358,7 +368,7 @@ function createPlanner(atlas, build, crafting, setView) {
     const records = worlds ? state.worlds : state.builds;
     page(worlds?'Saved worlds':'Saved builds');
     const bar = strip();
-    const input = element('input');
+    const input = element('input','snapshot-name');
     input.placeholder = worlds?'World name':'Build name';
     input.setAttribute('aria-label',input.placeholder);
     const refresh = ()=>{save();library(worlds);};
@@ -386,9 +396,14 @@ function createPlanner(atlas, build, crafting, setView) {
           importBuild(data.build);
         } catch {body.append(note('Invalid build file.'));}
       });
-      transfer.append('Import build',file);
+      const importLabel = element('label','world-action','Import build');
+      importLabel.append(file);
+      transfer.append(importLabel);
       body.append(transfer);
       const table = element('table'), box = element('div','plan-table');
+      box.tabIndex = 0;
+      box.setAttribute('role','region');
+      box.setAttribute('aria-label','Build comparison');
       const reports = [{name:'Current',report:build.report()},...records];
       for (const stat of ['Build',...Object.keys(reports[0].report.stats)]) {
         const row = element('tr');

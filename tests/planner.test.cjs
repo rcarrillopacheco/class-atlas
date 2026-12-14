@@ -19,6 +19,12 @@ test('find a locked result, expand a recipe, track it and persist stock',()=>{
   assert.match(content(get('list')),/Outside milestone · Plantera/);
   press(get('list'),'View requirements');
   assert.match(content(body),/True Excalibur × 1/);
+  const summary = () => walk(body).find(n=>n.className==='recipe-inputs').textContent;
+  assert.match(summary(),/1 craft .*Living Shard × 12/);
+  const quantity = () => walk(body).find(n=>n.type==='number');
+  change(quantity(),'2');
+  assert.match(summary(),/2 crafts .*Living Shard × 24/);
+  change(quantity(),'1');
   press(body,'Track');
   change(walk(body).find(n=>n.getAttribute?.('aria-label')==='Source for True Excalibur'),'0');
   assert.match(content(body),/Chlorophyte Bar × 12/);
@@ -51,10 +57,26 @@ test('equipment comparison, recommendations, scenario and named build restoratio
   walk(body).find(n=>n.placeholder==='Build name').value='Test build';
   press(body,'Save current');
   assert.match(content(body),/Test build/);
+  const label = walk(body).find(n=>n.tag==='label' && n.textContent==='Import build');
+  assert.equal(label.children[0].type,'file');
+  assert.equal(walk(body).find(n=>n.className==='plan-table').tabIndex,0);
   select('loadout-weapon','Wooden Sword');
   click(get('builds'));
   press(body,'Load');
   assert.equal(get('loadout-weapon').value,'Terra Blade');
+});
+
+test('tracking from a plan keeps the equipment button in sync',()=>{
+  const {get,select} = openAtlas();
+  select('query','Terra Blade','input');
+  const track = walk(get('list')).find(n=>n.dataset?.track==='TerraBlade');
+  press(get('list'),'Plan');
+  press(get('plan-body'),'Track');
+  assert.equal(track.textContent,'Untrack');
+  assert.equal(track.getAttribute('aria-pressed'),'true');
+  press(get('plan-body'),'Untrack');
+  assert.equal(track.textContent,'Track');
+  assert.equal(track.getAttribute('aria-pressed'),'false');
 });
 
 test('world snapshots restore objectives and reset respects cancellation',()=>{

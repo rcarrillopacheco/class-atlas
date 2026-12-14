@@ -29,6 +29,10 @@ function openAtlas(configureCatalog, frames = {}) {
   const document = {
     createElement: tag => new Element(tag),
     querySelector: selector => nodes.get(selector) || null,
+    querySelectorAll(selector) {
+      assert.equal(selector, '[data-track]');
+      return ['list','recipe-detail','plan-body'].flatMap(id => walk(get(id))).filter(n => n.dataset?.track);
+    },
   };
   const get = id => document.querySelector('#' + id);
   get('catalog').textContent = configureCatalog ? JSON.stringify(require('../../scripts/build/page.cjs').packCatalog(catalog)) : encoded;
