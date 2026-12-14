@@ -5,15 +5,31 @@ const work = path.join(root, 'reference/game-files/export-work');
 const cwd = path.join(work, 'run');
 const args = ['tModLoader.dll', '-server', '-nosteam', '-tmlsavedirectory', path.join(work, 'profile'),
   '-savedirectory', path.join(work, 'save')];
-function run(extra, output = '', effects = '', gear = '') {
+function run(extra, output = '', effects = '', gear = '', attacks = '') {
   execFileSync(path.join(cwd, 'dotnet/dotnet.exe'), [...args, ...extra], {
     cwd, stdio: ['ignore', 'inherit', 'inherit'], timeout: 600000,
-    env: { ...process.env, CLASS_ATLAS_EXPORT: output, CLASS_ATLAS_EFFECTS: effects, CLASS_ATLAS_GEAR: gear,
+    env: { ...process.env, CLASS_ATLAS_ATTACKS: attacks, CLASS_ATLAS_EXPORT: output, CLASS_ATLAS_EFFECTS: effects, CLASS_ATLAS_GEAR: gear,
+      CLASS_ATLAS_VERIFY_ATTACKS: process.argv.includes('--verify') ? '1' : '',
       CLASS_ATLAS_UTILITY: gear ? require('./catalog.cjs').readJson('data/equipment/utility-tools.json').join(',') : '' }
   });
 }
 run(['-build', path.join(root, 'tools/AtlasExport')]);
-if (process.argv.includes('--gear')) {
+if (process.argv.includes('--attacks')) {
+  const fs = require('node:fs');
+  const { plan, normalize, verify, verificationPlan } = require('./attack-samples.cjs');
+  const checking = process.argv.includes('--verify');
+  const { records } = require('./catalog.cjs').readJson('data/game/attack-samples.json');
+  const file = path.join(fs.mkdtempSync(path.join(work,'attacks-')), 'trial');
+  fs.writeFileSync(file + '.txt', checking ? verificationPlan(records) : plan(records));
+  run(['-language','en-US'], '', '', '', file);
+  if (checking) {
+    console.table(verify(file,records));
+    console.log('Review', file + '-checks.json');
+  } else {
+    normalize(file);
+    console.log('Review', file + '-candidate.json');
+  }
+} else if (process.argv.includes('--gear')) {
   const dir = require('node:fs').mkdtempSync(path.join(work, 'gear-'));
   console.log('Gear directory:',dir);
   run(['-language', 'en-US'], '', '', dir);

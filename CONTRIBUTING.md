@@ -34,6 +34,16 @@ Use the [local gear workflow](reference/README.md#extract-local-gear) for sprite
 4. Use the registry for matching defaults. Put any justified difference and attack-specific fields in the [stat overrides](data/stats-overrides.json). Record shots per use in `projectiles` and a shared per-target cooldown cap in `hitLimit`. For one direct hit per animation, use `contact` (`swing`, `thrust` or `whip`) in place of a projectile list. Include that field and any shared hit cap in the review. Add a `weaponReviews` entry with the item names, the verified registry or override fields and supporting source links. Describe damage the estimate leaves out in `extraDamage`, and use `note` for a short player-facing explanation of other special behavior. If evidence is missing for a field, report the gap and leave it outside the review.
 5. Run `npm test`. In the built HTML, select the class, milestone and weapon, then check the unmodified Loadout values, displayed rate or timing explanation, projectiles per use, uncounted damage and review links. Report the items covered, meaningful corrections and checks run.
 
+### Review a simulated attack
+
+Use the [Loadout simulation assumptions](docs/browser-views.md#loadout-estimates) to decide whether an existing model fits. In `data/stats-overrides.json`, add `simulation`, a `projectilePattern` explanation and a `timingSource` identifying the implementation. Cover `simulation` in a weapon review. The build checks the registered projectile and supplies its local cooldown and update count.
+
+For a standard yoyo such as Rally, `"simulation":{"type":"yoyo","speed":20}` gives the speed in pixels per tick **before** division by updates. Verify the speed, range and lifetime in CalamityGlobalProjectile.LoadTweaks or the mod item and projectile defaults. Confirm the yoyo can stay in range for the whole window including lifetime penalties on contact. For a special attack, use the registered projectile’s internal name as `attack`, check its hitbox and register the behavior in [profile validation](scripts/build/estimates.cjs) and [yoyo calculations](src/loadout/yoyos.js). Check runtime changes in AI and shared immunity groups in CalamityProjectileSets as well as registry cooldowns. The snowstorm model is specific to Snowstorm Staff. Keep unsupported patterns per hit until their behavior is covered.
+
+Add regression cases for contact timing and damage. Check all three sizes in the built Loadout, including a modifier and a saved build. Keep simulation rules local to the offline app.
+
+For attacks without reviewed timing, use the [server trial workflow](reference/README.md#attack-trials) to check the input, ammo and target range. Review the candidate against the pinned releases and inspect the spread at each size. Keep misses and server errors visible. Remove a trial record when replacing it with a reviewed model. Run **npm run attacks:measure -- --verify** after updating the sample set and review the extended checks. Run **npm run estimates:audit** and check the opt-in comparison, fallback and saved build in Loadout.
+
 ## Work on a view
 
 Use the [browser view guide](docs/browser-views.md) to place templates, styles, state, and actions that cross views. If the view needs new catalog fields, trace them through the [catalog and build guide](docs/catalog-and-build.md).

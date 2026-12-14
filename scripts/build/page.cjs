@@ -4,14 +4,14 @@ const { read } = require('../catalog.cjs');
 const views = ['equipment', 'crafting', 'loadout'];
 const appScripts = [
   'shared/unpack', 'shared/dom', 'shared/catalog', 'shared/browse', 'shared/progression', 'shared/world',
-  'loadout/stats', 'loadout/results', 'loadout/picker',
+  'loadout/yoyos', 'loadout/simulation', 'loadout/stats', 'loadout/results', 'loadout/picker',
   'crafting/explorer', 'crafting/view', 'loadout/view', 'equipment/view',
   'planner', 'app',
 ];
 
 function packCatalog(catalog) {
   const columns = [], values = [], layouts = new Map(), pool = new Map();
-  const shared = new Set(['sprite', 'reviewSources', 'reviewedFields', 'conditions', 'projectilePattern', 'channelTiming', 'extraDamage', 'projectiles']);
+  const shared = new Set(['sprite', 'reviewSources', 'reviewedFields', 'conditions', 'projectilePattern', 'channelTiming', 'timingSource', 'extraDamage', 'projectiles']);
   function pack(item) {
     const fields = Object.keys(item).filter(key => item[key] !== undefined);
     const layout = JSON.stringify(fields);

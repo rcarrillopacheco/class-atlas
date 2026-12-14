@@ -520,7 +520,8 @@ assert.deepEqual(find(get('picker-list'),node=>node.className==='picker-group').
  get('loadout-weapon').children.filter(o=>!o.hidden).map(group=>group.label));
 const current=pickerRows().find(row=>row.className==='picker-option selected');
 assert.equal(current.dataset.value,get('loadout-weapon').value);
-assert.equal(rowText(current,'picker-score'),estimateNumber()+' DPS','Without a modifier the row shows the same estimate as the result');
+const targetLabel=loadout.weapons[current.dataset.value].simulation?' · '+get('target-size').value+' px target':'';
+assert.equal(rowText(current,'picker-score'),estimateNumber()+' DPS'+targetLabel,'Without a modifier the row shows the same estimate as the result');
 assert.match(get('picker-count').textContent,new RegExp('^'+options('loadout-weapon').length+' weapons\\. '));
 // Sorting re-lists the open chooser.
 select('loadout-sort','name');
@@ -592,7 +593,7 @@ assert(!suggestions().some(entry=>entry.dataset.accessory===best.dataset.accesso
 while(slots().some(node=>node.value==='')&&suggestions().length) find(suggestions()[0],node=>node.className==='suggestion-add')[0].dispatchEvent(new Event('click'));
 if(slots().every(node=>node.value)) assert(suggestions().every(entry=>find(entry,node=>node.className==='suggestion-add')[0].disabled),'Add is unavailable when every slot is full');
 for(const node of slots()){node.value='';node.dispatchEvent(new Event('change'))}
-select('loadout-weapon','Terrarian');
+select('loadout-weapon','Flying Knife');
 const perHitBase=Number(stat('Damage'));
 const perHitSuggestions=suggestions();
 assert(perHitSuggestions.length);

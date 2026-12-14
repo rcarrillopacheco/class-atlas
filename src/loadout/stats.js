@@ -45,7 +45,7 @@ function affectsWeapon(key, result) {
   if (key === 'damage.arrow') return !!result.stats.arrow;
   if (key === 'woodenArrowBonus') return !!result.ignited;
   if (key === 'damage.trueMelee') return !!result.stats.trueMelee;
-  if (stat === 'speed' && result.stats.noSpeed) return false;
+  if (stat === 'speed' && result.stats.noSpeed && result.stats.simulation?.type !== 'yoyo') return false;
   if ((result.type === 'average' || result.stats.allClasses) && averageClasses.includes(scope)) return ['damage','crit','speed'].includes(stat);
   if (stat === 'damage' || stat === 'crit') return (scope === 'all' || scope === result.type) && (stat === 'damage' || result.canCrit);
   if (stat === 'speed') return scope === 'all' || (scope === 'melee' && (result.type === 'melee' || result.whip)) || (scope === 'whip' && result.whip);
@@ -67,7 +67,8 @@ function effectiveReduction(percent) {
 
 if (typeof module !== 'undefined') module.exports = { effectiveReduction };
 
-function createStatCalculator(loadout, selectedAmmo = () => '') {
+function createStatCalculator(loadout, selectedAmmo = () => '', targetSize = () => 32, useTrials = () => false) {
+  const simulate = createAttackSimulation();
 
   // Terraria applies modifiers in single precision and rounds with .NET Math.Round, which rounds halves to even.
   function roundEven(value) {
@@ -117,7 +118,10 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
     const itemMana = stats.mana ? (mod.mana ? scaled(stats.mana, mod.mana) : stats.mana) : 0;
     const manaCost = bonus('manaCost'), mana = itemMana ? Math.floor(itemMana * Math.max(0, 1 - manaCost / 100) + 1e-6) : null;
     const velocityBonus = bonus('velocity.all') + (type === 'rogue' ? bonus('velocity.rogue') : 0);
-    const velocity = stats.velocity === undefined ? null : (stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0)) * (ammo ? quiver : 1);
+    // Player.ItemCheck_Shoot scales these yoyos' launch speed even though their item timer ignores speed.
+    const yoyo = stats.simulation?.type === 'yoyo';
+    const meleeSpeed = yoyo ? 1 + (bonus('speed.all') + bonus('speed.melee')) / 100 : 1;
+    const velocity = stats.velocity === undefined ? null : (stats.velocity * (mod.velocity || 1) * (1 + velocityBonus / 100) + (ammo?.shootSpeed || 0)) * (ammo ? quiver : meleeSpeed);
     const itemAnimation = stats.useAnimation ?? stats.useTime;
     const animation = mod.speed ? scaled(itemAnimation, mod.speed) : itemAnimation;
     // tModLoader scales the animation in proportion to the rounded use time.
@@ -130,7 +134,29 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
       : stats.holdoutInterval === 'animation' ? animation
       : stats.holdoutInterval === 'useTime' ? useTime
       : stats.holdoutInterval ?? (itemUseTime + stats.holdoutCooldownExtraFrames);
-    const usesPerSecond = stats.timing === 'unknown' ? null : 60 * cycleUses / cycleFrames;
+    const usesPerSecond = stats.timing === 'unknown' || yoyo ? null : 60 * cycleUses / cycleFrames;
+    const critMultiplier = 1 + Math.min(crit || 0, 100) / 100;
+    const common = { stats, ammo, converted, ignited, quiverSave: stats.arrow && bonus('arrowSave'), ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
+      knockback: stats.knockback * (mod.knockback || 1) * (ammo ? quiver : 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond,
+      cycleUses, cycleFrames, critMultiplier };
+    if (stats.simulation) {
+      const sample = simulate(stats.simulation, targetSize(), velocity, cycleFrames, meleeSpeed);
+      const hitsPerSecond = simulatedHitCount(sample) * 60 / sample.ticks;
+      const meanHit = simulatedMeanHit(sample, damage, critMultiplier);
+      return { ...common, sample, hitsPerSecond, meanHit, estimate: meanHit * hitsPerSecond };
+    }
+    // Keep the observed cadence fixed. Only extrapolate damage and expected crits
+    // when the selected ammunition matches the isolated trial.
+    if (stats.trial && useTrials()) {
+      const size = targetSize(), rows = stats.trial.trials[size];
+      if (Array.isArray(rows) && (!stats.usesAmmo || stats.trial.ammo === ammo?.id) && !ignited) {
+        const hits = rows.reduce((n,row) => n + row[0],0);
+        const total = rows.reduce((n,row) => n + row[1],0);
+        const hitsPerSecond = hits / (stats.trial.seconds * rows.length);
+        const meanHit = total / hits * damage / (stats.damage + (ammo?.damage || 0)) * critMultiplier;
+        return { ...common, trialSize:size, hitsPerSecond, meanHit, estimate:meanHit * hitsPerSecond };
+      }
+    }
     // Reviewed weapons list what each use releases. Every projectile is assumed to hit, at its share of the
     // shown damage, up to the hits per second one target can take. Other weapons count one hit per use.
     const shots = stats.projectiles || [{ count: 1 }];
@@ -142,12 +168,9 @@ function createStatCalculator(loadout, selectedAmmo = () => '') {
       return sum + shot.count / (shot.every || 1) * weight;
     }, 0);
     const hitsPerSecond = stats.classification === 'perHit' ? null : Math.min(usesPerSecond * hitsPerUse, stats.hitLimit ?? Infinity);
-    const critMultiplier = 1 + Math.min(crit || 0, 100) / 100;
     const meanHit = damage * (damagePerUse / hitsPerUse) * critMultiplier;
     const estimate = hitsPerSecond === null ? null : meanHit * hitsPerSecond;
-    return { stats, ammo, converted, ignited, quiverSave: stats.arrow && bonus('arrowSave'), ammoDamage, weaponDamage, type, whip, itemDamage, damageBonus, damage, canCrit, baseCrit, critBonus, crit, itemUseTime, speedBonus, useTime,
-      knockback: stats.knockback * (mod.knockback || 1) * (ammo ? quiver : 1) + (ammo?.knockBack || 0), itemMana, manaCost, mana, velocityBonus, velocity, usesPerSecond, hitsPerUse, hitsPerSecond,
-      cycleUses, cycleFrames, critMultiplier, meanHit, damagePerUse,
+    return { ...common, hitsPerUse, hitsPerSecond, meanHit, damagePerUse,
       limited: hitsPerSecond !== null && hitsPerSecond < usesPerSecond * hitsPerUse, estimate };
   }
 

@@ -95,6 +95,7 @@ function loadLoadout(phases, classes) {
   const hasReviewedValue = (name, field) => {
     const value = weaponStats[name]?.[field];
     if (field === 'projectiles') return Array.isArray(value);
+    if (field === 'simulation') return !!value?.type;
     if (field === 'contact' || field === 'projectilePattern') return typeof value === 'string' && value.trim();
     return Number.isFinite(value);
   };
@@ -214,6 +215,7 @@ function loadLoadout(phases, classes) {
     ammunition[id] = { id, name, ammo, damage, ranged: damageClass === 'Terraria/RangedDamageClass', knockBack, shootSpeed, projectile, sandAmmo, consumable };
   }
   const categories = new Set(Object.values(ammunition).map(item => item.ammo));
+  require('../attack-samples.cjs').attachTrials(classes, weaponStats, ammunition);
   for (const [name, stats] of Object.entries(weaponStats)) {
     assert(!stats.usesAmmo || categories.has(stats.usesAmmo), 'Missing ammunition for ' + name);
   }

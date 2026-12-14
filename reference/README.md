@@ -2,6 +2,18 @@
 
 The local snapshot is under `reference/game-files/terraria-1.4.4.9_calamity-2.2.4/`. It contains the files for Terraria 1.4.4.9 as shipped with tModLoader 2026.10.3.1, Calamity 2.2.4, and its required dependency Calamity Mod Music 2.1. Git ignores the game files. The [SHA-256 inventory](SHA256SUMS.txt) records every file relative to the snapshot root so another installation can be compared with this one.
 
+## Attack trials
+
+Run `npm run attacks:measure` with the isolated Windows tModLoader profile described in [the exporter](../scripts/export.cjs). The command rebuilds AtlasExport, reads the game IDs, distances, input modes and inventory ammo from [attack samples](../data/game/attack-samples.json), then writes a candidate under the ignored `reference/game-files/export-work/attacks-*` directory. Review the candidate and server log before replacing the checked-in file. The normal build and offline app use only the checked-in data.
+
+[AttackLab](../tools/AtlasExport/AttackLab.cs) runs during dedicated server setup before world hosting. Each row starts with a fresh player, fresh stationary zero-defense square slime, cleared projectiles and immunity, and replenished resources. The player has room for ten minions and ten sentries. The harness calls Player.Update and each active projectile’s Update at 60 ticks per second. It supplies input, enables Hardmode and the Devourer of Gods unlock, and initializes client key bindings. The process skips saves, biome visuals, achievements and packet transmission. Pulse Turret reads its stand height directly from the pinned raw image header. The server runs without a graphical client or NPC AI.
+
+Each run lasts 600 ticks from first use. The [input descriptions](../scripts/attack-samples.cjs) cover continuous use, release timing, placement, circular aim and target elevation. Ares uses a single plasma cannon. Flamsteed Ring deploys the mech and switches to a Copper Shortsword so the game redirects item use to its laser. The three biome blades use Cold, True Cold and Whirlwind respectively. Distances are initial horizontal separations. A dash can move the player out of range.
+
+Each trial stores hit count and normalized damage. Divide critical hits by two before summing. A size requires positive results for all three seeds. Keep misses and errors visible and inspect the server log before adjusting inputs. Seeds control the main random stream, but mod state can vary. The sample excludes damage over time. It can favor opening bursts or undercount attacks that ramp up.
+
+After reviewing the candidate and updating the local samples, run **npm run attacks:measure -- --verify**. This replays the 20 highest mean 32 px results for 30 seconds per seed and checks unadjusted damage against NPC life lost. Review the generated checks file before copying it into [attack checks](../data/game/attack-checks.json). Each row contains the input plan followed by hits, normalized damage, raw damage and life lost. The build checks the plans and all 60 totals. This verifies hit accounting under the server conditions. Testing against real encounters requires separate gameplay evidence.
+
 ## Find a fact
 
 | Looking for | Where to look inside the snapshot |

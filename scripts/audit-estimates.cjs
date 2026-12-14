@@ -10,6 +10,7 @@ function estimateReport() {
   const overrides = readJson('data/stats-overrides.json').weapons;
   const counts = () => ({ total: 0, reviewed: 0, basic: 0, perHit: 0 });
   const totals = counts(), byClass = {}, byId = {};
+  const trials = { tested:0, available:0, bySize:{16:0,32:0,64:0}, unavailable:[] };
   const unknownTiming = [], unsupportedContributions = [], missingReasons = [];
   const orphanedOverrides = Object.keys(overrides).filter(name => !Object.hasOwn(weapons, name));
   for (const [id, group] of Object.entries(classes)) {
@@ -30,8 +31,16 @@ function estimateReport() {
             ? 'Assumes one direct hit per use' : stats.contact ? 'One direct hit per animation' : 'Reviewed timing and projectile counts');
         const excluded = extraDamage || (classification === 'basic' ? 'Extra hits and lingering damage' : undefined);
         byId[gameId] = { name, classification, timing, channel, reason, excluded };
+        if (stats.trial) {
+          trials.tested++;
+          const sizes = Object.keys(trials.bySize).filter(size => Array.isArray(stats.trial.trials[size]));
+          for (const size of sizes) trials.bySize[size]++;
+          if (sizes.length) trials.available++;
+          else trials.unavailable.push(gameId);
+          byId[gameId].labSizes = sizes.map(Number);
+        }
         if (timing === 'unknown' || timing === 'autonomous') unknownTiming.push(gameId);
-        if (excluded || projectilePattern) unsupportedContributions.push(gameId);
+        if (excluded || (projectilePattern && timing !== 'simulation')) unsupportedContributions.push(gameId);
         if (!reason.trim()) missingReasons.push(gameId);
       }
       for (const bucket of buckets) {
@@ -40,7 +49,7 @@ function estimateReport() {
       }
     }
   }
-  return { totals, byClass, unknownTiming, unsupportedContributions, missingReasons, orphanedOverrides, byId };
+  return { totals, trials, byClass, unknownTiming, unsupportedContributions, missingReasons, orphanedOverrides, byId };
 }
 
 if (require.main === module) console.log(JSON.stringify(estimateReport(), null, 2));

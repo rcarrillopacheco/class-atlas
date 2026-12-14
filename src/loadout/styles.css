@@ -1,4 +1,27 @@
 /* Loadout */
+#pilot-target {
+  margin: 12px 0;
+}
+
+#target-summary {
+  margin: 6px 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+#trial-option:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+#use-trials {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
 .loadout-layout {
   display: grid;
   grid-template-columns: minmax(0,1.4fr) minmax(260px,1fr);

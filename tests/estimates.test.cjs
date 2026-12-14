@@ -138,7 +138,7 @@ test('held primary attacks use their own intervals and combined ammo damage', ()
 
 test('estimate totals count shared weapons once and preserve reviewed cooldowns', () => {
   const report = estimateReport();
-  assert.deepEqual(report.totals, { total: 1165, reviewed: 671, basic: 0, perHit: 494 });
+  assert.deepEqual(report.totals, { total: 1165, reviewed: 711, basic: 0, perHit: 454 });
   assert.deepEqual(report.missingReasons, []);
   assert.deepEqual(report.orphanedOverrides, []);
   for (const id of ['MagicMissile', 'WoodenBoomerang', 'CalamityMod/MantisClaws', 'CalamityMod/Terratomere', 'CalamityMod/MawOfInfinity']) {
@@ -240,9 +240,10 @@ test('Mage, Melee and Summoner reviews cover every milestone and retain register
         assert.equal(stats[field], value, name + ' ' + field);
         assert(stats.reviewedFields.includes(field), name + ' ' + field);
       }
-      const attack = stats.classification === 'perHit' ? 'projectilePattern' : stats.contact ? 'contact' : 'projectiles';
+      const attack = stats.timing === 'simulation' ? 'simulation' :
+        stats.classification === 'perHit' ? 'projectilePattern' : stats.contact ? 'contact' : 'projectiles';
       assert(stats[attack] && stats.reviewedFields.includes(attack), name);
-      if (stats.channel && stats.timing !== 'holdout') assert.equal(stats.classification, 'perHit', name);
+      if (stats.channel && !['holdout','simulation'].includes(stats.timing)) assert.equal(stats.classification, 'perHit', name);
     }
   }
 });

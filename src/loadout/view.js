@@ -8,7 +8,11 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   const ammoGear = new Map(loadout.supplies.filter(item => item.kind === 'Ammunition').map(item => [item.gameId, item]));
   const ammoByType = groupItems(Object.values(loadout.ammunition).sort(byName), item => item.ammo);
   const ammoSelect = document.querySelector('#loadout-ammo');
-  const calculator = createStatCalculator(loadout, () => ammoSelect.value);
+  const targetSize = ui('target-size');
+  targetSize.replaceChildren(...targetSizes.map((size, i) =>
+    new Option(['Small', 'Medium', 'Large'][i], String(size))));
+  const useTrials = ui('use-trials');
+  const calculator = createStatCalculator(loadout, () => ammoSelect.value, () => Number(targetSize.value), () => useTrials.checked);
   function fillAmmo(weapon) {
     const category = weapon && loadout.weapons[weapon.name].usesAmmo;
     const previous = ammoSelect.value;
@@ -372,7 +376,10 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
 
   // What-if estimates for the choosers and suggestions, using the current choices for everything not being swapped.
   const scoreOf = result => result.estimate ?? result.damage;
-  const scoreText = result => result.estimate !== null ? Math.round(result.estimate) + ' DPS' : result.damage + ' damage per hit';
+  const sameUnits = (a,b) => (a.estimate === null) === (b.estimate === null);
+  const scoreText = result => result.estimate !== null ? Math.round(result.estimate) + ' DPS' +
+    (result.trialSize ? ' · lab · ' + result.trialSize + ' px target' :
+      result.sample ? ' · ' + result.sample.size + ' px target' : '') : result.damage + ' damage per hit';
   const gloves = new Set(['FeralClaws', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
     'FireGauntlet', 'CalamityMod/ElementalGauntlet']);
   const knockbackGloves = new Set(['TitanGlove', 'PowerGlove', 'BerserkerGlove', 'MechanicalGlove',
@@ -436,7 +443,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }
   function compareScore(next) {
     const current = estimate();
-    if (!current || (next.estimate === null) !== (current.estimate === null)) return scoreText(next);
+    if (!current || !sameUnits(next,current)) return scoreText(next);
     const diff = Math.round(scoreOf(next))-Math.round(scoreOf(current));
     return scoreText(next) + (diff ? ' (' + signed(diff,'') + ')' : '');
   }
@@ -474,11 +481,15 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   function snapshot() {
     const id = name => accessoryByName.get(name)?.gameId;
     return { weapon: loadoutWeaponItem()?.gameId, armor: byClass[''].armor.get(loadoutArmor.value)?.gameIds,
+      targetSize: Number(targetSize.value),
+      useTrials: useTrials.checked,
       variant: currentArmor()?.variant.name, modifier: loadoutModifier.value, ammo: ammoSelect.value,
       slots: String(slotCount.value), equipped: equipped.map(id), inactive: [...inactive].map(([i,n]) => [i,id(n)]),
       prefixes: [...prefixes].map(([key,p]) => [key,p.id]) };
   }
   function restore(data) {
+    targetSize.value = String(targetSizes.includes(data.targetSize) ? data.targetSize : 32);
+    useTrials.checked = data.useTrials === true;
     const byId = new Map(loadout.accessories.map(a=>[a.gameId,a]));
     prefixes.clear(); inactive.clear(); equipped = [];
     slotCount.value = ['5','6','7'].includes(data.slots) ? data.slots : '5';
@@ -584,7 +595,10 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
 
     const ranked = loadout.accessories
       .filter(item => phaseAllowed(item) && atlas.world.allows(item) && !conflict(item,free) && !equipped.includes(item.name) && Object.keys(item.effects).length)
-      .map(item => ({ item, gain: base ? scoreOf(estimate({ effects: gearEffects({ accessories: equipped.map((n,i)=>i===free ? item.name : n) }) })) / base - 1 : 0 }))
+      .map(item => {
+        const next = estimate({ effects: gearEffects({ accessories: equipped.map((n,i)=>i===free ? item.name : n) }) });
+        return { item, gain: base && sameUnits(next,result) ? scoreOf(next) / base - 1 : 0 };
+      })
       .filter(entry => entry.gain >= 0.0005)
       .sort((a, b) => b.gain - a.gain || byName(a.item, b.item))
       .slice(0, 4);
@@ -630,14 +644,39 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   const syncPhase = segmented(document.querySelector('#loadout-phase-buttons'), loadoutPhase);
   const syncHead = segmented(document.querySelector('#loadout-head-buttons'), loadoutHead);
   const syncSlots = segmented(document.querySelector('#accessory-slot-buttons'), slotCount);
+  const syncTarget = segmented(ui('target-buttons'), targetSize);
   function syncControls() {
     syncClass();
     syncPhase();
     syncHead();
     syncSlots();
+    syncTarget();
     showChoice(weaponButton, weaponInfo(loadoutWeapon.value, false));
     showChoice(modifierButton, modifierInfo(loadoutModifier.value, false));
     showChoice(armorButton, armorInfo(loadoutArmor.value, false));
+  }
+
+  function trialSummary(trial, result) {
+    const size = targetSize.value, rows = trial.trials[size];
+    const ammo = loadout.ammunition[trial.ammo];
+    const conditions = size + ' px target at ' + trial.distance + ' px initially · ' + trial.input +
+      (ammo ? ' · ' + ammo.name : '');
+    const matches = (!result.stats.usesAmmo || trial.ammo === result.ammo?.id) && !result.ignited;
+    useTrials.disabled = !Array.isArray(rows) || !matches;
+    if (!Array.isArray(rows)) {
+      const alternatives = targetSizes.filter(width => Array.isArray(trial.trials[width]));
+      return conditions + '. ' + (rows === 'error'
+        ? 'The headless test could not run this attack.' : 'Hits were not repeatable across three trials.') +
+        ' Comparing per hit.' + (alternatives.length ? ' Lab DPS available at ' + alternatives.join(' or ') + ' px.' : '');
+    }
+    const values = rows.map(([,total]) => total / trial.seconds);
+    const average = values.reduce((a,b) => a+b,0) / values.length;
+    const extended = trial.extendedDps && Number(size) === 32
+      ? ' The 30-second check averaged ' + trial.extendedDps + ' DPS before crits. Comparisons use the first 10 seconds.' : '';
+    return 'Base lab DPS ' + round(average,1) + ' before crits · ' + conditions +
+      '. Three ' + trial.seconds + '-second runs ranged from ' + round(Math.min(...values),1) + ' to ' + round(Math.max(...values),1) +
+      ' DPS.' + extended + ' ' + (matches ? 'Comparisons scale damage and crits at the recorded hit rate.' :
+        'Use ' + ammo.name + ' without conversion to compare lab DPS.');
   }
 
   function renderLoadout() {
@@ -659,6 +698,15 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const effects = gearEffects();
     const modifier = modifierById.get(loadoutModifier.value);
     const result = weapon ? finalStats(weapon, modifier, effects) : null;
+    const sample = result?.sample;
+    const trial = result?.stats.trial;
+    ui('pilot-target').hidden = !sample && !trial;
+    ui('trial-option').hidden = !trial;
+    ui('target-summary').textContent = trial ? trialSummary(trial,result) : sample ? 'Simulated at ' + sample.distance + ' px · ' +
+      (sample.casts ? sample.hits + ' snowflake hits and ' + sample.stars + ' star hits over ' + sample.casts + ' casts.'
+        : sample.hits + ' direct hits' + (sample.extras.length ? ' and ' + round(simulatedHitCount(sample) - sample.hits) +
+          ' expected additional hits' : '') + ' in ' + round(sample.ticks / 60) + ' seconds' +
+          (sample.recovery ? ' including recovery.' : ' with one held yoyo.')) : '';
     renderResult(weapon, modifier, result, effects.ammoSave);
     if (result?.ammo) {
       const link = equipmentRecipes({ gameId: result.ammo.id });
@@ -700,6 +748,8 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   loadoutSort.addEventListener('change', () => { fillLoadout(); picker.refresh(); });
   loadoutWeapon.addEventListener('change', () => { fillModifiers(); renderSlots(); renderLoadout(); });
   ammoSelect.addEventListener('change', renderLoadout);
+  targetSize.addEventListener('change', renderLoadout);
+  useTrials.addEventListener('change', renderLoadout);
   loadoutModifier.addEventListener('change', renderLoadout);
   loadoutArmor.addEventListener('change', () => {
     fillHeads(false);
@@ -740,6 +790,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       ...equipped.map(name => [prefixes.get(accessoryByName.get(name)?.gameId)?.name,name].filter(Boolean).join(' '))];
     return { gear: gear.filter(Boolean), stats: {
       DPS: result?.estimate == null ? null : Math.round(result.estimate),
+      'Target size (px)': result?.sample?.size ?? result?.trialSize,
       'Damage per hit': result?.damage, 'Critical %': result?.crit,
       Defense: effects.defense || 0, 'Movement bonus %': effects.moveSpeed || 0,
       'Flat life bonus': effects.lifeMax || 0, 'Minion slots added': effects.minions || 0
@@ -757,7 +808,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         .filter(item => item.name !== loadoutWeapon.value && atlas.world.allows(item))
         .map(item => ({ item, result: estimate({ weapon:item,
           modifier: modifiersFor(loadout.weapons[item.name]).find(m => m.id === loadoutModifier.value) || null }) }))
-        .filter(row => (row.result.estimate === null) === (base.estimate === null));
+        .filter(row => sameUnits(row.result,base));
       compare('Weapon', weapons, row => scoreOf(row.result), scoreOf(base), base.estimate === null ? ' per hit' : ' DPS');
     }
     const armor = loadoutItems('armor',loadout.armor).filter(item => atlas.world.allows(item)).map(item => {
@@ -774,7 +825,8 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         return {item, effects:next, result:estimate({effects:next})};
       });
       compare('Mobility',options,row => row.effects.moveSpeed || 0,effects.moveSpeed || 0,'% movement');
-      if (base) compare('Accessory',options,row => scoreOf(row.result),scoreOf(base),base.estimate === null ? ' per hit' : ' DPS');
+      if (base) compare('Accessory',options.filter(row => sameUnits(row.result,base)),
+        row => scoreOf(row.result),scoreOf(base),base.estimate === null ? ' per hit' : ' DPS');
     }
     return rows;
   }

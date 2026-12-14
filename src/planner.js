@@ -406,6 +406,7 @@ function createPlanner(atlas, build, crafting, setView) {
       box.setAttribute('aria-label','Build comparison');
       const reports = [{name:'Current',report:build.report()},...records];
       for (const stat of ['Build',...Object.keys(reports[0].report.stats)]) {
+        if (stat === 'Target size (px)' && !reports.some(r => r.report.stats[stat])) continue;
         const row = element('tr');
         row.append(element('th','',stat));
         for (const r of reports) row.append(element('td','',stat==='Build'?r.name:String(r.report.stats[stat] ?? '—')));
@@ -450,12 +451,15 @@ function createPlanner(atlas, build, crafting, setView) {
     function update() {
       const r = build.scenario(params.damage,params.crit);
       if (!r) { result.textContent='Equip a weapon first.'; return; }
-      const hit = Math.max(1,r.meanHit/r.critMultiplier - params.defense/2)*r.critMultiplier;
-      result.textContent = round(hit)+' average damage per hit'+(r.hitsPerSecond===null?'':' · '+round(hit*r.hitsPerSecond)+' estimated DPS');
+      const sample = r.sample;
+      const hit = sample ? simulatedMeanHit(sample,r.damage,r.critMultiplier,params.defense) :
+        Math.max(1,r.meanHit/r.critMultiplier - params.defense/2)*r.critMultiplier;
+      result.textContent = round(hit)+' average damage per hit'+(r.hitsPerSecond===null?'':' · '+round(hit*r.hitsPerSecond)+' estimated DPS')+
+        (sample ? ' · '+sample.size+' px stationary target' : r.trialSize ? ' · lab · '+r.trialSize+' px stationary target' : '');
     }
     for (const [key,label] of [['defense','Effective target defense'],['damage','Extra damage %'],['crit','Extra crit points']])
       inputs.append(field(label,0,n=>{params[key]=n;update();}));
-    body.append(inputs,result,note('What-if approximation using half the entered defense as a flat reduction on the average hit before critical strikes. Enter defense after penetration. Individual projectiles, enemy-specific rules and conditional effects can differ. This does not change your saved build.'));
+    body.append(inputs,result,note('Enter defense after equipment penetration. Simulated attacks apply defense to each hit type before critical strikes. Enemy-specific rules and conditional effects can differ. This does not change your saved build.'));
     update();
   }
   function start() {

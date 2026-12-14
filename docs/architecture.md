@@ -13,6 +13,8 @@ Class Atlas ships as one HTML file and is organized around three views and a sha
 | Search across views, goals, inventory or saved builds | [Playthrough planner](browser-views.md#playthrough-planner) |
 | A control, calculation, layout, or action between views | [Browser views](browser-views.md) |
 | Attack timing, damage estimates or comparison rules | [Loadout calculations](browser-views.md#loadout-estimates) |
+| Offline attack measurements and trial validation | [Server harness](../tools/AtlasExport/AttackLab.cs), [sample importer](../scripts/attack-samples.cjs) and [recorded trials](../data/game/attack-samples.json) |
+| Simulated contacts, projectile movement and hit cooldowns | [Attack simulations](../src/loadout/simulation.js), [yoyo behavior](../src/loadout/yoyos.js) and [profile validation](../scripts/build/estimates.cjs) |
 | Local checks, catalog editing steps, or pull request scope | [Contributing](../CONTRIBUTING.md) |
 
 ## How the pieces fit

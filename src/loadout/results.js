@@ -23,11 +23,12 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const link = element('a', null, (modifier ? modifier.name + ' ' : '') + weapon.name); link.href = weapon.url; link.target = '_blank'; link.rel = 'noopener';
     title.append(link, element('small', 'item-kind', [weapon.kind, capitalize(result.type) + ' damage', weapon.stage].filter(Boolean).join(' · ')));
     head.append(tile, title, element('span', 'origin' + (weapon.origin === 'Calamity' ? ' mod' : ''), weapon.origin));
-    const { stats } = result;
+    const { stats, sample } = result;
     const grid = element('dl', 'stat-grid');
     grid.append(statBox('Damage', String(result.damage), result.damage !== stats.damage ? stats.damage + ' base' : 'Base'));
     if (result.canCrit) grid.append(statBox('Critical chance', round(result.crit) + '%', result.crit !== result.baseCrit ? result.baseCrit + '% base' : 'Base'));
-    const rate = result.usesPerSecond === null ? 'Variable attack rate' : round(result.usesPerSecond) + ' uses per second';
+    const rate = sample?.recovery ? 'Includes recovery' : stats.simulation?.type === 'yoyo' ? 'Held continuously' :
+      result.usesPerSecond === null ? 'Variable attack rate' : round(result.usesPerSecond) + ' uses per second';
     grid.append(statBox('Use time', result.useTime + ' frames', rate + (result.useTime !== stats.useTime ? ' · ' + stats.useTime + ' base' : '')));
     grid.append(statBox('Knockback', round(result.knockback), result.knockback !== stats.knockback ? round(stats.knockback) + ' base' : 'Base'));
     if (result.mana !== null) grid.append(statBox('Mana cost', String(result.mana), result.mana !== stats.mana ? stats.mana + ' base' : 'Base'));
@@ -40,7 +41,12 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     if (result.estimate === null) estimate.append(element('p', null, stats.channelTiming || stats.projectilePattern || 'Minions and sentries attack on their own, so there is no per-use estimate. Their damage per hit is shown above.'));
     else {
       estimate.append(element('span', 'estimate-label', 'Estimated damage per second'), element('strong', null, String(Math.round(result.estimate))));
-      estimate.append(element('p', null, stats.contact ?
+      estimate.append(element('p', null, result.trialSize ?
+        'Lab estimate against a stationary ' + result.trialSize + ' px target at ' + stats.trial.distance +
+        ' px. Uses the recorded hit rate with your damage and expected crits.' : sample ?
+        'Simulated with centered aim on one stationary ' + sample.size + ' × ' + sample.size +
+        ' px enemy at ' + sample.distance + ' px. Includes expected critical strikes against zero defense.' :
+        stats.contact ?
         'Assumes one direct hit per ' + (stats.contact === 'whip' ? 'whip strike' : stats.contact) + ' against an enemy with no defense' + after :
         stats.projectiles ?
         'Counts expected critical strikes and assumes every projectile hits one enemy with no defense' + after :
@@ -50,7 +56,7 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
     const details = element('details', 'calculation');
     details.open = Boolean(expanded);
     const model = { reviewed: 'Reviewed estimate', basic: 'Basic estimate', perHit: 'Damage per hit' };
-    details.append(element('summary', null, model[stats.classification] + ' · Calculation details'));
+    details.append(element('summary', null, (result.trialSize ? 'Lab estimate' : sample ? 'Simulated estimate' : model[stats.classification]) + ' · Calculation details'));
     estimate.append(details);
     if (stats.allClasses) details.append(element('p', 'shots',
       'This strike receives full bonuses from all five classes. Generic bonuses apply once.'));
@@ -81,13 +87,48 @@ function createLoadoutResults({ loadout, versions }, { modifiersFor, finalStats 
       }
       if (consumption.length) details.append(element('p', 'shots', consumption.join(' ')));
     } else if (stats.usesAmmo) details.append(element('p', 'shots', 'Base weapon only. Ammo damage and effects are excluded.'));
-    if (stats.noSpeed) details.append(element('p', 'shots', 'This damage class ignores equipment attack speed. Weapon modifiers still affect base timing.'));
-    if (stats.extraDamage) details.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
+    if (stats.noSpeed && !sample) details.append(element('p', 'shots', 'This damage class ignores equipment attack speed. Weapon modifiers still affect base timing.'));
+    if (!result.trialSize && stats.extraDamage) details.append(element('p', 'shots', 'Not counted: ' + stats.extraDamage));
     const steps = element('ul', 'breakdown');
     const step = text => steps.append(element('li', null, text));
     if (result.estimate === null) {
       step('Comparisons use ' + result.damage + ' damage per hit before critical strikes. Attack speed does not affect this ranking.');
       if (result.type === 'rogue') step('Assumes zero stealth and excludes stealth strikes.');
+    } else if (result.trialSize) {
+      step('The server counted hits for ' + stats.trial.seconds + ' seconds from first use with replenished resources. Startup and recovery affect this window. Damage over time is excluded.');
+      step('Changes to speed, trajectory, summon slots and conditional effects are not replayed.');
+      step(round(result.meanHit) + ' average damage including crits × ' + round(result.hitsPerSecond) +
+        ' recorded hits per second ≈ ' + Math.round(result.estimate) + ' DPS.');
+    } else if (sample) {
+      step(stats.projectilePattern);
+      const { cooldown, updates, lifetime } = stats.simulation;
+      if (sample.casts) {
+        step('Continuous channel with sufficient mana. One cast every ' + result.cycleFrames + ' ticks. Each snowflake lasts ' +
+          lifetime + ' ticks and can hit the target every ' + cooldown + ' ticks.');
+        step('After 10 warm-up casts, ' + sample.casts + ' casts produced ' + sample.hits + ' direct hits at ' + result.damage +
+          ' damage and ' + sample.volleys + ' star volleys. Stars can spawn every 240 ticks per flake and arm after 90 updates.');
+        step(sample.stars + ' star hits at ' + Math.floor(result.damage / 2) + ' damage each, including late hits from those casts.');
+      } else {
+        const window = sample.cycle ? 'One cycle from launch' : 'After one second of warm-up';
+        step(window + ' · ' + sample.hits + ' direct hits in ' + round(sample.ticks / 60) + ' seconds' +
+          (sample.recovery ? ' including ' + sample.recovery / 60 + ' seconds of recovery.' : ' of active flight.') +
+          ' Excludes extra yoyos and counterweights.');
+        const groups = new Map();
+        for (const part of sample.extras) {
+          if (!groups.has(part.label)) groups.set(part.label, { count:0, total:0, alwaysCrit:part.alwaysCrit });
+          const group = groups.get(part.label);
+          group.count += part.count;
+          group.total += part.count * secondaryDamage(part, result.damage);
+        }
+        for (const [label, group] of groups) {
+          step(label + ' · ' + round(group.count) + ' expected ' + (group.count === 1 ? 'hit' : 'hits') + ' at ' +
+            round(group.total / group.count) + ' average damage before crits.' + (group.alwaysCrit ? ' Always crits.' : ''));
+        }
+        step(cooldown + ' updates between eligible hits at ' + updates + ' per tick. Melee speed affects steering (' +
+          round(sample.speed) + ' px per update at top speed). Rebounds can delay contact.');
+      }
+      step(round(result.meanHit) + ' average damage including crits × ' + round(result.hitsPerSecond) +
+        ' hits per second ≈ ' + Math.round(result.estimate) + ' DPS.');
     } else {
       step('Assumes continuous primary attacks with sufficient resources.');
       const basis = stats.timing === 'holdout' ? 'Held attack' : 'Full cycle including recovery';
