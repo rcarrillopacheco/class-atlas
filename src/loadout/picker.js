@@ -99,14 +99,24 @@ function createPicker(prepare, afterPick) {
         const info = current.describe(option);
         if (query && !normalize(info.label + ' ' + (info.meta || '')).includes(query)) continue;
         const selected = option.value === select.value;
-        if (selected) first = Math.max(first, pending.length + rows.length + 1);
         if (option.value) shown++;
-        rows.push(() => row(option, info, selected));
+        rows.push({ option, info, selected });
       }
       if (!rows.length) continue;
       const section = element('section', 'picker-group');
       if (group.label) section.append(element('h3', null, group.label));
-      for (const makeRow of rows) pending.push(() => section.append(makeRow()));
+      if (current.sortable && (current.sort === 'dps' || current.sort === 'dps-asc')) {
+        const direction = current.sort === 'dps' ? -1 : 1;
+        rows.sort((a,b) => {
+          if (!a.option.value || !b.option.value) return Number(!!a.option.value) - Number(!!b.option.value);
+          if (a.info.dps == null || b.info.dps == null) return Number(a.info.dps == null) - Number(b.info.dps == null);
+          return direction * (a.info.dps - b.info.dps);
+        });
+      }
+      for (const {option, info, selected} of rows) {
+        if (selected) first = Math.max(first, pending.length + 1);
+        pending.push(() => section.append(row(option, info, selected)));
+      }
       list.append(section);
     }
     renderer.render(pending, first);

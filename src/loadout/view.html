@@ -79,6 +79,17 @@
       <button class="close" id="picker-close" type="button" >Back to build</button>
     </div>
     <div class="strip" id="browse-tabs"></div>
+    <section id="loadout-range" aria-label="Progression range">
+      <div class="field">
+        <label for="loadout-from">From stage</label>
+        <div class="control select"><select id="loadout-from"></select></div>
+      </div>
+      <div class="field">
+        <label for="loadout-through">Through stage</label>
+        <div class="control select"><select id="loadout-through"></select></div>
+      </div>
+      <button type="button" id="loadout-clear-range">Reset range</button>
+    </section>
     <div class="picker-tools">
       <div class="control search">
         <input id="picker-search" type="search" autocomplete="off" aria-label="Search the list" aria-controls="picker-list">
@@ -86,6 +97,8 @@
       <div class="control select" id="picker-sort-field">
         <select id="loadout-sort" aria-label="Sort the list">
           <option value="progression">Progression</option>
+          <option value="dps">DPS high to low</option>
+          <option value="dps-asc">DPS low to high</option>
           <option value="name">Name A–Z</option>
         </select>
       </div>

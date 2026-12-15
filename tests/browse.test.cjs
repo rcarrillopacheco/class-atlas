@@ -63,6 +63,45 @@ test('progression panel shares the endpoint and keeps the equipment range local'
   assert.match(get('progress-button').textContent,/Skeletron → Plantera/);
 });
 
+test('Loadout ranges filter gear without changing the build or mixing DPS with damage per hit',()=>{
+  const {get,select,classes,phases} = openAtlas();
+  click(get('view-loadout'));
+  const rows = () => find(get('picker-list'),node=>node.className.startsWith('picker-option') && node.dataset.value);
+  const stages = Object.values(phases).flat();
+  const range = stages.slice(stages.indexOf('Skeletron'), stages.indexOf('Plantera')+1);
+  const expected = kind => new Set(Object.values(classes).flatMap(group=>group[kind])
+    .filter(item=>range.includes(item.stage)).map(item=>item.name));
+  select('loadout-through','Plantera');
+  select('loadout-from','Skeletron');
+  assert.match(get('progress-button').textContent,/Skeletron → Plantera/);
+  assert.equal(get('stage').value,'');
+  assert.equal(get('stage-to').value,'Plantera');
+  assert.deepEqual(new Set(rows().map(row=>row.dataset.value)),expected('weapons'));
+  for (const sort of ['dps','dps-asc']) {
+    select('loadout-sort',sort);
+    const scores = rows().map(row=>find(row,n=>n.className==='picker-score')[0].textContent);
+    const dps = scores.filter(text=>text.includes(' DPS')).map(text=>parseInt(text));
+    assert(dps.length > 1 && dps.length < scores.length);
+    assert(scores.slice(dps.length).every(text=>text.includes('damage per hit')));
+    assert.deepEqual(dps,[...dps].sort((a,b)=>sort==='dps'?b-a:a-b));
+  }
+  const weapon = rows()[0].dataset.value;
+  click(rows()[0]);
+  press(get('browse-tabs'),'Armor');
+  assert.deepEqual(new Set(rows().map(row=>row.dataset.value)),expected('armor'));
+  select('loadout-from','Moon Lord');
+  assert.equal(get('loadout-through').value,'Moon Lord');
+  assert.equal(get('loadout-weapon').value,weapon);
+  select('loadout-through','Skeletron');
+  assert.equal(get('loadout-from').value,'Skeletron');
+  select('picker-search','copper','input');
+  click(get('loadout-clear-range'));
+  assert.equal(get('loadout-from').value,'');
+  assert.equal(get('loadout-through').value,'');
+  assert.equal(get('picker-search').value,'copper');
+  assert.equal(get('loadout-sort').value,'dps-asc');
+});
+
 test('continuous equipping preserves search, undo, progress and a restored build',()=>{
   const store=new Map();
   const environment={localStorage:{getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)}};
