@@ -37,7 +37,7 @@ Open equipment details to **Track**, **Plan** or **Compare** an item. Comparison
 
 ## Browse equipment
 
-The catalog opens with all classes, all milestones, weapons and armor. Pick a class and select a milestone to see everything available through it, newest unlocks first. Use **New here** to focus on one milestone or **Range** to select two endpoints in either order. The arrows step between milestones. Phase headings select a whole phase in Equipment.
+The catalog opens with all classes, all milestones, weapons and armor. In Guide mode, use **From stage** and **Through stage** above the Equipment filters. Both stages are included. Leave either end open with **Beginning** or **End**, or choose the same stage twice for one milestone. **Reset range** keeps your search and sort. With future stages hidden, it keeps the upper limit. The upper bound also applies to Crafting and Loadout. Use **New here** to focus on one milestone or **Range** to select two endpoints in either order. The arrows step between milestones. Phase headings select a whole phase in Equipment.
 
 Equipment shows estimated DPS beside weapon damage. Choose **Types & sort → Estimated DPS (highest first)** to rank matching weapons above other items. These estimates use no gear bonuses, zero defense and standard ammo where available. Expand the row to check ammo and trial conditions. Lab estimates use ten seconds from first use. Simulations and trials use the medium target. Use Loadout for your own gear and ammo.
 

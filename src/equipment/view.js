@@ -1,5 +1,5 @@
 function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, relevantAccessory }) {
-  const { classes, phases, registry, loadout, stageOrder, classOptions, stageOptions, isAtlasWeapon } = atlas;
+  const { classes, phases, registry, loadout, stageOrder, classOptions, isAtlasWeapon } = atlas;
   const classFilter=document.querySelector('#player-class');
   const includeWeapons = document.querySelector('#include-weapons'), includeArmor = document.querySelector('#include-armor');
   const includeAccessories = document.querySelector('#include-accessories');
@@ -46,7 +46,6 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
   const stage = document.querySelector('#stage'), stageTo = document.querySelector('#stage-to'), source = document.querySelector('#source');
   const query = document.querySelector('#query'), list = document.querySelector('#list');
   const equipmentSort = document.querySelector('#equipment-sort');
-  const equipmentStageField = document.querySelector('#equipment-stage-field'), stageToField = document.querySelector('#equipment-stage-to-field');
   const foldAll = document.querySelector('#fold-all');
   function density(compact) {
     list.dataset.compact = String(compact);
@@ -78,30 +77,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     new Option('All phases', ''),
     ...Object.keys(phases).map(phase => new Option(phase, phase))
   );
-  function phaseChanged() {
-    for (const select of [stage, stageTo]) {
-      if (phaseFilter.value) {
-        select.replaceChildren(new Option('Any milestone', ''));
-        for (const name of phases[phaseFilter.value]) select.add(new Option(name, name));
-      } else stageOptions(select, 'Any milestone');
-    }
-    previousFrom = '';
-    stageChanged();
-  }
-  // The range runs from the first milestone through the last in progression order. Choosing only a first
-  // milestone shows that milestone alone, as To follows From until it is moved past it.
   const position = name => stageOrder.indexOf(name);
-  let previousFrom = '';
-  function fromChanged() {
-    if (!stageTo.value || stageTo.value === previousFrom || (stage.value && position(stageTo.value) < position(stage.value))) stageTo.value = stage.value;
-    previousFrom = stage.value;
-    stageChanged();
-  }
-  function toChanged() {
-    if (stage.value && stageTo.value && position(stageTo.value) < position(stage.value)) stage.value = stageTo.value;
-    previousFrom = stage.value;
-    stageChanged();
-  }
   // Milestones shown for the chosen range. A boss at the end of the range also completes the combined
   // milestones listed after it, such as the second mechanical boss, so those follow the extra controls.
   function milestonesBetween(from, to) {
@@ -229,10 +205,11 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     const from = hasMilestoneItems ? stage.value : '', to = hasMilestoneItems ? stageTo.value : '', term = normalize(query.value);
     const ranged = Boolean(from || to), single = Boolean(from) && from === to;
     weaponKindField.hidden = !weapons || !Object.keys(registry[classFilter.value].kinds).length;
-    equipmentStageField.hidden = stageToField.hidden = !hasMilestoneItems;
+    ui('stage-range').hidden = atlas.world.active() || !hasMilestoneItems;
     dockTargetField.hidden = !accessories;
     orderField.hidden = !(to in mechOrder);
     endgame.hidden = !['Supreme Calamitas','Exo Mechs'].includes(to);
+    if (!endgame.hidden) ui('other-boss').textContent = 'I’ve also defeated ' + (to === 'Exo Mechs' ? 'Supreme Calamitas' : 'the Exo Mechs');
     updateEquipmentSort(weapons, accessories);
     const sort = equipmentSort.value;
     ui('equipment-dps-note').hidden = sort !== 'dps';
@@ -342,17 +319,6 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     group.append(head, ul);
     list.append(group);
   }
-  // The mechanical boss order and the endgame checkbox describe the last milestone in the range.
-  function stageChanged() {
-    const last = stageTo.value;
-    orderField.hidden=!(last in mechOrder);
-    if(!orderField.hidden)order.value=mechOrder[last];
-    endgame.hidden=!['Supreme Calamitas','Exo Mechs'].includes(last);
-    both.checked=false;
-    if(!endgame.hidden)document.querySelector('#other-boss').textContent='I’ve also defeated '+(last==='Exo Mechs'?'Supreme Calamitas':'the Exo Mechs');
-    render();
-  }
-
   function showInAtlas(owner) {
     pick(classFilter,owner.playerClass);
     resetEquipmentTypes();
@@ -364,8 +330,6 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     render();
   }
 
-  stage.addEventListener('change',fromChanged);
-  stageTo.addEventListener('change',toChanged);
   for (const filter of [includeWeapons, includeArmor, includeAccessories, wings, tools, ammo, weaponKind]) filter.addEventListener('change', render);
   equipmentSort.addEventListener('change',render);
   phaseFilter.addEventListener('change',render);
@@ -376,7 +340,7 @@ function createEquipmentView(atlas, { recipeDropdown, equipItem, isEquipped, rel
     render();
   });
   updateWeaponKinds();
-  phaseChanged();
+
 
   return { refreshBadges, selectedClass: () => classFilter.value, showInAtlas, render };
 }

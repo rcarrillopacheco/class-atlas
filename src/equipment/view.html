@@ -1,4 +1,15 @@
 <div id="equipment-view">
+  <section id="stage-range" aria-label="Progression range">
+    <div class="field">
+      <label for="stage">From stage</label>
+      <div class="control select"><select id="stage"></select></div>
+    </div>
+    <div class="field">
+      <label for="stage-to">Through stage</label>
+      <div class="control select"><select id="stage-to"></select></div>
+    </div>
+    <button type="button" id="clear-range">Reset range</button>
+  </section>
   <section aria-label="Filter equipment" class="controls catalog-controls">
     <select hidden id="player-class"></select>
     <button id="filter-toggle" aria-expanded="false">Types & sort</button>
@@ -39,18 +50,6 @@
           <option>Terraria</option>
           <option>Calamity</option>
         </select>
-      </div>
-    </div>
-    <div class="internal" id="equipment-stage-field">
-      <label for="stage">From milestone</label>
-      <div class="control select">
-        <select id="stage"></select>
-      </div>
-    </div>
-    <div class="internal" id="equipment-stage-to-field">
-      <label for="stage-to">To milestone</label>
-      <div class="control select">
-        <select id="stage-to"></select>
       </div>
     </div>
     </details><div class="field">

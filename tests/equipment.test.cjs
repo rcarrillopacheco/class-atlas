@@ -24,13 +24,15 @@ select('stage','');get('fold-all').dispatchEvent(new Event('click'));assert(get(
 assert.equal(new Set(armor.map(i=>i.origin+'|'+i.name)).size,armor.length);
 console.log('All category, phase, source, search, milestone and folding checks passed.',{weapons:weapons.length,armor:armor.length});
 
-// Milestone range: From alone shows its own milestone; a later To adds every milestone in between.
+// From alone leaves the upper end open. Equal bounds select one milestone.
 select('phase','');select('source','');select('query','','input');chooseEquipment('Combined');
 const stageOrder=Object.values(phases).flat(),mage=[...weapons,...armor];
 const between=(first,last)=>stageOrder.slice(first?stageOrder.indexOf(first):0,(last?stageOrder.indexOf(last):stageOrder.length-1)+1);
 const shown=stages=>mage.filter(i=>stages.includes(i.stage)).map(i=>i.name).sort();
 select('stage','Skeletron');
-assert.equal(get('stage-to').value,'Skeletron','To follows From until it is moved');
+assert.equal(get('stage-to').value,'');
+assert.deepEqual(names().sort(),shown(between('Skeletron','')));
+select('stage-to','Skeletron');
 assert.deepEqual(names().sort(),shown(['Skeletron']));
 assert.equal(get('heading').textContent,'Newly obtainable');
 select('stage-to','Plantera');

@@ -86,9 +86,15 @@ function createBrowse(atlas) {
     waiting = false;
     mode = from ? from === end ? 'New here' : 'Range' : 'Through';
     ui('phase').value = '';
+    const limit = spoilers ? cap : '';
+    if (ui('stage').dataset.limit !== limit) {
+      atlas.stageOptions(ui('stage'), 'Beginning', limit);
+      atlas.stageOptions(ui('stage-to'), spoilers ? null : 'End', limit);
+      ui('stage').dataset.limit = limit;
+    }
     ui('stage').value = from;
     ui('stage-to').value = cap;
-    ui('stage-to').dispatchEvent(new Event('change'));
+    ui('clear-range').disabled = !from && (!cap || spoilers);
     ui('mech-order').value = order || '';
     ui('both').checked = both;
     sync();
@@ -114,6 +120,16 @@ function createBrowse(atlas) {
     if (!(cap in mechOrder) && !['Exo Mechs','Supreme Calamitas'].includes(cap)) panel.close();
   }
   function connect() {
+    // Keep the edited endpoint and bring the other one into range if they cross.
+    ui('stage').addEventListener('change', () => {
+      const from = ui('stage').value;
+      apply(cap && stageOrder.indexOf(from) > stageOrder.indexOf(cap) ? from : cap, from);
+    });
+    ui('stage-to').addEventListener('change', () => {
+      const end = ui('stage-to').value;
+      apply(end, end && stageOrder.indexOf(first) > stageOrder.indexOf(end) ? end : first);
+    });
+    ui('clear-range').addEventListener('click', () => apply(''));
     ui('player-class').addEventListener('change', () => { player = ui('player-class').value; });
     for (const id of ['', ...Object.keys(classes)]) {
       const button = action(registry[id].label, () => { player = id; sync(); });
@@ -148,7 +164,7 @@ function createBrowse(atlas) {
     ui('all-stages').addEventListener('click', () => { apply(''); panel.close(); });
     for (const [id,n] of [['prev-stage',-1],['next-stage',1]]) ui(id).addEventListener('click', () => {
       const end = stageOrder[stageOrder.indexOf(cap)+n];
-      if (end) apply(end, range() && first === cap ? end : '');
+      if (end) apply(end, range() && (first === cap || stageOrder.indexOf(end) < stageOrder.indexOf(first)) ? end : range());
     });
     ui('profile-button').addEventListener('click', () => ui('profile').showModal());
     ui('profile-close').addEventListener('click', () => ui('profile').close());

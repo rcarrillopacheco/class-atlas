@@ -29,13 +29,17 @@ function createAtlas(catalog) {
   const isAtlasWeapon = item => atlasItems.get(item.name)?.some(owner => owner.item === item);
   const classOptions = () => Object.entries(registry).map(([id, { label }]) => new Option(label, id));
 
-  function stageOptions(select, emptyLabel) {
-    select.replaceChildren(new Option(emptyLabel, ''));
+  function stageOptions(select, emptyLabel, last = '') {
+    select.replaceChildren(...(emptyLabel ? [new Option(emptyLabel, '')] : []));
     for (const [phase, stages] of Object.entries(phases)) {
       const group = document.createElement('optgroup');
       group.label = phase;
-      for (const name of stages) group.append(new Option(name, name));
+      for (const name of stages) {
+        group.append(new Option(name, name));
+        if (name === last) break;
+      }
       select.append(group);
+      if (stages.includes(last)) break;
     }
   }
   // Milestones reached by the chosen one, including the combined milestones it completes.

@@ -4,6 +4,40 @@ const {openAtlas,walk,find} = require('./support/atlas.cjs');
 const click = button => button.dispatchEvent(new Event('click'));
 const press = (root,label) => click(walk(root).find(node=>node.tag==='button' && node.textContent===label));
 
+test('Guide stage bounds stay in sync with the timeline, tabs, search and sorting',()=>{
+  const {get,select,names} = openAtlas();
+  assert.equal(get('stage-range').hidden,false);
+  select('equipment-sort','dps');
+  select('query','staff','input');
+  const all = names();
+  select('stage-to','Plantera');
+  select('stage','Skeletron');
+  assert(names().length && names().length < all.length);
+  assert.match(get('progress-button').textContent,/Skeletron → Plantera/);
+  assert.equal(get('crafting-stage').value,'Plantera');
+  assert.equal(get('loadout-stage').value,'Plantera');
+  click(get('next-stage'));
+  assert.equal(get('stage').value,'Skeletron');
+  assert.notEqual(get('stage-to').value,'Plantera');
+  click(get('clear-range'));
+  assert.equal(get('stage').value,'');
+  assert.equal(get('stage-to').value,'');
+  assert.equal(get('equipment-sort').value,'dps');
+  assert.equal(get('query').value,'staff');
+  assert.deepEqual(names(),all);
+  select('world-mode','My World');
+  assert.equal(get('stage-range').hidden,true);
+  select('world-mode','Guide');
+  assert.equal(get('stage-range').hidden,false);
+  select('stage-to','Skeletron');
+  get('spoilers').checked=true;
+  get('spoilers').dispatchEvent(new Event('change'));
+  for(const id of ['stage','stage-to']) assert(!walk(get(id)).some(n=>n.value==='Moon Lord'));
+  select('stage','Queen Bee');
+  click(get('clear-range'));
+  assert.equal(get('stage-to').value,'Skeletron');
+});
+
 test('progression panel shares the endpoint and keeps the equipment range local',()=>{
   const {get,names,classes,phases} = openAtlas();
   press(get('classes'),'Ranged');

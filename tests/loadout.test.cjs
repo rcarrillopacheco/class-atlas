@@ -362,16 +362,16 @@ assert.equal(get('dock-target-field').hidden,false);
 assert.equal(get('weapon-kind-field').hidden,false);
 const meleeSwords=classes.melee.weapons.filter(item=>item.kind==='Sword');
 assert.deepEqual(rowNames().sort(),[...meleeSwords,...accessories.filter(item=>!item.wings)].map(item=>item.name).sort());
-select('stage','Skeletron');
+select('stage','Skeletron');select('stage-to','Skeletron');
 assert.deepEqual(rowNames().sort(),[...meleeSwords.filter(item=>item.stage==='Skeletron'),
  ...accessories.filter(item=>!item.wings && (item.stage ? item.stage==='Skeletron' : item.phase==='Pre-Hardmode'))].map(item=>item.name).sort());
-select('stage','');
+select('stage','');select('stage-to','');
 select('equipment-sort','speed');
 const sortedSwords=[...meleeSwords].sort((a,b)=>loadout.weapons[a.name].useTime-loadout.weapons[b.name].useTime||a.name.localeCompare(b.name,'en'));
 assert.deepEqual(rowNames().slice(0,meleeSwords.length),sortedSwords.map(item=>item.name));
 assert.equal(rowNames().length,meleeSwords.length+accessories.filter(item=>!item.wings).length);
 checkEquipment('weapons',false);
-assert.equal(get('equipment-stage-field').hidden,false);
+assert.equal(get('stage-range').hidden,false);
 assert.equal(get('weapon-kind-field').hidden,true);
 assert.deepEqual(rowNames().sort(),accessories.filter(item=>!item.wings).map(item=>item.name).sort());
 checkEquipment('wings',true);
@@ -399,7 +399,7 @@ assert.equal(get('loadout-weapon').value,'Terrarian');
 assert.equal(get('dock-weapon').textContent,'Terrarian');
 
 select('query','','input');chooseEquipment('Accessories');
-assert.equal(get('equipment-stage-field').hidden,false);
+assert.equal(get('stage-range').hidden,false);
 assert.equal(get('dock-target-field').hidden,false);
 equipFromIndex('Feather Crown');
 equipFromIndex('Moonstone Crown');

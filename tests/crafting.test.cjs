@@ -34,9 +34,9 @@ assert(recipes['P-LSR: Aerial Tracker'][0].conditions.some(text => text.includes
 assert(materials['Any Wood'].members.includes('Driftwood'));
 assert(recipes['Terragrim'].some(recipe => recipe.stations.includes('Shimmer')));
 assert(melee.weapons.filter(item=>/^(Craft with|Combine .* by hand|Transmute )/.test(item.note)).every(item=>recipes[item.name]?.length));
-select('player-class','melee');chooseEquipment('Sword');select('source','Terraria');select('stage','Pre-boss');
+select('player-class','melee');chooseEquipment('Sword');select('source','Terraria');select('stage-to','Pre-boss');
 assert(names().includes('Copper Shortsword')&&!names().includes('Zenith')&&!names().includes('Acidwood Sword'));
-select('source','');select('stage','');
+select('source','');select('stage-to','');
 const chipsIn=root=>find(root,node=>node.tag==='button'&&/^chip( |$)/.test(node.className));
 
 select('stage','');select('query','','input');select('source','');
@@ -70,6 +70,7 @@ function expectedUses(name,playerClass='',stage=''){
  }).map(([result])=>result).sort();
 }
 const shownUses=()=>find(get('uses'),node=>node.className==='use').map(node=>node.dataset.result).sort();
+select('crafting-class','');
 assert.deepEqual(shownUses(),expectedUses(firstChip.dataset.material));
 assert(shownUses().includes(sampleName));
 const listed=()=>find(get('material-list'),node=>node.className==='material');
