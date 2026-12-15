@@ -115,7 +115,10 @@ function createPicker(prepare, afterPick) {
       }
       for (const {option, info, selected} of rows) {
         if (selected) first = Math.max(first, pending.length + 1);
-        pending.push(() => section.append(row(option, info, selected)));
+        pending.push(() => {
+          section.append(row(option, info, selected));
+          if (info.item) section.append(current.wikiLink(info.item));
+        });
       }
       list.append(section);
     }

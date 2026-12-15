@@ -52,6 +52,8 @@ Equipment, the accessory picker and suggestions use the same conflict check. It 
 
 The native ammunition select matches registry `usesAmmo` and `ammo` categories by persistent ID. The calculator checks compatibility again for each preview. Changing weapons keeps a compatible choice and clears incompatible ammo. The Crafting explorer supplies acquisition links for the selected ammo.
 
+Loadout places wiki links beside item buttons so navigation never equips gear. Prefer catalog URLs, then same-origin crafting material URLs, then an item name search on the Calamity or Terraria wiki. The links require a connection only when followed.
+
 The persistent Loadout browser and each row of buttons drive a hidden select that holds the value, the options and their milestone groups. The view's change handlers listen to the select, and the tests set the select directly or click the visible control. Fill a new select from the view script rather than the template, because the test harness does not read template options.
 
 Follow that pattern when adding another interaction. Expose the action from the owning factory and pass it to the caller through the app. This keeps filters, selected items, focus, and return navigation under the control of the code that manages them.

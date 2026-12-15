@@ -63,6 +63,39 @@ test('progression panel shares the endpoint and keeps the equipment range local'
   assert.match(get('progress-button').textContent,/Skeletron → Plantera/);
 });
 
+test('Loadout wiki links follow the item and stay separate from equip actions',()=>{
+  const {get,select,classes} = openAtlas();
+  click(get('view-loadout'));
+  const links = id => find(get(id),node=>node.className==='gear-wiki');
+  select('picker-search','Snowstorm Staff','input');
+  const [link] = links('picker-list');
+  assert.equal(link.href,classes.mage.weapons.find(item=>item.name==='Snowstorm Staff').url);
+  assert.equal(link.target,'_blank');
+  assert.match(link.rel,/noopener/);
+  const before = get('loadout-weapon').value;
+  click(link);
+  assert.equal(get('loadout-weapon').value,before);
+  assert.equal(get('picker-search').value,'Snowstorm Staff');
+  select('loadout-weapon','Snowstorm Staff');
+  assert.equal(links('loadout-weapon-wiki')[0].href,link.href);
+  select('loadout-weapon','Wooden Bow');
+  select('loadout-ammo','WoodenArrow');
+  assert.match(links('loadout-ammo-wiki')[0].href,/^https:\/\/terraria\.wiki\.gg\/wiki\/.*Wooden(_|%20)Arrow/);
+  select('loadout-ammo','');
+  assert.equal(links('loadout-ammo-wiki').length,0);
+  const armor = classes.mage.armor[0];
+  select('loadout-armor',armor.name);
+  assert.equal(links('loadout-armor-wiki')[0].href,armor.url);
+  select('loadout-armor','');
+  assert.equal(links('loadout-armor-wiki').length,0);
+  press(get('browse-tabs'),'Wings');
+  select('picker-search','AetherBreaker','input');
+  const [wing] = links('picker-list');
+  assert.match(wing.href,/Special:Search.*AetherBreaker/);
+  click(find(get('picker-list'),node=>node.className.startsWith('picker-option') && node.dataset.value)[0]);
+  assert.equal(links('accessory-list')[0].href,wing.href);
+});
+
 test('Loadout ranges filter gear without changing the build or mixing DPS with damage per hit',()=>{
   const {get,select,classes,phases} = openAtlas();
   click(get('view-loadout'));

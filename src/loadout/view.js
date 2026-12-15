@@ -6,6 +6,18 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
   }]));
   byClass[''] = { weapons:new Map(classes[''].weapons.map(i=>[i.name,i])), armor:new Map(classes[''].armor.map(i=>[i.name,i])) };
   const ammoGear = new Map(loadout.supplies.filter(item => item.kind === 'Ammunition').map(item => [item.gameId, item]));
+  function wikiLink(item) {
+    const material = atlas.crafting.materials[item.name];
+    const page = item.url || (material?.origin === item.origin && material.url);
+    const host = item.origin === 'Calamity' ? 'calamitymod' : 'terraria';
+    const link = element('a', 'gear-wiki', 'Wiki ↗');
+    link.href = page || 'https://' + host + '.wiki.gg/wiki/Special:Search?search=' + encodeURIComponent(item.name);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = (page ? 'Open wiki page for ' : 'Search the wiki for ') + item.name + ' (new tab)';
+    link.setAttribute('aria-label', link.title);
+    return link;
+  }
   const ammoByType = groupItems(Object.values(loadout.ammunition).sort(byName), item => item.ammo);
   const ammoSelect = document.querySelector('#loadout-ammo');
   const targetSize = ui('target-size');
@@ -351,7 +363,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
         remove.type = 'button';
         remove.setAttribute('aria-label', 'Remove ' + chosen.name + ' from slot ' + (i + 1));
         remove.addEventListener('click', () => pick(select, ''));
-        slot.append(remove);
+        slot.append(remove, wikiLink(chosen));
         const choices = loadout.accessoryPrefixes.filter(prefix => !prefix.excludedIds.includes(chosen.gameId));
         if (choices.length) {
           const field = element('div', 'control select slot-prefix');
@@ -461,7 +473,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const item = byClass[loadoutClass.value].weapons.get(name) || byClass[''].weapons.get(name);
     if (!item) return { label:'Choose a weapon', meta:'Browse weapons', empty:true };
     const stats = loadout.weapons[name];
-    return { label: name, sprite: item.sprite, meta: [item.kind, stats.damage + ' damage', withScore ? '' : item.stage].filter(Boolean).join(' · '),
+    return { item, label: name, sprite: item.sprite, meta: [item.kind, stats.damage + ' damage', withScore ? '' : item.stage].filter(Boolean).join(' · '),
       ...withScore && scoreFor({ weapon: item, modifier: modifiersFor(stats).find(m=>m.id === loadoutModifier.value) || null }) };
   }
   function modifierInfo(id, withScore) {
@@ -476,7 +488,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const item = byClass[''].armor.get(name);
     const variant = name === loadoutArmor.value ? currentArmor().variant :
       matchedVariants?.get(item) || entry.variants[suitedVariant(entry.variants)];
-    return { label: name, sprite: item?.sprite, meta: [variant.name,accessorySummary(variant) || 'Set bonus listed as text'].filter(Boolean).join(' · '),
+    return { item, label: name, sprite: item?.sprite, meta: [variant.name,accessorySummary(variant) || 'Set bonus listed as text'].filter(Boolean).join(' · '),
       ...withScore && scoreFor({ effects: gearEffects({ armor: variant }) }) };
   }
   function accessoryInfo(name, slot) {
@@ -484,7 +496,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const accessories = equipped.map((other, i) => i === slot ? name : other);
     const score = scoreFor({ effects: gearEffects({ accessories }) });
     if (!item) return { label: 'Empty', meta: 'No accessory in this slot', empty: true, ...score };
-    return { label: name, sprite: item.sprite, meta: accessorySummary(item), ...score };
+    return { item, label: name, sprite: item.sprite, meta: accessorySummary(item), ...score };
   }
   function snapshot() {
     const id = name => accessoryByName.get(name)?.gameId;
@@ -566,7 +578,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       Ammo: ['Choose ammunition','ammo','ammo',ammoSelect, id => {
         const item = ammoGear.get(id);
         const weapon = loadoutWeaponItem();
-        return {label:loadout.ammunition[id]?.name || 'Base weapon only',sprite:item?.sprite,
+        return {item,label:loadout.ammunition[id]?.name || 'Base weapon only',sprite:item?.sprite,
           meta:atlas.world.status(item),score:weapon ? compareScore(finalStats(weapon,modifierById.get(loadoutModifier.value),gearEffects(),id)) : ''};
       }]
     };
@@ -585,7 +597,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     const [title,noun,nouns,select,describe] = config;
     ui('build-refine').hidden = kind === 'Ammo' || kind === 'Modifier';
     ui('loadout-range').hidden = atlas.world.active() || ui('build-refine').hidden;
-    picker.open({ title,noun,nouns,select:()=>select,sort:loadoutSort.value,sortable:kind !== 'Modifier' && kind !== 'Ammo',
+    picker.open({ title,noun,nouns,wikiLink,select:()=>select,sort:loadoutSort.value,sortable:kind !== 'Modifier' && kind !== 'Ammo',
       describe:option=>describe(option.value),verb:accessory ? equipped[index] ? 'Replace' : 'Add' : 'Equip',
       note:accessory ? 'Select an occupied slot to replace conflicting gear.' : '' },keep);
   }
@@ -633,7 +645,7 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
       add.disabled = free < 0;
       add.setAttribute('aria-label', 'Add ' + item.name + (free < 0 ? '' : ' to slot ' + (free + 1)));
       add.addEventListener('click', () => addSuggestion(item.name));
-      entry.append(icon({ label: item.name, sprite: item.sprite }, 'tile'), text, add);
+      entry.append(icon({ label: item.name, sprite: item.sprite }, 'tile'), text, wikiLink(item), add);
       list.append(entry);
       suggestionButtons.push(add);
     }
@@ -660,6 +672,9 @@ function createLoadoutView(atlas, { equipmentClass, setView, equipmentRecipes })
     syncHead();
     syncSlots();
     syncTarget();
+    for (const [kind, item] of [['weapon', loadoutWeaponItem()], ['armor', byClass[''].armor.get(loadoutArmor.value)], ['ammo', ammoGear.get(ammoSelect.value)]]) {
+      ui('loadout-' + kind + '-wiki').replaceChildren(...(item ? [wikiLink(item)] : []));
+    }
     showChoice(weaponButton, weaponInfo(loadoutWeapon.value, false));
     showChoice(modifierButton, modifierInfo(loadoutModifier.value, false));
     showChoice(armorButton, armorInfo(loadoutArmor.value, false));

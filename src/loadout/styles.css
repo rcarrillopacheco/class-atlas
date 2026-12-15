@@ -799,6 +799,44 @@ dialog.picker .picker-count {
   border-top: 1px solid var(--rule);
 }
 
+.gear-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gear-wiki {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 5px;
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--violet);
+  text-underline-offset: 3px;
+}
+
+.slot > .gear-wiki {
+  position: absolute;
+  top: 6px;
+  right: 40px;
+}
+
+.builder .slot.filled .slot-button {
+  padding-right: 98px;
+}
+
+.picker-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.picker-group h3, .picker-option:not(:has(+ .gear-wiki)) {
+  grid-column: 1 / -1;
+}
+
 .picker-group h3 {
   position: sticky;
   top: 0;
